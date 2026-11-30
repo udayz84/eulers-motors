@@ -6,6 +6,7 @@ import NeoAboutDrivesUs from "@/components/sections/neo-about/NeoAboutDrivesUs";
 import NeoAboutBelief from "@/components/sections/neo-about/NeoAboutBelief";
 import NeoAboutJourney from "@/components/sections/neo-about/NeoAboutJourney";
 import NeoAboutPeople from "@/components/sections/neo-about/NeoAboutPeople";
+import NeoAboutLife from "@/components/sections/neo-about/NeoAboutLife";
 import { NeoFooterDesktop } from "@/components/sections/NeoFooter";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function NeoAboutPage() {
       <NeoAboutBelief />
       <NeoAboutJourney />
       <NeoAboutPeople />
+      <NeoAboutLife />
       <NeoFooterDesktop />
     </main>
   );
