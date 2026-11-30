@@ -371,7 +371,7 @@ export default function NeoAboutJourney() {
 
           {/* Card Content */}
           <div
-            className="flex flex-col gap-[10px] items-start px-[12px] pb-[14px] pt-[10px]"
+            className="flex flex-col gap-[10px] items-start px-[12px] pb-[14px] pt-[17px]"
             data-node-id="4738:16197"
             data-name="Content container"
           >
@@ -404,7 +404,7 @@ export default function NeoAboutJourney() {
 
         {/* Button List Container */}
         <div
-          className="flex h-[42px] w-[353px] items-center rounded-[12px] bg-black py-[5px] px-[6px] shrink-0 overflow-x-auto scrollbar-none"
+          className="flex h-[42px] w-[353px] items-center rounded-[12px] bg-black py-[5px] shrink-0 overflow-x-auto scrollbar-none"
           data-node-id="4738:16202"
         >
           <div className="flex gap-[12px] items-center" data-node-id="4738:16203" data-name="Button List">
