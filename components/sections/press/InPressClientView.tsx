@@ -407,8 +407,8 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
 
         {/* Latest Press Coverage Section */}
         <section className="relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden bg-white py-8 sm:gap-8 sm:py-12 md:gap-[42px] md:py-[62px]">
-          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-6 px-5 sm:px-8 md:gap-[26px]">
-            <div className="flex flex-col items-start justify-center gap-3 self-stretch">
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center text-center gap-6 px-5 sm:px-8 md:gap-[26px]">
+            <div className="flex flex-col items-center justify-center gap-3 self-stretch text-center">
               <SectionEyebrow readingAccent className="md:font-sans md:text-[14px] md:tracking-[0.7px]">
                 {data?.coverageSection?.eyebrow || "Latest press coverage"}
               </SectionEyebrow>
@@ -416,8 +416,8 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
                 {data?.coverageSection?.title || "News & Media Coverage"}
               </h2>
             </div>
-            <div className="relative w-full">
-              <div className="no-scrollbar -mx-5 flex h-8 w-[calc(100%_+_40px)] items-center gap-2 overflow-x-auto px-5 sm:-mx-8 sm:w-[calc(100%_+_64px)] sm:px-8 md:mx-0 md:mt-0 md:w-auto md:flex-wrap md:items-center md:justify-start md:gap-2 md:overflow-visible md:px-0">
+            <div className="relative w-full flex justify-center">
+              <div className="no-scrollbar -mx-5 flex h-8 w-[calc(100%_+_40px)] items-center gap-2 overflow-x-auto px-5 sm:-mx-8 sm:w-[calc(100%_+_64px)] sm:px-8 md:mx-0 md:mt-0 md:w-auto md:flex-wrap md:items-center md:justify-center md:gap-2 md:overflow-visible md:px-0">
                 {categories.map(({ label, count }) => (
                   <button
                     key={label}
@@ -494,14 +494,14 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
 
         {/* Media Kit Section */}
         <section id="media-kit" className="relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden bg-[#f3f4f5] py-8 sm:gap-8 sm:py-12 md:gap-[42px] md:py-[62px]">
-          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start justify-center gap-3 px-5 sm:px-8">
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-center text-center gap-3 px-5 sm:px-8">
             <SectionEyebrow readingAccent className="max-md:text-[12px] max-md:tracking-[0.6px] md:font-sans md:text-[14px] md:tracking-[0.7px]">
               {data?.mediaKitSection?.eyebrow || "Media kit"}
             </SectionEyebrow>
             <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:text-[34px] md:text-[52px] md:leading-[115%] md:tracking-[-1.04px]">
               {data?.mediaKitSection?.title || "Everything you need to cover Euler"}
             </h2>
-            <p className="text-[12px] leading-normal text-[#121212] sm:text-[14px] md:font-sans md:text-[16px] md:font-normal md:leading-normal md:text-[#121212]">
+            <p className="max-w-[580px] text-center text-[12px] leading-normal text-[#121212] sm:text-[14px] md:font-sans md:text-[16px] md:font-normal md:leading-normal md:text-[#121212]">
               {data?.mediaKitSection?.subtitle || "Official company information, brand assets and media resources, all in one place."}
             </p>
           </div>

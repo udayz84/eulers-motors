@@ -383,16 +383,16 @@ export default function ProductVariantsCompare({
       {/* ===== Desktop ===== */}
       <div className="hidden py-[47px] lg:block">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[42px] px-5 xl:px-[79px]">
-          {/* Heading + Action Buttons (Figma 2861:7716) */}
-          <div className="flex w-full flex-col items-start justify-between gap-6 xl:flex-row xl:items-end">
-            <div className="flex flex-col items-start gap-4">
+          {/* Heading + Action Buttons */}
+          <div className="flex w-full flex-col items-start gap-6 xl:items-center xl:text-center">
+            <div className="flex flex-col items-start gap-4 xl:items-center">
               <Eyebrow label="VARIANTS" icons="navy" />
-              <h2 className="w-full max-w-[539px] font-display text-[32px] font-semibold not-italic leading-[1.15] tracking-[-0.64px] text-ink sm:text-[42px] xl:text-[52px] xl:tracking-[-1.04px]">
+              <h2 className="w-full max-w-[700px] font-display text-[32px] font-semibold not-italic leading-[1.15] tracking-[-0.64px] text-ink sm:text-[42px] xl:text-[52px] xl:tracking-[-1.04px]">
                 Compare variants side by side.
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button href="#book-test-drive" variant="outline" arrow="none" className="h-[50.48px] px-6">
                 Download Brochure
               </Button>

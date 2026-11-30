@@ -282,57 +282,53 @@ export default function TechCharging({ data }: TechChargingProps) {
       </div>
 
       {/* Desktop & Tablet charging guide */}
-      <div className="mx-auto hidden w-full max-w-[1440px] flex-col gap-8 px-6 py-10 md:flex md:gap-10 md:px-10 lg:gap-[62px] lg:px-[80px] lg:py-[101px] min-[1440px]:self-stretch min-[1440px]:items-start min-[1440px]:gap-[62px] min-[1440px]:px-[80px] min-[1440px]:py-[101px]">
-        <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex max-w-[534px] flex-col items-start justify-center gap-3 md:gap-4">
-            {eyebrow && (
-              <div className="relative flex h-[21px] items-center gap-[6px]">
-                <img src={`${A}/charging-eyebrow-mark.svg`} alt="" className="relative z-10" />
-                <img src={`${A}/charging-eyebrow-line.svg`} alt="" className="absolute left-[3.43px] top-0" />
-                <span className="relative z-10 text-[14px] font-bold uppercase tracking-[0.7px] text-navy">{eyebrow}</span>
-              </div>
-            )}
-            {title && (
-              <h2 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-ink md:text-[42px] md:tracking-[-0.84px] lg:text-[42px] lg:tracking-[-0.84px] min-[1440px]:text-[52px] min-[1440px]:tracking-[-1.04px]">
-                {title}
-              </h2>
-            )}
-          </div>
-          <div className="flex flex-col items-start gap-4 md:items-end md:justify-end md:gap-5">
-            {subtitle && (
-              <p className="max-w-[405px] text-[14px] leading-normal text-ink md:text-[15px] lg:text-[15px] min-[1440px]:text-[16px]">
-                {subtitle}
-              </p>
-            )}
-            {(homeTabLabel || publicTabLabel) && (
-              <div className="flex items-center gap-3" role="group" aria-label={eyebrow || "Charging setup"}>
-                {homeTabLabel && (
-                  <button
-                    type="button"
-                    aria-pressed={chargingMode === "home"}
-                    data-active={chargingMode === "home"}
-                    onClick={() => setChargingMode("home")}
-                    className={`flex h-[42px] w-[100px] items-center justify-center rounded-full border-[0.5px] border-white px-4 text-[16px] font-semibold leading-none cursor-pointer transition-all ${chargingMode === "home" ? "text-white shadow-sm" : "bg-[#f3f4f5] text-ink hover:bg-[#e8ebf0]"}`}
-                    style={chargingMode === "home" ? { backgroundImage: "linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%)", backgroundColor: "#121212" } : undefined}
-                  >
-                    {homeTabLabel}
-                  </button>
-                )}
-                {publicTabLabel && (
-                  <button
-                    type="button"
-                    aria-pressed={chargingMode === "public"}
-                    data-active={chargingMode === "public"}
-                    onClick={() => setChargingMode("public")}
-                    className={`flex h-[42px] w-[100px] items-center justify-center rounded-full border-[0.5px] border-white px-4 text-[16px] font-semibold leading-none cursor-pointer transition-all ${chargingMode === "public" ? "text-white shadow-sm" : "bg-[#f3f4f5] text-ink hover:bg-[#e8ebf0]"}`}
-                    style={chargingMode === "public" ? { backgroundImage: "linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%)", backgroundColor: "#121212" } : undefined}
-                  >
-                    {publicTabLabel}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+      <div className="mx-auto hidden w-full max-w-[1440px] flex-col items-center gap-8 px-6 py-10 md:flex md:gap-10 md:px-10 lg:gap-[42px] lg:px-[80px] lg:py-[101px]">
+        <div className="flex w-full flex-col items-center gap-4 text-center">
+          {eyebrow && (
+            <div className="relative flex h-[21px] items-center gap-[6px]">
+              <img src={`${A}/charging-eyebrow-mark.svg`} alt="" className="relative z-10" />
+              <img src={`${A}/charging-eyebrow-line.svg`} alt="" className="absolute left-[3.43px] top-0" />
+              <span className="relative z-10 text-[14px] font-bold uppercase tracking-[0.7px] text-navy">{eyebrow}</span>
+            </div>
+          )}
+          {title && (
+            <h2 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-ink md:text-[42px] md:tracking-[-0.84px] lg:text-[42px] lg:tracking-[-0.84px] min-[1440px]:text-[52px] min-[1440px]:tracking-[-1.04px]">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p className="max-w-[580px] text-[14px] leading-normal text-ink md:text-[15px] lg:text-[16px]">
+              {subtitle}
+            </p>
+          )}
+          {(homeTabLabel || publicTabLabel) && (
+            <div className="flex items-center gap-3 pt-2" role="group" aria-label={eyebrow || "Charging setup"}>
+              {homeTabLabel && (
+                <button
+                  type="button"
+                  aria-pressed={chargingMode === "home"}
+                  data-active={chargingMode === "home"}
+                  onClick={() => setChargingMode("home")}
+                  className={`flex h-[42px] w-[100px] items-center justify-center rounded-full border-[0.5px] border-white px-4 text-[16px] font-semibold leading-none cursor-pointer transition-all ${chargingMode === "home" ? "text-white shadow-sm" : "bg-[#f3f4f5] text-ink hover:bg-[#e8ebf0]"}`}
+                  style={chargingMode === "home" ? { backgroundImage: "linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%)", backgroundColor: "#121212" } : undefined}
+                >
+                  {homeTabLabel}
+                </button>
+              )}
+              {publicTabLabel && (
+                <button
+                  type="button"
+                  aria-pressed={chargingMode === "public"}
+                  data-active={chargingMode === "public"}
+                  onClick={() => setChargingMode("public")}
+                  className={`flex h-[42px] w-[100px] items-center justify-center rounded-full border-[0.5px] border-white px-4 text-[16px] font-semibold leading-none cursor-pointer transition-all ${chargingMode === "public" ? "text-white shadow-sm" : "bg-[#f3f4f5] text-ink hover:bg-[#e8ebf0]"}`}
+                  style={chargingMode === "public" ? { backgroundImage: "linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%)", backgroundColor: "#121212" } : undefined}
+                >
+                  {publicTabLabel}
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Showcase Container */}

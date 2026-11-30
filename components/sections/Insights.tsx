@@ -93,12 +93,11 @@ export default function Insights({
       {/* Figma 1:1853: 1440 frame, padding 42px 80px 56px, column, items-center,
           gap 32 — header 1280×96.36 · highlights 1280×407 (3× 413.33 + 2×20) */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-8 pt-[42px] lg:items-center lg:gap-8 lg:px-[80px] lg:pb-14">
-        {/* header — centered on mobile (Figma 1:4925), left on desktop; title
-            stays on one line (1:1862) */}
-        <div className="flex w-full flex-col items-center lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col items-center gap-[14px] text-center lg:items-start lg:gap-4 lg:text-left">
+        {/* header */}
+        <div className="flex w-full flex-col items-center gap-5 text-center">
+          <div className="flex flex-col items-center gap-[14px] text-center lg:gap-4">
             {eyebrow && <Eyebrow label={eyebrow} />}
-            <h2 className="whitespace-nowrap font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:text-[52px] lg:tracking-[-1.04px]">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:text-[52px] lg:tracking-[-1.04px]">
               {title}
             </h2>
           </div>

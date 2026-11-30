@@ -313,8 +313,8 @@ export default function ProductSpecs({
   return (
     <section aria-label="Specifications" className="flex w-full flex-col items-center gap-5 bg-surface px-5 sm:px-8 py-[42px] sm:py-12 lg:bg-white lg:px-0 lg:py-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-5 lg:gap-[42px] lg:px-[79px]">
-        <div className="flex w-full items-end justify-between gap-5 max-lg:flex-col max-lg:items-start">
-          <div className="flex flex-col items-start justify-center gap-[14px] self-stretch lg:gap-4 lg:self-auto">
+        <div className="flex w-full flex-col items-start gap-5 lg:items-center lg:text-center">
+          <div className="flex flex-col items-start justify-center gap-[14px] self-stretch lg:items-center lg:gap-4 lg:self-auto">
             <div className="relative flex h-4 items-center gap-1 lg:h-6 lg:gap-1.5 lg:py-1">
               <Image src={`${ASSET}spec-badge-left.svg`} alt="" aria-hidden width={149} height={20} className="absolute left-[3px] top-1/2 h-4 w-[117px] -translate-y-1/2 lg:h-5 lg:w-[149px]" />
               <Image src={`${ASSET}spec-badge-icon.svg`} alt="" aria-hidden width={18.821} height={20.355} className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />

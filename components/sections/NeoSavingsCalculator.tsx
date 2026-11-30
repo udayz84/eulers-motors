@@ -179,7 +179,7 @@ export default function NeoSavingsCalculator() {
   return (
     <section
       aria-label="Neo running cost savings calculator"
-      className="relative h-[710px] w-full overflow-hidden bg-[#121212] max-[767px]:h-auto max-[767px]:px-6 max-[767px]:py-[42px]"
+      className="relative h-[750px] w-full overflow-hidden bg-[#121212] max-[767px]:h-auto max-[767px]:px-6 max-[767px]:py-[42px]"
       data-node-id="4064:13961"
       data-name="Saving Calculator"
     >
@@ -194,26 +194,26 @@ export default function NeoSavingsCalculator() {
         </div>
       </div>
 
-      <div className="absolute left-1/2 top-[42px] flex w-[min(1280px,calc(100%_-_48px))] -translate-x-1/2 items-end justify-between max-[767px]:relative max-[767px]:left-auto max-[767px]:top-auto max-[767px]:mx-auto max-[767px]:w-full max-[767px]:translate-x-0 max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-5" data-node-id="4064:13964">
-        <div className="flex flex-col items-start gap-[14px]">
-          <div className="flex items-center gap-[12px]">
+      <div className="absolute left-1/2 top-[42px] flex w-[min(1280px,calc(100%_-_48px))] -translate-x-1/2 justify-center max-[767px]:relative max-[767px]:left-auto max-[767px]:top-auto max-[767px]:mx-auto max-[767px]:w-full max-[767px]:translate-x-0" data-node-id="4064:13964">
+        <div className="flex flex-col items-center gap-[14px] text-center max-[767px]:items-start max-[767px]:text-left" data-node-id="4064:13965">
+          <div className="flex items-center gap-[12px]" data-node-id="4064:13966">
             <div className="relative size-[14px] shrink-0">
               <img alt="" className="absolute inset-0 block size-full max-w-none" src={`${A}logo.svg`} />
             </div>
-            <p className="font-sans font-normal text-[16px] uppercase leading-[normal] text-white whitespace-nowrap">
+            <p className="font-sans font-normal text-[16px] uppercase leading-[normal] text-white whitespace-nowrap" data-node-id="4064:13969">
               Running costs
             </p>
           </div>
-          <p className="w-[552.26px] font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white">
+          <p className="w-full max-w-[552.26px] font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white" data-node-id="4064:13970">
             Let’s do the maths
           </p>
+          <p className="w-full max-w-[486px] font-sans text-[18px] font-normal leading-[normal] text-white" data-node-id="4741:16618">
+            Put in how you drive today. We will show you what changes.
+          </p>
         </div>
-        <p className="w-[338.041px] font-sans text-[18px] font-normal leading-[normal] text-white">
-          Put in how you drive today. We will show you what changes.
-        </p>
       </div>
 
-      <div className="absolute left-1/2 top-[183px] flex h-[491px] w-[min(1280px,calc(100%_-_48px))] -translate-x-1/2 items-center gap-[20px] max-[767px]:relative max-[767px]:left-auto max-[767px]:top-auto max-[767px]:mx-auto max-[767px]:mt-12 max-[767px]:h-auto max-[767px]:w-full max-[767px]:translate-x-0 max-[767px]:flex-col max-[767px]:items-stretch" data-node-id="4064:13972">
+      <div className="absolute left-1/2 top-[213px] flex h-[491px] w-[min(1280px,calc(100%_-_48px))] -translate-x-1/2 items-center gap-[20px] max-[767px]:relative max-[767px]:left-auto max-[767px]:top-auto max-[767px]:mx-auto max-[767px]:mt-12 max-[767px]:h-auto max-[767px]:w-full max-[767px]:translate-x-0 max-[767px]:flex-col max-[767px]:items-stretch" data-node-id="4064:13972">
         {/* Savings summary + chart */}
         <div className="relative flex shrink-0 flex-col items-start gap-[24px] rounded-[12px] bg-[rgba(0,0,0,0.42)] p-[12px] backdrop-blur-[38.85px]">
           <div className="relative flex shrink-0 flex-col items-start justify-center gap-[4px] px-[20px] pt-[20px] leading-[1.15] whitespace-nowrap" data-node-id="4064:13974">

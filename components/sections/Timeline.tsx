@@ -421,62 +421,57 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
       >
         {/* Header Row (Centered 1440 container) */}
         <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-[80px] pt-[60px] pb-[42px]">
-          <div className="flex w-full items-center justify-between gap-[24px]">
-            <div className="flex w-[636px] shrink-0 flex-col gap-[25px] items-start">
-              {/* Eyebrow */}
-              <div className="flex gap-[6px] items-center">
-                <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                  <Image
-                    src="/assets/timeline/desktop-rect-1.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                  <Image
-                    src="/assets/timeline/desktop-rect-2.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <p className="font-sans font-bold leading-normal relative shrink-0 text-[14px] text-white tracking-[0.7px] uppercase w-[96px]">
-                  {eyebrow}
-                </p>
+          <div className="flex w-full flex-col items-center gap-4 text-center">
+            {/* Eyebrow */}
+            <div className="relative inline-flex items-center gap-[6px]">
+              <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
+                <Image
+                  src="/assets/timeline/desktop-rect-1.svg"
+                  alt=""
+                  fill
+                  className="object-cover"
+                />
               </div>
-              <div className="font-display font-semibold leading-[0] not-italic relative shrink-0 text-[52px] text-white tracking-[-1.04px] w-[575.92px] whitespace-pre-wrap">
-                {titleLines.map((line, i) => (
-                  <p key={i} className={`leading-[1.15] ${i === 0 ? "mb-0" : ""}`}>
-                    {line}
-                  </p>
-                ))}
+              <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
+                <Image
+                  src="/assets/timeline/desktop-rect-2.svg"
+                  alt=""
+                  fill
+                  className="object-cover"
+                />
               </div>
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-[31px] items-end justify-center">
-              <p className="font-sans font-normal leading-normal text-[16px] text-white max-w-[531px] w-full">
-                {description}
+              <p className="relative shrink-0 font-sans text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-white">
+                {eyebrow}
               </p>
-              <div className="flex flex-nowrap gap-[10px] items-center justify-end min-w-0">
-                {activeYears.map((year) => (
-                  <button
-                    key={year}
-                    type="button"
-                    onClick={() => scrollToYear(year)}
-                    className={`backdrop-blur-[7.619px] border-[0.762px] border-solid flex h-[38px] items-center justify-center px-[12px] relative rounded-[24.381px] shrink-0 transition-colors ${selectedYear === year
-                        ? "bg-white border-[rgba(18,18,18,0.5)]"
-                        : "bg-black border-[rgba(255,255,255,0.1)]"
-                      }`}
+            </div>
+            {/* Title */}
+            <h2 className="font-display text-[52px] font-semibold leading-[1.15] tracking-[-1.04px] text-white text-center">
+              {title}
+            </h2>
+            {/* Description */}
+            <p className="max-w-[580px] font-sans text-[16px] font-normal leading-normal text-white text-center">
+              {description}
+            </p>
+            {/* Year selector pills */}
+            <div className="mt-2 flex min-w-0 flex-nowrap items-center justify-center gap-[10px]">
+              {activeYears.map((year) => (
+                <button
+                  key={year}
+                  type="button"
+                  onClick={() => scrollToYear(year)}
+                  className={`backdrop-blur-[7.619px] border-[0.762px] border-solid flex h-[38px] items-center justify-center px-[12px] relative rounded-[24.381px] shrink-0 transition-colors ${selectedYear === year
+                      ? "bg-white border-[rgba(18,18,18,0.5)]"
+                      : "bg-black border-[rgba(255,255,255,0.1)]"
+                    }`}
+                >
+                  <span
+                    className="font-display text-[15px] font-semibold leading-none not-italic whitespace-nowrap"
+                    style={{ color: selectedYear === year ? "rgb(18,18,18)" : "white" }}
                   >
-                    <span
-                      className="font-display text-[15px] font-semibold leading-none not-italic whitespace-nowrap"
-                      style={{ color: selectedYear === year ? "rgb(18,18,18)" : "white" }}
-                    >
-                      {year}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                    {year}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>

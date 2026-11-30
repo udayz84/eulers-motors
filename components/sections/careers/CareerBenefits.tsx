@@ -23,17 +23,15 @@ export default function CareerBenefits({ data }: CareerBenefitsProps) {
       className="flex w-full flex-col items-center justify-center gap-4 overflow-x-hidden bg-[linear-gradient(180deg,#FFF_18.31%,#D4DBEC_38.3%)] bg-[#FFF] py-8 lg:flex-col lg:items-center lg:justify-center lg:gap-[42px] lg:px-[max(40px,calc((100vw-1440px)/2+80px))] xl:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:py-[62px]"
       aria-labelledby="career-impact-heading"
     >
-      <div className="flex flex-col items-start justify-center gap-[14px] self-stretch px-5 lg:w-full lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-0">
-        <div className="flex w-full flex-col gap-[14px] lg:w-[414.43px] lg:shrink-0 lg:gap-4">
-          <Eyebrow label={eyebrow} />
-          <h2
-            id="career-impact-heading"
-            className="m-0 w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:w-[646.448px] lg:text-[42px] lg:tracking-[-0.84px]"
-          >
-            {title}
-          </h2>
-        </div>
-        <p className="m-0 self-stretch font-sans text-xs font-normal leading-normal text-ink lg:w-[474.189px] lg:shrink-0 lg:self-auto lg:text-base">
+      <div className="flex flex-col items-start gap-[14px] self-stretch px-5 lg:items-center lg:gap-4 lg:text-center lg:px-0">
+        <Eyebrow label={eyebrow} />
+        <h2
+          id="career-impact-heading"
+          className="m-0 w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:max-w-[646.448px] lg:text-[42px] lg:tracking-[-0.84px]"
+        >
+          {title}
+        </h2>
+        <p className="m-0 font-sans text-xs font-normal leading-normal text-ink lg:max-w-[518px] lg:text-base">
           {description}
         </p>
       </div>

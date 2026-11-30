@@ -192,11 +192,11 @@ export default function ProductOtherVehicles({
       aria-label="Other vehicles"
       className="relative flex w-full flex-col items-start justify-center gap-6 overflow-hidden bg-white px-5 sm:px-8 py-[42px] sm:py-[50px] lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-[42px] lg:px-[80px] lg:pb-[32px] lg:pt-[62px]"
     >
-      {/* Header Row (Figma 2862:10483) */}
-      <div className="flex w-full flex-col items-start justify-center gap-6 lg:mx-auto lg:max-w-[1280px] lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:px-0 lg:pb-0">
-        <div className="flex w-full flex-col items-start gap-6 lg:w-auto lg:gap-4">
+      {/* Header Row */}
+      <div className="flex w-full flex-col items-start justify-center gap-6 lg:mx-auto lg:max-w-[1280px] lg:items-center lg:text-center lg:gap-6 lg:px-0 lg:pb-0">
+        <div className="flex w-full flex-col items-start gap-4 lg:w-auto lg:items-center">
           <Eyebrow label="Other vehicles" icons="navy" />
-          <h2 className="w-full text-left font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[1.15] tracking-[-0.56px] text-ink lg:text-left lg:text-[52px] lg:tracking-[-1.04px]">
+          <h2 className="w-full text-left font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[1.15] tracking-[-0.56px] text-ink lg:text-center lg:text-[52px] lg:tracking-[-1.04px]">
             Also worth a look.
           </h2>
         </div>

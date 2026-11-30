@@ -35,39 +35,34 @@ export default function AboutEsG({ data }: AboutEsGProps = {}) {
   return (
     <section className="esg-bg py-[41.85px] lg:py-[62px]" aria-label="ESG in action">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-7 sm:gap-9 px-5 sm:px-8 lg:gap-[42px] lg:px-20">
-        {/* Header — mobile stacks · desktop: title left, copy + tabs right
-            (the right column centers vertically in the row, Figma 3537:18960) */}
-        <div className="flex flex-col gap-[14px] lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-[14px] lg:w-[636px] lg:gap-[25px]">
-            <Eyebrow dark label={eyebrow} />
-            <h2 className="whitespace-pre-line font-display text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.56px] text-white lg:w-[575.92px] lg:text-[52px] lg:tracking-[-1.04px]">
-              {title}
-            </h2>
-          </div>
-          <div className="flex flex-col gap-[14px] lg:items-end lg:gap-[31px]">
-            <p className="text-[12px] sm:text-[14px] font-normal leading-[normal] text-white lg:w-[531px] lg:text-[16px]">
-              {description}
-            </p>
-            <div className="flex w-full gap-3 lg:justify-end lg:gap-4" role="tablist" aria-label="ESG focus areas">
-              {tabs.map((t, index) => {
-                const active = index === safeIndex;
-                return (
-                  <button
-                    key={t.id || t.tabTitle}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveIndex(index)}
-                    className={`flex h-8 sm:h-9 flex-1 items-center justify-center whitespace-nowrap rounded-[24.381px] px-[14px] font-display text-[12px] sm:text-[14px] font-semibold leading-none cursor-pointer lg:h-[42px] lg:px-6 lg:text-[16px] ${active
-                        ? "border-[0.641px] border-[rgba(18,18,18,0.5)] bg-white text-ink"
-                        : "border-[0.762px] border-[rgba(255,255,255,0.1)] bg-black text-white backdrop-blur-[7.619px]"
-                      }`}
-                  >
-                    {t.tabTitle}
-                  </button>
-                );
-              })}
-            </div>
+        {/* Header */}
+        <div className="flex flex-col items-start gap-[14px] lg:items-center lg:gap-4 lg:text-center">
+          <Eyebrow dark label={eyebrow} />
+          <h2 className="whitespace-pre-line font-display text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.56px] text-white lg:max-w-[720px] lg:text-[52px] lg:tracking-[-1.04px]">
+            {title}
+          </h2>
+          <p className="text-[12px] sm:text-[14px] font-normal leading-[normal] text-white lg:max-w-[580px] lg:text-[16px]">
+            {description}
+          </p>
+          <div className="flex w-full gap-3 pt-2 lg:w-auto lg:justify-center lg:gap-4" role="tablist" aria-label="ESG focus areas">
+            {tabs.map((t, index) => {
+              const active = index === safeIndex;
+              return (
+                <button
+                  key={t.id || t.tabTitle}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveIndex(index)}
+                  className={`flex h-8 sm:h-9 flex-1 items-center justify-center whitespace-nowrap rounded-[24.381px] px-[14px] font-display text-[12px] sm:text-[14px] font-semibold leading-none cursor-pointer lg:h-[42px] lg:px-6 lg:text-[16px] ${active
+                      ? "border-[0.641px] border-[rgba(18,18,18,0.5)] bg-white text-ink"
+                      : "border-[0.762px] border-[rgba(255,255,255,0.1)] bg-black text-white backdrop-blur-[7.619px]"
+                    }`}
+                >
+                  {t.tabTitle}
+                </button>
+              );
+            })}
           </div>
         </div>
 

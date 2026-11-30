@@ -74,20 +74,18 @@ export default function AboutBelief({ data }: AboutBeliefProps = {}) {
   return (
     <section className="bg-white py-6 lg:py-[60px]" aria-label="Our belief">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 sm:gap-10 px-5 sm:px-8 lg:gap-[55px] lg:px-[80px]">
-        {/* Header — mobile: stacked, 14px gaps · desktop: title left, copy bottom-aligned right */}
-        <div className="flex w-full flex-col gap-[14px] sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-[14px] lg:gap-4">
-            <div className="lg:hidden">
-              <Eyebrow label={mobileEyebrow} />
-            </div>
-            <div className="hidden lg:block">
-              <Eyebrow label={eyebrow} />
-            </div>
-            <h2 className="font-display text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:w-[623.898px] lg:text-[52px] lg:tracking-[-1.04px]">
-              {title}
-            </h2>
+        {/* Header */}
+        <div className="flex w-full flex-col items-start gap-[14px] sm:gap-4 lg:items-center lg:gap-4 lg:text-center">
+          <div className="lg:hidden">
+            <Eyebrow label={mobileEyebrow} />
           </div>
-          <p className="text-[12px] sm:text-[14px] font-normal leading-[1.4] text-ink lg:w-[481.935px] lg:text-[16px] lg:leading-[1.40625]">
+          <div className="hidden lg:block">
+            <Eyebrow label={eyebrow} />
+          </div>
+          <h2 className="font-display text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink lg:max-w-[720px] lg:text-[52px] lg:tracking-[-1.04px]">
+            {title}
+          </h2>
+          <p className="text-[12px] sm:text-[14px] font-normal leading-[1.4] text-ink lg:max-w-[580px] lg:text-[16px] lg:leading-[1.40625]">
             {description}
           </p>
         </div>

@@ -113,9 +113,9 @@ export default function ProductOverview({ data }: { data?: StrapiProductOverview
       className="relative w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-[48px]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[80px]">
-        {/* Section Heading — Left Aligned (Figma 3453:13398 / 3453:13399) */}
+        {/* Section Heading */}
         <div
-          className="mb-8 flex flex-col items-start gap-4 lg:mb-[48px]"
+          className="mb-8 flex flex-col items-start gap-4 lg:mb-[48px] lg:items-center lg:text-center"
           style={{
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",

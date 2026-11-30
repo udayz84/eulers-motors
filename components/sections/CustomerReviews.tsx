@@ -260,12 +260,12 @@ export default function CustomerReviews({
           items-center · justify-center · gap 42px. Heading row (1:1670) is w-1280,
           centered in the 1320px content box → text starts at x=80 on desktop. */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 sm:px-8 pb-[24px] pt-10 sm:pt-12 lg:justify-center lg:px-[60px] lg:pb-[42px] lg:pt-[62px]">
-        <div className="flex w-full max-w-[1280px] flex-col items-center gap-[14px] text-center lg:items-start lg:gap-4 lg:text-left">
+        <div className="flex w-full max-w-[1280px] flex-col items-center gap-[14px] text-center lg:gap-4">
           {eyebrow && <Eyebrow label={eyebrow} />}
           <h2 className="font-display text-[28px] sm:text-[38px] font-semibold leading-[1.15] tracking-[-1.04px] text-ink lg:text-[52px]">
             {title}
           </h2>
-          <p className="text-[12px] sm:text-[14px] text-ink lg:text-[16px] lg:leading-normal">
+          <p className="max-w-[580px] text-[12px] sm:text-[14px] text-ink lg:text-[16px] lg:leading-normal">
             {description}
           </p>
         </div>

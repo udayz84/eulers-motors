@@ -207,23 +207,22 @@ function Technology() {
   return <section id="technology" ref={sectionRef} onMouseEnter={() => setIsVisible(true)} className="bg-white px-5 py-[42px] min-[1440px]:px-[80px]">
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[32px]">
       <header
-        className="mx-auto flex w-full max-w-[1280px] flex-col items-start justify-between gap-5 lg:flex-row lg:items-end"
+        className="mx-auto flex w-full max-w-[1280px] flex-col items-center text-center gap-[14px]"
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 20px, 0)",
           transition: "opacity 700ms ease-out, transform 700ms cubic-bezier(0.16, 1, 0.3, 1)",
         }}
+        data-node-id="4064:13920"
       >
-        <div className="flex flex-col items-start gap-[14px]">
-          <div className="flex items-center gap-[12px] font-sans text-[16px] font-normal leading-normal text-[#121212]">
-            <Image src="/assets/neo/main-image/logo.svg" alt="" width={14} height={14} />
-            <span>TECHNOLOGY</span>
-          </div>
-          <h2 className="m-0 w-full max-w-[552.26px] font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] lg:text-[42px] lg:tracking-[-0.84px]">
-            Your vehicle tells you<br />what&apos;s happening.
-          </h2>
+        <div className="flex items-center gap-[12px] font-sans text-[16px] font-normal leading-normal text-[#121212]" data-node-id="4064:13921">
+          <Image src="/assets/neo/main-image/logo.svg" alt="" width={14} height={14} />
+          <span>TECHNOLOGY</span>
         </div>
-        <p className="mb-[3px] w-full max-w-[411.799px] font-sans text-[16px] font-normal leading-normal text-[#121212] lg:text-[18px]">
+        <h2 className="m-0 w-full max-w-[552.26px] font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] lg:text-[42px] lg:tracking-[-0.84px] text-center" data-node-id="4064:13925">
+          Your vehicle tells you<br />what&apos;s happening.
+        </h2>
+        <p className="m-0 w-full max-w-[476px] font-sans text-[16px] font-normal leading-normal text-[#121212] lg:text-[18px] text-center" data-node-id="4741:16616">
           No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.
         </p>
       </header>

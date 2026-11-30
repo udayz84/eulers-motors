@@ -192,12 +192,12 @@ export default function ServiceGuidelines({
       <div className="mx-auto max-w-[1440px] w-full px-[24px] pb-5 pt-8 lg:px-16 lg:pt-[62px] lg:pb-[55px] flex flex-col items-center justify-center">
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 lg:gap-[55px]">
         {/* Header */}
-        <div className="flex w-full flex-col items-start gap-[14px] lg:items-center lg:gap-[16px]">
+        <div className="flex w-full flex-col items-center gap-[14px] text-center lg:gap-[16px]">
           <Eyebrow />
-          <h2 className="w-[279.376px] font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-[42px] lg:leading-[48px] lg:tracking-[-0.84px]">
+          <h2 className="w-full max-w-[580px] font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-[42px] lg:leading-[48px] lg:tracking-[-0.84px]">
             {title}
           </h2>
-          <p className="w-full font-sans text-xs font-normal leading-[16px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-base lg:leading-[22px]">
+          <p className="w-full max-w-[580px] font-sans text-xs font-normal leading-[16px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-base lg:leading-[22px]">
             {subtitle}
           </p>
         </div>
