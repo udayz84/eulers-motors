@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import NeoNavbar from "@/components/sections/NeoNavbar";
+import NeoAboutHero from "@/components/sections/neo-about/NeoAboutHero";
+import NeoAboutNumbers from "@/components/sections/neo-about/NeoAboutNumbers";
+import NeoAboutDrivesUs from "@/components/sections/neo-about/NeoAboutDrivesUs";
+import { NeoFooterDesktop } from "@/components/sections/NeoFooter";
+
+export const metadata: Metadata = {
+  title: "About NEO | Built around the people who keep India moving",
+  description:
+    "We build electric vehicles around the needs of the people who drive them every day. Learn about NEO by Euler.",
+};
+
+export default function NeoAboutPage() {
+  return (
+    <main className="relative min-h-screen bg-black text-white">
+      <NeoNavbar glow borderless />
+      <NeoAboutHero />
+      <NeoAboutNumbers />
+      <NeoAboutDrivesUs />
+      <NeoFooterDesktop />
+    </main>
+  );
+}

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14.0003" height="14" viewBox="0 0 14.0003 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo">
+<path id="Vector 186" d="M4 0H0L3.33333 5.33333V8.66667L0 14H4L7.33333 8.66667V5.33333L4 0Z" fill="url(#paint0_linear_6012_8347)"/>
+<path id="Vector 187" d="M10.667 0H6.66699L10.0003 5.33333V8.66667L6.66699 14H10.667L14.0003 8.66667V5.33333L10.667 0Z" fill="url(#paint1_linear_6012_8347)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_6012_8347" x1="3.66667" y1="0" x2="3.66667" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2DA8DD"/>
+<stop offset="1" stop-color="#44D8A4"/>
+</linearGradient>
+<linearGradient id="paint1_linear_6012_8347" x1="10.3337" y1="0" x2="10.3337" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2DA8DD"/>
+<stop offset="1" stop-color="#44D8A4"/>
+</linearGradient>
+</defs>
+</svg>
