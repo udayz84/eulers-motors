@@ -1,17 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 export default function NeoAboutHero() {
   return (
     <section
-      className="relative h-[800px] w-full overflow-hidden bg-black text-white"
+      className="relative h-[749px] w-full overflow-hidden bg-black text-white md:h-[800px]"
       data-node-id="4243:12053"
       data-name="Hero section"
     >
-      {/* Background Image Layer */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* DESKTOP BACKGROUND */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/assets/neo/about/hero-bg.png"
@@ -23,9 +22,27 @@ export default function NeoAboutHero() {
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0)] from-[64.25%] to-[rgba(0,0,0,0.8)]" />
       </div>
 
-      {/* Main Content Area */}
+      {/* MOBILE BACKGROUND */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden md:hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src="/assets/neo/about/mobile-hero-bg.png"
+            alt=""
+            className="absolute left-0 -top-[21px] h-[1200px] w-[393px] max-w-none select-none"
+          />
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(0, 0, 0, 0) 290px, rgba(0, 0, 0, 0.28) 340px, rgba(0, 0, 0, 0.54) 380px, rgba(0, 0, 0, 0.74) 420px, rgba(0, 0, 0, 0.9) 460px, rgb(16, 16, 16) 495px, rgb(18, 18, 18) 749px)",
+          }}
+        />
+      </div>
+
+      {/* DESKTOP CONTENT AREA */}
       <div
-        className="absolute left-1/2 top-[572px] z-10 flex w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between max-lg:top-auto max-lg:bottom-12 max-lg:flex-col max-lg:items-start max-lg:gap-6"
+        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between md:flex"
         data-node-id="4249:19548"
       >
         {/* Left Column: Eyebrow + Headline */}
@@ -55,7 +72,7 @@ export default function NeoAboutHero() {
 
           {/* Heading */}
           <h1
-            className="font-display text-[52px] font-semibold leading-[1.15] tracking-[-1.04px] text-white max-sm:text-[36px]"
+            className="font-display text-[52px] font-semibold leading-[1.15] tracking-[-1.04px] text-white"
             data-node-id="4249:19517"
           >
             <span className="block">Built around the people</span>
@@ -69,7 +86,7 @@ export default function NeoAboutHero() {
           data-node-id="4249:19518"
         >
           <p
-            className="w-[360.74px] max-w-full font-sans text-[18px] font-normal leading-[25px] text-white max-sm:text-[16px]"
+            className="w-[360.74px] max-w-full font-sans text-[18px] font-normal leading-[25px] text-white"
             data-node-id="4249:19519"
           >
             We build electric vehicles around the needs
@@ -95,6 +112,57 @@ export default function NeoAboutHero() {
               </span>
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* MOBILE CONTENT AREA */}
+      <div
+        className="absolute left-[20px] top-[495.83px] z-10 flex w-[353px] flex-col items-start md:hidden"
+        data-node-id="4738:16089"
+      >
+        {/* Tag: Icon + About Neo */}
+        <div className="flex h-[16px] items-center gap-[6px]" data-node-id="4738:16091">
+          <div className="relative size-[14px] shrink-0" data-node-id="4738:16092">
+            <img
+              src="/assets/neo/about/logo.svg"
+              alt=""
+              className="block size-full"
+            />
+          </div>
+          <p className="font-sans text-[12px] font-normal uppercase leading-none text-white" data-node-id="4738:16095">
+            About Neo
+          </p>
+        </div>
+
+        {/* Divider line */}
+        <div className="mt-[12px] h-[1px] w-full bg-white/50 opacity-50 shrink-0" data-node-id="4738:16096" />
+
+        {/* Heading */}
+        <h1
+          className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white"
+          data-node-id="4738:16097"
+        >
+          <span className="block">Built around the</span>
+          <span className="block">people who keep</span>
+          <span className="block">India moving.</span>
+        </h1>
+
+        {/* Bottom row: Paragraph + CTA Button */}
+        <div className="mt-[12px] flex w-full items-start justify-between gap-[12px]" data-node-id="4738:16098">
+          <p className="w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white" data-node-id="4738:16099">
+            We build electric vehicles around the needs of the people who drive them every day.
+          </p>
+
+          <Link
+            href="/products"
+            className="flex h-[36px] w-[132px] shrink-0 items-center justify-center rounded-[4px] border border-white/50 bg-white/[0.08] px-[16px] py-[12px] text-white no-underline transition-all duration-200 hover:border-white/80 hover:bg-white/20"
+            data-node-id="4738:16100"
+            data-name="Right Button Container"
+          >
+            <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white" data-node-id="4738:16101">
+              Explore Vehicles
+            </span>
+          </Link>
         </div>
       </div>
     </section>
