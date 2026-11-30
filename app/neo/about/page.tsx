@@ -9,6 +9,7 @@ import NeoAboutPeople from "@/components/sections/neo-about/NeoAboutPeople";
 import NeoAboutLife from "@/components/sections/neo-about/NeoAboutLife";
 import NeoAboutPartners from "@/components/sections/neo-about/NeoAboutPartners";
 import NeoAboutESG from "@/components/sections/neo-about/NeoAboutESG";
+import NeoAboutReports from "@/components/sections/neo-about/NeoAboutReports";
 import { NeoFooterDesktop } from "@/components/sections/NeoFooter";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function NeoAboutPage() {
       <NeoAboutLife />
       <NeoAboutPartners />
       <NeoAboutESG />
+      <NeoAboutReports />
       <NeoFooterDesktop />
     </main>
   );
