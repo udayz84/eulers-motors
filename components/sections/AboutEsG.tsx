@@ -44,30 +44,10 @@ export default function AboutEsG({ data }: AboutEsGProps = {}) {
           <p className="text-[12px] sm:text-[14px] font-normal leading-[normal] text-white lg:max-w-[580px] lg:text-[16px]">
             {description}
           </p>
-          <div className="flex w-full gap-3 pt-2 lg:w-auto lg:justify-center lg:gap-4" role="tablist" aria-label="ESG focus areas">
-            {tabs.map((t, index) => {
-              const active = index === safeIndex;
-              return (
-                <button
-                  key={t.id || t.tabTitle}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveIndex(index)}
-                  className={`flex h-8 sm:h-9 flex-1 items-center justify-center whitespace-nowrap rounded-[24.381px] px-[14px] font-display text-[12px] sm:text-[14px] font-semibold leading-none cursor-pointer lg:h-[42px] lg:px-6 lg:text-[16px] ${active
-                      ? "border-[0.641px] border-[rgba(18,18,18,0.5)] bg-white text-ink"
-                      : "border-[0.762px] border-[rgba(255,255,255,0.1)] bg-black text-white backdrop-blur-[7.619px]"
-                    }`}
-                >
-                  {t.tabTitle}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Photo + statement/stats */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-[42px]">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-[42px]">
           <div className="relative h-[235.284px] sm:h-[320px] w-full shrink-0 overflow-hidden rounded-[12px] lg:h-[384.279px] lg:w-[738.814px]">
             <Image
               src={photoUrl}
@@ -77,15 +57,40 @@ export default function AboutEsG({ data }: AboutEsGProps = {}) {
               className="object-cover"
             />
           </div>
-          <div className="flex w-full flex-col gap-4 lg:h-[334px] lg:justify-between lg:gap-0">
-            <div className="flex flex-col gap-2.5">
-              <h3 className="font-display text-[18px] sm:text-[22px] font-semibold leading-[1.15] tracking-[-0.36px] text-white lg:text-[32px] lg:tracking-[-0.64px]">
-                {activeTab?.headline}
-              </h3>
-              <p className="text-[12px] sm:text-[14px] font-normal leading-[normal] text-white lg:text-[18px]">
-                {activeTab?.summary}
-              </p>
+          <div className="flex w-full flex-col gap-6 lg:h-[384.279px] lg:justify-between lg:gap-0">
+            <div className="flex flex-col gap-5 lg:gap-6">
+              {/* ESG focus areas tabs */}
+              <div className="flex w-full gap-3 lg:w-auto lg:justify-start lg:gap-4" role="tablist" aria-label="ESG focus areas">
+                {tabs.map((t, index) => {
+                  const active = index === safeIndex;
+                  return (
+                    <button
+                      key={t.id || t.tabTitle}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveIndex(index)}
+                      className={`flex h-8 sm:h-9 flex-1 items-center justify-center whitespace-nowrap rounded-[24.381px] px-[14px] font-display text-[12px] sm:text-[14px] font-semibold leading-none cursor-pointer lg:flex-none lg:h-[42px] lg:px-6 lg:text-[16px] ${active
+                          ? "border-[0.641px] border-[rgba(18,18,18,0.5)] bg-white text-ink"
+                          : "border-[0.762px] border-[rgba(255,255,255,0.1)] bg-black text-white backdrop-blur-[7.619px]"
+                        }`}
+                    >
+                      {t.tabTitle}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-display text-[18px] sm:text-[22px] font-semibold leading-[1.15] tracking-[-0.36px] text-white lg:text-[32px] lg:tracking-[-0.64px]">
+                  {activeTab?.headline}
+                </h3>
+                <p className="text-[12px] sm:text-[14px] font-normal leading-[normal] text-white lg:text-[18px]">
+                  {activeTab?.summary}
+                </p>
+              </div>
             </div>
+
             <div className="flex items-start justify-between">
               {stats.map((s, i) => (
                 <Fragment key={`${s.label}-${i}`}>
