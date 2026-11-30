@@ -42,7 +42,7 @@ const TIMELINE_DATA: JourneyItem[] = [
     title: "Neo takes shape.",
     description: "Years of learning come together in a new electric vehicle experience.",
     metric: "2 Neo models in development",
-    image: "/assets/neo/about/journey-card-1.png",
+    image: "/assets/neo/about/journey-card-mobile.png",
     imgClass: "absolute h-[117.81%] left-[-19.06%] max-w-none top-[-17.65%] w-[136.18%] object-cover",
   },
   {
@@ -71,6 +71,7 @@ export default function NeoAboutJourney() {
 
   // Active index (defaulting to 2024 = index 3)
   const activeIndex = YEARS.indexOf(selectedYear);
+  const currentItem = TIMELINE_DATA[activeIndex] || TIMELINE_DATA[3];
 
   useEffect(() => {
     if (carouselRef.current) {
@@ -100,46 +101,246 @@ export default function NeoAboutJourney() {
   };
 
   return (
-    <section
-      className="relative flex h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white px-[80px] py-[60px] max-lg:h-auto max-lg:px-6 max-lg:py-16"
-      data-node-id="4619:16245"
-      data-name="Journey"
-    >
-      {/* Top Header & Year Selector */}
-      <div
-        className="flex w-full shrink-0 items-end justify-between max-lg:flex-col max-lg:items-start max-lg:gap-6"
-        data-node-id="4619:16246"
+    <>
+      {/* ================= DESKTOP LAYOUT ================= */}
+      <section
+        className="relative hidden h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white px-[80px] py-[60px] md:flex"
+        data-node-id="4619:16245"
+        data-name="Journey"
       >
-        {/* Left Column: Eyebrow + Headline + Subtitle */}
+        {/* Top Header & Year Selector */}
         <div
-          className="flex w-[636px] max-w-full shrink-0 flex-col gap-[16px] items-start"
-          data-node-id="4619:16247"
-          data-name="Container"
+          className="flex w-full shrink-0 items-end justify-between"
+          data-node-id="4619:16246"
         >
-          {/* Eyebrow Tag: Logo + OUR JOURNEY */}
+          {/* Left Column: Eyebrow + Headline + Subtitle */}
           <div
-            className="flex items-center gap-[12px]"
-            data-node-id="4619:16319"
+            className="flex w-[636px] max-w-full shrink-0 flex-col gap-[16px] items-start"
+            data-node-id="4619:16247"
+            data-name="Container"
           >
-            <div className="relative size-[14px] shrink-0" data-node-id="4619:16320">
+            {/* Eyebrow Tag: Logo + OUR JOURNEY */}
+            <div
+              className="flex items-center gap-[12px]"
+              data-node-id="4619:16319"
+            >
+              <div className="relative size-[14px] shrink-0" data-node-id="4619:16320">
+                <img
+                  src="/assets/neo/about/logo.svg"
+                  alt=""
+                  className="block size-full"
+                />
+              </div>
+              <p
+                className="font-sans text-[16px] font-normal uppercase leading-[normal] text-[#121212]"
+                data-node-id="4619:16323"
+              >
+                Our journey
+              </p>
+            </div>
+
+            {/* Headline */}
+            <h2
+              className="w-[575.92px] max-w-full font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-[#121212]"
+              data-node-id="4619:16252"
+            >
+              <span className="block">From one idea to</span>
+              <span className="block">thousands of journeys.</span>
+            </h2>
+
+            {/* Subtitle */}
+            <p
+              className="w-[531px] max-w-full font-sans text-[18px] font-normal leading-[normal] text-[#121212]"
+              data-node-id="4738:16605"
+            >
+              A few moments that changed what we built next.
+            </p>
+          </div>
+
+          {/* Right Column: Year Selector Pill */}
+          <div
+            className="flex shrink-0 flex-col items-end justify-center"
+            data-node-id="4619:16253"
+          >
+            <div
+              className="flex items-center rounded-[12px] bg-black py-[5px] px-[8px]"
+              data-node-id="4619:16330"
+            >
+              <div className="flex gap-[16px] items-center" data-node-id="4619:16331">
+                {YEARS.map((yr, idx) => {
+                  const isActive = yr === selectedYear;
+                  return (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => scrollToIndex(idx)}
+                      className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[16px] font-semibold leading-none transition-all duration-200 ${
+                        isActive
+                          ? "rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] px-[16px] text-white"
+                          : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel Viewport Container */}
+        <div
+          ref={carouselRef}
+          className="relative flex h-[415px] w-full items-center gap-[20px] overflow-x-hidden scroll-smooth"
+          data-node-id="4619:16254"
+        >
+          {TIMELINE_DATA.map((item) => (
+            <div
+              key={item.year}
+              className="relative flex h-[415px] w-[995.59px] shrink-0 overflow-hidden rounded-[12px] bg-[#121212] p-[12px]"
+              data-node-id="4619:16255"
+              data-name="Journey card"
+            >
+              {/* Card Image Left */}
+              <div
+                className="relative h-full w-[605px] shrink-0 overflow-hidden rounded-[8px]"
+                data-node-id="4619:16256"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className={item.imgClass || "block size-full object-cover"}
+                />
+              </div>
+
+              {/* Card Content Right */}
+              <div
+                className="flex flex-1 flex-col justify-between py-[24px] pl-[36px] pr-[24px]"
+                data-node-id="4619:16257"
+              >
+                <div className="flex flex-col gap-[14px]">
+                  <span
+                    className="font-display text-[64px] font-semibold leading-[1.05] tracking-[-1.28px] text-white"
+                    data-node-id="4619:16258"
+                  >
+                    {item.year}
+                  </span>
+                  <h3
+                    className="font-display text-[24px] font-semibold leading-[1.2] text-white"
+                    data-node-id="4619:16259"
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="font-sans text-[16px] font-normal leading-[24px] text-white/70"
+                    data-node-id="4619:16260"
+                  >
+                    {item.description}
+                  </p>
+                </div>
+
+                <div
+                  className="border-t border-white/10 pt-[16px]"
+                  data-node-id="4619:16261"
+                >
+                  <p className="font-sans text-[14px] font-medium text-white/90">
+                    {item.metric}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Navigation Arrows (Prev / Next) */}
+        <div className="flex items-center gap-[16px]">
+          <button
+            type="button"
+            aria-label="Previous card"
+            onClick={handlePrev}
+            disabled={activeIndex === 0}
+            className={`flex size-[44px] items-center justify-center rounded-full border border-black/10 bg-black/5 transition-all duration-200 ${
+              activeIndex === 0
+                ? "cursor-not-allowed opacity-30"
+                : "cursor-pointer hover:bg-black/10"
+            }`}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-[#121212]"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next card"
+            onClick={handleNext}
+            disabled={activeIndex === YEARS.length - 1}
+            className={`flex size-[44px] items-center justify-center rounded-full border border-black/10 bg-black/5 transition-all duration-200 ${
+              activeIndex === YEARS.length - 1
+                ? "cursor-not-allowed opacity-30"
+                : "cursor-pointer hover:bg-black/10"
+            }`}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-[#121212]"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      {/* ================= MOBILE LAYOUT (node-id="4738:16186") ================= */}
+      <section
+        className="flex h-[683px] w-full flex-col justify-between bg-white px-[20px] py-[32px] md:hidden"
+        data-node-id="4738:16186"
+        data-name="journey"
+      >
+        {/* Header container */}
+        <div
+          className="flex w-[353px] flex-col gap-[14px] items-start shrink-0"
+          data-node-id="4738:16187"
+          data-name="Content container"
+        >
+          {/* Eyebrow */}
+          <div className="flex items-center gap-[6px]" data-node-id="4738:16188">
+            <div className="relative size-[14px] shrink-0" data-node-id="4738:16189">
               <img
-                src="/assets/neo/about/belief-logo.svg"
+                src="/assets/neo/about/logo.svg"
                 alt=""
                 className="block size-full"
               />
             </div>
             <p
-              className="font-sans text-[16px] font-normal uppercase leading-[normal] text-[#121212]"
-              data-node-id="4619:16323"
+              className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap"
+              data-node-id="4738:16192"
             >
               Our journey
             </p>
           </div>
 
-          {/* Headline */}
+          {/* Heading */}
           <h2
-            className="w-[575.92px] max-w-full font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-[#121212] max-sm:text-[32px]"
-            data-node-id="4619:16252"
+            className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212]"
+            data-node-id="4738:16193"
           >
             <span className="block">From one idea to</span>
             <span className="block">thousands of journeys.</span>
@@ -147,170 +348,94 @@ export default function NeoAboutJourney() {
 
           {/* Subtitle */}
           <p
-            className="w-[531px] max-w-full font-sans text-[18px] font-normal leading-[normal] text-[#121212] max-sm:text-[15px]"
-            data-node-id="4738:16605"
+            className="w-[318.758px] font-sans text-[12px] font-normal leading-normal text-[#121212]"
+            data-node-id="4738:16194"
           >
             A few moments that changed what we built next.
           </p>
         </div>
 
-        {/* Right Column: Year Selector Pill */}
+        {/* Card */}
         <div
-          className="flex shrink-0 flex-col items-end justify-center"
-          data-node-id="4619:16253"
+          className="flex h-[405px] w-[353px] shrink-0 flex-col overflow-clip rounded-[12px] bg-[#121212] text-white"
+          data-node-id="4738:16195"
         >
-          <div
-            className="flex items-center rounded-[12px] bg-black py-[5px] px-[8px]"
-            data-node-id="4619:16330"
-          >
-            <div className="flex gap-[16px] items-center" data-node-id="4619:16331">
-              {YEARS.map((yr, idx) => {
-                const isActive = yr === selectedYear;
-                return (
-                  <button
-                    key={yr}
-                    type="button"
-                    onClick={() => scrollToIndex(idx)}
-                    className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[16px] font-semibold leading-none transition-all duration-200 ${
-                      isActive
-                        ? "rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] px-[16px] text-white"
-                        : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
-                    }`}
-                  >
-                    {yr}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Carousel Cards Container */}
-      <div
-        ref={carouselRef}
-        className="no-scrollbar flex w-full shrink-0 gap-[20px] overflow-x-auto scroll-smooth py-1 max-lg:flex-col"
-        data-node-id="4619:16268"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        {TIMELINE_DATA.map((item, idx) => (
-          <div
-            key={item.year}
-            className="flex h-[354.53px] w-[995.59px] shrink-0 items-start gap-[24px] overflow-clip rounded-[12px] bg-[#121212] max-lg:w-full max-lg:h-auto max-lg:flex-col"
-            data-node-id={idx === 3 ? "4619:16269" : `card-${item.year}`}
-          >
-            {/* Card Left: Photo */}
-            <div
-              className="relative h-[354.53px] w-[642.09px] shrink-0 overflow-hidden rounded-l-[12px] max-lg:w-full max-lg:h-[240px] max-lg:rounded-t-[12px] max-lg:rounded-b-none"
-              data-node-id="4619:16270"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className={
-                  item.imgClass ||
-                  "absolute h-[117.81%] left-[-19.06%] max-w-none top-[-17.65%] w-[136.18%] object-cover"
-                }
-              />
-            </div>
-
-            {/* Card Right: Year + Content Container */}
-            <div
-              className="flex h-full w-[329.5px] shrink-0 flex-col justify-between py-[24px] pr-[24px] text-white max-lg:w-full max-lg:px-[24px] max-lg:py-[20px]"
-              data-node-id="4619:16271"
-            >
-              {/* Year */}
-              <p
-                className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white"
-                data-node-id="4619:16272"
-              >
-                {item.year}
-              </p>
-
-              {/* Content Group */}
-              <div
-                className="flex flex-col gap-[16px] items-start"
-                data-node-id="4619:16273"
-                data-name="Content container"
-              >
-                <p
-                  className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-white whitespace-nowrap"
-                  data-node-id="4619:16274"
-                >
-                  {item.title}
-                </p>
-                <p
-                  className="w-[310px] max-w-full font-sans text-[16px] font-normal leading-[normal] text-white/80"
-                  data-node-id="4619:16275"
-                >
-                  {item.description}
-                </p>
-                <p
-                  className="font-sans text-[16px] font-normal leading-[normal] text-white whitespace-nowrap"
-                  data-node-id="4619:16325"
-                >
-                  {item.metric}
-                </p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Bottom Slider Progress Indicator */}
-      <div
-        className="flex h-[20px] w-[116.2px] shrink-0 items-center justify-start rounded-[14.4px] bg-[#121212] p-[4px]"
-        data-node-id="4619:16305"
-      >
-        <div
-          className="h-[12px] w-[29.89px] rounded-[23.04px] bg-[linear-gradient(100.21deg,#00ff87_28.56%,#1d6fff_124.97%)] transition-all duration-300"
-          style={{
-            transform: `translateX(${activeIndex * 16.5}px)`,
-          }}
-          data-node-id="4619:16306"
-        />
-      </div>
-
-      {/* Right Soft Gradient Fade */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-0 top-[287px] h-[355px] w-[268px] bg-gradient-to-l from-white to-transparent max-lg:hidden"
-        data-node-id="4619:16299"
-      />
-
-      {/* Left Navigation Arrow */}
-      <button
-        type="button"
-        aria-label="Previous timeline slide"
-        onClick={handlePrev}
-        className="absolute left-[49.82px] top-[404px] z-20 flex size-[55px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-opacity hover:opacity-80 max-lg:hidden"
-        data-node-id="4619:16313"
-      >
-        <div className="-scale-y-100 flex-none rotate-180">
-          <div className="relative size-[55px]">
+          {/* Card Image */}
+          <div className="relative h-[234px] w-full overflow-hidden" data-node-id="4738:16196">
             <img
+              src={currentItem.image}
               alt=""
-              className="block size-full max-w-none"
-              src="/assets/neo/about/journey-arrow-prev.svg"
+              className="block size-full object-cover"
             />
           </div>
-        </div>
-      </button>
 
-      {/* Right Navigation Arrow */}
-      <button
-        type="button"
-        aria-label="Next timeline slide"
-        onClick={handleNext}
-        className="absolute right-[49.82px] top-[404px] z-20 flex size-[55px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-opacity hover:opacity-80 max-lg:hidden"
-        data-node-id="4619:16316"
-      >
-        <img
-          alt=""
-          className="block size-full max-w-none"
-          src="/assets/neo/about/journey-arrow-next.svg"
-        />
-      </button>
-    </section>
+          {/* Card Content */}
+          <div
+            className="flex flex-col gap-[10px] items-start px-[12px] pb-[14px] pt-[10px]"
+            data-node-id="4738:16197"
+            data-name="Content container"
+          >
+            <p
+              className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white whitespace-nowrap"
+              data-node-id="4738:16198"
+            >
+              {currentItem.year}
+            </p>
+            <p
+              className="font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] text-white whitespace-nowrap"
+              data-node-id="4738:16199"
+            >
+              {currentItem.title}
+            </p>
+            <p
+              className="w-full font-sans text-[12px] font-normal leading-normal text-white opacity-70"
+              data-node-id="4738:16200"
+            >
+              {currentItem.description}
+            </p>
+            <p
+              className="font-sans text-[12px] font-normal leading-normal text-white whitespace-nowrap"
+              data-node-id="4738:16201"
+            >
+              {currentItem.metric}
+            </p>
+          </div>
+        </div>
+
+        {/* Button List Container */}
+        <div
+          className="flex h-[42px] w-[353px] items-center rounded-[12px] bg-black py-[5px] px-[6px] shrink-0 overflow-x-auto scrollbar-none"
+          data-node-id="4738:16202"
+        >
+          <div className="flex gap-[12px] items-center" data-node-id="4738:16203" data-name="Button List">
+            {YEARS.map((yr) => {
+              const isActive = yr === selectedYear;
+              return (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setSelectedYear(yr)}
+                  className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[12px] font-semibold leading-none transition-all duration-200 shrink-0 ${
+                    isActive
+                      ? "rounded-[10px] px-[16px] text-white shadow-sm"
+                      : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
+                  }`}
+                  style={
+                    isActive
+                      ? {
+                          backgroundImage:
+                            "linear-gradient(97.85deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
+                        }
+                      : undefined
+                  }
+                >
+                  {yr}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
