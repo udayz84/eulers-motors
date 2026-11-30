@@ -3,6 +3,7 @@ import NeoNavbar from "@/components/sections/NeoNavbar";
 import NeoAboutHero from "@/components/sections/neo-about/NeoAboutHero";
 import NeoAboutNumbers from "@/components/sections/neo-about/NeoAboutNumbers";
 import NeoAboutDrivesUs from "@/components/sections/neo-about/NeoAboutDrivesUs";
+import NeoAboutBelief from "@/components/sections/neo-about/NeoAboutBelief";
 import { NeoFooterDesktop } from "@/components/sections/NeoFooter";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function NeoAboutPage() {
       <NeoAboutHero />
       <NeoAboutNumbers />
       <NeoAboutDrivesUs />
+      <NeoAboutBelief />
       <NeoFooterDesktop />
     </main>
   );
