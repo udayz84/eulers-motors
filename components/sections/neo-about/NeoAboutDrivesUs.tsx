@@ -17,7 +17,7 @@ export default function NeoAboutDrivesUs() {
 
   return (
     <section
-      className="relative h-[450px] w-full overflow-hidden bg-[#121212] text-white md:h-[620px]"
+      className="relative isolate h-[450px] w-full overflow-hidden bg-[#121212] text-white md:h-[620px]"
       data-node-id="4251:19549"
       data-name="Saving Calculator"
     >
@@ -148,16 +148,22 @@ export default function NeoAboutDrivesUs() {
         </div>
       </div>
 
-      {/* Bottom Blur Transition (Desktop) */}
+      {/* Bottom Blur & Dark Gradient Transition (Desktop) */}
       <div
-        className="pointer-events-none absolute bottom-[-369.33px] left-[-129.66px] hidden h-[479.558px] w-[1699.403px] blur-[66.2px] md:block"
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-[170px] backdrop-blur-[22px] md:block"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 45%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 45%, black 100%)",
+        }}
         data-node-id="4259:9513"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[rgba(18,18,18,0.5)] backdrop-blur-[21.65px]"
-        />
-      </div>
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-[160px] bg-gradient-to-b from-transparent via-[rgba(18,18,18,0.18)] to-[rgba(18,18,18,0.5)] md:block"
+      />
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16149") ================= */}
       {/* Mobile Wave Graphic */}
