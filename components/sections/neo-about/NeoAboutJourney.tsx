@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 interface JourneyItem {
   year: string;
@@ -64,56 +64,215 @@ const TIMELINE_DATA: JourneyItem[] = [
 ];
 
 const YEARS = ["2018", "2020", "2022", "2024", "2025", "2026"];
+const CARD_WIDTH = 995.59;
+const CARD_GAP = 20;
+const CARD_STEP = CARD_WIDTH + CARD_GAP;
 
 export default function NeoAboutJourney() {
   const [selectedYear, setSelectedYear] = useState("2024");
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const isVisibleRef = useRef(true);
+  const isDraggingRef = useRef(false);
+  const isInteractingRef = useRef(false);
+  const interactionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Active index (defaulting to 2024 = index 3)
   const activeIndex = YEARS.indexOf(selectedYear);
   const currentItem = TIMELINE_DATA[activeIndex] || TIMELINE_DATA[3];
 
-  useEffect(() => {
-    if (carouselRef.current) {
-      const cardWidth = 995.59 + 20;
-      carouselRef.current.scrollTo({
-        left: activeIndex * cardWidth,
-        behavior: "instant" as ScrollBehavior,
-      });
+  const updateProgress = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      const progress = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
+      setScrollProgress(progress);
+
+      const approxIdx = Math.round(el.scrollLeft / CARD_STEP);
+      const clampedIdx = Math.max(0, Math.min(YEARS.length - 1, approxIdx));
+      setSelectedYear((prev) =>
+        prev === YEARS[clampedIdx] ? prev : YEARS[clampedIdx]
+      );
+    } else {
+      setScrollProgress(0);
     }
   }, []);
 
+  const pauseAutoScroll = useCallback((duration = 1000) => {
+    isInteractingRef.current = true;
+    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    interactionTimerRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
+    }, duration);
+  }, []);
+
+  useDraggableScroll(carouselRef, {
+    onDragStart: () => {
+      isDraggingRef.current = true;
+      pauseAutoScroll(1200);
+    },
+    onDragEnd: () => {
+      isDraggingRef.current = false;
+      pauseAutoScroll(800);
+      updateProgress();
+    },
+  });
+
+  // Initial scroll to default 2024 card + scroll/resize progress tracking
+  useEffect(() => {
+    const row = carouselRef.current;
+    if (!row) return;
+
+    row.scrollTo({
+      left: 3 * CARD_STEP,
+      behavior: "instant" as ScrollBehavior,
+    });
+    updateProgress();
+
+    row.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
+    return () => {
+      row.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [updateProgress]);
+
+  // Section visibility tracking for auto-scroll
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      isVisibleRef.current = true;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Continuous auto-scroll loop matching project carousels (speed = 50px/s, loops back to start)
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    let lastTime: number | null = null;
+    let animId: number;
+    let accumulator = 0;
+
+    const tick = (now: number) => {
+      if (lastTime === null) lastTime = now;
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const isDesktop = typeof window !== "undefined" && window.innerWidth >= 768;
+      if (
+        isDesktop &&
+        isVisibleRef.current &&
+        !isInteractingRef.current &&
+        !isDraggingRef.current
+      ) {
+        const row = carouselRef.current;
+        if (row) {
+          const maxScroll = row.scrollWidth - row.clientWidth;
+          if (maxScroll > 1) {
+            accumulator += 50 * delta;
+            if (accumulator >= 1) {
+              const advance = Math.floor(accumulator);
+              accumulator -= advance;
+
+              if (row.scrollLeft >= maxScroll - 2) {
+                row.scrollLeft = 0;
+              } else {
+                row.scrollLeft += advance;
+              }
+              updateProgress();
+            }
+          }
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(animId);
+      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    };
+  }, [updateProgress]);
+
   const scrollToIndex = (index: number) => {
     const validIndex = Math.max(0, Math.min(YEARS.length - 1, index));
+    pauseAutoScroll(1200);
     setSelectedYear(YEARS[validIndex]);
     if (carouselRef.current) {
-      const cardWidth = 995.59 + 20; // card width + gap
+      const maxScroll =
+        carouselRef.current.scrollWidth - carouselRef.current.clientWidth;
+      const targetLeft = Math.min(maxScroll, validIndex * CARD_STEP);
       carouselRef.current.scrollTo({
-        left: validIndex * cardWidth,
+        left: targetLeft,
         behavior: "smooth",
       });
     }
   };
 
   const handlePrev = () => {
-    scrollToIndex(activeIndex - 1);
+    const row = carouselRef.current;
+    if (!row) return;
+    pauseAutoScroll(1200);
+    if (row.scrollLeft <= 12) {
+      row.scrollTo({
+        left: row.scrollWidth - row.clientWidth,
+        behavior: "smooth",
+      });
+    } else {
+      scrollToIndex(activeIndex - 1);
+    }
   };
 
   const handleNext = () => {
-    scrollToIndex(activeIndex + 1);
+    const row = carouselRef.current;
+    if (!row) return;
+    pauseAutoScroll(1200);
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    if (row.scrollLeft >= maxScroll - 12) {
+      row.scrollTo({
+        left: 0,
+        behavior: "smooth",
+      });
+    } else {
+      scrollToIndex(activeIndex + 1);
+    }
   };
 
   return (
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        className="relative hidden h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] md:flex"
+        ref={sectionRef}
+        className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] md:flex"
         data-node-id="4619:16245"
         data-name="Journey"
       >
         {/* Top Header & Year Selector */}
         <div
-          className="flex w-full shrink-0 items-end justify-between px-[80px]"
+          className="mx-auto flex w-full max-w-[1440px] shrink-0 items-end justify-between px-[80px]"
           data-node-id="4619:16246"
         >
           {/* Left Column: Eyebrow + Headline + Subtitle */}
@@ -192,18 +351,26 @@ export default function NeoAboutJourney() {
           </div>
         </div>
 
-        {/* Carousel Cards Container */}
-        <div
-          ref={carouselRef}
-          className="no-scrollbar ml-[80px] w-[calc(100%-80px)] shrink-0 self-start overflow-x-auto"
-          data-node-id="4619:16268"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          <div className="flex w-max items-center gap-[20px] pr-[80px]">
+        {/* Full-Width Carousel Track Container */}
+        <div className="relative w-full">
+          <div
+            id="neo-about-journey-row"
+            ref={carouselRef}
+            className="no-scrollbar flex w-full cursor-grab items-center gap-[20px] overflow-x-auto select-none active:cursor-grabbing"
+            data-node-id="4619:16268"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {/* Left gutter spacer aligned with 1440px header grid */}
+            <div
+              aria-hidden
+              className="shrink-0"
+              style={{ width: "max(60px, calc((100vw - 1440px) / 2 + 60px))" }}
+            />
+
             {TIMELINE_DATA.map((item, idx) => (
               <div
                 key={item.year}
-                className="flex h-[354.53px] w-[995.59px] shrink-0 items-start gap-[24px] overflow-clip rounded-[12px] bg-[#121212]"
+                className="flex h-[354.53px] w-[995.59px] shrink-0 items-start gap-[24px] overflow-clip rounded-[12px] bg-[#121212] select-none"
                 data-node-id={idx === 3 ? "4619:16269" : `card-${item.year}`}
               >
                 {/* Card Left: Photo */}
@@ -214,6 +381,7 @@ export default function NeoAboutJourney() {
                   <img
                     src={item.image}
                     alt={item.title}
+                    draggable={false}
                     className={
                       item.imgClass ||
                       "absolute h-[117.81%] left-[-19.06%] max-w-none top-[-17.65%] w-[136.18%] object-cover"
@@ -262,71 +430,77 @@ export default function NeoAboutJourney() {
                 </div>
               </div>
             ))}
+
+            {/* Right end spacer */}
+            <div
+              aria-hidden
+              className="shrink-0"
+              style={{ width: "max(60px, calc((100vw - 1440px) / 2 + 60px))" }}
+            />
           </div>
+
+          {/* Right Soft Gradient Fade */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute right-0 top-0 bottom-0 z-[5] h-full w-[268px] bg-gradient-to-l from-white to-transparent"
+            data-node-id="4619:16299"
+          />
+
+          {/* Left Navigation Arrow */}
+          <button
+            type="button"
+            aria-label="Previous timeline slide"
+            onClick={handlePrev}
+            className="absolute top-1/2 z-20 flex size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-all duration-200 hover:scale-105 hover:opacity-90 active:scale-95"
+            style={{ left: "max(24px, calc((100vw - 1440px) / 2 + 50px))" }}
+            data-node-id="4619:16313"
+          >
+            <div className="-scale-y-100 flex-none rotate-180">
+              <div className="relative size-[55px]">
+                <img
+                  alt=""
+                  className="block size-full max-w-none"
+                  src="/assets/neo/about/journey-arrow-prev.svg"
+                />
+              </div>
+            </div>
+          </button>
+
+          {/* Right Navigation Arrow */}
+          <button
+            type="button"
+            aria-label="Next timeline slide"
+            onClick={handleNext}
+            className="absolute top-1/2 z-20 flex size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-all duration-200 hover:scale-105 hover:opacity-90 active:scale-95"
+            style={{ right: "max(24px, calc((100vw - 1440px) / 2 + 50px))" }}
+            data-node-id="4619:16316"
+          >
+            <img
+              alt=""
+              className="block size-full max-w-none"
+              src="/assets/neo/about/journey-arrow-next.svg"
+            />
+          </button>
         </div>
 
-        {/* Bottom Slider Progress Indicator */}
+        {/* Bottom Slider Progress Indicator (matching Timeline & Figma 3321:13258) */}
         <div
+          role="progressbar"
+          aria-label="Our journey scroll progress"
+          aria-valuenow={Math.round(scrollProgress * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
           className="flex h-[20px] w-[116.2px] shrink-0 items-center justify-start rounded-[14.4px] bg-[#121212] p-[4px]"
           data-node-id="4619:16305"
         >
           <div
-            className="h-[12px] w-[29.89px] rounded-[23.04px] bg-[linear-gradient(100.21deg,#00ff87_28.56%,#1d6fff_124.97%)] transition-all duration-300"
+            className="h-[12px] w-[29.891px] rounded-[23.04px] bg-[linear-gradient(100.21deg,#00ff87_28.56%,#1d6fff_124.97%)] transition-transform duration-75 ease-out will-change-transform"
             style={{
-              transform: `translateX(${activeIndex * 15.66}px)`,
+              transform: `translateX(${scrollProgress * 78.308}px)`,
             }}
             data-node-id="4619:16306"
           />
         </div>
-
-        {/* Right Soft Gradient Fade */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute right-0 top-[287px] h-[355px] w-[268px] bg-gradient-to-l from-white to-transparent"
-          data-node-id="4619:16299"
-        />
-
-        {/* Left Navigation Arrow */}
-        <button
-          type="button"
-          aria-label="Previous timeline slide"
-          onClick={handlePrev}
-          disabled={activeIndex === 0}
-          className={`absolute left-[49.82px] top-[404px] z-20 flex size-[55px] items-center justify-center border-0 bg-transparent p-0 transition-opacity ${
-            activeIndex === 0 ? "cursor-not-allowed opacity-40" : "cursor-pointer hover:opacity-80"
-          }`}
-          data-node-id="4619:16313"
-        >
-          <div className="-scale-y-100 flex-none rotate-180">
-            <div className="relative size-[55px]">
-              <img
-                alt=""
-                className="block size-full max-w-none"
-                src="/assets/neo/about/journey-arrow-prev.svg"
-              />
-            </div>
-          </div>
-        </button>
-
-        {/* Right Navigation Arrow */}
-        <button
-          type="button"
-          aria-label="Next timeline slide"
-          onClick={handleNext}
-          disabled={activeIndex === YEARS.length - 1}
-          className={`absolute right-[49.82px] top-[404px] z-20 flex size-[55px] items-center justify-center border-0 bg-transparent p-0 transition-opacity ${
-            activeIndex === YEARS.length - 1
-              ? "cursor-not-allowed opacity-40"
-              : "cursor-pointer hover:opacity-80"
-          }`}
-          data-node-id="4619:16316"
-        >
-          <img
-            alt=""
-            className="block size-full max-w-none"
-            src="/assets/neo/about/journey-arrow-next.svg"
-          />
-        </button>
       </section>
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16186") ================= */}
