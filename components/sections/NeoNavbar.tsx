@@ -393,15 +393,18 @@ function NeoNav({
 export function NeoNavbarDesktop({
   glow = false,
   borderless = false,
+  className = "",
 }: {
   glow?: boolean;
   borderless?: boolean;
+  className?: string;
 } = {}) {
   const [announcementVisible, setAnnouncementVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -410,7 +413,7 @@ export function NeoNavbarDesktop({
     <div
       className={`sticky top-0 z-50 w-full ${
         announcementVisible ? "-mb-[70px]" : "-mb-[48px]"
-      }`}
+      } ${className}`}
     >
       {announcementVisible && (
         <aside
@@ -448,12 +451,8 @@ export default function NeoNavbar({
 } = {}) {
   return (
     <>
-      <div className="lg:hidden">
-        <NeoNavbarMobile />
-      </div>
-      <div className="hidden lg:block">
-        <NeoNavbarDesktop glow={glow} borderless={borderless} />
-      </div>
+      <NeoNavbarMobile className="lg:hidden" />
+      <NeoNavbarDesktop glow={glow} borderless={borderless} className="hidden lg:block" />
     </>
   );
 }
