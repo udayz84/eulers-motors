@@ -505,7 +505,7 @@ export default function NeoAboutJourney() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16186") ================= */}
       <section
-        className="flex h-[683px] w-full flex-col justify-between bg-white px-[20px] py-[32px] md:hidden"
+        className="flex h-[683px] w-full flex-col justify-between overflow-x-clip bg-white px-[20px] py-[32px] md:hidden"
         data-node-id="4738:16186"
         data-name="journey"
       >

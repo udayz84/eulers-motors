@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function NeoAboutNumbers() {
   return (
     <section
-      className="relative flex w-full flex-col items-center gap-[50px] bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12"
+      className="relative flex w-full flex-col items-center gap-[50px] overflow-x-clip bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12"
       data-node-id="4618:15332"
       data-name="Neo in numbers"
     >
@@ -15,7 +15,7 @@ export default function NeoAboutNumbers() {
         data-node-id="4618:15349"
       >
         <div
-          className="flex shrink-0 flex-col items-center gap-[14px] text-center"
+          className="flex max-w-full shrink-0 flex-col items-center gap-[14px] text-center"
           data-node-id="4621:16641"
         >
           {/* Eyebrow Tag: Logo + NEO IN NUMBERS */}

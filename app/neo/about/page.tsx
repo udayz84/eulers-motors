@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function NeoAboutPage() {
   return (
-    <main className="relative min-h-screen bg-black text-white">
+    <main className="relative min-h-screen overflow-x-clip bg-black text-white">
       <NeoNavbar glow borderless />
       <NeoAboutHero />
       <NeoAboutNumbers />

@@ -25,7 +25,7 @@ const reports = [
 
 export default function NeoAboutReports() {
   return (
-    <section className="bg-white w-full flex flex-col items-center">
+    <section className="relative flex w-full flex-col items-center overflow-x-clip bg-white">
       <div className="w-full max-w-[1440px] flex flex-col gap-[55px] items-center px-[80px] py-[40px]">
         {/* Header */}
         <div className="w-full max-w-[1280px] h-[148px] flex flex-col gap-[14px] items-center justify-center shrink-0">
