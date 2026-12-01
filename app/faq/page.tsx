@@ -5,7 +5,6 @@ import FaqContent from "@/components/sections/faq/FaqContent";
 import FaqQuickHelp from "@/components/sections/faq/FaqQuickHelp";
 import ContactSection from "@/components/sections/ContactSection";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
-import FloatingWidget from "@/components/FloatingWidget";
 import { getFaqPageData } from "@/lib/strapi/client";
 
 export const revalidate = 60;
@@ -44,7 +43,6 @@ export default async function FaqPage() {
         <FaqContent data={data?.faqsSection} />
         <FaqQuickHelp data={data?.quickHelpSection} />
         <ContactSection />
-        <FloatingWidget sticky />
       </main>
       <SiteFooter />
     </>

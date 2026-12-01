@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import FloatingWidget from "@/components/FloatingWidget";
 import Eyebrow from "@/components/ui/Eyebrow";
 import type { CareerFilters } from "./types";
 import type { StrapiCareerHero } from "@/types/strapi";
@@ -497,7 +496,6 @@ export default function CareerHero({
         </p>
       </div>
 
-      <FloatingWidget mobileClassName="bottom-[60px]" desktopClassName="lg:top-[400px]" />
     </section>
   );
 }

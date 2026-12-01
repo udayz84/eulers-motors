@@ -1,4 +1,3 @@
-import FloatingWidget from "@/components/FloatingWidget";
 import Image from "next/image";
 
 export default function PolicyHero({
@@ -86,7 +85,6 @@ export default function PolicyHero({
           </p>
         </div>
       </div>
-      {hasWidget && <FloatingWidget boundary desktopClassName="lg:top-[380px]" />}
     </section>
   );
 }

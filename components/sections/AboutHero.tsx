@@ -1,5 +1,4 @@
 import Image from "next/image";
-import FloatingWidget from "@/components/FloatingWidget";
 import type { StrapiAboutHero } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -114,8 +113,6 @@ export default function AboutHero({ data }: AboutHeroProps = {}) {
         </div>
       </section>
 
-      {/* quick-action rail — on mobile it is centred on the hero / About-Euler seam */}
-      <FloatingWidget boundary />
     </div>
   );
 }

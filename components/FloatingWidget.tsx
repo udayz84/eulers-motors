@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 const ACTIONS = [
@@ -37,7 +38,12 @@ export default function FloatingWidget({
   /** Desktop-only placement override for page-specific hero alignment. */
   desktopClassName?: string;
 }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  if (pathname?.startsWith("/neo")) {
+    return null;
+  }
 
   // desktop: rail hangs 30px off the right edge so its black right pad is
   // cropped (Figma 1:2258 — rail spans x 1372–1470 in the 1440px frame);
@@ -74,7 +80,9 @@ export default function FloatingWidget({
           className="pointer-events-none hidden h-[278px] w-[138px] shrink-0 flex-col items-end justify-between pb-[80px] pt-[24px] text-right text-[14px] font-medium leading-none text-white opacity-0 transition-opacity duration-200 group-hover/floating-widget:opacity-100 group-focus-within/floating-widget:opacity-100 lg:flex"
         >
           {ACTIONS.map((action) => (
-            <span key={action.label}>{action.label}</span>
+            <span key={action.label} className="drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+              {action.label}
+            </span>
           ))}
         </div>
 

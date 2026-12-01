@@ -3,7 +3,6 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import PolicyHero from "@/components/sections/PolicyHero";
 import MobilePageHero from "@/components/sections/MobilePageHero";
-import FloatingWidget from "@/components/FloatingWidget";
 import PolicyCallout from "@/components/sections/legal/PolicyCallout";
 import { getRefundPolicyPageData, mediaUrl } from "@/lib/strapi/client";
 
@@ -98,7 +97,6 @@ export default async function RefundPolicyPage() {
             )}
           </div>
         </div>
-        <FloatingWidget sticky />
       </main>
       <SiteFooter />
     </>

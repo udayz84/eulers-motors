@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import Image from "next/image";
-import FloatingWidget from "@/components/FloatingWidget";
 import CarouselArrows from "@/components/ui/CarouselArrows";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import Arrow from "@/components/ui/Arrow";
@@ -282,7 +281,6 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
               {heroCtaLabel} <Arrow color="ink" />
             </a>
           </div>
-          <FloatingWidget boundary mobileOnly mobileClassName="top-[506.33px]" />
         </section>
 
         {/* Desktop Hero — Figma node 3538:28910 / 3538:28911 */}
@@ -342,7 +340,6 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
               </a>
             </div>
           </div>
-          <FloatingWidget boundary desktopClassName="lg:top-[400px] lg:translate-y-0" />
         </section>
 
         {/* Featured Story Section */}

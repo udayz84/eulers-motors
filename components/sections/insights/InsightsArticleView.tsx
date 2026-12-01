@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import FloatingWidget from "@/components/FloatingWidget";
 import CarouselArrows from "@/components/ui/CarouselArrows";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import type { MappedInsightArticle } from "./mapArticle";
@@ -827,7 +826,6 @@ export default function InsightsArticleView({
               className="block h-[75px] w-[75px]"
             />
           </Link>
-          <FloatingWidget mobileClassName="top-[calc(100%_-_38px)] translate-y-0" desktopClassName="lg:top-[400px] lg:translate-y-0" />
         </section>
 
         <FigmaArticleBody title={article.title} />

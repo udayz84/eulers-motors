@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import FloatingWidget from "@/components/FloatingWidget";
 import MobilePageHero from "@/components/sections/MobilePageHero";
 import PolicyHero from "@/components/sections/PolicyHero";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
@@ -84,7 +83,6 @@ export default async function TermsConditionsPage() {
             <PolicyAccordion items={items} />
           </div>
         </div>
-        <FloatingWidget sticky />
       </main>
       <SiteFooter />
     </>

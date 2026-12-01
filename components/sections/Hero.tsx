@@ -3,7 +3,6 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import Button from "../ui/Button";
-import FloatingWidget from "../FloatingWidget";
 import { VERIFY_CMS } from "@/lib/strapi/client";
 
 const HERO_SLIDES: HeroSlideData[] = [
@@ -430,8 +429,6 @@ export default function Hero({ slides }: HeroProps = {}) {
           </div>
         </div>
       )}
-      {/* quick-action rail — scoped to the hero (Figma places it in the hero frame) */}
-      <FloatingWidget mobileClassName="max-lg:bottom-[82px]" desktopClassName="lg:top-[calc(50%-30px)] lg:translate-y-0" />
 
     </section>
   );

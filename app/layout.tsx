@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import FloatingWidget from "@/components/FloatingWidget";
 import "./globals.css";
 
 const manrope = localFont({
@@ -39,6 +40,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <FloatingWidget sticky />
       </body>
     </html>
   );

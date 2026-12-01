@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import FloatingWidget from "@/components/FloatingWidget";
 import CarouselArrows from "@/components/ui/CarouselArrows";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import type { StrapiInsightsPageData } from "@/types/strapi";
@@ -250,9 +249,7 @@ export default function InsightsClientView({ data }: { data?: StrapiInsightsPage
             <h1 className="w-full text-balance font-display text-[32px] font-semibold leading-[115%] tracking-[-0.64px] text-[#121212] lg:whitespace-nowrap lg:text-[52px] lg:tracking-[-1.04px]">{data?.hero?.title || "Stories, Ideas & Insights"}</h1>
             <p className="w-full text-[12px] leading-normal text-[#121212] lg:max-w-[493px] lg:text-[16px]">{data?.hero?.description || "Practical thinking about electric commercial mobility, from technology and operations to the business of running a fleet."}</p>
           </div>
-          <div className="hidden lg:block">
-            <FloatingWidget />
-          </div>
+          <div className="hidden lg:block" />
         </section>
 
         <section

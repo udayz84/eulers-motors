@@ -3,7 +3,6 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import PolicyHero from "@/components/sections/PolicyHero";
 import MobilePageHero from "@/components/sections/MobilePageHero";
-import FloatingWidget from "@/components/FloatingWidget";
 import PolicyAccordion from "@/components/sections/legal/PolicyAccordion";
 import { getPrivacyPolicyPageData, mediaUrl } from "@/lib/strapi/client";
 
@@ -77,7 +76,6 @@ export default async function PrivacyPolicyPage() {
             <PolicyAccordion items={items} defaultOpenId={items[1]?.id ?? ""} />
           </div>
         </div>
-        <FloatingWidget sticky />
       </main>
       <SiteFooter />
     </>

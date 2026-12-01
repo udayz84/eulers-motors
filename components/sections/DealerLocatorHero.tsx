@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import DealerLocator, { Dealer, ChargingStation, ServiceCenter } from "@/components/sections/DealerLocator";
-import FloatingWidget from "@/components/FloatingWidget";
 import { StrapiMedia } from "@/types/strapi";
 
 const ASSET = "/assets/dealer-locator-hero/";
@@ -363,7 +362,6 @@ export default function DealerLocatorHero({
           serviceCenters={serviceCenters}
         />
       </div>
-      <FloatingWidget />
     </section>
   );
 }

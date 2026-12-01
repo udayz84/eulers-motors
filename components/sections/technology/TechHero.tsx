@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
-import FloatingWidget from "@/components/FloatingWidget";
 import PagerBar from "@/components/ui/PagerBar";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyHero } from "@/types/strapi";
@@ -85,7 +84,6 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
             )}
           </div>
 
-          <FloatingWidget mobileClassName="bottom-[90px]" />
         </div>
 
         {/* uptime ribbon — sits over the seam between hero and philosophy */}
@@ -238,7 +236,6 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
           </div>
         </div>
 
-        <FloatingWidget />
       </div>
 
       {/* Desktop Hero (>= 1024px) */}
@@ -305,7 +302,6 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
           </div>
         </div>
 
-        <FloatingWidget />
       </div>
 
       {showPhilosophy && (
