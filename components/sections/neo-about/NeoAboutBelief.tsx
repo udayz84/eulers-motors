@@ -5,7 +5,7 @@ export default function NeoAboutBelief() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        className="relative hidden h-[500px] w-full overflow-hidden bg-black text-white min-[1024px]:block"
+        className="relative hidden h-[500px] w-full overflow-hidden bg-black text-white md:block"
         data-node-id="4618:15385"
         data-name="Background Image"
       >
@@ -74,7 +74,7 @@ export default function NeoAboutBelief() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16175") ================= */}
       <section
-        className="relative h-[620px] w-full overflow-hidden bg-black text-white min-[1024px]:hidden"
+        className="relative h-[620px] w-full overflow-hidden bg-black text-white md:hidden"
         data-node-id="4738:16175"
         data-name="belief"
       >

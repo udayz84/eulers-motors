@@ -6,7 +6,7 @@ export default function NeoAboutLife() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        className="hidden min-[1024px]:flex bg-[#121212] w-full flex-col items-center"
+        className="hidden lg:flex bg-[#121212] w-full flex-col items-center"
         data-name="Life at Neo"
       >
         <div className="w-full max-w-[1440px] flex flex-col gap-[50px] items-center px-[80px] py-[60px]">
@@ -135,7 +135,7 @@ export default function NeoAboutLife() {
 
       {/* ================= MOBILE LAYOUT ================= */}
       <section
-        className="min-[1024px]:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 overflow-hidden"
+        className="lg:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 overflow-hidden"
         data-node-id="4738:16247"
         data-name="life"
       >

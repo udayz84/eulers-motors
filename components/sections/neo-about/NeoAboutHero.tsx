@@ -5,12 +5,12 @@ import Link from "next/link";
 export default function NeoAboutHero() {
   return (
     <section
-      className="relative h-[749px] w-full overflow-hidden bg-black text-white min-[1024px]:h-[800px]"
+      className="relative h-[749px] w-full overflow-hidden bg-black text-white md:h-[800px]"
       data-node-id="4243:12053"
       data-name="Hero section"
     >
       {/* DESKTOP BACKGROUND */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1024px]:block">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/assets/neo/about/hero-bg.png"
@@ -23,7 +23,7 @@ export default function NeoAboutHero() {
       </div>
 
       {/* MOBILE BACKGROUND */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden min-[1024px]:hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden md:hidden">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/assets/neo/about/mobile-hero-bg.png"
@@ -47,7 +47,7 @@ export default function NeoAboutHero() {
 
       {/* DESKTOP CONTENT AREA */}
       <div
-        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between min-[1024px]:flex"
+        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between md:flex"
         data-node-id="4249:19548"
       >
         {/* Left Column: Eyebrow + Headline */}
@@ -122,7 +122,7 @@ export default function NeoAboutHero() {
 
       {/* MOBILE CONTENT AREA */}
       <div
-        className="absolute inset-x-[20px] top-[495.83px] z-10 mx-auto flex max-w-[353px] flex-col items-start min-[640px]:max-[1023px]:inset-x-8 min-[640px]:max-[1023px]:max-w-[760px] min-[1024px]:hidden"
+        className="absolute inset-x-[20px] top-[495.83px] z-10 mx-auto flex max-w-[353px] flex-col items-start min-[640px]:max-[1023px]:inset-x-8 min-[640px]:max-[1023px]:max-w-[760px] md:hidden"
         data-node-id="4738:16089"
       >
         {/* Tag: Icon + About Neo */}

@@ -266,7 +266,7 @@ export default function NeoAboutJourney() {
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
         ref={sectionRef}
-        className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] min-[1024px]:flex"
+        className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] lg:flex"
         data-node-id="4619:16245"
         data-name="Journey"
       >
@@ -336,11 +336,10 @@ export default function NeoAboutJourney() {
                       key={yr}
                       type="button"
                       onClick={() => scrollToIndex(idx)}
-                      className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[16px] font-semibold leading-none transition-all duration-200 ${
-                        isActive
-                          ? "rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] px-[16px] text-white"
-                          : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
-                      }`}
+                      className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[16px] font-semibold leading-none transition-all duration-200 ${isActive
+                        ? "rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] px-[16px] text-white"
+                        : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
+                        }`}
                     >
                       {yr}
                     </button>
@@ -505,7 +504,7 @@ export default function NeoAboutJourney() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16186") ================= */}
       <section
-        className="flex min-h-[683px] w-full flex-col items-center justify-between gap-[20px] overflow-x-clip bg-white px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:hidden"
+        className="flex min-h-[683px] w-full flex-col items-center justify-between gap-[20px] overflow-x-clip bg-white px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 lg:hidden"
         data-node-id="4738:16186"
         data-name="journey"
       >
@@ -610,17 +609,16 @@ export default function NeoAboutJourney() {
                   key={yr}
                   type="button"
                   onClick={() => setSelectedYear(yr)}
-                  className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[12px] font-semibold leading-none transition-all duration-200 shrink-0 ${
-                    isActive
-                      ? "rounded-[10px] px-[16px] text-white shadow-sm"
-                      : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
-                  }`}
+                  className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[12px] font-semibold leading-none transition-all duration-200 shrink-0 ${isActive
+                    ? "rounded-[10px] px-[16px] text-white shadow-sm"
+                    : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
+                    }`}
                   style={
                     isActive
                       ? {
-                          backgroundImage:
-                            "linear-gradient(97.85deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
-                        }
+                        backgroundImage:
+                          "linear-gradient(97.85deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
+                      }
                       : undefined
                   }
                 >

@@ -330,8 +330,8 @@ export default function Hero({ slides }: HeroProps = {}) {
                   <h1
                     className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[960px] xl:max-w-[1040px] font-display font-semibold text-white [text-wrap:balance] ${
                       isLongHeadline
-                        ? "text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] md:text-[32px] lg:text-[40px] lg:leading-[1.25] lg:tracking-[-0.8px] xl:text-[44px]"
-                        : "text-[32px] leading-[1.15] tracking-[-0.64px] sm:text-[34px] sm:leading-[1.2] lg:text-[48px] lg:leading-[1.3] lg:tracking-[-0.96px]"
+                        ? "text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
+                        : "text-[32px] leading-[1.15] tracking-[-0.64px] sm:text-[34px] sm:leading-[1.2] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
                     } lg:text-center`}
                   >
                     {slide.headline}
