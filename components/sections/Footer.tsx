@@ -289,8 +289,20 @@ export default function Footer({ data }: { data?: StrapiFooterData }) {
   };
 
   return (
-    <footer className="relative overflow-clip lg:aspect-[1440/927] lg:[background:url('/assets/footer/bg-desktop.webp')_lightgray_center_bottom_/_cover_no-repeat]">
-      {/* desktop bg is a CSS background on <footer> (1440×927 desktop footer banner) */}
+    <footer className="relative overflow-clip lg:aspect-[1440/927] lg:bg-[#d3d3d3]">
+      {/* desktop bg (1440×927 desktop footer banner) */}
+      <div className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block">
+        <Image
+          src="/assets/footer/bg-desktop.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={95}
+          aria-hidden
+          className="object-cover object-bottom"
+          priority={false}
+        />
+      </div>
       {/* mobile bg — zoomed out slightly and pulled down more */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden">
         <div className="relative size-full translate-y-[20%] scale-105">

@@ -92,8 +92,8 @@ export interface TimelineProps {
 /**
  * Timeline section (Figma desktop: 3530:16872, mobile: 2929-14952).
  * Interactive timeline with year selection and milestone cards.
- * Unified slider: continuous desktop auto-scroll (no hover pause), draggable mouse,
- * blue navigation arrows with boundary auto-hide, full-bleed bleed layout without edge cropping.
+ * Supports year-pill jump, click-and-drag scrolling, and blue navigation
+ * arrows with boundary auto-hide (no desktop auto-scroll).
  */
 export default function Timeline({ sectionData, milestones }: TimelineProps = {}) {
   const eyebrow = sectionData?.eyebrow || "Timeline";
@@ -137,162 +137,167 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
   const activeYears = years.length > 0 ? years : YEARS;
 
   const [selectedYear, setSelectedYear] = useState(
-    activeYears.includes(2024) ? 2024 : activeYears[0] ?? 2024
+    activeYears[0] ?? 2018
   );
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [mobileScrollProgress, setMobileScrollProgress] = useState(0);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const isVisibleRef = useRef(true);
-  const isDraggingRef = useRef(false);
-  const isInteractingRef = useRef(false);
-  const interactionTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const mobileYearRowRef = useRef<HTMLDivElement>(null);
+  const scrollTargetRef = useRef<{ row: HTMLDivElement; left: number; timer: number } | null>(null);
 
-  // Repeat for continuous runway
-  const displayCards = Array.from({ length: 4 }).flatMap((_, setIndex) =>
-    items.map((item, idx) => ({
-      ...item,
-      uniqueKey: `${setIndex}-${item.year}-${idx}`,
-    }))
+  const getActiveYearFromRow = useCallback((row: HTMLDivElement): number | null => {
+    const cards = Array.from(row.querySelectorAll<HTMLElement>("article[data-year]"));
+    if (cards.length === 0) return null;
+
+    const max = row.scrollWidth - row.clientWidth;
+    if (max > 0 && row.scrollLeft >= max - 8) {
+      const lastYear = Number(cards[cards.length - 1].dataset.year);
+      return Number.isFinite(lastYear) ? lastYear : null;
+    }
+
+    const baseLeft = cards[0].offsetLeft;
+    let closestYear: number | null = null;
+    let minDiff = Infinity;
+
+    for (const card of cards) {
+      const cardPos = card.offsetLeft - baseLeft;
+      const diff = Math.abs(cardPos - row.scrollLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        const yr = Number(card.dataset.year);
+        if (Number.isFinite(yr)) closestYear = yr;
+      }
+    }
+
+    return closestYear;
+  }, []);
+
+  const syncFromRow = useCallback(
+    (row: HTMLDivElement, setProgress: (v: number) => void, isMobileRow = false) => {
+      const max = row.scrollWidth - row.clientWidth;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 0);
+
+      // Don't flicker intermediate years while smooth-scrolling to a clicked year pill
+      const pending = scrollTargetRef.current;
+      if (pending && pending.row === row) {
+        if (Math.abs(row.scrollLeft - pending.left) <= 4) {
+          window.clearTimeout(pending.timer);
+          scrollTargetRef.current = null;
+        } else {
+          return;
+        }
+      }
+
+      const activeYr = getActiveYearFromRow(row);
+      if (activeYr !== null) {
+        setSelectedYear((prev) => (prev === activeYr ? prev : activeYr));
+        if (isMobileRow && mobileYearRowRef.current) {
+          const pill = mobileYearRowRef.current.querySelector<HTMLElement>(
+            `button[data-year="${activeYr}"]`
+          );
+          if (pill) {
+            const yrRow = mobileYearRowRef.current;
+            const target = pill.offsetLeft - (yrRow.clientWidth - pill.offsetWidth) / 2;
+            yrRow.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+          }
+        }
+      }
+    },
+    [getActiveYearFromRow]
   );
 
   const updateProgress = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    if (max > 0) {
-      setScrollProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
-    } else {
-      setScrollProgress(0);
+    if (scrollRef.current) {
+      syncFromRow(scrollRef.current, setScrollProgress, false);
+    }
+  }, [syncFromRow]);
+
+  const updateMobileProgress = useCallback(() => {
+    if (mobileScrollRef.current) {
+      syncFromRow(mobileScrollRef.current, setMobileScrollProgress, true);
+    }
+  }, [syncFromRow]);
+
+  const clearScrollTarget = useCallback(() => {
+    if (scrollTargetRef.current) {
+      window.clearTimeout(scrollTargetRef.current.timer);
+      scrollTargetRef.current = null;
     }
   }, []);
 
-  const pauseAutoScroll = useCallback((duration = 600) => {
-    isInteractingRef.current = true;
-    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
-    interactionTimerRef.current = setTimeout(() => {
-      isInteractingRef.current = false;
-    }, duration);
-  }, []);
-
   useDraggableScroll(scrollRef, {
-    onDragStart: () => {
-      isDraggingRef.current = true;
-      pauseAutoScroll(600);
-    },
+    onDragStart: clearScrollTarget,
     onDragEnd: () => {
-      isDraggingRef.current = false;
-      pauseAutoScroll(400);
       updateProgress();
     },
   });
 
-  // Track initial scroll progress and attach resize/scroll sync
+  // Track initial scroll progress and attach resize/scroll sync for desktop & mobile
   useEffect(() => {
-    updateProgress();
-    const row = scrollRef.current;
-    if (!row) return;
+    const desktopRow = scrollRef.current;
+    const mobileRow = mobileScrollRef.current;
 
-    const onStep = () => pauseAutoScroll(600);
+    if (desktopRow) {
+      const max = desktopRow.scrollWidth - desktopRow.clientWidth;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, desktopRow.scrollLeft / max)) : 0);
+      desktopRow.addEventListener("scroll", updateProgress, { passive: true });
+    }
+    if (mobileRow) {
+      const max = mobileRow.scrollWidth - mobileRow.clientWidth;
+      setMobileScrollProgress(max > 0 ? Math.min(1, Math.max(0, mobileRow.scrollLeft / max)) : 0);
+      mobileRow.addEventListener("scroll", updateMobileProgress, { passive: true });
+    }
 
-    row.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    row.addEventListener("carousel-step", onStep);
+    const onResize = () => {
+      if (window.innerWidth >= 1024) {
+        updateProgress();
+      } else {
+        updateMobileProgress();
+      }
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
-      row.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-      row.removeEventListener("carousel-step", onStep);
-    };
-  }, [updateProgress, pauseAutoScroll]);
-
-  // Section visibility check
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisibleRef.current = entry.isIntersecting;
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  // Continuous auto-scroll loop (speed = 50px/s, does NOT pause on hover)
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    let lastTime: number | null = null;
-    let animId: number;
-    let accumulator = 0;
-
-    const tick = (now: number) => {
-      if (lastTime === null) lastTime = now;
-      const delta = (now - lastTime) / 1000;
-      lastTime = now;
-
-      const isDesktop = window.innerWidth >= 1024;
-      if (
-        isDesktop &&
-        isVisibleRef.current &&
-        !isInteractingRef.current &&
-        !isDraggingRef.current
-      ) {
-        const row = scrollRef.current;
-        if (row) {
-          const maxScroll = row.scrollWidth - row.clientWidth;
-          if (maxScroll > 1) {
-            accumulator += 50 * delta;
-            if (accumulator >= 1) {
-              const advance = Math.floor(accumulator);
-              accumulator -= advance;
-
-              if (row.scrollLeft >= maxScroll - 2) {
-                row.scrollLeft = 0;
-              } else {
-                row.scrollLeft += advance;
-              }
-              updateProgress();
-            }
-          }
-        }
+      desktopRow?.removeEventListener("scroll", updateProgress);
+      mobileRow?.removeEventListener("scroll", updateMobileProgress);
+      window.removeEventListener("resize", onResize);
+      if (scrollTargetRef.current) {
+        window.clearTimeout(scrollTargetRef.current.timer);
       }
-
-      animId = requestAnimationFrame(tick);
     };
-
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [updateProgress]);
+  }, [updateProgress, updateMobileProgress]);
 
   const scrollToYear = (year: number) => {
     setSelectedYear(year);
-    pauseAutoScroll(800);
-    const row = scrollRef.current;
+    const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1024;
+    const row = isDesktop ? scrollRef.current : mobileScrollRef.current;
     if (!row) return;
 
-    const targetIdx = items.findIndex((item) => Number(item.year) === year);
-    if (targetIdx !== -1) {
-      const cardWidth = 1015;
-      row.scrollTo({
-        left: targetIdx * cardWidth,
-        behavior: "smooth",
-      });
+    const cards = Array.from(row.querySelectorAll<HTMLElement>("article[data-year]"));
+    const targetCard = cards.find((card) => Number(card.dataset.year) === year);
+    if (!targetCard || cards.length === 0) return;
+
+    const max = Math.max(0, row.scrollWidth - row.clientWidth);
+    const targetLeft = Math.min(max, Math.max(0, targetCard.offsetLeft - cards[0].offsetLeft));
+
+    if (scrollTargetRef.current) {
+      window.clearTimeout(scrollTargetRef.current.timer);
     }
+    const timer = window.setTimeout(() => {
+      scrollTargetRef.current = null;
+    }, 800);
+    scrollTargetRef.current = { row, left: targetLeft, timer };
+
+    row.scrollTo({
+      left: targetLeft,
+      behavior: "smooth",
+    });
   };
 
   return (
     <section
-      ref={sectionRef}
       className="relative overflow-hidden"
       aria-label="Timeline"
     >
@@ -336,11 +341,15 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
           </div>
 
           {/* Year Buttons — moveable (horizontal scroll) */}
-          <div className="no-scrollbar flex overflow-x-auto -mx-5 sm:-mx-8 w-[calc(100%+40px)] sm:w-[calc(100%+64px)] gap-[12px] px-5 sm:px-8">
+          <div
+            ref={mobileYearRowRef}
+            className="no-scrollbar flex overflow-x-auto -mx-5 sm:-mx-8 w-[calc(100%+40px)] sm:w-[calc(100%+64px)] gap-[12px] px-5 sm:px-8"
+          >
             {activeYears.map((year) => (
               <button
                 key={year}
                 type="button"
+                data-year={year}
                 onClick={() => scrollToYear(year)}
                 className={`backdrop-blur-[7.619px] border-[0.762px] border-solid content-stretch flex h-[32px] sm:h-[36px] items-center justify-center px-[14px] sm:px-[18px] relative rounded-[24.381px] shrink-0 ${selectedYear === year
                     ? "bg-white border-[rgba(18,18,18,0.5)]"
@@ -356,11 +365,13 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
 
           {/* Cards — moveable */}
           <div
+            ref={mobileScrollRef}
             className="no-scrollbar flex overflow-x-auto -mx-5 sm:-mx-8 w-[calc(100%+40px)] sm:w-[calc(100%+64px)] gap-[12px] sm:gap-[16px] px-5 sm:px-8"
           >
             {items.map((item, idx) => (
-              <div
+              <article
                 key={`mobile-${item.year}-${idx}`}
+                data-year={item.year}
                 className="border border-white/20 bg-[rgba(255,255,255,0.04)] content-stretch flex flex-col gap-[10px] items-start overflow-clip pb-[11px] pt-[252px] sm:pt-[295px] px-[12px] sm:px-[16px] relative rounded-[12px] shrink-0 w-[353px] sm:w-[420px]"
               >
                 <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full">
@@ -397,7 +408,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
@@ -405,7 +416,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
           <div className="bg-[rgba(204,204,204,0.2)] content-stretch flex flex-col h-[20px] items-start justify-center p-[4px] relative rounded-[14.4px] self-center shrink-0 w-[116.199px]">
             <div
               className="bg-white relative h-[12px] w-[29.891px] rounded-[23.04px]"
-              style={{ transform: `translateX(${scrollProgress * 78.308}px)` }}
+              style={{ transform: `translateX(${mobileScrollProgress * 78.308}px)` }}
             />
           </div>
         </div>
@@ -490,9 +501,10 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
               style={{ width: "max(32px, calc((100vw - 1440px) / 2 + 80px))" }}
             />
 
-            {displayCards.map((card) => (
-              <div
-                key={card.uniqueKey}
+            {items.map((card, idx) => (
+              <article
+                key={`${card.year}-${idx}`}
+                data-year={card.year}
                 className="border border-white/20 bg-[rgba(255,255,255,0.04)] flex gap-[24px] h-[354.531px] items-start overflow-clip relative rounded-[12px] shrink-0 w-[995px] select-none"
               >
                 <div
@@ -526,7 +538,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
 
             {/* Right end spacer */}
@@ -552,7 +564,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
             rowId="timeline-snap-row"
             label="milestones timeline"
             variant="blue"
-            onStep={() => pauseAutoScroll(600)}
+            onStep={clearScrollTarget}
           />
         </div>
 

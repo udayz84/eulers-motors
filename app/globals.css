@@ -362,6 +362,57 @@ button {
   animation: slideUpClean 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes esgFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes esgCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes esgPhotoReveal {
+  from {
+    opacity: 0.25;
+    transform: scale(1.045);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-esg-enter {
+  animation: esgFadeSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-esg-card {
+  animation: esgCardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-esg-photo {
+  animation: esgPhotoReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* CompareSection card strips — seamless leftward loop. The track renders two
    identical card sets in one flex row; one period = one set + one gap, i.e.
    exactly half the track width plus half the flex gap (a bare -50% is short
@@ -436,7 +487,10 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .partners-logo-loop {
+  .partners-logo-loop,
+  .animate-esg-enter,
+  .animate-esg-card,
+  .animate-esg-photo {
     animation: none;
   }
 }

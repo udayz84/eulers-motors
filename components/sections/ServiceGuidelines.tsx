@@ -117,9 +117,9 @@ function GuidelineCard({ items, tone }: { items: string[]; tone: "do" | "dont" }
   const isDont = tone === "dont";
 
   return (
-    <div className="relative z-10 flex w-full flex-col gap-[14px] rounded-[12px] bg-white p-[16px] lg:gap-6 lg:p-[24px]">
+    <div className="relative z-10 flex w-full flex-col gap-[14px] rounded-[12px] bg-white p-[16px] lg:flex-1 lg:gap-6 lg:p-[24px]">
       {items.map((item, index) => (
-        <Fragment key={item}>
+        <Fragment key={`${index}-${item}`}>
           {index > 0 && (
             <div className="relative h-0 w-full">
               <div className="absolute inset-x-0 -top-[0.5px] h-px bg-[#d4dbec]" />
@@ -184,8 +184,10 @@ export default function ServiceGuidelines({
   const subtitle =
     data?.subtitle ||
     "Follow these guidelines to ensure a smooth and safe service experience for your Euler vehicle.";
-  const dos = data?.dos?.length ? data.dos.map((d) => d.text) : DOS;
-  const donts = data?.donts?.length ? data.donts.map((d) => d.text) : DONTS;
+  const cmsDos = data?.dos?.map((d) => d.text).filter((t): t is string => Boolean(t?.trim()));
+  const cmsDonts = data?.donts?.map((d) => d.text).filter((t): t is string => Boolean(t?.trim()));
+  const dos = cmsDos?.length ? cmsDos : DOS;
+  const donts = cmsDonts?.length ? cmsDonts : DONTS;
   return (
     <section className="relative isolate w-full flex-col items-center justify-center bg-[#d4dbec]">
       {/* Full-width background; content centred & capped at 1440px so it stays responsive */}
@@ -203,14 +205,14 @@ export default function ServiceGuidelines({
         </div>
 
         {/* Guidelines */}
-        <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-center lg:gap-[42px]">
+        <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-[42px]">
           <div className="flex w-full flex-1 flex-col gap-[11px]">
             <Badge tone="do" />
-            <GuidelineCard items={DOS} tone="do" />
+            <GuidelineCard items={dos} tone="do" />
           </div>
           <div className="flex w-full flex-1 flex-col gap-[11px]">
             <Badge tone="dont" />
-            <GuidelineCard items={DONTS} tone="dont" />
+            <GuidelineCard items={donts} tone="dont" />
           </div>
         </div>
       </div>
