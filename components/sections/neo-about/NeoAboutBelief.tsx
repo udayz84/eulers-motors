@@ -5,7 +5,7 @@ export default function NeoAboutBelief() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        className="relative hidden h-[500px] w-full overflow-hidden bg-black text-white md:block"
+        className="relative hidden h-[500px] w-full overflow-hidden bg-black text-white min-[1024px]:block"
         data-node-id="4618:15385"
         data-name="Background Image"
       >
@@ -74,7 +74,7 @@ export default function NeoAboutBelief() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16175") ================= */}
       <section
-        className="relative h-[620px] w-full overflow-hidden bg-black text-white md:hidden"
+        className="relative h-[620px] w-full overflow-hidden bg-black text-white min-[1024px]:hidden"
         data-node-id="4738:16175"
         data-name="belief"
       >
@@ -82,12 +82,16 @@ export default function NeoAboutBelief() {
         <img
           src="/assets/neo/about/belief-mobile-bg.png"
           alt="Family riding inside NEO electric three-wheeler"
-          className="pointer-events-none absolute inset-0 size-full max-w-none select-none object-cover object-top"
+          className="pointer-events-none absolute inset-0 size-full max-w-none select-none object-cover object-top min-[640px]:max-[1023px]:object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-black/80 via-black/35 to-transparent min-[640px]:max-[1023px]:block"
         />
 
         {/* Content Container */}
         <div
-          className="absolute inset-x-[20px] bottom-[36px] z-10 flex flex-col items-start gap-[14px]"
+          className="absolute inset-x-[20px] bottom-[36px] z-10 mx-auto flex max-w-[353px] flex-col items-start gap-[14px] min-[640px]:max-[1023px]:inset-x-8 min-[640px]:max-[1023px]:max-w-[760px]"
           data-node-id="4738:16177"
           data-name="Content container"
         >
@@ -110,7 +114,7 @@ export default function NeoAboutBelief() {
 
           {/* Heading */}
           <h2
-            className="w-full max-w-[353px] font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white"
+            className="w-full max-w-[353px] font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:max-w-[520px] min-[640px]:max-[1023px]:text-[36px]"
             data-node-id="4738:16184"
           >
             Some vehicles carry goods. Neo carries someone’s livelihood.
@@ -118,7 +122,7 @@ export default function NeoAboutBelief() {
 
           {/* Subtitle */}
           <p
-            className="w-full max-w-[353px] font-sans text-[12px] font-normal leading-normal text-white"
+            className="w-full max-w-[353px] font-sans text-[12px] font-normal leading-normal text-white min-[640px]:max-[1023px]:max-w-[520px] min-[640px]:max-[1023px]:text-[14px]"
             data-node-id="4738:16185"
           >
             Every part of Neo is designed with the working day in mind.

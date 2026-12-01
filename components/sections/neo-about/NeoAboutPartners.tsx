@@ -72,7 +72,7 @@ export default function NeoAboutPartners() {
   return (
     <>
       <section
-        className="relative hidden h-[386px] w-full flex-col items-center justify-between overflow-hidden bg-black py-[51px] md:flex"
+        className="relative hidden h-[386px] w-full flex-col items-center justify-between overflow-hidden bg-black py-[51px] min-[1024px]:flex"
         data-node-id="4621:16667"
         data-name="Partners"
       >
@@ -133,7 +133,7 @@ export default function NeoAboutPartners() {
 
       {/* Mobile Partners Section (Figma 4738:16271) */}
       <section
-        className="relative flex h-[315px] w-full flex-col items-center overflow-hidden bg-black pt-[32px] md:hidden"
+        className="relative flex h-[315px] w-full flex-col items-center overflow-hidden bg-black pt-[32px] min-[640px]:max-[1023px]:h-[340px] min-[640px]:max-[1023px]:pt-12 min-[1024px]:hidden"
         data-node-id="4738:16271"
         data-name="Logos"
       >
@@ -158,12 +158,12 @@ export default function NeoAboutPartners() {
         </div>
 
         {/* Header */}
-        <div className="relative z-10 flex w-full flex-col items-center px-[20px]">
-          <div className="flex w-[353px] max-w-full flex-col items-center gap-[14px] text-center text-white">
-            <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white">
+        <div className="relative z-10 flex w-full flex-col items-center px-[20px] min-[640px]:max-[1023px]:px-8">
+          <div className="flex w-[353px] max-w-full flex-col items-center gap-[14px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
+            <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:text-[36px] min-[640px]:max-[1023px]:leading-[1.15]">
               Built with the right people.
             </h2>
-            <p className="m-0 max-w-[319px] font-sans text-[12px] font-normal leading-[16px] text-white">
+            <p className="m-0 max-w-[319px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[460px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]">
               Partners across technology, finance, service and mobility help us
               keep moving.
             </p>

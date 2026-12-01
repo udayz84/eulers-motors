@@ -266,7 +266,7 @@ export default function NeoAboutJourney() {
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
         ref={sectionRef}
-        className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] md:flex"
+        className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] min-[1024px]:flex"
         data-node-id="4619:16245"
         data-name="Journey"
       >
@@ -505,13 +505,13 @@ export default function NeoAboutJourney() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16186") ================= */}
       <section
-        className="flex h-[683px] w-full flex-col justify-between overflow-x-clip bg-white px-[20px] py-[32px] md:hidden"
+        className="flex min-h-[683px] w-full flex-col items-center justify-between gap-[20px] overflow-x-clip bg-white px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:hidden"
         data-node-id="4738:16186"
         data-name="journey"
       >
         {/* Header container */}
         <div
-          className="flex w-[353px] flex-col gap-[14px] items-start shrink-0"
+          className="mx-auto flex w-full max-w-[353px] flex-col items-start gap-[14px] shrink-0 min-[640px]:max-[1023px]:max-w-[760px]"
           data-node-id="4738:16187"
           data-name="Content container"
         >
@@ -552,11 +552,11 @@ export default function NeoAboutJourney() {
 
         {/* Card */}
         <div
-          className="flex h-[405px] w-[353px] shrink-0 flex-col overflow-clip rounded-[12px] bg-[#121212] text-white"
+          className="mx-auto flex h-[405px] w-full max-w-[353px] shrink-0 flex-col overflow-clip rounded-[12px] bg-[#121212] text-white min-[640px]:max-[1023px]:h-[460px] min-[640px]:max-[1023px]:max-w-[760px]"
           data-node-id="4738:16195"
         >
           {/* Card Image */}
-          <div className="relative h-[234px] w-full overflow-hidden" data-node-id="4738:16196">
+          <div className="relative h-[234px] w-full overflow-hidden min-[640px]:max-[1023px]:h-[280px]" data-node-id="4738:16196">
             <img
               src={currentItem.image}
               alt=""
@@ -599,7 +599,7 @@ export default function NeoAboutJourney() {
 
         {/* Button List Container */}
         <div
-          className="flex h-[42px] w-[353px] items-center rounded-[12px] bg-black py-[5px] shrink-0 overflow-x-auto scrollbar-none"
+          className="mx-auto flex h-[42px] w-full max-w-[353px] items-center rounded-[12px] bg-black py-[5px] px-[5px] shrink-0 overflow-x-auto scrollbar-none min-[640px]:max-[1023px]:max-w-[760px] min-[640px]:max-[1023px]:justify-center"
           data-node-id="4738:16202"
         >
           <div className="flex gap-[12px] items-center" data-node-id="4738:16203" data-name="Button List">

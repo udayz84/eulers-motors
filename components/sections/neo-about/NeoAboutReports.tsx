@@ -26,7 +26,7 @@ const reports = [
 export default function NeoAboutReports() {
   return (
     <>
-      <section className="relative hidden w-full flex-col items-center overflow-x-clip bg-white md:flex">
+      <section className="relative hidden w-full flex-col items-center overflow-x-clip bg-white min-[1024px]:flex">
       <div className="w-full max-w-[1440px] flex flex-col gap-[55px] items-center px-[80px] py-[40px]">
         {/* Header */}
         <div className="w-full max-w-[1280px] h-[148px] flex flex-col gap-[14px] items-center justify-center shrink-0">
@@ -147,8 +147,9 @@ export default function NeoAboutReports() {
       <section
         data-node-id="4738:16350"
         data-name="reports"
-        className="flex w-full flex-col items-start gap-[20px] overflow-x-clip bg-white px-[20px] py-[32px] text-[#121212] md:hidden"
+        className="flex w-full flex-col items-center overflow-x-clip bg-white px-[20px] py-[32px] text-[#121212] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:hidden"
       >
+        <div className="mx-auto flex w-full max-w-[353px] flex-col items-start gap-[20px] min-[640px]:max-[1023px]:max-w-[760px]">
         <div className="flex w-full flex-col items-start gap-[14px]">
           <div className="flex items-center gap-[6px]">
             <img
@@ -227,6 +228,7 @@ export default function NeoAboutReports() {
           >
             View All
           </button>
+        </div>
         </div>
       </section>
     </>

@@ -6,7 +6,7 @@ export default function NeoAboutLife() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        className="hidden md:flex bg-[#121212] w-full flex-col items-center"
+        className="hidden min-[1024px]:flex bg-[#121212] w-full flex-col items-center"
         data-name="Life at Neo"
       >
         <div className="w-full max-w-[1440px] flex flex-col gap-[50px] items-center px-[80px] py-[60px]">
@@ -135,13 +135,13 @@ export default function NeoAboutLife() {
 
       {/* ================= MOBILE LAYOUT ================= */}
       <section
-        className="md:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center px-[20px] py-[32px] overflow-hidden"
+        className="min-[1024px]:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 overflow-hidden"
         data-node-id="4738:16247"
         data-name="life"
       >
         {/* Content container */}
         <div
-          className="flex flex-col gap-[14px] items-center relative shrink-0 w-[353px]"
+          className="flex flex-col gap-[14px] items-center relative shrink-0 w-full max-w-[353px] min-[640px]:max-[1023px]:max-w-[760px]"
           data-node-id="4738:16248"
           data-name="Content container"
         >
@@ -223,7 +223,7 @@ export default function NeoAboutLife() {
 
         {/* Image Container */}
         <div
-          className="flex gap-[13.946px] h-[380px] items-center relative shrink-0 w-full overflow-x-auto scrollbar-none"
+          className="mx-auto flex gap-[13.946px] h-[380px] items-center relative shrink-0 w-full max-w-[760px] overflow-x-auto scrollbar-none"
           data-node-id="4738:16266"
           data-name="Image Container"
         >

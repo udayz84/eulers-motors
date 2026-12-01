@@ -159,43 +159,49 @@ function MemberCard({ member }: { member: TeamMember }) {
 
 export default function NeoAboutPeople() {
   return (
-    <section className="bg-[#f3f4f5] w-full flex flex-col items-center">
-      <div className="w-full max-w-[1440px] flex flex-col gap-[40px] items-center px-[80px] py-[60px]">
+    <section className="flex w-full flex-col items-center overflow-x-clip bg-[#f3f4f5]">
+      <div className="flex w-full max-w-[1440px] flex-col items-center gap-[32px] px-[20px] py-[40px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:gap-[40px] min-[1024px]:px-[80px] min-[1024px]:py-[60px]">
         {/* Header */}
-        <div className="w-[1280px] h-[127px] flex items-end justify-center shrink-0">
-          <div className="w-[652px] h-[127px] flex flex-col items-center justify-between shrink-0">
-            <div className="flex gap-[12px] items-center h-[22px] shrink-0">
-              <div className="relative shrink-0 size-[14px]">
+        <div className="flex w-full max-w-[1280px] shrink-0 items-end justify-center min-[1024px]:h-[127px]">
+          <div className="flex w-full max-w-[652px] shrink-0 flex-col items-center gap-[14px] text-center min-[1024px]:h-[127px] min-[1024px]:justify-between">
+            <div className="flex h-[22px] shrink-0 items-center gap-[12px]">
+              <div className="relative size-[14px] shrink-0">
                 <img
                   alt="Euler icon"
-                  className="absolute block inset-0 size-full"
+                  className="absolute inset-0 block size-full"
                   src="/assets/neo/about/people-logo.svg"
                 />
               </div>
-              <p className="font-sans font-normal text-[16px] text-[#121212] uppercase whitespace-nowrap leading-[22px]">
+              <p className="font-sans text-[12px] font-normal uppercase leading-[22px] text-[#121212] whitespace-nowrap min-[1024px]:text-[16px]">
                 The people
               </p>
             </div>
-            <h2 className="font-display font-semibold text-[#121212] text-[42px] text-center tracking-[-0.84px] leading-[48px] h-[48px] whitespace-nowrap">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] min-[640px]:max-[1023px]:text-[36px] min-[1024px]:h-[48px] min-[1024px]:whitespace-nowrap min-[1024px]:text-[42px] min-[1024px]:leading-[48px] min-[1024px]:tracking-[-0.84px]">
               The people building what’s next.
             </h2>
-            <p className="font-sans font-normal text-[#121212] text-[18px] text-center leading-[25px] h-[25px] whitespace-nowrap">
+            <p className="font-sans text-[12px] font-normal leading-[16px] text-[#121212] min-[640px]:max-[1023px]:text-[14px] min-[1024px]:h-[25px] min-[1024px]:whitespace-nowrap min-[1024px]:text-[18px] min-[1024px]:leading-[25px]">
               Different teams, one goal: making everyday electric driving better.
             </p>
           </div>
         </div>
 
-        {/* Members Grid */}
-        <div className="w-[1280px] flex flex-col gap-[20px] items-center shrink-0">
+        {/* Members Grid (Responsive < lg, exact 4+3 rows >= lg) */}
+        <div className="flex w-full max-w-[760px] flex-wrap items-center justify-center gap-[20px] min-[1024px]:hidden">
+          {[...row1Members, ...row2Members].map((member) => (
+            <MemberCard key={`resp-${member.name}`} member={member} />
+          ))}
+        </div>
+
+        <div className="hidden w-[1280px] max-w-full shrink-0 flex-col items-center gap-[20px] min-[1024px]:flex">
           {/* Row 1: 4 cards */}
-          <div className="w-full flex gap-[20px] items-center justify-center shrink-0">
+          <div className="flex w-full shrink-0 items-center justify-center gap-[20px]">
             {row1Members.map((member) => (
               <MemberCard key={member.name} member={member} />
             ))}
           </div>
 
           {/* Row 2: 3 cards */}
-          <div className="flex gap-[20px] items-center justify-center shrink-0">
+          <div className="flex shrink-0 items-center justify-center gap-[20px]">
             {row2Members.map((member) => (
               <MemberCard key={member.name} member={member} />
             ))}

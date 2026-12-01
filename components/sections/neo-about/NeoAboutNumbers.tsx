@@ -17,7 +17,7 @@ export default function NeoAboutNumbers() {
   return (
     <>
       <section
-        className="relative hidden w-full flex-col items-center gap-[50px] overflow-x-clip bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12 md:flex"
+        className="relative hidden w-full flex-col items-center gap-[50px] overflow-x-clip bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12 min-[1024px]:flex"
         data-node-id="4618:15332"
         data-name="Neo in numbers"
       >
@@ -269,10 +269,11 @@ export default function NeoAboutNumbers() {
 
       {/* Mobile Neo in Numbers Section (Figma 4738:16119) */}
       <section
-        className="relative flex w-full flex-col items-start gap-[36px] overflow-x-clip bg-[#121212] px-[20px] py-[40px] text-white md:hidden"
+        className="relative flex w-full flex-col items-center overflow-x-clip bg-[#121212] px-[20px] py-[40px] text-white min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:hidden"
         data-node-id="4738:16119"
         data-name="Neo in numbers"
       >
+        <div className="mx-auto flex w-full max-w-[353px] flex-col items-start gap-[36px] min-[640px]:max-[1023px]:max-w-[760px]">
         <div className="flex w-full flex-col items-start gap-[14px]">
           <div className="flex items-center gap-[6px]">
             <img
@@ -284,10 +285,10 @@ export default function NeoAboutNumbers() {
               NEO IN NUMBERS
             </span>
           </div>
-          <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white">
+          <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:text-[36px] min-[640px]:max-[1023px]:leading-[1.15]">
             Already moving with India.
           </h2>
-          <p className="m-0 font-sans text-[12px] font-normal leading-[16px] text-white">
+          <p className="m-0 font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]">
             Thousands of journeys have already helped shape what we build next.
           </p>
         </div>
@@ -340,6 +341,7 @@ export default function NeoAboutNumbers() {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </section>
     </>

@@ -11,7 +11,7 @@ import NeoAboutPartners from "@/components/sections/neo-about/NeoAboutPartners";
 import NeoAboutESG from "@/components/sections/neo-about/NeoAboutESG";
 import NeoAboutReports from "@/components/sections/neo-about/NeoAboutReports";
 import NeoContactSection from "@/components/sections/NeoContactSection";
-import NeoFooter from "@/components/sections/NeoFooter";
+import { NeoFooterDesktop, NeoFooterMobile } from "@/components/sections/NeoFooter";
 
 export const metadata: Metadata = {
   title: "About NEO | Built around the people who keep India moving",
@@ -33,13 +33,18 @@ export default function NeoAboutPage() {
       <NeoAboutPartners />
       <NeoAboutESG />
       <NeoAboutReports />
-      <div className="md:hidden">
+      <div className="min-[1024px]:hidden">
         <NeoContactSection mode="mobile" sectionId="contact-mobile" />
       </div>
-      <div className="hidden md:block">
+      <div className="hidden min-[1024px]:block">
         <NeoContactSection mode="desktop" />
       </div>
-      <NeoFooter />
+      <div className="min-[1024px]:hidden">
+        <NeoFooterMobile />
+      </div>
+      <div className="hidden min-[1024px]:block">
+        <NeoFooterDesktop />
+      </div>
     </main>
   );
 }

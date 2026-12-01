@@ -5,12 +5,12 @@ import Link from "next/link";
 export default function NeoAboutHero() {
   return (
     <section
-      className="relative h-[749px] w-full overflow-hidden bg-black text-white md:h-[800px]"
+      className="relative h-[749px] w-full overflow-hidden bg-black text-white min-[1024px]:h-[800px]"
       data-node-id="4243:12053"
       data-name="Hero section"
     >
       {/* DESKTOP BACKGROUND */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1024px]:block">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/assets/neo/about/hero-bg.png"
@@ -23,12 +23,17 @@ export default function NeoAboutHero() {
       </div>
 
       {/* MOBILE BACKGROUND */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden md:hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden min-[1024px]:hidden">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="/assets/neo/about/mobile-hero-bg.png"
             alt=""
-            className="absolute left-0 -top-[21px] h-[1200px] w-[393px] max-w-none select-none"
+            className="absolute left-0 -top-[21px] h-[1200px] w-full max-w-none select-none object-cover object-top min-[640px]:max-[1023px]:hidden"
+          />
+          <img
+            src="/assets/neo/about/hero-bg.png"
+            alt=""
+            className="hidden h-[540px] w-full max-w-none select-none object-cover object-[center_18%] min-[640px]:max-[1023px]:block"
           />
         </div>
         <div
@@ -42,7 +47,7 @@ export default function NeoAboutHero() {
 
       {/* DESKTOP CONTENT AREA */}
       <div
-        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between md:flex"
+        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between min-[1024px]:flex"
         data-node-id="4249:19548"
       >
         {/* Left Column: Eyebrow + Headline */}
@@ -117,7 +122,7 @@ export default function NeoAboutHero() {
 
       {/* MOBILE CONTENT AREA */}
       <div
-        className="absolute left-[20px] top-[495.83px] z-10 flex w-[353px] flex-col items-start md:hidden"
+        className="absolute inset-x-[20px] top-[495.83px] z-10 mx-auto flex max-w-[353px] flex-col items-start min-[640px]:max-[1023px]:inset-x-8 min-[640px]:max-[1023px]:max-w-[760px] min-[1024px]:hidden"
         data-node-id="4738:16089"
       >
         {/* Tag: Icon + About Neo */}
@@ -149,7 +154,7 @@ export default function NeoAboutHero() {
 
         {/* Bottom row: Paragraph + CTA Button */}
         <div className="mt-[12px] flex w-full items-start justify-between gap-[12px]" data-node-id="4738:16098">
-          <p className="w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white" data-node-id="4738:16099">
+          <p className="min-w-0 flex-1 max-w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[420px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]" data-node-id="4738:16099">
             We build electric vehicles around the needs of the people who drive them every day.
           </p>
 

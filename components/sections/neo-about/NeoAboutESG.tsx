@@ -85,7 +85,7 @@ export default function NeoAboutESG() {
       <section
         ref={sectionRef}
         onMouseEnter={() => setIsVisible(true)}
-        className="bg-white w-full hidden md:flex flex-col items-center justify-center relative overflow-hidden"
+        className="bg-white w-full hidden min-[1024px]:flex flex-col items-center justify-center relative overflow-hidden"
       >
       <div className="w-full max-w-[1440px] flex flex-col gap-[32px] items-center justify-center px-[80px] py-[40px]">
         {/* Header */}
@@ -359,13 +359,13 @@ export default function NeoAboutESG() {
 
       {/* ================= MOBILE LAYOUT (node-id="4738:16301") ================= */}
       <section
-        className="relative flex w-full flex-col items-start gap-[24px] overflow-x-clip bg-white px-[20px] py-[30px] text-[#121212] md:hidden"
+        className="relative flex w-full flex-col items-start gap-[24px] overflow-x-clip bg-white px-[20px] py-[30px] text-[#121212] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 min-[1024px]:hidden"
         data-node-id="4738:16301"
         data-name="ESG"
       >
         {/* Header Container */}
         <div
-          className="flex w-full flex-col items-start gap-[14px]"
+          className="mx-auto flex w-full max-w-[760px] flex-col items-start gap-[14px]"
           data-node-id="4738:16302"
           data-name="Content container"
         >
@@ -431,12 +431,12 @@ export default function NeoAboutESG() {
 
         {/* Main Photo + Copy + Metrics Block */}
         <div
-          className="flex w-full flex-col items-start gap-[16px]"
+          className="mx-auto flex w-full max-w-[760px] flex-col items-start gap-[16px]"
           data-node-id="4738:16317"
         >
           {/* Vehicle Photo */}
           <div
-            className="relative h-[210px] w-full overflow-hidden rounded-[8px]"
+            className="relative h-[210px] w-full overflow-hidden rounded-[8px] min-[640px]:max-[1023px]:h-[320px]"
             data-node-id="4738:16318"
           >
             <img
@@ -525,7 +525,7 @@ export default function NeoAboutESG() {
         <div
           ref={mobileCarouselRef}
           onScroll={handleMobileScroll}
-          className="no-scrollbar -mx-[20px] flex w-[calc(100%+40px)] snap-x snap-mandatory gap-[10px] overflow-x-auto px-[20px] scroll-smooth"
+          className="no-scrollbar -mx-[20px] flex w-[calc(100%+40px)] snap-x snap-mandatory gap-[10px] overflow-x-auto px-[20px] scroll-smooth min-[640px]:max-[1023px]:mx-auto min-[640px]:max-[1023px]:w-full min-[640px]:max-[1023px]:max-w-[760px] min-[640px]:max-[1023px]:px-0"
           data-node-id="4738:16335"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
