@@ -17,13 +17,18 @@ function Arrow() {
   );
 }
 
-export default function NeoHeaderMobile() {
+export default function NeoHeaderMobile({
+  className = "",
+}: {
+  className?: string;
+} = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [announcementVisible, setAnnouncementVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -34,7 +39,7 @@ export default function NeoHeaderMobile() {
         announcementVisible
           ? "-mb-[65px] min-[640px]:max-[1023px]:-mb-[94px]"
           : "-mb-[41px] min-[640px]:max-[1023px]:-mb-[64px]"
-      }`}
+      } ${className}`}
     >
       {announcementVisible && (
         <div className="flex h-6 shrink-0 items-center justify-between self-stretch bg-[#121212] px-5 py-1 font-sans text-[10px] font-[700] not-italic leading-normal text-white min-[640px]:max-[1023px]:h-[30px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:text-[12px]">

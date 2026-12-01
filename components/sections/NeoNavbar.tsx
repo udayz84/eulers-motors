@@ -177,7 +177,15 @@ function NavTrigger({
   );
 }
 
-function NeoNav({ scrolled = false }: { scrolled?: boolean }) {
+function NeoNav({
+  scrolled = false,
+  glow = false,
+  borderless = false,
+}: {
+  scrolled?: boolean;
+  glow?: boolean;
+  borderless?: boolean;
+}) {
   const [open, setOpen] = useState<NavKey | null>(null);
 
   useEffect(() => {
@@ -195,12 +203,28 @@ function NeoNav({ scrolled = false }: { scrolled?: boolean }) {
       className={`relative inset-x-0 h-[48px] w-full transition-colors duration-200 backdrop-blur-[20px] ${
         scrolled
           ? "border-b border-white/10 bg-[#071511]/90 shadow-lg"
+          : borderless
+          ? "bg-black/20"
           : "border-b border-white/10 bg-black/20"
       }`}
       data-node-id="4064:13784"
       onMouseLeave={() => setOpen(null)}
     >
       <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center justify-between pl-[80px]">
+        {glow && (
+          <div
+            className="-translate-y-1/2 pointer-events-none absolute left-0 top-[calc(50%+0.5px)] h-[137px] w-[258px]"
+            data-node-id="4249:19371"
+          >
+            <div className="absolute inset-[-134.09%_-71.2%]">
+              <img
+                alt=""
+                className="block size-full max-w-none"
+                src="/assets/neo/about/ellipse-3430.svg"
+              />
+            </div>
+          </div>
+        )}
         <Link
           href="/neo"
           aria-label="NEO by Euler home"
@@ -366,12 +390,21 @@ function NeoNav({ scrolled = false }: { scrolled?: boolean }) {
   );
 }
 
-export function NeoNavbarDesktop() {
+export function NeoNavbarDesktop({
+  glow = false,
+  borderless = false,
+  className = "",
+}: {
+  glow?: boolean;
+  borderless?: boolean;
+  className?: string;
+} = {}) {
   const [announcementVisible, setAnnouncementVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -380,7 +413,7 @@ export function NeoNavbarDesktop() {
     <div
       className={`sticky top-0 z-50 w-full ${
         announcementVisible ? "-mb-[70px]" : "-mb-[48px]"
-      }`}
+      } ${className}`}
     >
       {announcementVisible && (
         <aside
@@ -400,7 +433,7 @@ export function NeoNavbarDesktop() {
           </button>
         </aside>
       )}
-      <NeoNav scrolled={scrolled} />
+      <NeoNav scrolled={scrolled} glow={glow} borderless={borderless} />
     </div>
   );
 }
@@ -409,15 +442,17 @@ export const NeoHeaderDesktop = NeoNavbarDesktop;
 export const NeoNavbarMobile = NeoHeaderMobile;
 export { NeoHeaderMobile };
 
-export default function NeoNavbar() {
+export default function NeoNavbar({
+  glow = false,
+  borderless = false,
+}: {
+  glow?: boolean;
+  borderless?: boolean;
+} = {}) {
   return (
     <>
-      <div className="lg:hidden">
-        <NeoNavbarMobile />
-      </div>
-      <div className="hidden lg:block">
-        <NeoNavbarDesktop />
-      </div>
+      <NeoNavbarMobile className="lg:hidden" />
+      <NeoNavbarDesktop glow={glow} borderless={borderless} className="hidden lg:block" />
     </>
   );
 }
