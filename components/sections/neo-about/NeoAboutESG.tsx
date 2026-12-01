@@ -6,8 +6,19 @@ const tabs = ["Environment", "People", "Governance"];
 
 export default function NeoAboutESG() {
   const [activeTab, setActiveTab] = useState(0);
+  const [mobileScrollProgress, setMobileScrollProgress] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const mobileCarouselRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+
+  const handleMobileScroll = () => {
+    const el = mobileCarouselRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      setMobileScrollProgress(Math.min(1, Math.max(0, el.scrollLeft / maxScroll)));
+    }
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -69,11 +80,13 @@ export default function NeoAboutESG() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseEnter={() => setIsVisible(true)}
-      className="bg-white w-full flex flex-col items-center justify-center relative overflow-hidden"
-    >
+    <>
+      {/* ================= DESKTOP LAYOUT ================= */}
+      <section
+        ref={sectionRef}
+        onMouseEnter={() => setIsVisible(true)}
+        className="bg-white w-full hidden md:flex flex-col items-center justify-center relative overflow-hidden"
+      >
       <div className="w-full max-w-[1440px] flex flex-col gap-[32px] items-center justify-center px-[80px] py-[40px]">
         {/* Header */}
         <div
@@ -342,6 +355,276 @@ export default function NeoAboutESG() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* ================= MOBILE LAYOUT (node-id="4738:16301") ================= */}
+      <section
+        className="relative flex w-full flex-col items-start gap-[24px] overflow-x-clip bg-white px-[20px] py-[30px] text-[#121212] md:hidden"
+        data-node-id="4738:16301"
+        data-name="ESG"
+      >
+        {/* Header Container */}
+        <div
+          className="flex w-full flex-col items-start gap-[14px]"
+          data-node-id="4738:16302"
+          data-name="Content container"
+        >
+          {/* Eyebrow Tag */}
+          <div className="flex items-center gap-[6px]" data-node-id="4738:16303">
+            <div className="relative size-[14px] shrink-0" data-node-id="4738:16304">
+              <img
+                alt=""
+                className="block size-full"
+                src="/assets/neo/about/esg-logo.svg"
+              />
+            </div>
+            <p
+              className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap"
+              data-node-id="4738:16307"
+            >
+              ESG IN ACTION
+            </p>
+          </div>
+
+          {/* Heading */}
+          <h2
+            className="w-[231px] max-w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212]"
+            data-node-id="4738:16308"
+          >
+            Building a Better Tomorrow
+          </h2>
+
+          {/* Subtitle */}
+          <p
+            className="w-full font-sans text-[12px] font-normal leading-[16px] text-[#121212]"
+            data-node-id="4738:16309"
+          >
+            See how we&apos;re creating a positive impact through sustainability,
+            people and responsible business practices.
+          </p>
+
+          {/* Filter Tabs */}
+          <div
+            className="flex w-full items-center gap-[12px]"
+            data-node-id="4738:16310"
+            data-name="Button List"
+          >
+            {tabs.map((tab, idx) => {
+              const isActive = activeTab === idx;
+              return (
+                <button
+                  key={`mob-${tab}`}
+                  type="button"
+                  onClick={() => setActiveTab(idx)}
+                  className={`flex h-[32px] flex-1 cursor-pointer items-center justify-center rounded-[24.381px] font-display text-[12px] font-semibold leading-none whitespace-nowrap transition-colors duration-200 ${
+                    isActive
+                      ? "border-[0.762px] border-white/10 bg-black text-white"
+                      : "border-[0.641px] border-[#121212]/50 bg-white text-[#121212]"
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main Photo + Copy + Metrics Block */}
+        <div
+          className="flex w-full flex-col items-start gap-[16px]"
+          data-node-id="4738:16317"
+        >
+          {/* Vehicle Photo */}
+          <div
+            className="relative h-[210px] w-full overflow-hidden rounded-[8px]"
+            data-node-id="4738:16318"
+          >
+            <img
+              alt="Euler vehicle in action"
+              src="/assets/neo/about/esg-photo.png"
+              className="pointer-events-none absolute left-0 top-[-6.67%] h-[107.14%] w-full max-w-none object-cover object-[86%_center]"
+            />
+          </div>
+
+          {/* Feature Copy */}
+          <div
+            className="flex w-full flex-col items-start gap-[10px]"
+            data-node-id="4738:16319"
+            data-name="Content container"
+          >
+            <h3
+              className="w-[331.664px] max-w-full font-display text-[18px] font-semibold leading-[21px] tracking-[-0.36px] text-[#121212]"
+              data-node-id="4738:16320"
+            >
+              Every kilometre driven electric is diesel never burned.
+            </h3>
+            <p
+              className="w-[331.664px] max-w-full font-sans text-[12px] font-normal leading-[16px] text-[#121212]/75"
+              data-node-id="4738:16321"
+            >
+              Our vehicles replace diesel on routes that run six days a week.
+              The saving turns up in the fuel bill long before it turns up in a
+              report.
+            </p>
+          </div>
+
+          {/* 3-Column Metrics */}
+          <div
+            className="flex h-[46px] w-full items-center justify-between"
+            data-node-id="4738:16322"
+          >
+            {/* Metric 1 */}
+            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16323">
+              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
+                480M{" "}
+                <span className="font-medium text-[14px] tracking-normal">
+                  km
+                </span>
+              </p>
+              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
+                driven electric
+              </p>
+            </div>
+
+            <div className="h-[30px] w-px shrink-0 bg-[#121212]/20" />
+
+            {/* Metric 2 */}
+            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16327">
+              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
+                1,000+
+              </p>
+              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
+                EVs on road
+              </p>
+            </div>
+
+            <div className="h-[30px] w-px shrink-0 bg-[#121212]/20" />
+
+            {/* Metric 3 */}
+            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16331">
+              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
+                40{" "}
+                <span className="font-medium text-[14px] tracking-normal">
+                  cities
+                </span>
+              </p>
+              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
+                with charging
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Divider Line */}
+          <div
+            className="h-px w-full bg-[#e5e5e5]"
+            data-node-id="4738:16334"
+          />
+        </div>
+
+        {/* Horizontal Swipeable Impact Cards */}
+        <div
+          ref={mobileCarouselRef}
+          onScroll={handleMobileScroll}
+          className="no-scrollbar -mx-[20px] flex w-[calc(100%+40px)] snap-x snap-mandatory gap-[10px] overflow-x-auto px-[20px] scroll-smooth"
+          data-node-id="4738:16335"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {/* Mobile Card 01 */}
+          <div
+            className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]"
+            data-node-id="4738:16336"
+          >
+            <img
+              alt=""
+              className="pointer-events-none absolute left-[-5.7%] top-[-144%] h-[358.4%] w-[134%] max-w-none"
+              src="/assets/neo/about/esg-card-1.png"
+            />
+            <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+                01
+              </p>
+              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+                Emissions cut at the source
+              </p>
+              <p className="w-[205px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+                Every Euler on a route takes a diesel vehicle off it. Four
+                hundred and eighty million kilometres so far, none of them
+                burning fuel.
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile Card 02 */}
+          <div
+            className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]"
+            data-node-id="4738:16342"
+          >
+            <img
+              alt=""
+              className="pointer-events-none absolute left-[-48.42%] top-[-1.2%] h-[102.4%] w-[164.36%] max-w-none"
+              src="/assets/neo/about/esg-card-2.png"
+            />
+            <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+                02
+              </p>
+              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+                A second life for every pack
+              </p>
+              <p className="w-[200px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+                Packs come back to us at the end of their vehicle life. Cells
+                that still hold charge go to stationary storage, the rest go to
+                a licensed recycler.
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile Card 03 */}
+          <div className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]">
+            <img
+              alt=""
+              className="pointer-events-none absolute left-[-42.79%] top-0 h-[106.96%] w-[171.88%] max-w-none"
+              src="/assets/neo/about/esg-card-3.png"
+            />
+            <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+                03
+              </p>
+              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+                A plant that uses less to build more
+              </p>
+              <p className="w-[210px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+                Rooftop solar, LED retrofits and a rebuilt compressed-air system
+                cut the energy used for every vehicle we assemble.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Progress Indicator Pill */}
+        <div
+          className="flex w-full flex-col items-center"
+          data-node-id="4738:16347"
+        >
+          <div
+            role="progressbar"
+            aria-label="ESG cards scroll progress"
+            aria-valuenow={Math.round(mobileScrollProgress * 100)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="flex h-[20px] w-[116.199px] items-center rounded-[14.4px] bg-[#121212] p-[4px]"
+            data-node-id="4738:16348"
+          >
+            <div
+              className="h-[12px] w-[29.891px] rounded-[23.04px] bg-[linear-gradient(100.21deg,#00ff87_28.56%,#1d6fff_124.97%)] transition-transform duration-150"
+              style={{
+                transform: `translateX(${mobileScrollProgress * 78.308}px)`,
+              }}
+              data-node-id="4738:16349"
+            />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
