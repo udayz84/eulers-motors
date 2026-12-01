@@ -365,7 +365,7 @@ export default function Hero({ slides }: HeroProps = {}) {
             type="button"
             aria-label="Previous slide"
             onClick={() => go(-1)}
-            className="absolute left-10 top-1/2 hidden -translate-y-[calc(50%+90px)] lg:block cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] hover:scale-110 transition-transform z-20"
+            className="absolute left-24 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] transition-transform hover:scale-110 lg:block"
           >
             <Image
               src="/assets/hero/arrow-left.svg"
@@ -379,7 +379,7 @@ export default function Hero({ slides }: HeroProps = {}) {
             type="button"
             aria-label="Next slide"
             onClick={() => go(1)}
-            className="absolute right-10 top-1/2 hidden -translate-y-[calc(50%+90px)] lg:block cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] hover:scale-110 transition-transform z-20"
+            className="absolute right-24 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] transition-transform hover:scale-110 lg:block"
           >
             <Image
               src="/assets/hero/arrow-right.svg"

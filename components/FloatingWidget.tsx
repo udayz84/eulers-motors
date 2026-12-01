@@ -69,7 +69,7 @@ export default function FloatingWidget({
 
   return (
     <div
-      className={`group/floating-widget ${positionClass} right-[-20px] lg:right-[-30px] z-40 ${mobilePos} lg:bottom-auto ${desktopPos} ${
+      className={`group/floating-widget pointer-events-none ${positionClass} right-[-20px] lg:right-[-30px] z-40 ${mobilePos} lg:bottom-auto ${desktopPos} ${
         mobileOnly ? "block lg:hidden" : "block"
       }`}
     >
@@ -89,7 +89,7 @@ export default function FloatingWidget({
         {/* rail — black glass, rounded on the left only (Figma 1:5427) */}
         <aside
           aria-label="Quick actions"
-          className="flex w-[70px] flex-col overflow-clip rounded-l-[22px] bg-black/80 py-[4px] pl-[4px] pr-[30px] lg:w-[98px] lg:rounded-l-[32px] lg:py-[6px] lg:pl-[6px] lg:pr-[42px]"
+          className="pointer-events-auto flex w-[70px] flex-col overflow-clip rounded-l-[22px] bg-black/80 py-[4px] pl-[4px] pr-[30px] lg:w-[98px] lg:rounded-l-[32px] lg:py-[6px] lg:pl-[6px] lg:pr-[42px]"
         >
           {/* expand/collapse toggle — mobile only; chevron flips when open */}
           <button
