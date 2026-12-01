@@ -1,14 +1,26 @@
 "use client";
 
-import Image from "next/image";
+import React from "react";
+
+const MOBILE_STAT_ROWS = [
+  [
+    { value: "6,200+", label: "Vehicles on the road" },
+    { value: "11 Cr+", label: "Kilometres driven" },
+  ],
+  [
+    { value: "1.5 Cr+", label: "Kg CO₂ saved" },
+    { value: "31", label: "Touchpoints across India" },
+  ],
+] as const;
 
 export default function NeoAboutNumbers() {
   return (
-    <section
-      className="relative flex w-full flex-col items-center gap-[50px] overflow-x-clip bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12"
-      data-node-id="4618:15332"
-      data-name="Neo in numbers"
-    >
+    <>
+      <section
+        className="relative hidden w-full flex-col items-center gap-[50px] overflow-x-clip bg-[#121212] px-[80px] py-[60px] text-white max-lg:px-6 max-lg:py-12 md:flex"
+        data-node-id="4618:15332"
+        data-name="Neo in numbers"
+      >
       {/* Header Container */}
       <div
         className="flex w-[1280px] max-w-full shrink-0 items-start justify-center"
@@ -253,6 +265,83 @@ export default function NeoAboutNumbers() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* Mobile Neo in Numbers Section (Figma 4738:16119) */}
+      <section
+        className="relative flex w-full flex-col items-start gap-[36px] overflow-x-clip bg-[#121212] px-[20px] py-[40px] text-white md:hidden"
+        data-node-id="4738:16119"
+        data-name="Neo in numbers"
+      >
+        <div className="flex w-full flex-col items-start gap-[14px]">
+          <div className="flex items-center gap-[6px]">
+            <img
+              src="/assets/neo/about/logo.svg"
+              alt=""
+              className="h-[14px] w-[14px] shrink-0"
+            />
+            <span className="font-sans text-[12px] font-normal uppercase leading-[16px] text-white whitespace-nowrap">
+              NEO IN NUMBERS
+            </span>
+          </div>
+          <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white">
+            Already moving with India.
+          </h2>
+          <p className="m-0 font-sans text-[12px] font-normal leading-[16px] text-white">
+            Thousands of journeys have already helped shape what we build next.
+          </p>
+        </div>
+
+        <div className="relative flex w-full flex-col overflow-hidden rounded-[12px] bg-[rgba(0,0,0,0.42)] p-[20px] backdrop-blur-[38.85px]">
+          {/* Glow Ellipses */}
+          <div className="pointer-events-none absolute left-[-129.4px] top-[6.34px] h-[172px] w-[182px] select-none">
+            <div className="absolute inset-[-82.75%_-78.17%]">
+              <img
+                alt=""
+                className="block size-full max-w-none"
+                src="/assets/neo/about/partner-ellipse-left.svg"
+              />
+            </div>
+          </div>
+          <div className="pointer-events-none absolute right-[-119.6px] top-[6.34px] h-[172px] w-[182px] select-none">
+            <div className="absolute inset-[-82.75%_-78.17%]">
+              <img
+                alt=""
+                className="block size-full max-w-none"
+                src="/assets/neo/about/partner-ellipse-right.svg"
+              />
+            </div>
+          </div>
+
+          {MOBILE_STAT_ROWS.map((row, rowIdx) => (
+            <div key={rowIdx} className="relative z-10 flex w-full flex-col">
+              {rowIdx > 0 && (
+                <div
+                  aria-hidden
+                  className="my-[15.5px] h-px w-full bg-white/40"
+                />
+              )}
+              <div className="flex w-full items-center gap-[19.5px]">
+                {row.map((stat, colIdx) => (
+                  <React.Fragment key={stat.label}>
+                    {colIdx > 0 && (
+                      <div aria-hidden className="h-[32px] w-px shrink-0 bg-white/40" />
+                    )}
+                    <div className="flex flex-1 min-w-0 flex-col items-start justify-center gap-[8px] px-[2px]">
+                      <p className="font-display text-[28px] font-medium leading-[32px] tracking-[-0.56px] text-white">
+                        {stat.value}
+                      </p>
+                      <p className="font-sans text-[12px] font-medium leading-[16px] text-white/80 whitespace-nowrap">
+                        {stat.label}
+                      </p>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
