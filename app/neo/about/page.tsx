@@ -33,7 +33,12 @@ export default function NeoAboutPage() {
       <NeoAboutPartners />
       <NeoAboutESG />
       <NeoAboutReports />
-      <NeoContactSection mode="desktop" />
+      <div className="md:hidden">
+        <NeoContactSection mode="mobile" sectionId="contact-mobile" />
+      </div>
+      <div className="hidden md:block">
+        <NeoContactSection mode="desktop" />
+      </div>
       <NeoFooterDesktop />
     </main>
   );

@@ -145,24 +145,26 @@ function ArrowButton({ kind, mobile = false }: { kind: ContactKind; mobile?: boo
 
 export default function NeoContactSection({
   mode,
+  sectionId = "contact",
 }: {
   mode: "desktop" | "mobile";
+  sectionId?: string;
 }) {
   const [kind, setKind] = useState<ContactKind>("Test drive");
 
   if (mode === "mobile") {
     return (
-      <section id="contact" className="bg-white px-5 py-6 text-[#121212] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12">
+      <section id={sectionId} className="bg-white px-5 py-6 text-[#121212] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12">
         <div className="mx-auto flex w-full max-w-[353px] flex-col gap-6 min-[640px]:max-[1023px]:max-w-[760px] min-[640px]:max-[1023px]:gap-8">
           <div className="flex flex-col items-start gap-[14px]">
             <div className="flex items-center gap-3">
               <Image src={`${A}logo.svg`} alt="" width={14} height={14} />
-              <span className="font-sans text-[12px] uppercase leading-none">Next step</span>
+              <span className="font-sans text-[12px] uppercase leading-[16px]">Next step</span>
             </div>
             <h2 className="w-[291px] max-w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] min-[640px]:max-[1023px]:w-full min-[640px]:max-[1023px]:text-[36px]">
               Want to know more about Neo?
             </h2>
-            <p className="m-0 font-sans text-[12px] leading-[1.2] min-[640px]:max-[1023px]:max-w-[650px] min-[640px]:max-[1023px]:text-[14px]">
+            <p className="m-0 font-sans text-[12px] leading-[16px] min-[640px]:max-[1023px]:max-w-[650px] min-[640px]:max-[1023px]:text-[14px]">
               We bring the vehicle to your depot with a load on it. Forty minutes. No pressure. You keep the cost report.
             </p>
           </div>
@@ -176,7 +178,7 @@ export default function NeoContactSection({
                 <h3 className="m-0 font-sans text-[24px] font-bold leading-[1.15] tracking-[-0.48px]">
                   Book a test drive
                 </h3>
-                <p className="m-0 font-sans text-[12px] leading-[1.2]">
+                <p className="m-0 font-sans text-[12px] leading-[16px]">
                   Two steps. We call you within one working day.
                 </p>
               </div>
@@ -187,7 +189,7 @@ export default function NeoContactSection({
               </div>
               <div className="flex flex-col items-center gap-3">
                 <ArrowButton kind={kind} mobile />
-                <p className="m-0 max-w-[271px] text-center font-sans text-[12px] leading-[1.2]">
+                <p className="m-0 max-w-[271px] text-center font-sans text-[12px] leading-[16px]">
                   We never share your number with anyone else. No spam calls.
                 </p>
               </div>
