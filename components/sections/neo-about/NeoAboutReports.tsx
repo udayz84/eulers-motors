@@ -25,7 +25,8 @@ const reports = [
 
 export default function NeoAboutReports() {
   return (
-    <section className="relative flex w-full flex-col items-center overflow-x-clip bg-white">
+    <>
+      <section className="relative hidden w-full flex-col items-center overflow-x-clip bg-white md:flex">
       <div className="w-full max-w-[1440px] flex flex-col gap-[55px] items-center px-[80px] py-[40px]">
         {/* Header */}
         <div className="w-full max-w-[1280px] h-[148px] flex flex-col gap-[14px] items-center justify-center shrink-0">
@@ -140,6 +141,94 @@ export default function NeoAboutReports() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* Mobile Reports Section (Figma 4738:16350) */}
+      <section
+        data-node-id="4738:16350"
+        data-name="reports"
+        className="flex w-full flex-col items-start gap-[20px] overflow-x-clip bg-white px-[20px] py-[32px] text-[#121212] md:hidden"
+      >
+        <div className="flex w-full flex-col items-start gap-[14px]">
+          <div className="flex items-center gap-[6px]">
+            <img
+              src="/assets/neo/about/esg-logo.svg"
+              alt=""
+              className="h-[14px] w-[14px] shrink-0"
+            />
+            <span className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap">
+              REPORTS AND DISCLOSURES
+            </span>
+          </div>
+          <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212]">
+            ESG Reports &amp; Policies
+          </h2>
+          <p className="font-sans text-[12px] font-normal leading-[16px] text-[#121212]">
+            Browse reports and policies that highlight our environmental, social
+            and governance initiatives.
+          </p>
+        </div>
+
+        <div className="flex w-full flex-col overflow-hidden rounded-[12px] border border-[#bfbfbf] bg-[#fafafa]">
+          {reports.map((report, idx) => (
+            <div
+              key={report.title}
+              className={`flex h-[83px] w-full items-center justify-between px-[16px] ${
+                idx < reports.length - 1 ? "border-b border-[#263349]/20" : ""
+              }`}
+            >
+              <div className="flex min-w-0 items-center gap-[16px]">
+                <img
+                  src={report.icon}
+                  alt="PDF"
+                  className="h-[32px] w-[28px] shrink-0 object-contain"
+                />
+                <div className="flex min-w-0 flex-col gap-[4px]">
+                  <span className="truncate font-sans text-[16px] font-semibold leading-[22px] tracking-[-0.32px] text-[#121212]">
+                    {report.title}
+                  </span>
+                  <span className="font-sans text-[12px] font-normal leading-[17px] text-[#121212]/70">
+                    {report.size}
+                  </span>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-[7px]">
+                <button
+                  type="button"
+                  aria-label={`Download ${report.title}`}
+                  className="flex size-[32px] items-center justify-center rounded-[4px] bg-[#121212]"
+                >
+                  <img
+                    src="/assets/neo/about/reports-download.svg"
+                    alt=""
+                    className="h-[16px] w-[16px]"
+                  />
+                </button>
+                <button
+                  type="button"
+                  aria-label={`View ${report.title}`}
+                  className="flex size-[32px] items-center justify-center rounded-[4px] border border-[#121212]/50 bg-[#f3f4f5]"
+                >
+                  <img
+                    src="/assets/neo/about/reports-eye.svg"
+                    alt=""
+                    className="h-[16px] w-[16px]"
+                  />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex w-full justify-center">
+          <button
+            type="button"
+            className="flex h-[32px] items-center justify-center rounded-[4px] border border-[#121212]/50 bg-[#f3f4f5] px-[20px] font-display text-[12px] font-semibold leading-none text-[#121212]"
+          >
+            View All
+          </button>
+        </div>
+      </section>
+    </>
   );
 }
