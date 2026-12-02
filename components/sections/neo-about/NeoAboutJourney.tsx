@@ -72,12 +72,7 @@ export default function NeoAboutJourney() {
   const [selectedYear, setSelectedYear] = useState("2024");
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const isVisibleRef = useRef(true);
-  const isDraggingRef = useRef(false);
-  const isInteractingRef = useRef(false);
-  const interactionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Active index (defaulting to 2024 = index 3)
   const activeIndex = YEARS.indexOf(selectedYear);
@@ -101,24 +96,8 @@ export default function NeoAboutJourney() {
     }
   }, []);
 
-  const pauseAutoScroll = useCallback((duration = 1000) => {
-    isInteractingRef.current = true;
-    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
-    interactionTimerRef.current = setTimeout(() => {
-      isInteractingRef.current = false;
-    }, duration);
-  }, []);
-
   useDraggableScroll(carouselRef, {
-    onDragStart: () => {
-      isDraggingRef.current = true;
-      pauseAutoScroll(1200);
-    },
-    onDragEnd: () => {
-      isDraggingRef.current = false;
-      pauseAutoScroll(800);
-      updateProgress();
-    },
+    onDragEnd: updateProgress,
   });
 
   // Initial scroll to default 2024 card + scroll/resize progress tracking
@@ -141,85 +120,8 @@ export default function NeoAboutJourney() {
     };
   }, [updateProgress]);
 
-  // Section visibility tracking for auto-scroll
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      isVisibleRef.current = true;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisibleRef.current = entry.isIntersecting;
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  // Continuous auto-scroll loop matching project carousels (speed = 50px/s, loops back to start)
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    let lastTime: number | null = null;
-    let animId: number;
-    let accumulator = 0;
-
-    const tick = (now: number) => {
-      if (lastTime === null) lastTime = now;
-      const delta = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
-
-      const isDesktop = typeof window !== "undefined" && window.innerWidth >= 768;
-      if (
-        isDesktop &&
-        isVisibleRef.current &&
-        !isInteractingRef.current &&
-        !isDraggingRef.current
-      ) {
-        const row = carouselRef.current;
-        if (row) {
-          const maxScroll = row.scrollWidth - row.clientWidth;
-          if (maxScroll > 1) {
-            accumulator += 50 * delta;
-            if (accumulator >= 1) {
-              const advance = Math.floor(accumulator);
-              accumulator -= advance;
-
-              if (row.scrollLeft >= maxScroll - 2) {
-                row.scrollLeft = 0;
-              } else {
-                row.scrollLeft += advance;
-              }
-              updateProgress();
-            }
-          }
-        }
-      }
-
-      animId = requestAnimationFrame(tick);
-    };
-
-    animId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(animId);
-      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
-    };
-  }, [updateProgress]);
-
   const scrollToIndex = (index: number) => {
     const validIndex = Math.max(0, Math.min(YEARS.length - 1, index));
-    pauseAutoScroll(1200);
     setSelectedYear(YEARS[validIndex]);
     if (carouselRef.current) {
       const maxScroll =
@@ -235,7 +137,6 @@ export default function NeoAboutJourney() {
   const handlePrev = () => {
     const row = carouselRef.current;
     if (!row) return;
-    pauseAutoScroll(1200);
     if (row.scrollLeft <= 12) {
       row.scrollTo({
         left: row.scrollWidth - row.clientWidth,
@@ -249,7 +150,6 @@ export default function NeoAboutJourney() {
   const handleNext = () => {
     const row = carouselRef.current;
     if (!row) return;
-    pauseAutoScroll(1200);
     const maxScroll = row.scrollWidth - row.clientWidth;
     if (row.scrollLeft >= maxScroll - 12) {
       row.scrollTo({
@@ -265,7 +165,6 @@ export default function NeoAboutJourney() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
-        ref={sectionRef}
         className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] lg:flex"
         data-node-id="4619:16245"
         data-name="Journey"

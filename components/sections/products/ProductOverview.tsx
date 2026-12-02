@@ -1,509 +1,381 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import type { StrapiProductOverviewSection } from "@/types/strapi";
 
+interface CardVisualConfig {
+  image: string;
+  alt: string;
+  imgClass: string;
+  cardBgClass?: string;
+  hasBottomGradient?: boolean;
+  hasLightBorder?: boolean;
+}
+
+const CARD_VISUALS: CardVisualConfig[] = [
+  {
+    image: "/assets/products/overview/figma-features.png",
+    alt: "Euler Storm EV features and capabilities",
+    imgClass: "absolute inset-0 size-full max-w-none object-cover rounded-[16px]",
+    hasBottomGradient: false,
+  },
+  {
+    image: "/assets/products/overview/figma-shepherd.png",
+    alt: "Euler Shepherd App dashboard",
+    imgClass:
+      "absolute left-[0.03%] top-[-2.6%] h-[106.28%] w-[99.94%] max-w-none object-cover",
+    hasBottomGradient: true,
+  },
+  {
+    image: "/assets/products/overview/figma-benefits.png",
+    alt: "Benefits of Euler commercial EV",
+    imgClass: "absolute inset-0 size-full max-w-none object-cover rounded-[16px]",
+    hasBottomGradient: true,
+  },
+  {
+    image: "/assets/products/overview/ideal-fleet.png",
+    alt: "Fleet of Euler commercial vehicles",
+    imgClass:
+      "absolute inset-0 size-full max-w-none object-cover object-[42%_bottom] rounded-[16px]",
+    cardBgClass: "bg-[linear-gradient(180deg,#d7e2ec_0%,#eef3f7_58%,#cfd9e3_100%)]",
+    hasBottomGradient: true,
+    hasLightBorder: true,
+  },
+  {
+    image: "/assets/products/overview/figma-usecases.png",
+    alt: "Loading logistics cargo into Euler truck",
+    imgClass: "absolute inset-0 size-full max-w-none object-cover rounded-[16px]",
+    hasBottomGradient: true,
+    hasLightBorder: true,
+  },
+];
+
+const FALLBACK_CARDS = [
+  {
+    title: "Features",
+    description:
+      "Designed for Indian roads, rugged for heat. Fast charging, long range, smart connectivity.",
+  },
+  {
+    title: "Shepherd App",
+    description:
+      "Track battery health, trips, charging, and updates from one dashboard.",
+  },
+  {
+    title: "Benefits",
+    description:
+      "Lower costs with less fuel and maintenance. Reliable, quiet, eco-friendly performance.",
+  },
+  {
+    title: "Ideal for",
+    description: "Fleet owners and transport businesses. 10 vehicles and up.",
+  },
+  {
+    title: "Key Use Cases",
+    description:
+      "Ideal for last-mile delivery and fleet operations, designed for daily routes in urban areas.",
+  },
+];
+
 /**
- * "{sectionTitle}" — Figma node 3453:13505 (and 3453:13501)
- * Desktop: 2-row Bento grid (3 top, 2 bottom) with Figma Default-state fly-in assembly animation.
- * Mobile (<1024px): Touch-friendly snap carousel with next-card peek & interactive progress pill.
+ * "{sectionTitle}" — Figma node 4859:9766
+ * Horizontal frosted-glass carousel matching CustomerReviews behavior:
+ * continuous desktop auto-flow (pauses on hover/drag/arrows), manual arrows & drag,
+ * left-aligned spacer matching header x=80, right-edge fade, and progress pill.
  */
-export default function ProductOverview({ data }: { data?: StrapiProductOverviewSection }) {
-  const fallbackCards = [
-    { title: "Features", description: "Designed for Indian roads, rugged for heat. Fast charging, long range, smart connectivity." },
-    { title: "Shepherd App", description: "Track battery health, trips, charging, and updates from one dashboard." },
-    { title: "Benefits", description: "Lower costs with less fuel and maintenance. Reliable, quiet, eco-friendly performance." },
-    { title: "Ideal for", description: "Fleet owners and transport businesses. 10 vehicles and up." },
-    { title: "Key Use Cases", description: "Ideal for last-mile delivery and fleet operations, designed for daily routes in urban areas." },
-  ];
-  const cards = data?.cards?.length ? data.cards : fallbackCards;
-  const card = (i: number) => cards[i] ?? fallbackCards[i];
+export default function ProductOverview({
+  data,
+}: {
+  data?: StrapiProductOverviewSection;
+}) {
+  const baseCards = data?.cards?.length ? data.cards : FALLBACK_CARDS;
+  const displayCards = baseCards.map((cardItem, baseIdx) => ({
+    cardItem: cardItem ?? FALLBACK_CARDS[baseIdx % FALLBACK_CARDS.length],
+    visual: CARD_VISUALS[baseIdx % CARD_VISUALS.length],
+    key: `overview-${baseIdx}-${cardItem?.title ?? "card"}`,
+  }));
+
   const sectionTitle = data?.title || "What this vehicle is good at.";
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+  const isVisibleRef = useRef(true);
+  const isDraggingRef = useRef(false);
+  const isInteractingRef = useRef(false);
+  const interactionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const updateProgress = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      setScrollProgress(Math.min(1, Math.max(0, el.scrollLeft / maxScroll)));
+    } else {
+      setScrollProgress(0);
+    }
+  }, []);
+
+  const pauseAutoScroll = useCallback((duration = 600) => {
+    isInteractingRef.current = true;
+    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    interactionTimerRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
+    }, duration);
+  }, []);
+
+  useDraggableScroll(scrollRef, {
+    onDragStart: () => {
+      isDraggingRef.current = true;
+      pauseAutoScroll(600);
+    },
+    onDragEnd: () => {
+      isDraggingRef.current = false;
+      pauseAutoScroll(400);
+      updateProgress();
+    },
+  });
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
+    updateProgress();
+    const el = scrollRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      el.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
     };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  }, [updateProgress]);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
-      setIsVisible(true);
-      return;
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      isVisibleRef.current = true;
     }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+        isVisibleRef.current = entry.isIntersecting;
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
-
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
-  const handleMobileScroll = useCallback(() => {
+  // Continuous desktop auto-flow matching CustomerReviews (50px/s)
+  useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
-    const firstCard = container.querySelector("article");
-    const cardWidth = firstCard ? firstCard.offsetWidth : container.offsetWidth * 0.82;
-    const scrollLeft = container.scrollLeft;
-    const newIndex = Math.min(
-      4,
-      Math.max(0, Math.round(scrollLeft / (cardWidth + 16)))
-    );
-    setActiveMobileIndex(newIndex);
-  }, []);
 
-  // Figma initial offset values from variant node 3453:13499
-  // Card 1: left-[-207px] top-[606px] vs resting left-[80px] top-[190px] -> dx: -287px, dy: +416px
-  // Card 2: dx: ~0px, dy: +318px
-  // Card 3: dx: +300px, dy: +395px
-  // Card 4: dx: -605px, dy: +234px
-  // Card 5: dx: +515px, dy: +254px
-  const getCardTransform = (cardIndex: number) => {
-    if (isVisible) return "translate3d(0, 0, 0)";
-    if (isMobile) {
-      return "translate3d(0, 36px, 0)";
-    }
-    switch (cardIndex) {
-      case 0:
-        return "translate3d(-287px, 416px, 0)";
-      case 1:
-        return "translate3d(0, 318px, 0)";
-      case 2:
-        return "translate3d(300px, 395px, 0)";
-      case 3:
-        return "translate3d(-605px, 234px, 0)";
-      case 4:
-        return "translate3d(515px, 254px, 0)";
-      default:
-        return "translate3d(0, 40px, 0)";
-    }
-  };
+    let rafId: number;
+    let lastTime: number | null = null;
+    let accumulator = 0;
+    const speed = 50;
 
-  const getTransitionDelay = (index: number) => {
-    if (isMobile) return `${index * 60}ms`;
-    const delays = [0, 80, 160, 100, 180];
-    return `${delays[index] ?? 0}ms`;
+    const step = (now: number) => {
+      if (lastTime === null) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1024;
+      const reducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (
+        isDesktop &&
+        !reducedMotion &&
+        isVisibleRef.current &&
+        !isDraggingRef.current &&
+        !isInteractingRef.current
+      ) {
+        accumulator += speed * dt;
+        if (accumulator >= 1) {
+          const px = Math.floor(accumulator);
+          const maxScroll = container.scrollWidth - container.clientWidth;
+          if (container.scrollLeft < maxScroll - 1) {
+            container.scrollLeft = Math.min(maxScroll, container.scrollLeft + px);
+            accumulator -= px;
+            updateProgress();
+          } else {
+            accumulator = 0;
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    };
+  }, [updateProgress]);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    pauseAutoScroll(600);
+    const step = window.innerWidth >= 1024 ? 433.33 : 324;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
   return (
     <section
       ref={sectionRef}
       aria-label="Vehicle Overview"
-      className="relative w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-[48px]"
+      data-node-id="4859:9766"
+      className="relative w-full overflow-hidden bg-white pb-[40px] pt-[32px] lg:pb-[56px] lg:pt-[42px]"
     >
+      {/* Left-aligned Header */}
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[80px]">
-        {/* Section Heading */}
         <div
-          className="mb-8 flex flex-col items-start gap-4 lg:mb-[48px] lg:items-center lg:text-center"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
-            transition: "opacity 700ms ease-out, transform 700ms cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
+          className="flex flex-col items-start gap-[14px] lg:gap-[16px]"
+          data-node-id="4859:9767"
         >
           <div className="flex h-6 items-center">
-            <Eyebrow label={data?.eyebrow || "Overview"} icons="navy" className="font-bold" />
+            <Eyebrow
+              label={data?.eyebrow || "Overview"}
+              icons="navy"
+              className="font-bold"
+            />
           </div>
-          <h2 className="font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.64px] text-ink sm:text-[40px] lg:text-[52px] lg:tracking-[-1.04px]">
+          <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink sm:text-[36px] lg:text-[52px] lg:leading-[60px] lg:tracking-[-1.04px]">
             {sectionTitle}
           </h2>
         </div>
+      </div>
 
-        {/* ============================================================== */}
-        {/* MOBILE & TABLET LAYOUT (<1024px): Touch Snap Carousel with Peek */}
-        {/* ============================================================== */}
-        <div className="relative -mx-5 block w-[calc(100%+40px)] sm:-mx-8 sm:w-[calc(100%+64px)] lg:hidden">
+      {/* Horizontal Auto-Flowing & Manually Driven Carousel */}
+      <div className="relative mt-[24px] w-full lg:mt-[32px]">
+        <div
+          ref={scrollRef}
+          onScroll={() => {
+            if (isDraggingRef.current) pauseAutoScroll();
+          }}
+          className="no-scrollbar flex w-full cursor-grab snap-x snap-mandatory gap-[14px] overflow-x-auto active:cursor-grabbing lg:snap-none lg:gap-[20px]"
+          data-node-id="4859:9774"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {/* Left alignment spacers mirroring header x=20 (mobile) / x=80 (desktop) */}
+          <div aria-hidden className="w-[6px] shrink-0 lg:hidden" />
           <div
-            ref={scrollRef}
-            onScroll={handleMobileScroll}
-            className="no-scrollbar flex w-full gap-4 overflow-x-auto px-[calc((100vw-min(82vw,340px))/2)] pb-4 sm:px-[calc((100vw-min(82vw,360px))/2)] snap-x snap-mandatory"
-            style={{ WebkitOverflowScrolling: "touch" }}
-          >
-            {/* Mobile Card 1: Features */}
-            <article
-              className="relative h-[250px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[12px] bg-[#d9e1eb] sm:h-[268px] sm:w-[360px]"
-              style={{
-                transform: getCardTransform(0),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(0)}, opacity 600ms ease-out ${getTransitionDelay(0)}`,
-              }}
-            >
-              <div className="absolute right-[16px] top-[18px] z-10 flex max-w-[210px] flex-col items-end gap-1.5 text-right sm:right-[20px] sm:top-[20px] sm:max-w-[240px]">
-                <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.66px] text-ink sm:text-[26px]">
-                  {card(0).title}
-                </h3>
-                <p className="font-sans text-[13px] font-normal leading-snug text-ink sm:text-[15px]">
-                  {card(0).description}
-                </p>
-              </div>
-              <div className="pointer-events-none absolute bottom-0 left-[-30px] h-[170px] w-[340px] select-none sm:left-[-40px] sm:h-[192px] sm:w-[400px]">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/features-truck.png"
-                    alt="Euler Storm EV features"
-                    width={528}
-                    height={192}
-                    className="absolute left-[1.5%] top-[-20%] h-[125%] w-[80%] max-w-none object-cover"
-                  />
-                </div>
-              </div>
-            </article>
+            aria-hidden
+            className="hidden shrink-0 lg:block"
+            style={{ width: "calc(max(0px, (100vw - 1440px) / 2) + 60px)" }}
+          />
 
-            {/* Mobile Card 2: Shepherd App */}
+          {displayCards.map(({ cardItem, visual, key }) => (
             <article
-              className="relative h-[250px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[12px] bg-[#d9e1eb] sm:h-[268px] sm:w-[360px]"
-              style={{
-                transform: getCardTransform(1),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(1)}, opacity 600ms ease-out ${getTransitionDelay(1)}`,
-              }}
+              key={key}
+              className={`group relative h-[350px] w-[310px] shrink-0 snap-center overflow-hidden rounded-[16px] select-none sm:h-[380px] sm:w-[360px] lg:h-[407px] lg:w-[413.333px] ${
+                visual.cardBgClass || ""
+              } ${visual.hasLightBorder ? "border border-[#f2f2f2]" : ""}`}
             >
-              <div className="absolute left-[16px] top-[18px] z-10 flex max-w-[170px] flex-col items-start gap-1.5 text-left sm:left-[20px] sm:top-[20px] sm:max-w-[190px]">
-                <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.66px] text-ink sm:text-[26px]">
-                  {card(1).title}
-                </h3>
-                <p className="font-sans text-[13px] font-normal leading-snug text-ink sm:text-[15px]">
-                  {card(1).description}
-                </p>
-              </div>
-              <div className="pointer-events-none absolute right-[-15px] top-[10px] h-[300px] w-[190px] select-none sm:right-0 sm:h-[340px] sm:w-[220px]">
-                <Image
-                  src="/assets/products/overview/shepherd-app.png"
-                  alt="Euler Shepherd App"
-                  width={234}
-                  height={353}
-                  className="size-full object-cover"
-                />
-              </div>
-            </article>
-
-            {/* Mobile Card 3: Benefits */}
-            <article
-              className="relative h-[250px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[12px] bg-[#d9e1eb] sm:h-[268px] sm:w-[360px]"
-              style={{
-                transform: getCardTransform(2),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(2)}, opacity 600ms ease-out ${getTransitionDelay(2)}`,
-              }}
-            >
-              <div className="absolute left-[16px] top-[18px] z-10 flex max-w-[180px] flex-col items-start gap-1.5 text-left sm:left-[20px] sm:top-[20px] sm:max-w-[210px]">
-                <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.66px] text-ink sm:text-[26px]">
-                  {card(2).title}
-                </h3>
-                <p className="font-sans text-[13px] font-normal leading-snug text-ink sm:text-[15px]">
-                  {card(2).description}
-                </p>
-              </div>
-              <div className="pointer-events-none absolute bottom-[-10px] right-[-25px] h-[280px] w-[290px] select-none sm:right-[-10px] sm:h-[320px] sm:w-[340px]">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/benefits-truck.png"
-                    alt="Benefits of Euler Storm"
-                    width={546}
-                    height={328}
-                    className="absolute left-0 top-[-10%] h-[95%] w-[85%] max-w-none object-cover"
-                  />
-                </div>
-              </div>
-            </article>
-
-            {/* Mobile Card 4: Ideal for */}
-            <article
-              className="relative h-[250px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[12px] bg-[#d9e1eb] sm:h-[268px] sm:w-[360px]"
-              style={{
-                transform: getCardTransform(3),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(3)}, opacity 600ms ease-out ${getTransitionDelay(3)}`,
-              }}
-            >
-              <div className="pointer-events-none absolute right-[-20px] top-[15px] h-[240px] w-[340px] select-none sm:right-0 sm:h-[270px] sm:w-[400px]">
-                <Image
-                  src="/assets/products/overview/ideal-fleet.png"
-                  alt="Fleet of Euler vehicles"
-                  width={600}
-                  height={283}
-                  className="size-full object-contain"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(-87.76deg, rgba(217, 225, 235, 0) 55%, rgb(217, 225, 235) 90%)",
-                  }}
-                />
-              </div>
-              <div className="absolute left-[16px] top-[18px] z-10 flex max-w-[170px] flex-col items-start gap-1.5 text-left sm:left-[20px] sm:top-[20px] sm:max-w-[200px]">
-                <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.66px] text-ink sm:text-[26px]">
-                  {card(3).title}
-                </h3>
-                <p className="font-sans text-[13px] font-normal leading-snug text-ink sm:text-[15px]">
-                  {card(3).description}
-                </p>
-              </div>
-            </article>
-
-            {/* Mobile Card 5: Key Use Cases */}
-            <article
-              className="relative h-[250px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[12px] bg-[#d9e1eb] sm:h-[268px] sm:w-[360px]"
-              style={{
-                transform: getCardTransform(4),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(4)}, opacity 600ms ease-out ${getTransitionDelay(4)}`,
-              }}
-            >
-              <div className="pointer-events-none absolute right-[-20px] top-0 h-[240px] w-[340px] select-none sm:right-0 sm:h-[270px] sm:w-[400px]">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/usecases-loading.png"
-                    alt="Loading logistics packages"
-                    width={600}
-                    height={283}
-                    className="absolute left-[10%] top-[5%] h-[100%] w-[75%] max-w-none object-cover"
-                  />
-                </div>
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(-87.76deg, rgba(217, 225, 235, 0) 55%, rgb(217, 225, 235) 90%)",
-                  }}
-                />
-              </div>
-              <div className="absolute bottom-[16px] left-[16px] z-10 flex max-w-[180px] flex-col items-start gap-1.5 text-left sm:bottom-[20px] sm:left-[20px] sm:max-w-[210px]">
-                <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.66px] text-ink sm:text-[26px]">
-                  {card(4).title}
-                </h3>
-                <p className="font-sans text-[13px] font-normal leading-snug text-ink sm:text-[15px]">
-                  {card(4).description}
-                </p>
-              </div>
-            </article>
-          </div>
-
-          {/* Mobile Progress Pill Indicator */}
-          <div className="mt-4 flex items-center justify-center">
-            <div className="flex h-4 w-[100px] items-center rounded-full bg-[#ccc]/50 p-1">
               <div
-                className="h-full rounded-full bg-ink transition-transform duration-300 ease-out"
-                style={{
-                  width: `${100 / 5}%`,
-                  transform: `translateX(${activeMobileIndex * 100}%)`,
-                }}
-              />
-            </div>
-          </div>
+                aria-hidden
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px]"
+              >
+                <Image
+                  src={visual.image}
+                  alt={visual.alt}
+                  width={826}
+                  height={814}
+                  draggable={false}
+                  className={`pointer-events-none transition-transform duration-500 ease-out group-hover:scale-[1.03] ${visual.imgClass}`}
+                />
+                {visual.hasBottomGradient && (
+                  <div className="absolute inset-0 rounded-[16px] bg-gradient-to-b from-[rgba(0,0,0,0)] from-[44.003%] to-[rgba(0,0,0,0.5)] to-[87.738%]" />
+                )}
+              </div>
+
+              {/* Figma ambient bottom backdrop blur */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute bottom-[-118.5px] left-[calc(50%-0.17px)] h-[247.371px] w-[472.982px] -translate-x-1/2 blur-[102.15px]"
+              >
+                <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)] backdrop-blur-[16px]" />
+              </div>
+
+              {/* Bottom Frosted-Glass Text Card (Figma Highlight Info Container) */}
+              <div className="absolute inset-x-[14px] bottom-[16px] z-10 flex flex-col gap-[12px] rounded-[10px] bg-[rgba(255,255,255,0.2)] p-[16px] text-white backdrop-blur-[16px] lg:inset-x-auto lg:left-[calc(50%+0.33px)] lg:w-[382px] lg:-translate-x-1/2">
+                <h3 className="truncate font-sans text-[20px] font-semibold leading-normal tracking-[-0.4px] text-white">
+                  {cardItem.title}
+                </h3>
+                <p className="font-sans text-[14px] font-normal leading-[1.5] text-white lg:line-clamp-2 lg:h-[42.156px]">
+                  {cardItem.description}
+                </p>
+              </div>
+            </article>
+          ))}
+
+          {/* Right trailing spacers */}
+          <div aria-hidden className="w-[6px] shrink-0 lg:hidden" />
+          <div
+            aria-hidden
+            className="hidden shrink-0 lg:block"
+            style={{ width: "calc(max(0px, (100vw - 1440px) / 2) + 60px)" }}
+          />
         </div>
 
-        {/* ============================================================== */}
-        {/* DESKTOP LAYOUT (>=1024px): 2-Row Bento Grid (Figma 3453:13501) */}
-        {/* ============================================================== */}
-        <div className="hidden flex-col gap-5 lg:flex">
-          {/* Row 1: 3 cards (413.33px each on desktop) */}
-          <div className="grid grid-cols-3 gap-5">
-            {/* Card 1: Features (Figma 3453:13407) */}
-            <article
-              className="group relative h-[268px] w-full overflow-hidden rounded-[12px] bg-[#d9e1eb] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(14,47,109,0.08)]"
-              style={{
-                transform: getCardTransform(0),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(0)}, opacity 800ms ease-out ${getTransitionDelay(0)}`,
-                willChange: "transform, opacity",
-              }}
-            >
-              {/* Text: Top-Right aligned */}
-              <div className="absolute right-[20px] top-[20px] z-10 flex max-w-[270px] flex-col items-end gap-2 text-right">
-                <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink whitespace-nowrap">
-                  {card(0).title}
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-normal text-ink">
-                  {card(0).description}
-                </p>
-              </div>
+        {/* Desktop Left & Right Navigation Arrows */}
+        <button
+          type="button"
+          aria-label="Previous overview card"
+          onClick={() => scrollByCard(-1)}
+          data-node-id="4859:9814"
+          className="hidden lg:flex absolute left-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-[#1d6fff] text-white shadow-[0_8px_20px_rgba(29,111,255,0.3)] transition-transform hover:scale-105 active:scale-95"
+        >
+          <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden>
+            <path
+              d="M8.5 1.5L2 8L8.5 14.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
 
-              {/* Image: Truck driving on road (Figma 3453:13411) */}
-              <div className="pointer-events-none absolute bottom-0 left-[-64px] h-[192px] w-[528px] select-none top-[99px]">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/features-truck.png"
-                    alt="Euler Storm EV features and capabilities"
-                    width={528}
-                    height={192}
-                    className="absolute left-[1.53%] top-[-22.07%] h-[129.55%] w-[70.59%] max-w-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-              </div>
-            </article>
+        <button
+          type="button"
+          aria-label="Next overview card"
+          onClick={() => scrollByCard(1)}
+          data-node-id="4859:9816"
+          className="hidden lg:flex absolute right-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-[#1d6fff] text-white shadow-[0_8px_20px_rgba(29,111,255,0.3)] transition-transform hover:scale-105 active:scale-95"
+        >
+          <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden>
+            <path
+              d="M1.5 1.5L8 8L1.5 14.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
 
-            {/* Card 2: Shepherd App (Figma 3453:13412) */}
-            <article
-              className="group relative h-[268px] w-full overflow-hidden rounded-[12px] bg-[#d9e1eb] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(14,47,109,0.08)]"
-              style={{
-                transform: getCardTransform(1),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(1)}, opacity 800ms ease-out ${getTransitionDelay(1)}`,
-                willChange: "transform, opacity",
-              }}
-            >
-              {/* Text: Top-Left aligned */}
-              <div className="absolute left-[20px] top-[20px] z-10 flex max-w-[204px] flex-col items-start gap-2 text-left">
-                <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink whitespace-nowrap">
-                  {card(1).title}
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-normal text-ink">
-                  {card(1).description}
-                </p>
-              </div>
-
-              {/* Image: Hand holding smartphone with Shepherd App (Figma 3453:13413) */}
-              <div className="pointer-events-none absolute left-[203px] top-[5px] h-[353px] w-[234px] select-none">
-                <Image
-                  src="/assets/products/overview/shepherd-app.png"
-                  alt="Euler Shepherd App dashboard"
-                  width={234}
-                  height={353}
-                  className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-            </article>
-
-            {/* Card 3: Benefits (Figma 3453:13417) */}
-            <article
-              className="group relative h-[268px] w-full overflow-hidden rounded-[12px] bg-[#d9e1eb] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(14,47,109,0.08)]"
-              style={{
-                transform: getCardTransform(2),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(2)}, opacity 800ms ease-out ${getTransitionDelay(2)}`,
-                willChange: "transform, opacity",
-              }}
-            >
-              {/* Text: Top-Left aligned */}
-              <div className="absolute left-[20px] top-[20px] z-10 flex max-w-[243px] flex-col items-start gap-2 text-left">
-                <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink whitespace-nowrap">
-                  {card(2).title}
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-normal text-ink">
-                  {card(2).description}
-                </p>
-              </div>
-
-              {/* Image: Truck with driver (Figma 3453:13421) */}
-              <div className="pointer-events-none absolute left-[88px] top-[93px] h-[328px] w-[546px] select-none">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/benefits-truck.png"
-                    alt="Driver standing with Euler vehicle"
-                    width={546}
-                    height={328}
-                    className="absolute left-0 top-[-14.34%] h-[89.09%] w-[71.48%] max-w-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-              </div>
-            </article>
-          </div>
-
-          {/* Row 2: 2 cards (630px each on desktop) */}
-          <div className="grid grid-cols-2 gap-5">
-            {/* Card 4: Ideal for (Figma 3453:13423) */}
-            <article
-              className="group relative h-[268px] w-full overflow-hidden rounded-[12px] bg-[#d9e1eb] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(14,47,109,0.08)]"
-              style={{
-                transform: getCardTransform(3),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(3)}, opacity 800ms ease-out ${getTransitionDelay(3)}`,
-                willChange: "transform, opacity",
-              }}
-            >
-              {/* Image with seamless gradient fade (Figma 3453:13424) */}
-              <div className="pointer-events-none absolute left-[165px] top-[20px] h-[283px] w-[600px] select-none">
-                <Image
-                  src="/assets/products/overview/ideal-fleet.png"
-                  alt="Fleet of Euler commercial vehicles"
-                  width={600}
-                  height={283}
-                  className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(-87.76deg, rgba(217, 225, 235, 0) 74.98%, rgb(217, 225, 235) 94.47%)",
-                  }}
-                />
-              </div>
-
-              {/* Text: Top-Left aligned */}
-              <div className="absolute left-[23px] top-[20px] z-10 flex max-w-[232px] flex-col items-start gap-2 text-left">
-                <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink whitespace-nowrap">
-                  {card(3).title}
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-normal text-ink">
-                  {card(3).description}
-                </p>
-              </div>
-            </article>
-
-            {/* Card 5: Key Use Cases (Figma 3453:13428) */}
-            <article
-              className="group relative h-[268px] w-full overflow-hidden rounded-[12px] bg-[#d9e1eb] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(14,47,109,0.08)]"
-              style={{
-                transform: getCardTransform(4),
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${getTransitionDelay(4)}, opacity 800ms ease-out ${getTransitionDelay(4)}`,
-                willChange: "transform, opacity",
-              }}
-            >
-              {/* Image: Loading packages into truck (Figma 3453:13429) */}
-              <div className="pointer-events-none absolute left-[136px] top-0 h-[283px] w-[600px] select-none">
-                <div className="absolute inset-0 overflow-hidden">
-                  <Image
-                    src="/assets/products/overview/usecases-loading.png"
-                    alt="Loading logistics cargo into Euler truck"
-                    width={600}
-                    height={283}
-                    className="absolute left-[16.19%] top-[7.44%] h-[103.19%] w-[67.5%] max-w-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(-87.76deg, rgba(217, 225, 235, 0) 74.98%, rgb(217, 225, 235) 94.47%)",
-                  }}
-                />
-              </div>
-
-              {/* Text: Bottom-Left aligned */}
-              <div className="absolute bottom-[20px] left-[20px] z-10 flex max-w-[232px] flex-col items-start gap-2 text-left">
-                <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink whitespace-nowrap">
-                  {card(4).title}
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-normal text-ink">
-                  {card(4).description}
-                </p>
-              </div>
-            </article>
-          </div>
+      {/* Bottom Progress Indicator Pill (Figma 4859:9810–4859:9812) */}
+      <div
+        className="mt-[24px] flex w-full justify-center lg:mt-[32px]"
+        data-node-id="4859:9810"
+      >
+        <div
+          className="flex h-[20px] w-[116.199px] items-center rounded-[14.4px] bg-[rgba(204,204,204,0.5)] p-[4px]"
+          data-node-id="4859:9811"
+        >
+          <div
+            className="h-[12px] w-[29.891px] rounded-[23.04px] bg-[#121212] transition-transform duration-150 ease-out"
+            data-node-id="4859:9812"
+            style={{ transform: `translateX(${scrollProgress * 78.308}px)` }}
+          />
         </div>
       </div>
     </section>
