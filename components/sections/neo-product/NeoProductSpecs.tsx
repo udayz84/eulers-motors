@@ -1,0 +1,329 @@
+"use client";
+
+import { Fragment, useState } from "react";
+
+interface SpecRow {
+  label: string;
+  value: string;
+  icon: string;
+}
+
+interface SpecCategory {
+  id: string;
+  label: string;
+  image: string;
+  rows: SpecRow[];
+}
+
+const SPEC_CATEGORIES: SpecCategory[] = [
+  {
+    id: "charging",
+    label: "Charging",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "Full charge time", value: "3.5 hours", icon: "/assets/neo/product/spec-charger.svg" },
+      { label: "Fast charging support", value: "Yes", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Charger type", value: "Onboard AC", icon: "/assets/neo/product/spec-battery-type.svg" },
+      { label: "Onboard charger warranty", value: "3 years", icon: "/assets/neo/product/spec-warranty.svg" },
+    ],
+  },
+  {
+    id: "battery",
+    label: "Battery",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "Battery type", value: "Lithium-ion", icon: "/assets/neo/product/spec-battery-type.svg" },
+      { label: "Usable capacity", value: "to be confirmed", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Battery warranty", value: "5 years", icon: "/assets/neo/product/spec-warranty.svg" },
+      { label: "Onboard charger warranty", value: "3 years", icon: "/assets/neo/product/spec-charger.svg" },
+    ],
+  },
+  {
+    id: "performance",
+    label: "Performance",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "RealRange™", value: "200+ km", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Drive modes", value: "Eco, Thunder", icon: "/assets/neo/product/spec-charger.svg" },
+      { label: "Hill Assist", value: "Yes (Plus & Maxx)", icon: "/assets/neo/product/spec-warranty.svg" },
+      { label: "Thermal management", value: "Active liquid cooled", icon: "/assets/neo/product/spec-battery-type.svg" },
+    ],
+  },
+  {
+    id: "comfort",
+    label: "Comfort",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "Cabin layout", value: "Spacious walk-through", icon: "/assets/neo/product/spec-warranty.svg" },
+      { label: "Seating", value: "Ergonomic D+3", icon: "/assets/neo/product/spec-battery-type.svg" },
+      { label: "Suspension", value: "Heavy-duty dual", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Weather protection", value: "Full canopy & wiper", icon: "/assets/neo/product/spec-charger.svg" },
+    ],
+  },
+  {
+    id: "safety",
+    label: "Safety",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "Anti-theft protection", value: "Remote immobilizer", icon: "/assets/neo/product/spec-warranty.svg" },
+      { label: "Chassis", value: "Reinforced steel", icon: "/assets/neo/product/spec-battery-type.svg" },
+      { label: "IP protection", value: "IP67 battery pack", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Lighting", value: "Dual projector LED", icon: "/assets/neo/product/spec-charger.svg" },
+    ],
+  },
+  {
+    id: "telematics",
+    label: "Telematics",
+    image: "/assets/neo/product/specs-charging.png",
+    rows: [
+      { label: "Digital cluster", value: "Xavier display", icon: "/assets/neo/product/spec-capacity.svg" },
+      { label: "Connected app", value: "Shepherd app", icon: "/assets/neo/product/spec-warranty.svg" },
+      { label: "GPS tracking", value: "Live fleet tracking", icon: "/assets/neo/product/spec-battery-type.svg" },
+      { label: "OTA updates", value: "Included", icon: "/assets/neo/product/spec-charger.svg" },
+    ],
+  },
+];
+
+/**
+ * NEO Product Specifications ("Specifications — Know your vehicle better")
+ * Figma node 4099:9943 (1440×708 desktop + responsive mobile).
+ */
+export default function NeoProductSpecs() {
+  const [activeTab, setActiveTab] = useState(1); // Battery active by default matching Figma
+  const current = SPEC_CATEGORIES[activeTab] ?? SPEC_CATEGORIES[1];
+
+  return (
+    <section
+      aria-label="NEO Specifications"
+      data-node-id="4099:9943"
+      data-name="specs"
+      className="w-full bg-white"
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[28px] px-5 py-10 sm:px-8 sm:py-12 lg:gap-[42px] lg:px-[80px] lg:py-[48px]">
+        {/* Header Row (4099:9944) */}
+        <div
+          className="flex w-full flex-col items-start justify-between gap-5 lg:w-[1280px] lg:flex-row lg:items-end"
+          data-node-id="4099:9944"
+        >
+          <div className="flex flex-col items-start gap-[12px] lg:gap-[14px]" data-node-id="4099:9945">
+            <div className="flex items-center gap-[12px]" data-node-id="4099:10116">
+              <div className="relative size-[14px] shrink-0" data-node-id="4304:8808">
+                <img
+                  alt=""
+                  aria-hidden
+                  src="/assets/neo/product/neo-logo-icon.svg"
+                  className="block size-full max-w-none"
+                />
+              </div>
+              <p
+                className="font-sans text-[14px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
+                data-node-id="4099:10119"
+              >
+                Specifications
+              </p>
+            </div>
+            <h2
+              className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:text-[36px] lg:text-[42px] lg:tracking-[-0.84px]"
+              data-node-id="4099:9950"
+            >
+              Know your vehicle better
+            </h2>
+            <p
+              className="font-sans text-[14px] font-normal leading-normal text-[#121212] lg:text-[16px]"
+              data-node-id="4099:10124"
+            >
+              The exact numbers, grouped so you can find what you need quickly.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-[12px]" data-node-id="4100:10455">
+            <a
+              href="#spec-sheet"
+              className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] transition-opacity hover:opacity-95 lg:gap-[20px] lg:pl-[24px]"
+              data-node-id="4100:10469"
+              style={{
+                backgroundImage:
+                  "linear-gradient(113.78370103831233deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+              }}
+            >
+              <span
+                className="font-display text-[14px] font-semibold leading-none text-white whitespace-nowrap lg:text-[16px]"
+                data-node-id="4100:10470"
+              >
+                Download spec sheet
+              </span>
+              <span
+                className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]"
+                data-node-id="4100:10471"
+              >
+                <span className="relative h-[14px] w-[22px]">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/arrow-white.svg"
+                    className="block size-full max-w-none"
+                  />
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* ================= DESKTOP NOTCHED SPECS CARD (4099:9964) ================= */}
+        <div
+          className="hidden lg:flex relative h-[450px] w-[1280px] shrink-0 items-center gap-[42px] overflow-hidden rounded-[12px] bg-black px-[42px] pb-[42px] pt-[89px] backdrop-blur-[35px]"
+          data-node-id="4099:9964"
+        >
+          {/* Inner notched dark panel (4099:9965) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[12px] h-[425px] w-[1257px] -translate-x-1/2"
+            data-node-id="4099:9965"
+          >
+            <img
+              alt=""
+              src="/assets/neo/product/specs-panel-subtract.svg"
+              className="block size-full max-w-none"
+            />
+          </div>
+
+          {/* Top-center category tabs (4099:10067) */}
+          <div
+            className="absolute left-[316.25px] top-[11.54px] z-20 flex items-center"
+            data-node-id="4099:10067"
+          >
+            {SPEC_CATEGORIES.map((cat, idx) => {
+              const isActive = idx === activeTab;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveTab(idx)}
+                  aria-pressed={isActive}
+                  className={`flex h-[42px] shrink-0 cursor-pointer items-center justify-center transition-all ${
+                    isActive
+                      ? "rounded-[10px] px-[22px]"
+                      : "rounded-[500px] px-[16px] hover:text-white/80"
+                  }`}
+                  style={
+                    isActive
+                      ? {
+                          backgroundImage:
+                            "linear-gradient(99.7679194700213deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+                        }
+                      : undefined
+                  }
+                >
+                  <span className="font-sans text-[16px] font-semibold leading-none text-white whitespace-nowrap">
+                    {cat.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Left Spec Rows (4099:9968) */}
+          <div
+            className="relative z-10 flex min-w-px flex-[1_0_0] flex-col items-start gap-[12px]"
+            data-node-id="4099:9968"
+          >
+            {current.rows.map((row, idx) => (
+              <Fragment key={row.label}>
+                {idx > 0 && <div className="h-px w-full shrink-0 bg-white/15" />}
+                <div className="flex h-[32px] w-full shrink-0 items-center justify-between px-[2px] py-[4px]">
+                  <div className="flex items-center gap-[10px]">
+                    <div className="flex size-[32px] shrink-0 items-center justify-center rounded-[8px] bg-[#f2f2f2] p-[6px]">
+                      <img alt="" aria-hidden src={row.icon} className="size-[20px]" />
+                    </div>
+                    <p className="font-sans text-[16px] font-bold capitalize leading-normal text-white whitespace-nowrap">
+                      {row.label}
+                    </p>
+                  </div>
+                  <p className="font-sans text-[16px] font-bold capitalize leading-normal text-white whitespace-nowrap">
+                    {row.value}
+                  </p>
+                </div>
+              </Fragment>
+            ))}
+          </div>
+
+          {/* Vertical Divider (4099:10064) */}
+          <div
+            aria-hidden
+            data-node-id="4099:10064"
+            className="relative z-10 h-full w-px shrink-0 bg-white/15"
+          />
+
+          {/* Right Preview Image (4099:10065) */}
+          <div
+            className="relative z-10 h-full w-[557px] shrink-0 overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.02)]"
+            data-node-id="4099:10065"
+          >
+            <div className="relative h-[330px] w-[557px] overflow-hidden rounded-[12px]">
+              <img
+                alt={current.label}
+                src={current.image}
+                className="absolute left-0 top-[-37.33%] h-[149.41%] w-full max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ================= MOBILE / TABLET SPECS (< 1024px) ================= */}
+        <div className="flex w-full flex-col gap-4 rounded-[12px] bg-[#121212] p-4 lg:hidden">
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+            {SPEC_CATEGORIES.map((cat, idx) => {
+              const isActive = idx === activeTab;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveTab(idx)}
+                  className={`shrink-0 rounded-[8px] px-3.5 py-2 font-sans text-[13px] font-semibold leading-none text-white transition-colors ${
+                    isActive ? "" : "bg-white/10 text-white/80"
+                  }`}
+                  style={
+                    isActive
+                      ? {
+                          backgroundImage:
+                            "linear-gradient(99.7679194700213deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+                        }
+                      : undefined
+                  }
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative h-[200px] w-full overflow-hidden rounded-[12px]">
+            <img
+              alt={current.label}
+              src={current.image}
+              className="size-full object-cover object-center"
+            />
+          </div>
+
+          <div className="divide-y divide-white/15">
+            {current.rows.map((row) => (
+              <div key={row.label} className="flex items-center justify-between gap-3 py-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex size-[28px] shrink-0 items-center justify-center rounded-[6px] bg-[#f2f2f2] p-1">
+                    <img alt="" aria-hidden src={row.icon} className="size-[16px]" />
+                  </div>
+                  <span className="font-sans text-[14px] font-bold capitalize text-white">
+                    {row.label}
+                  </span>
+                </div>
+                <span className="font-sans text-[14px] font-bold capitalize text-white text-right">
+                  {row.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

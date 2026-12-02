@@ -69,14 +69,14 @@ const CARD_GAP = 20;
 const CARD_STEP = CARD_WIDTH + CARD_GAP;
 
 export default function NeoAboutJourney() {
-  const [selectedYear, setSelectedYear] = useState("2024");
+  const [selectedYear, setSelectedYear] = useState("2018");
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  // Active index (defaulting to 2024 = index 3)
+  // Active index (defaulting to 2018 = index 0)
   const activeIndex = YEARS.indexOf(selectedYear);
-  const currentItem = TIMELINE_DATA[activeIndex] || TIMELINE_DATA[3];
+  const currentItem = TIMELINE_DATA[activeIndex] || TIMELINE_DATA[0];
 
   const updateProgress = useCallback(() => {
     const el = carouselRef.current;
@@ -100,15 +100,11 @@ export default function NeoAboutJourney() {
     onDragEnd: updateProgress,
   });
 
-  // Initial scroll to default 2024 card + scroll/resize progress tracking
+  // Scroll/resize progress tracking starting on the first card (2018)
   useEffect(() => {
     const row = carouselRef.current;
     if (!row) return;
 
-    row.scrollTo({
-      left: 3 * CARD_STEP,
-      behavior: "instant" as ScrollBehavior,
-    });
     updateProgress();
 
     row.addEventListener("scroll", updateProgress, { passive: true });
