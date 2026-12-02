@@ -416,7 +416,7 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   reportsSection: {
     eyebrow: "Reports and disclosures",
     title: "ESG Reports & Policies",
-    image: "/assets/about-euler/reports-photo.png",
+    image: "/uploads/Futuristic_Eco_City_Progress_Panorama_23c85a9b68.png",
     viewAllCta: {
       label: "View All",
       href: "/products",

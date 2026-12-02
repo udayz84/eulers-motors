@@ -53,7 +53,10 @@ export default function AboutReports({ sectionData, reports }: AboutReportsProps
   const fallback = DEFAULT_ABOUT_PAGE.reportsSection!;
   const eyebrow = sectionData?.eyebrow || fallback.eyebrow || "Reports and disclosures";
   const title = sectionData?.title || fallback.title || "ESG Reports & Policies";
-  const imageSrc = mediaUrl(sectionData?.image, "/assets/about-euler/reports-photo.png");
+  const imageSrc = mediaUrl(
+    sectionData?.image,
+    "/uploads/Futuristic_Eco_City_Progress_Panorama_23c85a9b68.png"
+  );
   const viewAllLabel = sectionData?.viewAllCta?.label || fallback.viewAllCta?.label || "View All";
   const viewAllHref = sectionData?.viewAllCta?.href || fallback.viewAllCta?.href || "/products";
   const list = reports && reports.length > 0 ? reports : DEFAULT_ESG_REPORTS;
