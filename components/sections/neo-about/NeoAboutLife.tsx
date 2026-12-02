@@ -135,13 +135,13 @@ export default function NeoAboutLife() {
 
       {/* ================= MOBILE LAYOUT ================= */}
       <section
-        className="lg:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center px-[20px] py-[32px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 overflow-hidden"
+        className="lg:hidden relative w-full bg-[#121212] flex flex-col gap-[32px] items-center justify-center py-[32px] min-[640px]:max-[1023px]:py-12 overflow-hidden"
         data-node-id="4738:16247"
         data-name="life"
       >
         {/* Content container */}
         <div
-          className="flex flex-col gap-[14px] items-center relative shrink-0 w-full max-w-[353px] min-[640px]:max-[1023px]:max-w-[760px]"
+          className="flex flex-col gap-[14px] items-center relative shrink-0 w-full px-[20px] min-[640px]:max-[1023px]:px-8 max-w-[393px] min-[640px]:max-[1023px]:max-w-[824px]"
           data-node-id="4738:16248"
           data-name="Content container"
         >
@@ -221,9 +221,9 @@ export default function NeoAboutLife() {
           </Link>
         </div>
 
-        {/* Image Container */}
+        {/* Image Container — full-bleed viewport width while scrolling */}
         <div
-          className="mx-auto flex gap-[13.946px] h-[380px] items-center relative shrink-0 w-full max-w-[760px] overflow-x-auto scrollbar-none"
+          className="flex gap-[13.946px] h-[380px] items-center relative shrink-0 w-full px-[20px] min-[640px]:max-[1023px]:px-8 overflow-x-auto scrollbar-none"
           data-node-id="4738:16266"
           data-name="Image Container"
         >
@@ -276,6 +276,25 @@ export default function NeoAboutLife() {
               </div>
             </div>
           </div>
+
+          {/* Column 3: 4th & 5th Images */}
+          <div className="flex flex-col gap-[14px] h-full items-start relative shrink-0 w-[230px]">
+            <div className="h-[257px] relative rounded-[6.973px] shrink-0 w-full">
+              <img
+                alt="Office work"
+                className="absolute inset-0 max-w-none object-cover object-bottom pointer-events-none rounded-[6.973px] size-full"
+                src="/assets/neo/about/life-img-4.png"
+              />
+            </div>
+            <div className="flex-[1_0_0] min-h-px relative rounded-[6.973px] w-full">
+              <img
+                alt="Celebration"
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6.973px] size-full"
+                src="/assets/neo/about/life-img-5.png"
+              />
+            </div>
+          </div>
+          <div aria-hidden className="w-[6px] shrink-0" />
         </div>
       </section>
     </>
