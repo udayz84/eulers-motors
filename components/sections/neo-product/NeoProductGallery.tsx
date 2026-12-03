@@ -62,20 +62,33 @@ export default function NeoProductGallery() {
       aria-label="NEO Product Gallery"
       data-node-id="4100:11897"
       data-name="gallery"
-      className="relative h-[520px] w-full overflow-hidden bg-[#121212] sm:h-[640px] lg:h-[800px]"
+      className="relative h-[620px] w-full overflow-hidden bg-[#121212] lg:h-[800px]"
     >
-      {/* Full-bleed studio backdrop + center vehicle stage */}
+      {/* Full-bleed studio backdrop */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <img
           alt=""
-          src="/assets/neo/product/gallery-bg.png"
-          className="size-full max-w-none object-cover"
+          src="/assets/neo/product/gallery-mobile-bg.png"
+          className="size-full max-w-none object-bottom lg:hidden"
         />
-        <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
+        <img
+          alt=""
+          src="/assets/neo/product/gallery-bg.png"
+          className="hidden lg:block size-full max-w-none object-cover"
+        />
+        <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)] lg:bg-[rgba(0,0,0,0.16)]" />
+      </div>
+
+      {/* Top Ambient Blur on Mobile (4736:15225) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[-53px] h-[169px] w-[534px] -translate-x-1/2 blur-[102.15px] lg:hidden"
+      >
+        <div className="absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-[16px]" />
       </div>
 
       <div className="relative mx-auto size-full max-w-[1440px]">
-        {/* Center stage vehicle render (4100:11913) */}
+        {/* Center stage vehicle render (4100:11913 / 4736:15248) */}
         {activeThumb === 0 ? (
           <div
             className="pointer-events-none absolute inset-0 lg:h-[800px] lg:w-[1440px]"
@@ -83,8 +96,13 @@ export default function NeoProductGallery() {
           >
             <img
               alt="NEO by Euler front studio view"
+              src="/assets/neo/product/gallery-mobile-overlay.png"
+              className="size-full max-w-none object-bottom transition-opacity duration-300 lg:hidden"
+            />
+            <img
+              alt="NEO by Euler front studio view"
               src="/assets/neo/product/gallery-overlay.png"
-              className="size-full max-w-none object-cover object-center transition-opacity duration-300"
+              className="hidden lg:block size-full max-w-none object-cover object-center transition-opacity duration-300"
             />
           </div>
         ) : (
@@ -102,12 +120,12 @@ export default function NeoProductGallery() {
           </div>
         )}
 
-        {/* Top-Left Title Block (4100:11898) */}
+        {/* Title Block (Centered on mobile 4736:15226, top-left on desktop 4100:11898) */}
         <div
-          className="absolute left-5 top-8 z-10 flex flex-col items-start gap-[10px] sm:left-8 sm:top-12 lg:left-[80px] lg:top-[80px] lg:gap-[14px]"
+          className="absolute left-1/2 top-[42px] z-10 flex -translate-x-1/2 flex-col items-center gap-[14px] text-center lg:left-[80px] lg:top-[80px] lg:translate-x-0 lg:items-start lg:text-left"
           data-node-id="4100:11898"
         >
-          <div className="flex items-center gap-[10px] lg:gap-[12px]" data-node-id="4100:11899">
+          <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:11899">
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8800">
               <img
                 alt=""
@@ -117,23 +135,23 @@ export default function NeoProductGallery() {
               />
             </div>
             <p
-              className="font-sans text-[14px] font-normal uppercase leading-normal text-white whitespace-nowrap lg:text-[16px]"
+              className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap lg:text-[16px]"
               data-node-id="4100:11902"
             >
               Gallery
             </p>
           </div>
           <h2
-            className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white sm:text-[36px] lg:w-[455.246px] lg:text-[42px] lg:tracking-[-0.84px]"
+            className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white whitespace-nowrap lg:w-[455.246px] lg:text-[42px] lg:tracking-[-0.84px]"
             data-node-id="4100:11903"
           >
             Take a closer look
           </h2>
         </div>
 
-        {/* Bottom-Left Thumbnail Strip (4100:11905) */}
+        {/* Bottom Thumbnail Strip (Centered 5 items on mobile 4736:15234, bottom-left 6 items on desktop 4100:11905) */}
         <div
-          className="absolute bottom-6 left-5 z-10 flex max-w-[calc(100%-40px)] items-end gap-2.5 overflow-x-auto scrollbar-none sm:bottom-10 sm:left-8 sm:gap-4 lg:bottom-[60px] lg:left-[calc(50%-350px)] lg:-translate-x-1/2 lg:gap-[20px] lg:overflow-visible"
+          className="absolute bottom-[39.77px] left-1/2 z-10 flex -translate-x-1/2 items-end justify-center gap-[6.452px] lg:bottom-[60px] lg:left-[calc(50%-350px)] lg:gap-[20px]"
           data-node-id="4100:11905"
         >
           {THUMBNAILS.map((thumb, idx) => {
@@ -145,9 +163,9 @@ export default function NeoProductGallery() {
                 onClick={() => setActiveThumb(idx)}
                 aria-label={thumb.alt}
                 aria-pressed={isSelected}
-                className={`relative size-[50px] shrink-0 cursor-pointer overflow-hidden rounded-[5.161px] bg-[rgba(207,207,207,0.3)] transition-all sm:size-[64px] lg:size-[80px] ${
-                  isSelected ? "ring-2 ring-[#06dda2]" : "hover:opacity-90"
-                }`}
+                className={`relative size-[50px] shrink-0 cursor-pointer overflow-hidden rounded-[3.226px] bg-[rgba(207,207,207,0.3)] transition-all lg:size-[80px] lg:rounded-[5.161px] ${
+                  thumb.id === "chassis" ? "hidden lg:block" : ""
+                } ${isSelected ? "ring-2 ring-[#06dda2]" : "hover:opacity-90"}`}
               >
                 <img
                   alt=""
@@ -157,8 +175,8 @@ export default function NeoProductGallery() {
                 />
                 {thumb.is360 && (
                   <>
-                    <div className="absolute inset-0 rounded-[5.161px] bg-[rgba(0,0,0,0.8)]" />
-                    <div className="absolute left-1/2 top-1/2 size-[28px] -translate-x-1/2 -translate-y-1/2 sm:size-[36px] lg:size-[45px]">
+                    <div className="absolute inset-0 rounded-[3.226px] bg-[rgba(0,0,0,0.8)] lg:rounded-[5.161px]" />
+                    <div className="absolute left-1/2 top-1/2 size-[30px] -translate-x-1/2 -translate-y-1/2 lg:size-[45px]">
                       <img
                         alt=""
                         aria-hidden

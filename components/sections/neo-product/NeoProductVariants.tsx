@@ -95,7 +95,7 @@ export default function NeoProductVariants() {
           data-node-id="4100:11950"
         >
           <div className="flex flex-col items-start gap-[12px] lg:gap-[16px]" data-node-id="4100:11951">
-            <div className="flex items-center gap-[12px]" data-node-id="4100:12032">
+            <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:12032">
               <div className="relative size-[14px] shrink-0" data-node-id="4304:8812">
                 <img
                   alt=""
@@ -105,7 +105,7 @@ export default function NeoProductVariants() {
                 />
               </div>
               <p
-                className="font-sans text-[14px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
+                className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
                 data-node-id="4100:12035"
               >
                 Variants
@@ -118,15 +118,15 @@ export default function NeoProductVariants() {
               Compare the variants
             </h2>
             <p
-              className="font-sans text-[14px] font-normal leading-normal text-[#121212] lg:text-[16px]"
+              className="font-sans text-[12px] font-normal leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4100:12055"
             >
               See what changes between the variants at a glance.
             </p>
           </div>
 
-          {/* CTA Buttons (4100:12091) */}
-          <div className="flex flex-wrap items-center gap-[12px]" data-node-id="4100:12091">
+          {/* CTA Buttons (4100:12091 — desktop top-right, mobile bottom) */}
+          <div className="hidden lg:flex flex-wrap items-center gap-[12px]" data-node-id="4100:12091">
             <a
               href="#contact"
               className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] transition-opacity hover:opacity-95 lg:gap-[20px] lg:pl-[24px]"
@@ -270,67 +270,159 @@ export default function NeoProductVariants() {
           </div>
         </div>
 
-        {/* ================= MOBILE / TABLET COMPARISON (< 1024px) ================= */}
-        <div className="flex w-full flex-col gap-4 lg:hidden">
-          {/* Variant Selector Pills */}
-          <div className="grid grid-cols-3 gap-2 rounded-[10px] bg-[#e6e8eb] p-1">
-            {VARIANT_COLUMNS.map((variant, idx) => {
-              const isSelected = idx === selectedIdx;
-              return (
-                <button
-                  key={variant.id}
-                  type="button"
-                  onClick={() => setSelectedIdx(idx)}
-                  className={`rounded-[8px] px-2 py-2.5 text-center transition-colors ${
-                    isSelected
-                      ? "bg-white text-[#121212] shadow-sm"
-                      : "text-[#4a4f57] hover:text-[#121212]"
+        {/* ================= MOBILE / TABLET COMPARISON (< 1024px) — Figma 4736:15036 ================= */}
+        <div className="flex w-full flex-col items-center gap-[20px] lg:hidden">
+          {/* Matrix (4736:15045) */}
+          <div className="relative flex h-[376px] w-full items-end" data-node-id="4736:15045">
+            {/* Fixed Left Labels Column (4736:15094) */}
+            <div
+              className="flex h-[315px] w-[120px] shrink-0 flex-col items-start gap-[12px] pl-[6px] pt-[18px]"
+              data-node-id="4736:15094"
+            >
+              <div className="flex h-[26px] items-center">
+                <p className="font-sans text-[12px] font-semibold leading-[1.2] text-[#4a4f57]">
+                  Variants
+                </p>
+              </div>
+              {SPEC_LABELS.map((label) => (
+                <p
+                  key={label}
+                  className={`w-[108px] font-sans text-[12px] font-semibold leading-[1.2] text-[#4a4f57] ${
+                    label === "Xavier digital cluster" ? "h-[28px]" : ""
                   }`}
                 >
-                  <span className="block font-sans text-[12px] font-bold leading-tight">
-                    {variant.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Variant Card */}
-          <div className="overflow-hidden rounded-[16px] border border-[#ccc] bg-white">
-            <div className="h-[6px] w-full bg-[#06dda2]" />
-            <div
-              className="flex flex-col items-center gap-2 px-5 py-5"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(6, 221, 162, 0.12) 0%, rgba(255, 255, 255, 1) 100%)",
-              }}
-            >
-              <div className="relative h-[100px] w-[160px] overflow-hidden">
-                <img
-                  alt={mobileVariant.name}
-                  src="/assets/neo/product/hero-bg-2.png"
-                  className="absolute left-[-64.03%] top-[-46.28%] h-[197.97%] w-[234.47%] max-w-none"
-                />
-              </div>
-              <p className="font-sans text-[16px] font-bold text-[#121212]">
-                {mobileVariant.name}
-              </p>
-              <p className="font-sans text-[12px] text-[#4a4f57]">{mobileVariant.subtitle}</p>
-            </div>
-
-            <div className="divide-y divide-[#eceef1] px-5 pb-4">
-              {SPEC_LABELS.map((label, idx) => (
-                <div key={label} className="flex items-center justify-between py-3">
-                  <span className="font-sans text-[14px] font-semibold text-[#4a4f57]">
-                    {label}
-                  </span>
-                  <span className="font-sans text-[15px] font-bold text-[#121212]">
-                    {mobileVariant.specs[idx]}
-                  </span>
-                </div>
+                  {label}
+                </p>
               ))}
             </div>
-            <div className="h-[6px] w-full bg-[#06dda2]" />
+
+            {/* Right Scrollable 3-Column Table (4736:15046) */}
+            <div
+              className="relative h-[376px] flex-1 overflow-x-auto scrollbar-none"
+              data-node-id="4736:15046"
+            >
+              <div className="relative flex h-[376px] w-[368.8px] flex-col justify-end">
+                {/* Top Floating Vehicle Renders (4736:15090) */}
+                <div className="pointer-events-none mb-[13px] flex items-center pl-[23px]">
+                  <div className="relative h-[48px] w-[74px] shrink-0 overflow-hidden">
+                    <img
+                      alt="HiRANGE"
+                      src="/assets/neo/product/hero-bg-2.png"
+                      className="absolute left-[-64.03%] top-[-46.28%] h-[197.97%] w-[234.47%] max-w-none"
+                    />
+                  </div>
+                  <div className="relative ml-[45px] h-[48px] w-[74px] shrink-0 overflow-hidden">
+                    <img
+                      alt="HiRANGE PLUS"
+                      src="/assets/neo/product/hero-bg-2.png"
+                      className="absolute left-[-64.03%] top-[-46.28%] h-[197.97%] w-[234.47%] max-w-none"
+                    />
+                  </div>
+                  <div className="relative ml-[40px] h-[48px] w-[74px] shrink-0 overflow-hidden">
+                    <img
+                      alt="HiRANGE MAXX"
+                      src="/assets/neo/product/hero-bg-2.png"
+                      className="absolute left-[-64.03%] top-[-46.28%] h-[197.97%] w-[234.47%] max-w-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Rounded White Table Body (4736:15047) */}
+                <div
+                  className="relative flex h-[315px] w-full items-start gap-[4px] overflow-hidden rounded-br-[9.6px] rounded-tr-[9.6px] border-y-[0.8px] border-r-[0.8px] border-[#ccc] bg-white pb-[16px] pr-[20px] pt-[12px]"
+                  data-node-id="4736:15047"
+                >
+                  {/* Active Column Highlight (4736:15048) */}
+                  <div
+                    data-node-id="4736:15048"
+                    className="pointer-events-none absolute top-1/2 flex h-[313px] w-[116px] -translate-y-1/2 flex-col items-start justify-between overflow-hidden rounded-br-[3.2px] rounded-tr-[3.2px] transition-all duration-300"
+                    style={{
+                      left:
+                        selectedIdx === 0
+                          ? "0px"
+                          : selectedIdx === 1
+                          ? "121px"
+                          : "235px",
+                      backgroundImage:
+                        "linear-gradient(180deg, rgba(6, 221, 162, 0.15) 0%, rgba(34, 150, 192, 0.06) 35.259%, rgba(34, 150, 192, 0.06) 75%, rgba(6, 221, 162, 0.15) 100%)",
+                    }}
+                  >
+                    <div className="h-[6.4px] w-full shrink-0 bg-[#06dda2]" />
+                    <div className="h-[6.4px] w-full shrink-0 bg-[#06dda2]" />
+                  </div>
+
+                  {VARIANT_COLUMNS.map((variant, colIdx) => {
+                    const isSelected = colIdx === selectedIdx;
+                    return (
+                      <div
+                        key={variant.id}
+                        onClick={() => setSelectedIdx(colIdx)}
+                        className={`relative z-10 flex shrink-0 cursor-pointer flex-col items-center gap-[12px] ${
+                          colIdx === 0 ? "w-[120px]" : "w-[110px]"
+                        }`}
+                      >
+                        <div
+                          className={`flex flex-col items-center justify-center gap-[3px] rounded-[9.6px] px-[10px] py-[3px] whitespace-nowrap transition-colors ${
+                            isSelected ? "bg-white" : "bg-[#f3f4f5]"
+                          }`}
+                        >
+                          <p className="font-sans text-[12px] font-bold leading-[1.2] tracking-[-0.24px] text-[#121212] text-center">
+                            {variant.name}
+                          </p>
+                          <p className="font-sans text-[8px] font-normal leading-normal text-[#121212]">
+                            {variant.subtitle}
+                          </p>
+                        </div>
+
+                        {variant.specs.map((val, rowIdx) => (
+                          <p
+                            key={`${variant.id}-mob-${rowIdx}`}
+                            className={`font-sans text-[12px] font-bold leading-[1.2] tracking-[-0.06px] text-[#121212] text-center whitespace-nowrap ${
+                              SPEC_LABELS[rowIdx] === "Xavier digital cluster" ? "h-[28px]" : ""
+                            }`}
+                          >
+                            {val}
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Centered CTA Row (4736:15107) */}
+          <div className="flex items-center justify-center gap-[8px]" data-node-id="4736:15107">
+            <a
+              href="#contact"
+              className="flex h-[36px] w-[156px] items-center justify-between rounded-[4px] py-[2px] pl-[12px] pr-[2px]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(110.74355848544143deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+              }}
+            >
+              <span className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap">
+                Talk to an expert
+              </span>
+              <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
+                <img
+                  alt=""
+                  aria-hidden
+                  src="/assets/neo/product/arrow-white.svg"
+                  className="h-[11.789px] w-[18.526px]"
+                />
+              </span>
+            </a>
+
+            <a
+              href="#brochure"
+              className="flex h-[36px] w-[156px] items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-[12px]"
+            >
+              <span className="font-display text-[12px] font-semibold leading-none text-[#121212] whitespace-nowrap">
+                Download Brochure
+              </span>
+            </a>
           </div>
         </div>
       </div>

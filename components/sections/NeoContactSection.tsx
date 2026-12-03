@@ -282,7 +282,7 @@ export default function NeoContactSection({
           <InputField label="Kilometres per day*" placeholder="150" type="number" required />
         </div>
 
-        <label className="flex items-start gap-[10px] font-sans text-[14px] leading-[1.2]">
+        <label className="flex items-start gap-[10px] font-sans text-[14px] font-medium leading-[1.2]">
           <input type="checkbox" className="mt-0.5 size-5 shrink-0 appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c1530] checked:ring-2 checked:ring-inset checked:ring-white" />
           <span>
             Euler Motors and its dealers may contact me about this enquiry. {" "}
@@ -291,7 +291,7 @@ export default function NeoContactSection({
         </label>
 
         <div className="flex w-full items-start justify-center gap-8 max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-3">
-          <p className="m-0 flex-1 font-sans text-[12px] leading-[1.2] max-[640px]:text-center">
+          <p className="m-0 flex-1 font-sans text-[12px] font-medium leading-[1.2] max-[640px]:text-center">
             We never share your number with anyone else. No spam calls.
           </p>
           <ArrowButton kind={kind} />

@@ -86,20 +86,26 @@ const REVIEWS: DriverReview[] = [
 export default function NeoProductReviews() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
   const isVisibleRef = useRef(true);
   const isDraggingRef = useRef(false);
   const isInteractingRef = useRef(false);
   const interactionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [mobileScrollProgress, setMobileScrollProgress] = useState(0);
 
   const updateProgress = useCallback(() => {
     const el = scrollRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll > 0) {
-      setScrollProgress(Math.min(1, Math.max(0, el.scrollLeft / maxScroll)));
-    } else {
-      setScrollProgress(0);
+    if (el) {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0);
+    }
+    const mel = mobileScrollRef.current;
+    if (mel) {
+      const maxMobile = mel.scrollWidth - mel.clientWidth;
+      setMobileScrollProgress(
+        maxMobile > 0 ? Math.min(1, Math.max(0, mel.scrollLeft / maxMobile)) : 0
+      );
     }
   }, []);
 
@@ -126,11 +132,13 @@ export default function NeoProductReviews() {
   useEffect(() => {
     updateProgress();
     const el = scrollRef.current;
-    if (!el) return;
-    el.addEventListener("scroll", updateProgress, { passive: true });
+    const mel = mobileScrollRef.current;
+    if (el) el.addEventListener("scroll", updateProgress, { passive: true });
+    if (mel) mel.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
     return () => {
-      el.removeEventListener("scroll", updateProgress);
+      if (el) el.removeEventListener("scroll", updateProgress);
+      if (mel) mel.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
   }, [updateProgress]);
@@ -211,13 +219,205 @@ export default function NeoProductReviews() {
     el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
+  const scrollByMobileCard = (direction: -1 | 1) => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 363.02, behavior: "smooth" });
+  };
+
   return (
     <section
       ref={sectionRef}
       aria-label="Driver Reviews"
       data-node-id="4100:12735"
-      className="relative w-full overflow-hidden bg-white py-10 sm:py-12 lg:py-[62px]"
+      className="relative w-full overflow-hidden bg-white lg:py-[62px]"
     >
+      {/* Mobile Layout (Figma 4736:15412) */}
+      <div
+        data-node-id="4736:15412"
+        className="flex w-full flex-col items-center gap-[24px] bg-white py-[42px] lg:hidden"
+      >
+        {/* Header (4736:15413) */}
+        <div
+          data-node-id="4736:15413"
+          className="flex w-full flex-col items-center justify-center gap-[14px] px-[20px] text-center"
+        >
+          <div className="flex items-center gap-[6px]">
+            <div className="relative size-[14px] shrink-0">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/neo-logo-icon.svg"
+                className="block size-full max-w-none"
+              />
+            </div>
+            <p className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap">
+              From the road
+            </p>
+          </div>
+          <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212]">
+            What other drivers say
+          </h2>
+        </div>
+
+        {/* Horizontal Carousel (4736:15421) */}
+        <div
+          ref={mobileScrollRef}
+          className="no-scrollbar flex w-full snap-x snap-mandatory gap-[13.019px] overflow-x-auto px-[calc(50%-175px)]"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {REVIEWS.map((review) => (
+            <article
+              key={`mobile-${review.id}`}
+              data-node-id="4736:15422"
+              className="relative h-[466.667px] w-[350px] shrink-0 snap-center overflow-hidden rounded-[14.614px] select-none"
+            >
+              {/* Background Story Image */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <img
+                  alt={review.name}
+                  src={review.image}
+                  draggable={false}
+                  className={`absolute max-w-none ${review.imgClass}`}
+                />
+              </div>
+
+              {/* Bottom Dark Frosted Scrim */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[220px] bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+              />
+
+              {/* Top-Left Duration Pill (4736:15446) */}
+              <div className="absolute left-[17.36px] top-[17.72px] z-10 rounded-[54.247px] bg-white px-[6.51px] py-[2.17px]">
+                <span className="block font-sans text-[13.019px] font-semibold leading-normal text-black">
+                  {review.duration}
+                </span>
+              </div>
+
+              {/* Center Play Button (4736:15448) */}
+              <button
+                type="button"
+                aria-label={`Play ${review.name} testimonial`}
+                className="absolute left-1/2 top-1/2 z-10 size-[37.174px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform active:scale-95"
+              >
+                <img
+                  alt=""
+                  aria-hidden
+                  src="/assets/neo/product/review-play.svg"
+                  className="block size-full max-w-none"
+                />
+              </button>
+
+              {/* Bottom Info Stack (4736:15425) */}
+              <div className="absolute bottom-[12px] left-[16px] right-[16px] z-10 flex flex-col items-start gap-[11.874px]">
+                {/* Green Savings Pill */}
+                <div className="flex items-center gap-[6.51px] rounded-[14.614px] border-[0.913px] border-[#6fcf97] bg-[rgba(111,207,151,0.24)] px-[6.51px] py-[4.34px] backdrop-blur-[9.134px]">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/review-trend.svg"
+                    className="size-[10.96px] -rotate-180 -scale-x-100"
+                  />
+                  <span className="font-sans text-[13.019px] font-bold leading-[1.15] tracking-[-0.2604px] text-white whitespace-nowrap">
+                    {review.badge}
+                  </span>
+                </div>
+
+                {/* Quote */}
+                <p className="font-sans text-[15.189px] font-bold leading-normal tracking-[-0.3038px] text-white">
+                  {review.quote}
+                </p>
+
+                {/* Author Row */}
+                <div className="flex items-center gap-[7.387px]">
+                  <img
+                    alt={review.name}
+                    src={review.avatar}
+                    className="size-[32.548px] shrink-0 rounded-full object-cover"
+                  />
+                  <div className="flex flex-col gap-[3.078px]">
+                    <div className="flex items-center gap-[5.54px]">
+                      <span className="font-sans text-[13.019px] font-bold leading-normal text-white">
+                        {review.name}
+                      </span>
+                      <span className="size-[3.693px] rounded-full bg-white/20" />
+                      <span className="font-sans text-[13.019px] font-medium leading-normal text-white/50">
+                        {review.role}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-[6.156px]">
+                      <div className="flex items-center gap-[3.616px]">
+                        {[0, 1, 2, 3, 4].map((starIdx) => (
+                          <img
+                            key={starIdx}
+                            alt=""
+                            aria-hidden
+                            src="/assets/neo/product/review-star.svg"
+                            className="size-[10.849px]"
+                          />
+                        ))}
+                      </div>
+                      <span className="font-sans text-[13.019px] font-semibold tracking-[-0.651px] text-white">
+                        {review.rating}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Bottom Progress Pill + Arrows Row (4736:15478) */}
+        <div
+          data-node-id="4736:15478"
+          className="flex w-full items-center justify-between px-[20px]"
+        >
+          <div className="flex h-[20px] w-[116.199px] items-center rounded-[14.4px] bg-[#121212] p-[4px]">
+            <div
+              className="h-[12px] w-[29.891px] rounded-[23.04px] transition-transform duration-150 ease-out"
+              style={{
+                transform: `translateX(${mobileScrollProgress * 78.308}px)`,
+                backgroundImage:
+                  "linear-gradient(100.20989515648421deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+              }}
+            />
+          </div>
+
+          <div className="flex items-center gap-[16px]">
+            <button
+              type="button"
+              aria-label="Previous driver review"
+              onClick={() => scrollByMobileCard(-1)}
+              className="relative size-[42px] shrink-0 cursor-pointer transition-transform active:scale-95"
+            >
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/review-arrow-left.svg"
+                className="block size-full max-w-none rotate-180"
+              />
+            </button>
+            <button
+              type="button"
+              aria-label="Next driver review"
+              onClick={() => scrollByMobileCard(1)}
+              className="relative size-[42px] shrink-0 cursor-pointer transition-transform active:scale-95"
+            >
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/review-arrow-right.svg"
+                className="block size-full max-w-none"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Layout (Figma 4100:12735) */}
+      <div className="hidden lg:block">
       {/* Centered Header (4100:12736) */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 sm:px-8 lg:px-[60px]">
         <div
@@ -438,6 +638,7 @@ export default function NeoProductReviews() {
             }}
           />
         </div>
+      </div>
       </div>
     </section>
   );

@@ -99,14 +99,14 @@ export default function NeoProductSpecs() {
       data-name="specs"
       className="w-full bg-white"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[28px] px-5 py-10 sm:px-8 sm:py-12 lg:gap-[42px] lg:px-[80px] lg:py-[48px]">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[20px] px-[20px] py-[32px] sm:px-8 lg:gap-[42px] lg:px-[80px] lg:py-[48px]">
         {/* Header Row (4099:9944) */}
         <div
           className="flex w-full flex-col items-start justify-between gap-5 lg:w-[1280px] lg:flex-row lg:items-end"
           data-node-id="4099:9944"
         >
           <div className="flex flex-col items-start gap-[12px] lg:gap-[14px]" data-node-id="4099:9945">
-            <div className="flex items-center gap-[12px]" data-node-id="4099:10116">
+            <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4099:10116">
               <div className="relative size-[14px] shrink-0" data-node-id="4304:8808">
                 <img
                   alt=""
@@ -116,7 +116,7 @@ export default function NeoProductSpecs() {
                 />
               </div>
               <p
-                className="font-sans text-[14px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
+                className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
                 data-node-id="4099:10119"
               >
                 Specifications
@@ -129,14 +129,14 @@ export default function NeoProductSpecs() {
               Know your vehicle better
             </h2>
             <p
-              className="font-sans text-[14px] font-normal leading-normal text-[#121212] lg:text-[16px]"
+              className="font-sans text-[12px] font-normal leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4099:10124"
             >
               The exact numbers, grouped so you can find what you need quickly.
             </p>
           </div>
 
-          <div className="flex items-center gap-[12px]" data-node-id="4100:10455">
+          <div className="hidden lg:flex items-center gap-[12px]" data-node-id="4100:10455">
             <a
               href="#spec-sheet"
               className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] transition-opacity hover:opacity-95 lg:gap-[20px] lg:pl-[24px]"
@@ -269,59 +269,105 @@ export default function NeoProductSpecs() {
           </div>
         </div>
 
-        {/* ================= MOBILE / TABLET SPECS (< 1024px) ================= */}
-        <div className="flex w-full flex-col gap-4 rounded-[12px] bg-[#121212] p-4 lg:hidden">
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {SPEC_CATEGORIES.map((cat, idx) => {
-              const isActive = idx === activeTab;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveTab(idx)}
-                  className={`shrink-0 rounded-[8px] px-3.5 py-2 font-sans text-[13px] font-semibold leading-none text-white transition-colors ${
-                    isActive ? "" : "bg-white/10 text-white/80"
-                  }`}
-                  style={
-                    isActive
-                      ? {
-                          backgroundImage:
-                            "linear-gradient(99.7679194700213deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
-                        }
-                      : undefined
-                  }
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
+        {/* ================= MOBILE / TABLET SPECS (< 1024px) — Figma 4736:15249 ================= */}
+        <div className="flex w-full flex-col items-center gap-[20px] lg:hidden">
+          {/* Top Scrollable Tab Strip (4736:15259) */}
+          <div
+            className="self-start w-[calc(100%+20px)] overflow-x-auto rounded-l-[10px] bg-[#121212] py-[4px] pl-[4px] pr-[20px] no-scrollbar sm:w-full sm:rounded-[10px] sm:px-[4px]"
+            data-node-id="4736:15259"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            <div className="inline-flex h-[32px] min-w-full items-center gap-[8px]" data-node-id="4736:15260">
+              {SPEC_CATEGORIES.map((cat, idx) => {
+                const isActive = idx === activeTab;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveTab(idx)}
+                    className={`flex h-full shrink-0 cursor-pointer items-center justify-center leading-none transition-colors ${
+                      isActive
+                        ? "min-w-[75px] rounded-[10px] px-[16px] py-[8px]"
+                        : "rounded-[400px] px-[12px] py-[10px]"
+                    }`}
+                    style={
+                      isActive
+                        ? {
+                            backgroundImage:
+                              "linear-gradient(99.61816883817724deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+                          }
+                        : undefined
+                    }
+                  >
+                    <span className="font-sans text-[12px] font-semibold leading-none text-white whitespace-nowrap">
+                      {cat.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="relative h-[200px] w-full overflow-hidden rounded-[12px]">
-            <img
-              alt={current.label}
-              src={current.image}
-              className="size-full object-cover object-center"
-            />
-          </div>
+          {/* Black Specs Card (4736:15273) */}
+          <div
+            className="flex w-full flex-col items-center gap-[12px] rounded-[12px] bg-black p-[16px] backdrop-blur-[35px]"
+            data-node-id="4736:15273"
+          >
+            <div
+              className="relative h-[230px] w-full overflow-hidden rounded-[12px]"
+              data-node-id="4736:15274"
+            >
+              <img
+                alt={current.label}
+                src={current.image}
+                className="absolute left-0 top-[-20.16%] h-[123.01%] w-full max-w-none object-cover"
+              />
+            </div>
 
-          <div className="divide-y divide-white/15">
-            {current.rows.map((row) => (
-              <div key={row.label} className="flex items-center justify-between gap-3 py-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-[28px] shrink-0 items-center justify-center rounded-[6px] bg-[#f2f2f2] p-1">
-                    <img alt="" aria-hidden src={row.icon} className="size-[16px]" />
+            <div className="flex w-full flex-col items-start gap-[10px]" data-node-id="4736:15275">
+              {current.rows.map((row, idx) => (
+                <Fragment key={row.label}>
+                  {idx > 0 && <div className="h-px w-full bg-white/15" />}
+                  <div className="flex h-[26px] w-full items-center justify-between px-[2px]">
+                    <div className="flex items-center gap-[8px]">
+                      <div className="flex size-[26px] shrink-0 items-center justify-center rounded-[3.25px] bg-[#eff3f8]">
+                        <img alt="" aria-hidden src={row.icon} className="size-[16px]" />
+                      </div>
+                      <span className="font-sans text-[12px] font-bold capitalize leading-normal text-white whitespace-nowrap">
+                        {row.label}
+                      </span>
+                    </div>
+                    <span className="font-sans text-[12px] font-bold capitalize leading-normal text-white text-right whitespace-nowrap">
+                      {row.value}
+                    </span>
                   </div>
-                  <span className="font-sans text-[14px] font-bold capitalize text-white">
-                    {row.label}
-                  </span>
-                </div>
-                <span className="font-sans text-[14px] font-bold capitalize text-white text-right">
-                  {row.value}
-                </span>
-              </div>
-            ))}
+                </Fragment>
+              ))}
+            </div>
           </div>
+
+          {/* Bottom Centered CTA (4736:15323) */}
+          <a
+            href="#spec-sheet"
+            className="flex h-[36px] w-[183px] items-center justify-between rounded-[4px] py-[2px] pl-[12px] pr-[2px]"
+            data-node-id="4736:15323"
+            style={{
+              backgroundImage:
+                "linear-gradient(112.1636452101122deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+            }}
+          >
+            <span className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap">
+              Download spec sheet
+            </span>
+            <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/arrow-white.svg"
+                className="h-[11.789px] w-[18.526px]"
+              />
+            </span>
+          </a>
         </div>
       </div>
     </section>

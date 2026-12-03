@@ -20,8 +20,134 @@ export default function NeoProductOtherVehicles() {
       aria-label="Other NEO Vehicles"
       data-node-id="4168:9226"
       data-name="Background Image"
-      className="relative w-full overflow-hidden bg-black lg:h-[600px]"
+      className="relative w-full overflow-hidden bg-[#060b11] lg:h-[600px] lg:bg-black"
     >
+      {/* Mobile Layout (Figma 4736:15486) */}
+      <div
+        data-node-id="4736:15486"
+        className="relative h-[580px] w-full overflow-hidden bg-[#060b11] lg:hidden"
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-[#060b11]" />
+          <img
+            alt="Neo HiCITY electric three-wheeler"
+            src="/assets/neo/product/other-vehicles-hicity-mobile.png"
+            className="absolute inset-0 size-full max-w-none object-bottom"
+          />
+        </div>
+
+        <div
+          data-node-id="4736:15487"
+          className="relative z-10 flex w-full flex-col items-start justify-center gap-[14px] px-[20px] pt-[36.33px]"
+        >
+          <div className="flex items-center gap-[6px]">
+            <div className="relative size-[14px] shrink-0">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/neo-logo-icon.svg"
+                className="block size-full max-w-none"
+              />
+            </div>
+            <p className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap">
+              Other vehicles
+            </p>
+          </div>
+
+          <h2 className="font-display text-[28px] font-semibold leading-normal tracking-[-0.56px] text-white">
+            Also worth a look.
+          </h2>
+
+          <p className="font-sans text-[12px] font-normal leading-normal text-white">
+            Looking for something different? Explore another Neo.
+          </p>
+
+          <p className="font-display text-[20px] font-bold leading-[1.15] tracking-[-0.4px] text-white whitespace-nowrap">
+            Neo HiCITY
+          </p>
+
+          {/* Teal Features Panel (4736:15496) */}
+          <div
+            data-node-id="4736:15496"
+            className="w-full rounded-[5.507px] p-[10px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, rgba(19, 157, 216, 0.5) 0%, rgba(19, 157, 216, 0.5) 100%), linear-gradient(90deg, rgba(14, 47, 109, 0.35) 0%, rgba(14, 47, 109, 0.35) 100%)",
+            }}
+          >
+            <div className="flex w-full items-center justify-between gap-[8px]">
+              <div className="flex flex-col items-start gap-[11px]">
+                <div className="flex items-center gap-[5.507px] whitespace-nowrap">
+                  <span className="font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5]">
+                    200 km
+                  </span>
+                  <span className="h-[4.406px] w-[4.956px] rounded-full bg-white/50" />
+                  <span className="font-sans text-[12px] font-normal leading-normal text-[#ccc]">
+                    on one charge
+                  </span>
+                </div>
+                <div className="flex items-center gap-[5.507px] whitespace-nowrap">
+                  <span className="font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5]">
+                    1,200 kg
+                  </span>
+                  <span className="h-[4.406px] w-[4.956px] rounded-full bg-white/50" />
+                  <span className="font-sans text-[12px] font-normal leading-normal text-[#ccc]">
+                    Load capacity
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-[42px] w-px shrink-0 bg-white/25" />
+
+              <div className="flex flex-col items-start gap-[11px]">
+                <div className="flex items-center gap-[5.507px] whitespace-nowrap">
+                  <span className="font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5]">
+                    ₹1.05/km
+                  </span>
+                  <span className="h-[4.406px] w-[4.956px] rounded-full bg-white/50" />
+                  <span className="font-sans text-[12px] font-normal leading-normal text-[#ccc]">
+                    Running cost
+                  </span>
+                </div>
+                <div className="flex items-center gap-[5.507px] whitespace-nowrap">
+                  <span className="font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5]">
+                    90 min
+                  </span>
+                  <span className="h-[4.406px] w-[4.956px] rounded-full bg-white/50" />
+                  <span className="font-sans text-[12px] font-normal leading-normal text-[#ccc]">
+                    Charging Time
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Button (4736:15517) */}
+          <Link
+            href="/neo"
+            className="inline-flex items-center justify-center gap-[8px] rounded-[4px] py-[2px] pl-[12px] pr-[2px] transition-opacity hover:opacity-95"
+            style={{
+              backgroundImage:
+                "linear-gradient(106.7658998937599deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+            }}
+          >
+            <span className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap">
+              See all vehicles
+            </span>
+            <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/arrow-white.svg"
+                className="h-[11.789px] w-[18.526px]"
+              />
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Desktop Layout (Figma 4168:9226) */}
+      <div className="hidden h-full w-full lg:block">
       {/* Full-bleed dark studio backdrop (4168:9226) */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
@@ -169,6 +295,7 @@ export default function NeoProductOtherVehicles() {
           <span className="size-[8px] rounded-[500px] bg-[rgba(255,255,255,0.5)]" />
           <span className="size-[8px] rounded-[500px] bg-[rgba(255,255,255,0.5)]" />
         </div>
+      </div>
       </div>
     </section>
   );

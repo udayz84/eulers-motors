@@ -40,7 +40,327 @@ export default function NeoProductLoan() {
       data-node-id="4744:18049"
       className="w-full bg-white"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start px-5 py-8 sm:px-8 sm:py-10 lg:p-[42px]">
+      {/* Mobile Layout (Figma 4736:15333) */}
+      <div
+        data-node-id="4736:15333"
+        className="flex w-full flex-col items-center bg-white p-[10px] lg:hidden"
+      >
+        <div
+          data-node-id="4736:15334"
+          className="relative flex w-full flex-col items-center gap-[34px] overflow-hidden rounded-[8px] bg-[#121212] px-[16px] py-[20px]"
+        >
+          {/* Ambient glow behind calculator (4736:15335) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-[110px] top-[320px] h-[420px] w-[600px] -rotate-[11deg] opacity-90"
+            style={{
+              background:
+                "radial-gradient(ellipse at 25% 65%, rgba(0, 255, 135, 0.38) 0%, rgba(16, 185, 129, 0.22) 32%, transparent 65%), radial-gradient(ellipse at 72% 55%, rgba(29, 111, 255, 0.45) 0%, rgba(24, 136, 234, 0.25) 36%, transparent 68%)",
+              filter: "blur(36px)",
+            }}
+          />
+
+          {/* Top Header (4736:15338) */}
+          <div
+            data-node-id="4736:15338"
+            className="relative z-10 flex w-full flex-col items-start gap-[14px]"
+          >
+            <div className="flex items-center gap-[6px]">
+              <div className="relative size-[14px] shrink-0">
+                <img
+                  alt=""
+                  aria-hidden
+                  src="/assets/neo/product/neo-logo-icon.svg"
+                  className="block size-full max-w-none"
+                />
+              </div>
+              <p className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap">
+                Loan
+              </p>
+            </div>
+
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white">
+              Loan approved in <br />
+              48 hours.
+            </h2>
+
+            <p className="max-w-[333px] font-sans text-[12px] font-normal leading-normal text-white">
+              We work with 14 banks and finance companies. There is a separate desk for you. Move the slider to see your EMI.
+            </p>
+          </div>
+
+          {/* Partners, EMI Output & Calculator (4736:15346) */}
+          <div
+            data-node-id="4736:15346"
+            className="relative z-10 flex w-full flex-col items-center justify-center gap-[16px]"
+          >
+            {/* Partners */}
+            <div className="flex w-full flex-col items-start gap-[12px]">
+              <p className="font-sans text-[12px] font-semibold leading-normal text-white">
+                Partners
+              </p>
+              <div className="flex w-full items-center justify-between">
+                <div className="relative h-[16.401px] w-[87.82px] shrink-0 mix-blend-color-dodge">
+                  <img
+                    alt="HDFC Bank"
+                    src="/assets/neo/product/partner-hdfc.png"
+                    className="size-full max-w-none"
+                  />
+                </div>
+                <div className="relative h-[16.401px] w-[54.009px] shrink-0 overflow-hidden">
+                  <img
+                    alt="Mahindra Finance"
+                    src="/assets/neo/product/partner-mahindra.png"
+                    className="absolute left-[-19.94%] top-[-180.49%] h-[459.05%] w-[139.4%] max-w-none"
+                  />
+                </div>
+                <div className="relative h-[16.401px] w-[70.322px] shrink-0">
+                  <img
+                    alt="Tata Capital"
+                    src="/assets/neo/product/partner-tata.png"
+                    className="size-full max-w-none"
+                  />
+                </div>
+                <div className="relative h-[20px] w-[56.262px] shrink-0 overflow-hidden bg-white px-0.5">
+                  <img
+                    alt="Shriram Finance"
+                    src="/assets/loan/bank-shriram.png"
+                    className="size-full object-contain"
+                  />
+                </div>
+                <div className="flex h-[14px] w-[6px] shrink-0 items-center justify-center">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/chevron-right-white.svg"
+                    className="h-[6px] w-[14px] -rotate-90 -scale-y-100 max-w-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* EMI Output Box (4736:15355) */}
+            <div
+              data-node-id="4736:15355"
+              className="w-full rounded-[7.578px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.08)] p-[7.578px] backdrop-blur-[24.533px]"
+            >
+              <div className="flex items-center gap-[16px] px-[12.63px] py-[6px] whitespace-nowrap">
+                <p className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-2.52px] text-white">
+                  {formattedEmi}
+                </p>
+                <div className="font-display text-[12px] font-semibold tracking-[-0.36px] text-[rgba(255,255,255,0.4)]">
+                  <p className="leading-[1.15]">per month</p>
+                  <p className="leading-[1.15]">
+                    <span className="text-white">at {ANNUAL_RATE}%</span> interest
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Calculator Card (4736:15359) */}
+            <div
+              data-node-id="4736:15359"
+              className="flex w-full flex-col items-center gap-[12px] rounded-[8px] bg-[rgba(0,0,0,0.42)] p-[12px]"
+            >
+              {/* Select Vehicle */}
+              <div className="flex w-full flex-col items-start gap-[10px]">
+                <p className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-white">
+                  Select Vehicle
+                </p>
+                <div className="grid w-full grid-cols-2 gap-[18px]">
+                  <button
+                    type="button"
+                    onClick={() => setVehicle("HiRANGE")}
+                    className={`flex items-center gap-[15px] rounded-[4px] border p-[4px] text-left transition-all ${
+                      vehicle === "HiRANGE"
+                        ? "border-[rgba(29,111,255,0.5)] bg-white text-[#121212]"
+                        : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] text-white opacity-60"
+                    }`}
+                  >
+                    <div
+                      className="relative flex size-[48px] shrink-0 items-center justify-center overflow-hidden rounded-[4px]"
+                      style={{
+                        backgroundImage:
+                          vehicle === "HiRANGE"
+                            ? "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)"
+                            : undefined,
+                        backgroundColor: vehicle === "HiRANGE" ? undefined : "#ffffff",
+                      }}
+                    >
+                      <img
+                        alt="HiRANGE"
+                        src="/assets/neo/savings-calculator/desktop/vehicle-hirange.png"
+                        className="size-[46px] rounded-[6.627px] object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col items-start justify-center gap-[6px] whitespace-nowrap">
+                      <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
+                        HiRANGE
+                      </span>
+                      <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px]">
+                        1,200 kg
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setVehicle("HiCITY")}
+                    className={`flex items-center gap-[15px] rounded-[4px] border p-[4px] text-left transition-all ${
+                      vehicle === "HiCITY"
+                        ? "border-[rgba(29,111,255,0.5)] bg-white text-[#121212]"
+                        : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] text-white opacity-60"
+                    }`}
+                  >
+                    <div
+                      className="relative flex size-[48px] shrink-0 items-center justify-center overflow-hidden rounded-[4px]"
+                      style={{
+                        backgroundImage:
+                          vehicle === "HiCITY"
+                            ? "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)"
+                            : undefined,
+                        backgroundColor: vehicle === "HiCITY" ? undefined : "#ffffff",
+                      }}
+                    >
+                      <img
+                        alt="HiCITY"
+                        src="/assets/neo/savings-calculator/desktop/vehicle-hicity.png"
+                        className="size-[46px] rounded-[4px] object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col items-start justify-center gap-[6px] whitespace-nowrap">
+                      <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
+                        HiCITY
+                      </span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              {/* Down payment slider (4736:15374) */}
+              <div className="flex w-full flex-col gap-[8px]">
+                <div className="flex w-full items-center justify-between text-white">
+                  <p className="font-sans text-[14px] font-medium leading-[1.15] tracking-[-0.28px]">
+                    Down payment
+                  </p>
+                  <p className="font-sans text-[18px] font-bold leading-[1.15] tracking-[-0.36px]">
+                    {downPaymentPct}%
+                  </p>
+                </div>
+                <div className="relative h-[18px] w-full">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/slider-ticks.svg"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2 object-cover"
+                  />
+                  <div
+                    className="pointer-events-none absolute left-0 top-1/2 h-[12px] -translate-y-1/2 overflow-hidden bg-gradient-to-r from-[#030e19] to-[#1888ea] to-[93.72%]"
+                    style={{ width: `calc(${downPctRatio * 100}% + ${12 * (1 - downPctRatio)}px)` }}
+                  >
+                    <div className="absolute right-[4px] top-[-4px] h-[22px] w-[16px] rounded-full bg-[#07dea3] blur-[3.2px]" />
+                  </div>
+                  <div
+                    className="pointer-events-none absolute top-1/2 flex h-[18px] w-[24px] -translate-y-1/2 items-center justify-center gap-[1.8px] overflow-hidden rounded-[4.5px] border-[1.125px] border-[#00ff87] bg-[#121212] px-[2.7px] py-[1.8px] shadow-[inset_0px_0px_6.75px_0px_#1a62e3]"
+                    style={{ left: `calc(${downPctRatio * 100}% - ${downPctRatio * 24}px)` }}
+                  >
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                  </div>
+                  <input
+                    type="range"
+                    aria-label="Down payment percentage"
+                    min={5}
+                    max={50}
+                    step={1}
+                    value={downPaymentPct}
+                    onChange={(e) => setDownPaymentPct(Number(e.target.value))}
+                    className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
+                  />
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div className="h-px w-full bg-white/15" />
+
+              {/* Number of months slider (4736:15388) */}
+              <div className="flex w-full flex-col gap-[8px]">
+                <div className="flex w-full items-center justify-between text-white">
+                  <p className="font-sans text-[14px] font-medium leading-[1.15] tracking-[-0.28px]">
+                    Number of months
+                  </p>
+                  <p className="font-sans text-[18px] font-bold leading-[1.15] tracking-[-0.36px]">
+                    {months} months
+                  </p>
+                </div>
+                <div className="relative h-[18px] w-full">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/slider-ticks.svg"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2 object-cover"
+                  />
+                  <div
+                    className="pointer-events-none absolute left-0 top-1/2 h-[12px] -translate-y-1/2 overflow-hidden bg-gradient-to-r from-[#030e19] to-[#1888ea] to-[93.72%]"
+                    style={{ width: `calc(${monthsRatio * 100}% + ${12 * (1 - monthsRatio)}px)` }}
+                  >
+                    <div className="absolute right-[4px] top-[-4px] h-[22px] w-[16px] rounded-full bg-[#07dea3] blur-[3.2px]" />
+                  </div>
+                  <div
+                    className="pointer-events-none absolute top-1/2 flex h-[18px] w-[24px] -translate-y-1/2 items-center justify-center gap-[1.8px] overflow-hidden rounded-[4.5px] border-[1.125px] border-[#00ff87] bg-[#121212] px-[2.7px] py-[1.8px] shadow-[inset_0px_0px_6.75px_0px_#1a62e3]"
+                    style={{ left: `calc(${monthsRatio * 100}% - ${monthsRatio * 24}px)` }}
+                  >
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                    <span className="h-[7.875px] w-[0.9px] rounded-full bg-[#ccc]" />
+                  </div>
+                  <input
+                    type="range"
+                    aria-label="Number of months"
+                    min={12}
+                    max={60}
+                    step={6}
+                    value={months}
+                    onChange={(e) => setMonths(Number(e.target.value))}
+                    className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
+                  />
+                </div>
+              </div>
+
+              {/* Check Eligibility CTA (4736:15401) */}
+              <a
+                href="#contact"
+                className="flex h-[40px] w-full items-center justify-center gap-[8px] rounded-[4px] py-[2px] pl-[12px] pr-[2px] transition-opacity hover:opacity-95"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(119.81325657972525deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+                }}
+              >
+                <span className="font-display text-[12px] font-bold leading-none text-white whitespace-nowrap">
+                  Check Eligibility
+                </span>
+                <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src="/assets/neo/product/arrow-white.svg"
+                    className="h-[11.789px] w-[18.526px]"
+                  />
+                </span>
+              </a>
+
+              {/* Disclaimer (4736:15411) */}
+              <p className="w-full font-sans text-[12px] font-normal leading-normal text-[#e5e5e5]">
+                This is an estimate. Asli rate aapke credit aur bank par depend karta hai.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Layout (Figma 4744:18049) */}
+      <div className="mx-auto hidden w-full max-w-[1440px] flex-col items-start px-5 py-8 sm:px-8 sm:py-10 lg:flex lg:p-[42px]">
         {/* Dark Card (4744:18050) */}
         <div
           className="relative flex w-full flex-col items-stretch gap-8 overflow-hidden rounded-[12px] bg-[#121212] px-5 py-7 sm:px-8 sm:py-10 lg:flex-row lg:items-center lg:gap-[120px] lg:px-[42px] lg:py-[53px]"

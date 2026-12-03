@@ -399,7 +399,7 @@ export default function NeoProductHero() {
                   <span className="text-[20px] tracking-[-0.4px]">{stat.value} </span>
                   <span className="font-sans text-[14px] font-medium">{stat.unit}</span>
                 </p>
-                <p className="font-sans text-[13.5px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
+                <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
                   {stat.label}
                 </p>
                 <div
@@ -420,11 +420,99 @@ export default function NeoProductHero() {
         </div>
       </div>
 
-      {/* ================= MOBILE / TABLET LAYOUT (< 1024px) ================= */}
-      <div className="relative flex w-full flex-col gap-5 bg-[linear-gradient(180deg,#eef3f8_0%,#f7f9fc_55%,#e8edf4_100%)] px-5 pb-6 pt-[96px] sm:px-8 lg:hidden">
-        {/* Top switcher + variant selector */}
-        <div className="flex flex-col gap-2.5">
-          <div className="inline-flex w-fit items-center rounded-[8px] bg-[rgba(0,0,0,0.1)] p-1">
+      {/* ================= MOBILE / TABLET LAYOUT (< 1024px) — Figma 4736:14902 ================= */}
+      <div className="relative h-[835px] w-full overflow-hidden bg-[#f3f4f5] lg:hidden">
+        {/* Background + Vehicle Stage (4736:14903) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[1.65px] h-[762px] w-[545.304px] -translate-x-[calc(50%+14px)]"
+          data-node-id="4736:14903"
+        >
+          <div className="absolute left-[0.22px] top-[0.01px] h-[859px] w-[545px]" data-node-id="4736:14904">
+            <div className="absolute inset-0 overflow-hidden opacity-60">
+              <img
+                alt=""
+                src="/assets/neo/product/hero-mobile-bg.png"
+                className="absolute left-[-3.12%] top-[0.03%] h-[99.94%] w-[117.25%] max-w-none"
+              />
+            </div>
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(-0.391943225477533deg, rgb(243, 244, 245) 3.2179%, rgba(255, 255, 255, 0) 29.648%), linear-gradient(178.50428917120266deg, rgba(255, 255, 255, 0.95) 12.836%, rgba(255, 255, 255, 0) 32.756%)",
+              }}
+            />
+          </div>
+          <div
+            className="absolute left-[calc(50%+30.22px)] top-[182.52px] h-[351.418px] w-[545.304px] -translate-x-1/2"
+            data-node-id="4736:14905"
+          >
+            <img
+              alt={`NEO by Euler ${model.title}`}
+              src="/assets/neo/product/hero-bg-2.png"
+              className="absolute inset-0 size-full max-w-none object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Top Left Content (4736:14906) */}
+        <div
+          className="absolute left-[20px] top-[99.89px] z-10 flex w-[308px] flex-col items-start justify-center gap-[12px] sm:left-8"
+          data-node-id="4736:14906"
+        >
+          <div className="flex items-center gap-[6px]" data-node-id="4736:14907">
+            <div className="relative size-[14px] shrink-0">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/neo-logo-icon.svg"
+                className="block size-full max-w-none"
+              />
+            </div>
+            <p className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap">
+              NEO BY EULER
+            </p>
+          </div>
+          <h1 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212]">
+            {model.title}
+          </h1>
+          <p className="w-[308.685px] font-sans text-[12px] font-normal leading-normal text-[#121212]">
+            {model.description}
+          </p>
+          <a
+            href="#brochure"
+            className="flex h-[36px] items-center gap-[8px] rounded-[4px] py-[2px] pl-[8px] pr-[2px]"
+            data-node-id="4736:14914"
+            style={{
+              backgroundImage:
+                "linear-gradient(108.74871174790059deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+            }}
+          >
+            <span className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap">
+              Download Brochure
+            </span>
+            <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/arrow-white.svg"
+                className="h-[11.789px] w-[18.526px]"
+              />
+            </span>
+          </a>
+        </div>
+
+        {/* Bottom Controls + Variants + 2x2 Stats Stack (4736:14924) */}
+        <div
+          className="absolute inset-x-[20px] top-[496.89px] z-20 mx-auto flex max-w-[353px] flex-col items-center gap-[8px] sm:max-w-[520px]"
+          data-node-id="4736:14924"
+        >
+          {/* Model Tabs (4736:14925) */}
+          <div
+            className="flex w-full items-center justify-center rounded-[8px] bg-[rgba(0,0,0,0.12)] p-[4px]"
+            data-node-id="4736:14925"
+          >
             {(["hirange", "hicity"] as const).map((id) => {
               const m = MODELS[id];
               const isActive = activeModelId === id;
@@ -433,109 +521,150 @@ export default function NeoProductHero() {
                   key={id}
                   type="button"
                   onClick={() => handleModelSwitch(id)}
-                  className={`rounded-[4px] px-4 py-2 font-display text-[13px] font-semibold leading-none transition-colors ${
-                    isActive ? "bg-white text-[#121212] shadow-sm" : "text-[#121212]/75"
+                  className={`flex h-[42px] flex-1 cursor-pointer items-center justify-center rounded-[4px] px-[20px] backdrop-blur-[26px] transition-colors ${
+                    isActive ? "bg-white text-[#121212]" : "text-white"
                   }`}
                 >
-                  {m.tabLabel}
+                  <span className="font-display text-[16px] font-semibold leading-none whitespace-nowrap">
+                    {m.tabLabel}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center justify-between rounded-[12px] bg-white px-2.5 py-2 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-[6px] bg-[#f3f4f5]">
-                <img
-                  alt=""
-                  aria-hidden
-                  src={selectedVariant.image}
-                  className="size-8 object-contain"
-                />
-              </div>
-              <div>
-                <p className="font-sans text-[13px] font-bold leading-tight text-[#0e2f6d]">
-                  {selectedVariant.name}
-                </p>
-                <p className="font-sans text-[12px] font-medium text-[#0e2f6d]">
-                  {selectedVariant.range} · {selectedVariant.price}
-                </p>
-              </div>
+          {/* Variants Row (4736:14930) */}
+          <div
+            className="flex w-full items-center justify-between rounded-[8px] bg-[rgba(255,255,255,0.2)] p-[8px]"
+            data-node-id="4736:14930"
+          >
+            <p className="font-sans text-[14px] font-bold uppercase tracking-[0.7px] text-[#0e2f6d] whitespace-nowrap">
+              Variants
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                model.variants.length > 1 &&
+                setVariantIdx((i) => (i + 1) % model.variants.length)
+              }
+              className="flex w-[240px] cursor-pointer items-center justify-between rounded-[12px] bg-white py-[6px] pl-[6px] pr-[16px] text-left"
+              data-node-id="4736:14932"
+            >
+              <span className="flex items-center gap-[8px]">
+                <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[6.146px] bg-[#f3f4f5]">
+                  <img
+                    alt=""
+                    aria-hidden
+                    src={selectedVariant.image}
+                    className="h-[35px] w-[36px] rounded-[5.799px] object-cover"
+                  />
+                </span>
+                <span className="flex flex-col items-start justify-center gap-[4px]">
+                  <span className="font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0e2f6d] whitespace-nowrap">
+                    {selectedVariant.name}
+                  </span>
+                  <span className="flex items-center gap-[4px]">
+                    <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d]">
+                      {selectedVariant.range}
+                    </span>
+                    <span className="size-[4px] rounded-full bg-[rgba(204,204,204,0.5)]" />
+                    <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d]">
+                      {selectedVariant.price}
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <img
+                alt=""
+                aria-hidden
+                src="/assets/neo/product/chevron-down.svg"
+                className="h-[6px] w-[14px] -scale-y-100 shrink-0"
+              />
+            </button>
+          </div>
+
+          {/* 2x2 Frosted Stats Card (4859:15546) */}
+          <div
+            className="flex w-full flex-col items-center gap-[12px] rounded-[8px] bg-[rgba(255,255,255,0.6)] p-[14px] backdrop-blur-[12px]"
+            data-node-id="4859:15546"
+          >
+            {/* Row 1 */}
+            <div className="flex w-full items-start gap-[20px]">
+              {[model.stats[0], model.stats[1]].map((stat, i) => (
+                <Fragment key={stat.label}>
+                  {i > 0 && <div className="w-px self-stretch shrink-0 bg-black/15" />}
+                  <div className="relative flex min-w-px flex-1 flex-col items-start gap-[4px] overflow-clip">
+                    <p className="font-display font-semibold leading-[1.15] text-[#121212] whitespace-nowrap">
+                      <span className="text-[20px] tracking-[-0.4px]">{stat.value} </span>
+                      <span className="font-sans text-[14px] font-medium">{stat.unit}</span>
+                    </p>
+                    <p className="font-sans text-[12px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
+                      {stat.label}
+                    </p>
+                    <div
+                      className={`pointer-events-none absolute right-0 top-[calc(50%-0.22px)] h-[40px] -translate-y-1/2 mix-blend-darken ${stat.iconBoxClass}`}
+                    >
+                      <div className="relative size-full overflow-hidden">
+                        <img
+                          alt=""
+                          aria-hidden
+                          src="/assets/neo/product/stats-icons.png"
+                          className={`absolute max-w-none ${stat.spriteClass}`}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </Fragment>
+              ))}
             </div>
-            {model.variants.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setVariantIdx((i) => (i + 1) % model.variants.length)}
-                aria-label="Switch variant"
-                className="p-2"
-              >
-                <img
-                  alt=""
-                  aria-hidden
-                  src="/assets/neo/product/chevron-down.svg"
-                  className="h-[6px] w-[14px] -scale-y-100"
-                />
-              </button>
-            )}
+
+            <div className="h-px w-full bg-black/15" />
+
+            {/* Row 2 */}
+            <div className="flex w-full items-start gap-[20px]">
+              {[model.stats[2], model.stats[3]].map((stat, i) => (
+                <Fragment key={stat.label}>
+                  {i > 0 && <div className="w-px self-stretch shrink-0 bg-black/15" />}
+                  <div className="relative flex min-w-px flex-1 flex-col items-start gap-[4px] overflow-clip">
+                    <p className="font-display font-semibold leading-[1.15] text-[#121212] whitespace-nowrap">
+                      <span className="text-[20px] tracking-[-0.4px]">{stat.value} </span>
+                      <span className="font-sans text-[14px] font-medium">{stat.unit}</span>
+                    </p>
+                    <p className="font-sans text-[12px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
+                      {stat.label}
+                    </p>
+                    <div
+                      className={`pointer-events-none absolute right-0 top-[calc(50%-0.22px)] h-[40px] -translate-y-1/2 mix-blend-darken ${stat.iconBoxClass}`}
+                    >
+                      <div className="relative size-full overflow-hidden">
+                        <img
+                          alt=""
+                          aria-hidden
+                          src="/assets/neo/product/stats-icons.png"
+                          className={`absolute max-w-none ${stat.spriteClass}`}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Heading + Copy + CTA */}
-        <div className="flex flex-col items-start gap-3">
-          <div className="flex items-center gap-2">
-            <img
-              alt=""
-              aria-hidden
-              src="/assets/neo/product/neo-logo-icon.svg"
-              className="size-[12px]"
-            />
-            <span className="font-sans text-[12px] font-medium uppercase tracking-wide text-[#121212]">
-              NEO BY EULER
-            </span>
-          </div>
-          <h1 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212]">
-            {model.title}
-          </h1>
-          <p className="font-sans text-[14px] leading-relaxed text-[#121212]/85">
-            {model.description}
-          </p>
-          <a
-            href="#brochure"
-            className="flex h-[40px] items-center justify-center gap-3 rounded-[4px] pl-4 pr-[2px]"
+        {/* Bottom Progress Indicator Pill (4736:14986) */}
+        <div
+          className="absolute bottom-[20.33px] left-1/2 z-10 flex h-[20px] w-[116.199px] -translate-x-1/2 items-center rounded-[14.4px] bg-[#121212] p-[4px]"
+          data-node-id="4736:14986"
+        >
+          <div
+            className="h-[12px] w-[29.891px] rounded-[23.04px]"
+            data-node-id="4736:14987"
             style={{
               backgroundImage:
-                "linear-gradient(112.61716218856415deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
+                "linear-gradient(100.20989515648421deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
             }}
-          >
-            <span className="font-display text-[14px] font-semibold leading-none text-white">
-              Download Brochure
-            </span>
-            <span className="flex size-[36px] items-center justify-center rounded-[2px] bg-[#121212]">
-              <img alt="" aria-hidden src="/assets/neo/product/arrow-white.svg" className="h-3 w-4" />
-            </span>
-          </a>
-        </div>
-
-        {/* Vehicle Image */}
-        <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-white">
-          <img
-            alt={`NEO by Euler ${model.title}`}
-            src="/assets/neo/product/hero-bg.png"
-            className="size-full object-cover object-center"
           />
-        </div>
-
-        {/* 2x2 Stats Grid */}
-        <div className="grid grid-cols-2 gap-3 rounded-[8px] bg-white/80 p-3.5 backdrop-blur-md">
-          {model.stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-0.5">
-              <p className="font-display font-semibold text-[#121212]">
-                <span className="text-[18px]">{stat.value} </span>
-                <span className="font-sans text-[12px] font-medium">{stat.unit}</span>
-              </p>
-              <p className="font-sans text-[12px] font-medium text-[#121212]/80">{stat.label}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

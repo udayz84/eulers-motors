@@ -76,7 +76,7 @@ export default function NeoProductFeatures() {
           className="flex flex-col items-start gap-[12px] lg:gap-[14px]"
           data-node-id="4100:10487"
         >
-          <div className="flex items-center gap-[12px]" data-node-id="4100:10488">
+          <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:10488">
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8792">
               <img
                 alt=""
@@ -86,7 +86,7 @@ export default function NeoProductFeatures() {
               />
             </div>
             <p
-              className="font-sans text-[14px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
+              className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
               data-node-id="4100:10491"
             >
               Built in
@@ -99,16 +99,16 @@ export default function NeoProductFeatures() {
             What you get, and why it matters
           </h2>
           <p
-            className="font-sans text-[14px] font-normal leading-normal text-[#121212] lg:text-[16px]"
+            className="font-sans text-[12px] font-normal leading-normal text-[#121212] lg:text-[16px]"
             data-node-id="4100:10493"
           >
             Not a list of parts. These are the things that change how your day actually goes.
           </p>
         </div>
 
-        {/* Content Row (4100:11893) */}
+        {/* Content Row (4100:11893) — Desktop */}
         <div
-          className="flex w-full flex-col-reverse items-stretch gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-0"
+          className="hidden lg:flex w-full flex-row items-start justify-between"
           data-node-id="4100:11893"
         >
           {/* Left Feature Accordion (4100:11687) */}
@@ -225,7 +225,7 @@ export default function NeoProductFeatures() {
 
           {/* Right Feature Visual Preview (4100:11816) */}
           <div
-            className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[16px] border border-[rgba(0,0,0,0.02)] sm:h-[320px] lg:h-[430px] lg:w-[586px] lg:rounded-[20px]"
+            className="relative h-[430px] w-[586px] shrink-0 overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.02)]"
             data-node-id="4100:11816"
           >
             <img
@@ -234,6 +234,116 @@ export default function NeoProductFeatures() {
               className="size-full object-cover"
             />
           </div>
+        </div>
+
+        {/* Mobile Feature Accordion (Figma 4736:14988 — image inside active card) */}
+        <div
+          className="flex w-full flex-col items-start gap-[12px] lg:hidden"
+          data-node-id="4736:14997"
+        >
+          {FEATURES.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            const shouldInvertIcon = item.iconIsDarkOnLight ? !isActive : isActive;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-expanded={isActive}
+                className={`relative flex w-full cursor-pointer flex-col items-start overflow-hidden px-[12px] text-left transition-all duration-300 ease-out ${
+                  isActive
+                    ? "rounded-[12px] bg-[#121212] pb-[16px] pt-[12px]"
+                    : "rounded-[6px] bg-white py-[12px]"
+                }`}
+              >
+                {/* Ambient glow inside active dark card */}
+                <div
+                  aria-hidden
+                  className={`pointer-events-none absolute left-[238.66px] top-[-98px] h-[265.945px] w-[300.904px] transition-opacity duration-300 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <img
+                    alt=""
+                    src="/assets/neo/product/glow-green.svg"
+                    className="absolute inset-[-69.07%_-61.05%] block size-full max-w-none"
+                  />
+                </div>
+                <div
+                  aria-hidden
+                  className={`pointer-events-none absolute left-0 top-[-120.05px] h-[243.12px] w-[258.219px] transition-opacity duration-300 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <img
+                    alt=""
+                    src="/assets/neo/product/glow-blue.svg"
+                    className="absolute inset-[-49.36%_-46.47%] block size-full max-w-none"
+                  />
+                </div>
+
+                {/* Collapsible Preview Image ABOVE title when active */}
+                <div
+                  className={`relative z-10 grid w-full transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+                    isActive
+                      ? "mb-[16px] grid-rows-[1fr] opacity-100"
+                      : "mb-0 grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="relative h-[174px] w-full overflow-hidden rounded-[12px]">
+                      <img
+                        alt={item.title}
+                        src={item.image}
+                        className="size-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Title Row (32×32 icon tile + 16px bold title) */}
+                <div className="relative z-10 flex h-[32px] w-full items-center gap-[8px]">
+                  <div
+                    className={`flex size-[32px] shrink-0 items-center justify-center rounded-[5.818px] transition-colors duration-300 ${
+                      isActive ? "bg-white" : "bg-[#121212]"
+                    }`}
+                  >
+                    <img
+                      alt=""
+                      aria-hidden
+                      src={item.icon}
+                      className={`size-[17.455px] transition-all duration-300 ${
+                        shouldInvertIcon ? "invert" : ""
+                      }`}
+                    />
+                  </div>
+                  <span
+                    className={`font-sans text-[16px] font-bold capitalize leading-normal transition-colors duration-300 ${
+                      isActive ? "text-white" : "text-[#121212]"
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+                </div>
+
+                {/* Collapsible Description */}
+                <div
+                  className={`relative z-10 grid w-full transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+                    isActive
+                      ? "mt-[10px] grid-rows-[1fr] opacity-100"
+                      : "mt-0 grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="font-sans text-[12px] font-normal leading-normal text-white">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

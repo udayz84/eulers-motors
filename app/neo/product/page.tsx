@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NeoNavbar from "@/components/sections/NeoNavbar";
+import NeoProductMobileScale from "@/components/sections/neo-product/NeoProductMobileScale";
 import NeoProductHero from "@/components/sections/neo-product/NeoProductHero";
 import NeoProductFeatures from "@/components/sections/neo-product/NeoProductFeatures";
 import NeoProductVariants from "@/components/sections/neo-product/NeoProductVariants";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function NeoProductPage() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-white text-[#121212]">
+      <NeoProductMobileScale />
       <NeoNavbar glow borderless />
       <NeoProductHero />
       <NeoProductFeatures />
