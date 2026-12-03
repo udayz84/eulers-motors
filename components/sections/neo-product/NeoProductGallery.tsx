@@ -7,6 +7,8 @@ interface GalleryThumb {
   alt: string;
   src: string;
   imgClass: string;
+  stageContainerClass?: string;
+  stageImgClass?: string;
   is360?: boolean;
 }
 
@@ -22,24 +24,29 @@ const THUMBNAILS: GalleryThumb[] = [
     alt: "NEO HiRANGE side profile",
     src: "/assets/neo/product/gallery-thumb-2.png",
     imgClass: "h-[114.95%] left-[-37.38%] top-[-7.88%] w-[175.63%]",
+    stageContainerClass: "bottom-[78px] h-[250px] w-[382px] lg:bottom-[30px] lg:h-[640px] lg:w-[980px]",
+    stageImgClass: "inset-0 size-full object-contain",
   },
   {
     id: "rear",
     alt: "NEO HiRANGE rear view",
     src: "/assets/neo/product/gallery-thumb-sheet.png",
     imgClass: "h-[316.42%] left-[-4.15%] top-[-106.42%] w-[342.67%]",
+    stageContainerClass: "bottom-[145px] size-[290px] lg:bottom-[145px] lg:size-[520px]",
   },
   {
     id: "top",
     alt: "NEO HiRANGE top view",
     src: "/assets/neo/product/gallery-thumb-sheet.png",
     imgClass: "h-[287.5%] left-[0.2%] top-[-187.5%] w-[311.36%]",
+    stageContainerClass: "bottom-[145px] size-[290px] lg:bottom-[145px] lg:size-[520px]",
   },
   {
     id: "chassis",
     alt: "NEO HiRANGE drivetrain and chassis",
     src: "/assets/neo/product/gallery-thumb-sheet.png",
     imgClass: "h-[316.42%] left-[-227.18%] top-[-208.02%] w-[342.67%]",
+    stageContainerClass: "bottom-[105px] size-[290px] lg:bottom-[80px] lg:size-[520px]",
   },
   {
     id: "360",
@@ -68,13 +75,13 @@ export default function NeoProductGallery() {
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <img
           alt=""
-          src="/assets/neo/product/gallery-mobile-bg.png"
-          className="size-full max-w-none object-bottom lg:hidden"
+          src="/assets/neo/product/gallery-mobile-bg.jpg"
+          className="size-full max-w-none object-cover object-bottom lg:hidden"
         />
         <img
           alt=""
-          src="/assets/neo/product/gallery-bg.png"
-          className="hidden lg:block size-full max-w-none object-cover"
+          src="/assets/neo/product/gallery-bg.jpg"
+          className="hidden lg:block size-full max-w-none object-cover object-bottom"
         />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)] lg:bg-[rgba(0,0,0,0.16)]" />
       </div>
@@ -107,14 +114,19 @@ export default function NeoProductGallery() {
           </div>
         ) : (
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 z-[5] size-[280px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[16px] bg-black/35 backdrop-blur-sm sm:size-[360px] lg:size-[480px]"
+            className={`pointer-events-none absolute left-1/2 z-[5] -translate-x-1/2 overflow-hidden ${
+              THUMBNAILS[activeThumb]?.stageContainerClass ??
+              "bottom-[105px] size-[290px] lg:bottom-[80px] lg:size-[520px]"
+            }`}
             data-node-id="4100:11913"
           >
             <img
               alt={THUMBNAILS[activeThumb]?.alt ?? "NEO by Euler view"}
               src={THUMBNAILS[activeThumb]?.src ?? "/assets/neo/product/gallery-overlay.png"}
               className={`absolute max-w-none transition-all duration-300 ${
-                THUMBNAILS[activeThumb]?.imgClass ?? "inset-0 size-full object-contain"
+                THUMBNAILS[activeThumb]?.stageImgClass ??
+                THUMBNAILS[activeThumb]?.imgClass ??
+                "inset-0 size-full object-contain"
               }`}
             />
           </div>
@@ -160,12 +172,22 @@ export default function NeoProductGallery() {
               <button
                 key={thumb.id}
                 type="button"
-                onClick={() => setActiveThumb(idx)}
+                disabled={thumb.is360}
+                onClick={() => {
+                  if (!thumb.is360) setActiveThumb(idx);
+                }}
                 aria-label={thumb.alt}
-                aria-pressed={isSelected}
-                className={`relative size-[50px] shrink-0 cursor-pointer overflow-hidden rounded-[3.226px] bg-[rgba(207,207,207,0.3)] transition-all lg:size-[80px] lg:rounded-[5.161px] ${
+                aria-pressed={thumb.is360 ? undefined : isSelected}
+                aria-disabled={thumb.is360 || undefined}
+                className={`relative size-[50px] shrink-0 overflow-hidden rounded-[3.226px] bg-[rgba(207,207,207,0.3)] transition-all lg:size-[80px] lg:rounded-[5.161px] ${
                   thumb.id === "chassis" ? "hidden lg:block" : ""
-                } ${isSelected ? "ring-2 ring-[#06dda2]" : "hover:opacity-90"}`}
+                } ${
+                  thumb.is360
+                    ? "cursor-default"
+                    : isSelected
+                    ? "cursor-pointer ring-2 ring-[#06dda2]"
+                    : "cursor-pointer hover:opacity-90"
+                }`}
               >
                 <img
                   alt=""
