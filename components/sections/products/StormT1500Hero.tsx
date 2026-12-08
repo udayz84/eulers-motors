@@ -14,16 +14,15 @@ const ASSET = "/assets/products/";
 const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? p : `${ASSET}${p}`;
 
 const STATS = [
-  { value: "210", unit: "km", label: "Certified Range" },
-  { value: "1,500", unit: "kg", label: "Payload Capacity" },
-  { value: "140", unit: "Nm", label: "Peak Torque" },
-  { value: "15", unit: "min", label: "Fast Charge (50km)" },
+  { value: "140+", unit: "km", label: "Real Range" },
+  { value: "1,500", unit: "kg", label: "Certified Payload" },
+  { value: "70", unit: "kmph", label: "Maximum Speed" },
+  { value: "100 km", unit: "in 30 minutes*", label: "DC Fast Charging" },
 ];
 
 const STORM_T1500_VARIANTS = [
-  { name: "T1500 DV", fullName: "Storm EV T1500 DV", range: "210 km ARAI", price: "₹12.80 L", image: "vehicle-storm-t1500-clean.png" },
-  { name: "T1500 PV", fullName: "Storm EV T1500 PV", range: "210 km ARAI", price: "₹12.50 L", image: "vehicle-storm-t1500-clean.png" },
-  { name: "T1500 FB", fullName: "Storm EV T1500 FB", range: "210 km ARAI", price: "₹12.60 L", image: "vehicle-storm-t1500-clean.png" },
+  { name: "T1500 – 220 cu. ft.", fullName: "Storm EV T1500", range: "140+ km Real Range", price: "₹12.50 L", image: "vehicle-storm-t1500-clean.png" },
+  { name: "T1500 – 260 cu. ft.", fullName: "Storm EV T1500", range: "140+ km Real Range", price: "₹12.80 L", image: "vehicle-storm-t1500-clean.png" },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
@@ -336,7 +335,10 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
     : VERIFY_CMS
     ? []
     : STORM_T1500_VARIANTS;
-  const tagline = VERIFY_CMS ? data?.tagline ?? "" : data?.tagline || "India\u2019s leading 1.5-tonne commercial EV goods carrier. 1,500 kg payload capacity, 8-foot deck length, 30 kW motor, and fast charging.";
+  const tagline = VERIFY_CMS
+    ? data?.tagline ?? ""
+    : data?.tagline ||
+      "Built for heavy-duty cargo operations. Carries up to 1,500 kg with 140+ km of real range.";
   const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   const selected = variants[selectedVariant];

@@ -53,30 +53,36 @@ function BulletPoint({ text }: { text: string }) {
 
 export default function ServiceNextStep({ data }: { data?: StrapiServiceNextStep }) {
   // CMS-driven copy with hardcoded fallbacks (careers page pattern)
-  const headerTitle = data?.headerTitle || "Not sure which dealer to use?";
+  const headerTitle = data?.headerTitle || "Keep your Euler ready for the road.";
   const headerSubtitle =
     data?.headerSubtitle ||
-    "Tell us where you work and how much you carry. We will put you with the right dealer and call you within one working day.";
-  const maintenanceTitle = data?.maintenanceTitle || "Keep maintenance predictable.";
+    "Explore maintenance options and warranty coverage for your Euler vehicle.";
+  const maintenanceTitle = data?.maintenanceTitle || "Keep your vehicle performing at its best.";
   const maintenanceBody =
     data?.maintenanceBody ||
-    "An Annual Maintenance Contract (AMC) covers your routine services, parts replacement, and priority breakdown support under one flat annual rate.";
+    "Get the right service support to maintain your vehicle’s performance and keep your operations running efficiently.";
   const maintenanceBullets = data?.maintenanceBullets?.length
     ? data.maintenanceBullets.map((b) => b.text)
-    : ["Scheduled periodic services included", "Free roadside assistance 24/7", "Subsidized accidental repairs & towing"];
-  const maintenanceCtaLabel = data?.maintenanceCtaLabel || "Enquire about AMC";
-  const warrantyTitle = data?.warrantyTitle || "Know what's covered.";
+    : [
+        "Timely servicing and maintenance support",
+        "Expert assistance for vehicle upkeep",
+        "Support for service and repair needs",
+      ];
+  const maintenanceCtaLabel = data?.maintenanceCtaLabel || "Enquire about maintenance";
+  const warrantyTitle = data?.warrantyTitle || "Know what your warranty covers.";
   const warrantyBody =
     data?.warrantyBody ||
-    "We stand behind our industrial-grade engineering with a comprehensive multi-year battery and vehicle warranty package.";
+    "Understand your vehicle’s warranty coverage and the protection available for key components, based on applicable terms.";
   const warrantyStat1Value = data?.warrantyStat1Value || "03";
-  const warrantyStat1Label = data?.warrantyStat1Label || "Standard Vehicle Warranty";
+  const warrantyStat1Label =
+    data?.warrantyStat1Label || "Standard Vehicle Warranty, depending on the vehicle";
   const warrantyStat2Value = data?.warrantyStat2Value || "05";
-  const warrantyStat2Label = data?.warrantyStat2Label || "Battery Pack Protection";
+  const warrantyStat2Label =
+    data?.warrantyStat2Label || "Battery Pack Protection, depending on the vehicle";
   const warrantyTerms =
     data?.warrantyTerms ||
-    "Coverage includes the permanent battery management system, drivetrain motor, and core chassis structures. Excludes regular wear-and-tear components such as brakes and tires.";
-  const warrantyCtaLabel = data?.warrantyCtaLabel || "Confirm test drive";
+    "Coverage depends on your vehicle model and applicable warranty terms. Check the details to understand inclusions and exclusions.";
+  const warrantyCtaLabel = data?.warrantyCtaLabel || "Explore warranty details";
   return (
     <section
       id="service-next-step"

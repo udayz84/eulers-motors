@@ -4,9 +4,9 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Storm EV LR 200 | Euler Motors - Commercial 4-Wheeler EV",
+  title: "Storm EV LongRange 200 | Euler Motors",
   description:
-    "Built for long city and highway runs. 1,200 kg payload, 200 km range, and liquid-cooled battery technology.",
+    "Discover Storm EV LongRange 200 with 200+ km RealRange™, 1,500 kg payload capacity and advanced vehicle features.",
 };
 
 export default function Lr200Page() {

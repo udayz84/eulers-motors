@@ -179,7 +179,7 @@ export default function PrimeBanner({
         {/* Service page specific subtitle */}
         {isServicePage && (
           <p className="w-full max-w-[340px] font-sans text-[12px] font-normal leading-normal text-[#ccc] md:max-w-[480px] md:text-[15px] lg:text-[16px] lg:leading-normal md:!text-[#FFF]">
-            {description || "Return the car within 24 hours, and we'll provide you with a complimentary spare vehicle."}
+            {description || "Get on-the-spot assistance from trained technicians and mobile service teams to help minimise vehicle downtime."}
           </p>
         )}
 

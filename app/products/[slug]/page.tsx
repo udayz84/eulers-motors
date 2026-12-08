@@ -12,24 +12,24 @@ export const revalidate = 60;
 
 const FALLBACK_METADATA: Record<ProductKey, { title: string; description: string }> = {
   "storm-ev-lr200": {
-    title: "Storm EV LR 200 | Euler Motors - Commercial 4-Wheeler EV",
+    title: "Storm EV LongRange 200 | Euler Motors",
     description:
-      "Built for long city and highway runs. 1,200 kg payload, 200 km range, and liquid-cooled battery technology.",
+      "Discover Storm EV LongRange 200 with 200+ km RealRange™, 1,500 kg payload capacity and advanced vehicle features.",
   },
   "hiload-ev": {
-    title: "HiLoad EV | Euler Motors - India's Most Powerful Electric 3-Wheeler",
+    title: "HiLoad EV | Electric Cargo Vehicle",
     description:
-      "Euler HiLoad EV is India's highest payload electric 3-wheeler cargo vehicle with 688 kg payload, 170 km ARAI certified range, and ArcReactor™ liquid cooling.",
+      "Explore Euler HiLoad EV, an electric cargo three-wheeler available in SR and XR variants, built for everyday commercial operations.",
   },
   "turbo-ev-1000": {
-    title: "Turbo EV 1000 | Euler Motors - World's First 1-Tonne Commercial EV Truck",
+    title: "Turbo EV 1000 | Electric Cargo Vehicle",
     description:
-      "Euler Turbo EV 1000 offers 1,000 kg certified payload, up to 220 km ARAI certified range, fast charging, and electronic power steering starting from ₹5.99 Lakh.",
+      "Explore the Euler Turbo EV 1000, an electric cargo vehicle with up to 1,000 kg payload capacity. Discover its range, performance and features.",
   },
   "storm-ev-t1500": {
-    title: "Storm EV T1500 | Euler Motors - 1.5-Tonne Electric Goods Carrier Pickup",
+    title: "Storm EV T1500 | Electric Truck",
     description:
-      "Euler Storm EV T1500 is India's leading 1.5-tonne commercial electric goods carrier with 1,500 kg payload, 8-foot deck length, and liquid-cooled battery technology.",
+      "Explore Storm EV T1500, a heavy-duty electric cargo vehicle with 1,500 kg payload capacity, 140+ km RealRange™ and fast charging.",
   },
 };
 

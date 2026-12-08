@@ -16,10 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getDealerLocatorPageData();
   const seo = data?.seo;
   return {
-    title: seo?.metaTitle || "Find an Euler Motors Dealer, Charging Station, or Service Center Near You",
+    title: seo?.metaTitle || "Find an Euler Motors Dealer",
     description:
       seo?.metaDescription ||
-      "Locate authorized Euler Motors dealers, fast charging stations, and certified service centers across India. Book a doorstep test drive today.",
+      "Find an Euler Motors showroom or authorised dealer near you. Explore electric vehicles and connect with our sales team.",
     keywords: seo?.keywords || "euler dealer locator, euler service center, ev charging station, euler motors showroom",
   };
 }

@@ -31,36 +31,41 @@ type Tip = {
  */
 const TIPS: Tip[] = [
   {
-    title: "Check tyres regularly",
-    description: "Maintain recommended PSI for optimal battery range and heavy-load road grip.",
+    title: "Check tyre pressure",
+    description:
+      "Maintain recommended tyre pressure for better efficiency, safe handling and reliable performance under load.",
     icon: "/assets/service/preventive/icon-tyres.png",
     size: [303, 207],
     box: [4.9, 19.51, 90.38, 64.07],
   },
   {
-    title: "Keep charging healthy",
-    description: "Avoid fully draining the battery. Keep state of charge between 20% and 80%.",
+    title: "Charge smart",
+    description:
+      "Avoid letting the battery run critically low. Follow Euler’s recommended charging practices to support battery health.",
     icon: "/assets/service/preventive/icon-charging.png",
     size: [284, 243],
     box: [6.14, 8.81, 88.33, 78.42],
   },
   {
-    title: "Follow scheduled service",
-    description: "Visit our authorized centres every 10,000 km for proactive check-ups.",
+    title: "Stay on schedule",
+    description:
+      "Follow the recommended service schedule to help identify issues early and maintain vehicle performance.",
     icon: "/assets/service/preventive/icon-service.png",
     size: [251, 228],
     box: [12.64, 12.85, 74.86, 70.56],
   },
   {
-    title: "Watch warning signs",
-    description: "Address any critical dashboard errors or thermal alert signs instantly.",
+    title: "Monitor vehicle health",
+    description:
+      "Pay attention to vehicle alerts and performance changes to identify potential issues before they affect your operations.",
     icon: "/assets/service/preventive/icon-warnings.png",
     size: [262, 233],
     box: [10.94, 14.17, 78.14, 72.11],
   },
   {
-    title: "Keep your vehicle clean",
-    description: "Keep cooling vents free of heavy mud and delivery highway dust.",
+    title: "Get expert assistance",
+    description:
+      "Contact Euler Motors’ service team when your vehicle needs inspection, maintenance or repair support.",
     icon: "/assets/service/preventive/icon-clean.png",
     size: [230, 230],
     box: [16.01, 14.39, 68.6, 71.18],
@@ -115,10 +120,10 @@ export default function ServicePreventiveAdvice({
   });
   const eyebrowLabel = data?.eyebrow || "Preventive advice";
   const headerLine = data?.headerLine || "Keep your Euler performing at its best.";
-  const sectionTitle = data?.title || "Keep your Neo running better";
+  const sectionTitle = data?.title || "A little care goes a long way";
   const sectionSubtitle =
     data?.subtitle ||
-    "Maximize efficiency and prolong vehicle battery lifespan with simple routine habits.";
+    "Simple maintenance habits can help protect your vehicle’s performance, battery health and uptime.";
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);

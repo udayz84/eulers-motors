@@ -1441,6 +1441,8 @@ export interface StrapiAboutEulerCard {
 export interface StrapiAboutEulerSection {
   id?: number;
   eyebrow?: string;
+  title?: string;
+  description?: string;
   cards?: StrapiAboutEulerCard[];
 }
 

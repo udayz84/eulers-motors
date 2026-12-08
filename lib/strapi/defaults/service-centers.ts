@@ -7,9 +7,9 @@ export const defaultServiceCentersPageData: StrapiServiceCentersPageData = {
     tabDealerLabel: "Dealer Locator",
     tabChargingLabel: "Charging Stations",
     tabServiceLabel: "Service Centers",
-    title: "Find an Euler Motors Authorized Service Center",
+    title: "Expert care for every kilometre ahead",
     subtitle:
-      "Authorized Euler service centers with genuine parts and certified experts across India.",
+      "Locate an Euler Motors service centre near you.",
     searchPlaceholder: "Search service centers by city",
     resultsLabel: "service centers near you",
     defaultCity: "New Delhi",
@@ -20,10 +20,20 @@ export const defaultServiceCentersPageData: StrapiServiceCentersPageData = {
     helplineLabel: "Toll-Free Helpline",
     helplineNumber: "1800-2128-2128",
   },
+  primeBanner: {
+    title: "Get expert on-site assistance with Euler Prime",
+    body: "Get on-the-spot assistance from trained technicians and mobile service teams to help minimise vehicle downtime.",
+    ctaLabel: "Explore Euler Prime",
+    stats: [
+      { value: "90 mins*", label: "Urban service response" },
+      { value: "On-the-spot", label: "Service at your location" },
+      { value: "Mobile teams", label: "Technicians, bikes and vans" },
+    ],
+  },
   faqSection: DEFAULT_CHARGING_STATIONS_PAGE.faqSection,
   seo: {
-    metaTitle: "Find an Euler Motors Authorized Service Center",
+    metaTitle: "EV Service Centres | Euler Motors",
     metaDescription:
-      "Authorized Euler service centers with genuine parts and certified experts across India.",
+      "Find Euler Motors service centres for electric vehicle maintenance, repairs and support. Explore doorstep servicing with Euler Prime.",
   },
 };

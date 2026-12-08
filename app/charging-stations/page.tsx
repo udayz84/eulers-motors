@@ -18,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const hero = data?.hero;
   const seo = data?.seo;
   return {
-    title: seo?.metaTitle || hero?.chargingTabTitle || "Find an EV Charging Point Across India",
+    title: seo?.metaTitle || hero?.chargingTabTitle || "EV Charging Stations | Euler Motors",
     description:
       seo?.metaDescription ||
       hero?.chargingTabSubtitle ||
-      "1,412 fast charging points across India, with live status on each one.",
+      "Explore Euler Motors' charging network and find electric vehicle charging stations for convenient and accessible charging.",
     keywords: seo?.keywords || "ev charging station, euler fast charge, commercial ev charger, ccs2 charging india",
   };
 }

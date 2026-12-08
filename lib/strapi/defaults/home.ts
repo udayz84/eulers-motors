@@ -7,9 +7,9 @@ import { HomePageData } from "@/types/strapi";
  */
 export const DEFAULT_HOME_PAGE: HomePageData = {
   seo: {
-    metaTitle: "Euler Motors — Commercial Electric Vehicles for India's Future",
+    metaTitle: "Electric Commercial Vehicles | Euler Motors",
     metaDescription:
-      "Euler Motors manufactures high-performance commercial electric vehicles designed for tough Indian roads and maximum fleet profitability.",
+      "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
     keywords: "electric vehicles, commercial ev, euler storm, euler turbo, cargo ev",
     preventIndexing: false,
   },
@@ -101,8 +101,8 @@ export const DEFAULT_HOME_PAGE: HomePageData = {
     ],
   },
   neoPromo: {
-    eyebrow: "Presenting the future of Auto",
-    title: "Neo by Euler",
+    eyebrow: "ELECTRIC 3-WHEELER COMMERCIAL MOBILITY",
+    title: "Meet Neo by Euler.",
     body: "Discover HiLoad EV, HiRange EV and HiCity EV, designed for urban and semi-urban passenger mobility and cargo deliveries.",
     ctaLabel: "Explore Neo by Euler",
     ctaHref: "/products",
@@ -281,7 +281,7 @@ export const DEFAULT_HOME_PAGE: HomePageData = {
   },
   savingsCalculator: {
     eyebrow: "SAVINGS CALCULATOR",
-    title: "Calculate your savings",
+    title: " Save more on operating costs.",
     defaultDailyKm: 60,
     defaultYears: 5,
     chartImageAlt:

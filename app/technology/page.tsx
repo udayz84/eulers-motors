@@ -20,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getTechnologyPageData();
   const seo = data?.seo;
   return {
-    title: seo?.metaTitle || "Technology | Euler Motors",
+    title: seo?.metaTitle || "EV Technology | Euler Motors",
     description:
       seo?.metaDescription ||
-      "Commercial EV engineering built smarter for Indian roads, charging reliability, and maximum fleet profitability.",
+      "Explore Euler Motors' EV technology, intelligent battery systems, connected features and advanced vehicle technologies.",
     keywords: seo?.keywords || "euler motors technology, commercial ev, liquid cooled battery, shepherd app",
   };
 }

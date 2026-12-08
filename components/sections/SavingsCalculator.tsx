@@ -111,7 +111,7 @@ export interface SavingsCalculatorProps {
 
 export default function SavingsCalculator({
   eyebrow = "Savings calculator",
-  title = "Calculate your savings",
+  title = " Save more on operating costs.",
   defaultDailyKm = 60,
   defaultYears = 5,
 }: SavingsCalculatorProps = {}) {

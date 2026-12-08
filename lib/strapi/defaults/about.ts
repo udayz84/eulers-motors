@@ -9,63 +9,102 @@ import type {
 export const DEFAULT_TIMELINE_MILESTONES: StrapiTimelineMilestone[] = [
   {
     year: 2018,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    title: "India's first Li-ion-powered electric cargo 3W.",
+    description:
+      "Founded and launched India's first commercial L3 electric cargo 3W with a Li-ion battery. Established an in-house R&D centre for battery, mechanical, electronics and electrical systems.",
+    badges: ["L3 Electric Cargo 3W", "Li-ion Battery", "In-house R&D"],
     desktopImage: "/assets/timeline/timeline-1.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 1,
   },
   {
-    year: 2020,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    year: 2019,
+    title: "Building the foundation for nationwide expansion.",
+    description:
+      "Began production, set up over 100 charging points and the first showroom. Expanded the fleet to over 170 L3 cargo EVs.",
+    badges: ["100+ Charging Points", "First Showroom", "170+ L3 Cargo EVs"],
     desktopImage: "/assets/timeline/timeline-3.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 2,
   },
   {
-    year: 2022,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    year: 2020,
+    title: "India's first liquid-cooled fast-charging battery for L5 cargo EVs.",
+    description:
+      "Deployed over 200 L3 vehicles and developed India's first liquid-cooled battery for L5 cargo EVs with fast charging. Gained the trust of leading clients like BigBasket and Flipkart.",
+    badges: ["200+ L3 Vehicles", "Liquid-cooled Battery", "Fast Charging"],
     desktopImage: "/assets/timeline/timeline-1.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 3,
   },
   {
-    year: 2024,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    year: 2021,
+    title: "Introducing India's highest-payload 3W.",
+    description:
+      "Launched HiLoad with a 688 kg payload, introduced India's first DC fast-charging system for commercial EVs and won EV of the Year at the Apollo CV Awards.",
+    badges: ["688 kg Payload", "DC Fast Charging", "Apollo CV Awards"],
     desktopImage: "/assets/timeline/timeline-3.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 4,
   },
   {
-    year: 2025,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    year: 2022,
+    title: "Taking electric mobility to more cities.",
+    description:
+      "Started 4W cargo EV development, expanded to 10 cities with the COCO model and launched India's first 3W EV with a 5-year battery warranty. HiLoad's fleet surpassed 1 lakh km in real-world operations.",
+    badges: ["10 Cities", "4W Cargo EV Development", "1 Lakh km"],
     desktopImage: "/assets/timeline/timeline-1.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 5,
   },
   {
-    year: 2026,
-    title: "One thousand vehicles at work.",
-    description: "Enough data from enough routes to design the\nnext one with confidence.",
-    badges: ["CCS2", "60 kW", "4 of 6 free"],
+    year: 2023,
+    title: "Expanding products, production and reach.",
+    description:
+      "Launched HiLoad+, started the Palwal factory with a capacity of 25,000–30,000 units and expanded to 32 showrooms across 20 COCO and 12 DODO locations. Became Delhi's market leader by June 2023.",
+    badges: ["HiLoad+", "25,000–30,000 Units", "32 Showrooms"],
     desktopImage: "/assets/timeline/timeline-3.png",
     mobileImage: "/assets/timeline/mobile-timeline-1.png",
     isActive: true,
     order: 6,
+  },
+  {
+    year: 2024,
+    title: "Entering the four-wheeler commercial EV market.",
+    description:
+      "Entered the 4W commercial EV market with Storm T1500 and LongRange 200, expanded the DODO network to 32 cities and started prototype trials for HiCity, an urban passenger 3W.",
+    badges: ["Storm T1500", "LongRange 200", "HiCity Prototype"],
+    desktopImage: "/assets/timeline/timeline-1.png",
+    mobileImage: "/assets/timeline/mobile-timeline-1.png",
+    isActive: true,
+    order: 7,
+  },
+  {
+    year: 2025,
+    title: "Expanding the commercial EV portfolio.",
+    description:
+      "Launched Turbo EV 1000, described as the world's first affordable 1-tonne EV mini truck, and NEO HiRange. Crossed 20 crore green kilometres across commercial platforms.",
+    badges: ["Turbo EV 1000", "NEO HiRange", "20 Crore Green Kilometres"],
+    desktopImage: "/assets/timeline/timeline-3.png",
+    mobileImage: "/assets/timeline/mobile-timeline-1.png",
+    isActive: true,
+    order: 8,
+  },
+  {
+    year: 2026,
+    title: "Strengthening manufacturing and market leadership.",
+    description:
+      "Inaugurated a dedicated manufacturing facility to expand the 4-wheeler portfolio and achieved a 28% share in the LCV market.",
+    badges: ["Manufacturing Facility", "Series E Funding", "28% LCV Market Share"],
+    desktopImage: "/assets/timeline/timeline-1.png",
+    mobileImage: "/assets/timeline/mobile-timeline-1.png",
+    isActive: true,
+    order: 9,
   },
 ];
 
@@ -208,39 +247,71 @@ export const DEFAULT_ESG_REPORTS: StrapiEsgReport[] = [
 
 export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   hero: {
-    eyebrow: "About Euler Motors",
-    title: "Driving India's Electric Future",
+    eyebrow: "ABOUT EULER MOTORS",
+    title: "Driving India’s Electric Future Forward",
     description:
-      "Euler Motors is an Indian electric vehicle company focused on building reliable commercial vehicles for businesses that move India every day.",
+      "Euler Motors is shaping the future of commercial mobility and passenger mobility in India through electric vehicles engineered for performance, reliability and the evolving needs of businesses and commuters.",
     desktopImage: "/assets/about-euler/desktop-bg-new.png",
     mobileImage: "/assets/about-euler/mobile-bg-new.png",
     mobileOverlayImage: "/assets/about-euler/mobile-overlay-new.png",
   },
   eulerSection: {
     eyebrow: "About Euler",
+    title: "Engineering electric mobility for Indian businesses.",
+    description:
+      "Euler Motors designs and builds electric commercial vehicles for India’s cargo and logistics needs, with a focus on performance, reliability and the realities of everyday business operations.",
     cards: [
       {
-        badge: "Purpose",
-        title: "Built for Businesses",
+        badge: "OUR PURPOSE",
+        title: "Accelerating electric mobility",
         description:
-          "We build electric commercial vehicles that help businesses move more and spend less.",
-        stat: "Founded in New Delhi, 2018",
+          "We believe that the future is electric. We build commercial EVs to help accelerate this transition across India.",
+        stat: "",
         mobileImage: "/assets/about-euler/card-1-mobile.png",
         desktopImage: "/assets/about-euler/card-1-desktop.png",
       },
       {
-        badge: "Customer First",
-        title: "Every Decision Starts Here",
-        description: "We build around real customer needs, not assumptions.",
-        stat: "1000+ Daily Business Trips",
+        badge: "ENGINEERING & INNOVATION",
+        title: "Ideas engineered into action",
+        description:
+          "Our focus on engineering and innovation is reflected in more than 50 patents filed.",
+        stat: "",
         mobileImage: "/assets/about-euler/card-2-mobile.png",
         desktopImage: "/assets/about-euler/card-2-desktop.png",
       },
       {
-        badge: "Ownership",
-        title: "We Own the Outcome",
-        description: "We take responsibility for every vehicle on the road, end to end.",
-        stat: "24/7 Roadside Support",
+        badge: "OUR APPROACH",
+        title: "Made for India, from India",
+        description:
+          "We are focused on advancing electric commercial mobility with vehicles developed for the Indian market.",
+        stat: "",
+        mobileImage: "/assets/about-euler/card-3-mobile.png",
+        desktopImage: "/assets/about-euler/card-3-desktop.png",
+      },
+      {
+        badge: "OUR PEOPLE",
+        title: "Driven by the people behind the progress",
+        description:
+          "A team of 100+ members works towards advancing Euler Motors' electric mobility vision.",
+        stat: "",
+        mobileImage: "/assets/about-euler/card-1-mobile.png",
+        desktopImage: "/assets/about-euler/card-1-desktop.png",
+      },
+      {
+        badge: "OUR PROGRESS",
+        title: "From belief to vehicles on the road",
+        description:
+          "With 1,000+ EVs on the road, Euler's electric mobility vision is taking shape in the real world.",
+        stat: "",
+        mobileImage: "/assets/about-euler/card-2-mobile.png",
+        desktopImage: "/assets/about-euler/card-2-desktop.png",
+      },
+      {
+        badge: "OUR BACKING",
+        title: "A vision backed by conviction",
+        description:
+          "Leading global investors back Euler Motors' vision for electric mobility and its ambition to accelerate adoption.",
+        stat: "",
         mobileImage: "/assets/about-euler/card-3-mobile.png",
         desktopImage: "/assets/about-euler/card-3-desktop.png",
       },
@@ -249,38 +320,39 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   beliefSection: {
     eyebrow: "Customers",
     mobileEyebrow: "Our Belief",
-    title: "Building More Than Electric Vehicles",
+    title: "Commercial mobility, shaped by real-world needs",
     description:
-      "At Euler Motors, we believe a commercial vehicle should do more than move goods. It should help businesses grow, reduce running costs and make every working day more productive. That's why every vehicle, every technology and every decision starts with the people who use it every day.",
+      "Every delivery business faces different demands. From navigating Indian roads to managing operating costs, Euler Motors focuses on the challenges that matter to the people who depend on their vehicles every day.",
     cards: [
       {
-        title: "Built around real business needs",
+        title: "Built around the demands of daily business",
         image: "/assets/about-euler/belief-card-1.png",
       },
       {
-        title: "Designed for Indian roads",
+        title: "Ready for India's road conditions",
         image: "/assets/about-euler/belief-card-2.png",
       },
       {
-        title: "Customer feedback drives innovation",
+        title: "Customer insights shape what comes next",
         image: "/assets/about-euler/belief-card-3.png",
       },
       {
-        title: "Reliable performance",
+        title: "Performance that meets the demands of the job",
         image: "/assets/about-euler/belief-card-4.png",
       },
     ],
   },
   timelineSection: {
     eyebrow: "Timeline",
-    title: "Milestones That Shaped Euler",
+    title: "Milestones that shaped Euler",
     description:
-      "Euler Motors is an Indian electric vehicle company focused on building reliable commercial vehicles for businesses that move India every day.",
+      "Since 2018, Euler Motors has been shaping the future of Indian commercial mobility through product innovation, technological breakthroughs and expansion.",
   },
   factorySection: {
     eyebrow: "How we build",
     title: "Inside Our Factory",
-    description: "See how every Euler vehicle is built and tested.",
+    description:
+      "Take a closer look at how Euler vehicles are engineered, built and tested to meet the demands of everyday business operations.",
     cta: {
       label: "Learn about our technology",
       href: "/technology",
@@ -291,11 +363,11 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   },
   leadershipSection: {
     eyebrow: "OUR LEADERSHIP",
-    title: "The People Building What's Next",
+    title: "Meet the Leaders Shaping Euler",
   },
   partnersSection: {
     eyebrow: "Partners and investors",
-    title: "Trusted by investors.",
+    title: "Building the Future, Together",
     partners: [
       { name: "QRG", logoUrl: "/assets/partners-investors/qrg.webp", width: 80, desktopWidth: 224 },
       { name: "Moglix", logoUrl: "/assets/partners-investors/moglix.webp", width: 64, desktopWidth: 180 },
@@ -306,7 +378,7 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   },
   recognitionSection: {
     eyebrow: "Recognition",
-    title: "Awards and recognition.",
+    title: "Milestones Worth Celebrating",
     image: "/assets/awards/desktop-bg.png",
   },
   esgSection: {
@@ -317,14 +389,14 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
     tabs: [
       {
         tabTitle: "Environment",
-        headline: "Every kilometre driven electric is diesel never burned.",
+        headline: "Changing the Way India Moves.",
         summary:
-          "Our vehicles replace diesel on routes that run six days a week. The saving turns up in the fuel bill long before it turns up in a report.",
+          "Every kilometre driven by Euler Motors contributes to reducing diesel consumption and the environmental impact of commercial transportation.",
         image: "/assets/about-euler/esg-photo.png",
         stats: [
-          { value: "480M", unit: "km", label: "driven electric" },
-          { value: "1,000+", unit: "", label: "EVs on road" },
-          { value: "40", unit: "cities", label: "with charging" },
+          { value: "625M+", unit: "km", label: "Driven electric" },
+          { value: "24,000+", unit: "", label: "EVs on road" },
+          { value: "84M+", unit: "", label: "Carbon emissions impact*" },
         ],
         cards: [
           {
@@ -354,9 +426,9 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
           "We design commercial EVs for driver ergonomics, lower cabin heat and vibration, and invest in continuous training across every plant and service depot.",
         image: "/assets/about-euler/esg-photo.png",
         stats: [
-          { value: "480M", unit: "km", label: "driven electric" },
-          { value: "1,000+", unit: "", label: "EVs on road" },
-          { value: "40", unit: "cities", label: "with charging" },
+          { value: "625M+", unit: "km", label: "Driven electric" },
+          { value: "24,000+", unit: "", label: "EVs on road" },
+          { value: "84M+", unit: "", label: "Carbon emissions impact*" },
         ],
         cards: [
           {
@@ -386,9 +458,9 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
           "From AIS-156 certified battery packs to transparent supplier audits, every Euler vehicle is backed by measurable quality and safety standards.",
         image: "/assets/about-euler/esg-photo.png",
         stats: [
-          { value: "480M", unit: "km", label: "driven electric" },
-          { value: "1,000+", unit: "", label: "EVs on road" },
-          { value: "40", unit: "cities", label: "with charging" },
+          { value: "625M+", unit: "km", label: "Driven electric" },
+          { value: "24,000+", unit: "", label: "EVs on road" },
+          { value: "84M+", unit: "", label: "Carbon emissions impact*" },
         ],
         cards: [
           {
@@ -425,21 +497,35 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   },
   hiringSection: {
     eyebrow: "Join the journey",
-    title: "We are hiring, and we are selling.",
+    title: "Build the Future of Mobility with Us.",
     description:
-      "Either way, the same question applies. Does the work help somebody earn more than they did yesterday?",
+      "Be part of a team that's rethinking electric mobility and building solutions for India's evolving transportation needs.",
     cta: {
-      label: "View Job openings",
+      label: "Explore Career Opportunities",
       href: "/careers",
       variant: "primary",
     },
     desktopImage: "/assets/hiring/desktop-bg-new.png",
     mobileImage: "/assets/hiring/mobile-bg-new.png",
   },
+  contactSection: {
+    eyebrow: "NEXT STEP",
+    title: "Ready to make the switch?",
+    description:
+      "Tell us about your business. We’ll help you find the right Euler vehicle for your daily runs.",
+    form: {
+      heading: "What are you looking for?",
+      tabs: [
+        { tabTitle: "Test drive", ctaLabel: "Submit enquiry" },
+        { tabTitle: "Price enquiry", ctaLabel: "Submit enquiry" },
+        { tabTitle: "Fleet solutions", ctaLabel: "Submit enquiry" },
+      ],
+    },
+  },
   seo: {
-    metaTitle: "About Euler Motors — Driving India's Electric Future",
+    metaTitle: "About Euler Motors | Our Story",
     metaDescription:
-      "Learn about Euler Motors, our leadership team, manufacturing excellence, ESG commitments, milestones, and commercial electric vehicle journey across India.",
+      "Discover Euler Motors and its vision for transforming commercial mobility through electric vehicles, innovation and technology.",
     keywords:
       "about euler motors, euler motors leadership, commercial ev india, euler factory, euler esg",
   },

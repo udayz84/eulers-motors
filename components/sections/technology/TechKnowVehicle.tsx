@@ -1,9 +1,74 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyKnowVehicleSection } from "@/types/strapi";
+
+/**
+ * Enables click-and-drag horizontal scrolling directly over button chips,
+ * distinguishing a drag (> 5px movement) from a normal chip click.
+ */
+function useChipDragScroll(ref: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let hasMoved = false;
+
+    const onMouseDown = (e: MouseEvent) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      hasMoved = false;
+      startX = e.pageX;
+      scrollStart = el.scrollLeft;
+      el.style.scrollBehavior = "auto";
+      el.classList.add("cursor-grabbing");
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (!isDown) return;
+      const walk = e.pageX - startX;
+      if (Math.abs(walk) > 5) {
+        hasMoved = true;
+      }
+      if (hasMoved) {
+        e.preventDefault();
+        el.scrollLeft = scrollStart - walk;
+      }
+    };
+
+    const onMouseUp = () => {
+      if (!isDown) return;
+      isDown = false;
+      el.style.scrollBehavior = "";
+      el.classList.remove("cursor-grabbing");
+
+      if (hasMoved) {
+        const suppressClick = (clickEvent: MouseEvent) => {
+          clickEvent.preventDefault();
+          clickEvent.stopPropagation();
+          window.removeEventListener("click", suppressClick, true);
+        };
+        window.addEventListener("click", suppressClick, true);
+        setTimeout(() => window.removeEventListener("click", suppressClick, true), 50);
+      }
+    };
+
+    el.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+
+    return () => {
+      el.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [ref]);
+}
 
 const A = "/assets/technology-page";
 
@@ -141,6 +206,13 @@ function DesktopChip({
 /** TECHNOLOGY page — "The parts / Know Your Vehicle Better" (Figma 3006:10290, 393×743). */
 export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
   const [selectedChip, setSelectedChip] = useState(0);
+  const mobileChipsRef = useRef<HTMLDivElement>(null);
+  const tabletChipsRef = useRef<HTMLDivElement>(null);
+  const desktopChipsRef = useRef<HTMLDivElement>(null);
+
+  useChipDragScroll(mobileChipsRef);
+  useChipDragScroll(tabletChipsRef);
+  useChipDragScroll(desktopChipsRef);
 
   const eyebrow = data?.eyebrow || "";
   const title = data?.title || "";
@@ -208,7 +280,10 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
 
         {/* part chips — row scrolls horizontally */}
         {parts.length > 0 && (
-          <div className="no-scrollbar absolute left-0 top-[335.06px] flex w-full items-stretch gap-2 overflow-x-auto overflow-y-hidden pl-[19.99px] pr-5">
+          <div
+            ref={mobileChipsRef}
+            className="no-scrollbar absolute left-0 top-[335.06px] flex w-full items-stretch gap-2 overflow-x-auto overflow-y-hidden pl-[19.99px] pr-5 cursor-grab active:cursor-grabbing select-none"
+          >
             {parts.map((part, i) => (
               <Chip
                 key={part.id ?? `${part.partName}-${i}`}
@@ -301,7 +376,8 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
             <div className="flex w-full min-w-0 flex-1 flex-col gap-6">
               {parts.length > 0 && (
                 <div
-                  className="no-scrollbar flex w-full min-w-0 items-center gap-2.5 overflow-x-auto overflow-y-hidden"
+                  ref={tabletChipsRef}
+                  className="no-scrollbar flex w-full min-w-0 items-center gap-2.5 overflow-x-auto overflow-y-hidden pr-4 cursor-grab active:cursor-grabbing select-none"
                   onWheel={(event) => {
                     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
                     if (delta !== 0) {
@@ -339,7 +415,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
                               {detail.label}
                             </p>
                           )}
-                          <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 md:text-[15px] line-clamp-2">
+                          <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 md:text-[15px]">
                             {detail.body}
                           </p>
                         </div>
@@ -402,7 +478,8 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
           {/* Chips row */}
           {parts.length > 0 && (
             <div
-              className="absolute left-[764.2px] top-[95.78px] flex h-[115.6px] w-[675.8px] min-w-0 items-center gap-[9.6px] overflow-x-auto overflow-y-hidden no-scrollbar"
+              ref={desktopChipsRef}
+              className="absolute left-[764.2px] top-[95.78px] flex h-[115.6px] w-[675.8px] min-w-0 items-center gap-[9.6px] overflow-x-auto overflow-y-hidden pr-[80px] no-scrollbar cursor-grab active:cursor-grabbing select-none"
               onWheel={(event) => {
                 const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
                 if (delta !== 0) {
@@ -425,14 +502,14 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
 
           {/* Details card */}
           {selectedPart && (
-            <div className="absolute left-[764.2px] top-[234.78px] flex h-[304px] w-[596px] flex-col items-start gap-5 overflow-hidden rounded-[8px] border border-[rgba(204,204,204,0.12)] bg-[linear-gradient(180deg,rgba(18,18,18,0.2)_41.677%,rgba(0,0,0,0.2)_100%)] p-3">
+            <div className="absolute left-[764.2px] top-[234.78px] flex min-h-[304px] w-[596px] flex-col items-start gap-5 rounded-[8px] border border-[rgba(204,204,204,0.12)] bg-[linear-gradient(180deg,rgba(18,18,18,0.2)_41.677%,rgba(0,0,0,0.2)_100%)] p-3">
               <div className="flex flex-col items-start gap-5 w-full">
                 <h3 className="w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] text-white shrink-0">
                   {selectedPart.title}
                 </h3>
-                <div className="flex w-full flex-col items-start gap-1 overflow-hidden">
+                <div className="flex w-full flex-col items-start gap-1">
                   {details.map((detail, idx) => (
-                    <div key={`${detail.label}-${idx}`} className="flex h-[75px] w-full shrink-0 flex-col items-start gap-2 rounded-[8px] bg-black p-3 min-[1440px]:w-[570px] min-[1440px]:self-stretch">
+                    <div key={`${detail.label}-${idx}`} className="flex min-h-[75px] w-full shrink-0 flex-col items-start gap-2 rounded-[8px] bg-black p-3 min-[1440px]:w-[570px] min-[1440px]:self-stretch">
                       {detail.label && (
                         <p
                           className={`whitespace-nowrap font-sans text-[15px] font-bold leading-[1.15] tracking-[-0.3px] shrink-0 min-[1440px]:text-[18px] min-[1440px]:tracking-[-0.36px] ${detail.accent ? "text-[#1d6fff] min-[1440px]:text-[#ccc]" : "text-[#ccc]"}`}
@@ -440,7 +517,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
                           {detail.label}
                         </p>
                       )}
-                      <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 line-clamp-2 min-[1440px]:flex-[1_0_0] min-[1440px]:text-[16px] min-[1440px]:tracking-[-0.32px] min-[1440px]:opacity-100">
+                      <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 min-[1440px]:text-[16px] min-[1440px]:tracking-[-0.32px] min-[1440px]:opacity-100">
                         {detail.body}
                       </p>
                     </div>

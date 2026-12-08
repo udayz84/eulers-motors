@@ -42,10 +42,10 @@ async function main() {
 
     /* ---------------------------------------------------------- NEO PROMO */
     const neoPromo = {
-      eyebrow: home.neoPromo?.eyebrow ?? 'ELECTRIC 3-WHEELER COMMERCIAL MOBILITY',
-      title: home.neoPromo?.title ?? 'Meet Neo by Euler.',
+      eyebrow: 'ELECTRIC 3-WHEELER COMMERCIAL MOBILITY',
+      title: 'Meet Neo by Euler.',
       body: 'Discover HiLoad EV, HiRange EV and HiCity EV, designed for urban and semi-urban passenger mobility and cargo deliveries.',
-      ctaLabel: home.neoPromo?.ctaLabel ?? 'Explore Neo by Euler',
+      ctaLabel: 'Explore Neo by Euler',
       ctaHref: home.neoPromo?.ctaHref ?? '/products',
       imageAlt: home.neoPromo?.imageAlt ?? 'Neo by Euler electric 3-wheelers',
       wash: home.neoPromo?.wash ?? 'blue',

@@ -4,9 +4,9 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "HiLoad EV | Euler Motors - India's Most Powerful Electric 3-Wheeler",
+  title: "HiLoad EV | Electric Cargo Vehicle",
   description:
-    "Euler HiLoad EV is India's highest payload electric 3-wheeler cargo vehicle with 688 kg payload, 170 km ARAI certified range, and ArcReactor™ liquid cooling.",
+    "Explore Euler HiLoad EV, an electric cargo three-wheeler available in SR and XR variants, built for everyday commercial operations.",
 };
 
 export default function HiLoadPage() {
