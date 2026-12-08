@@ -23,10 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomePageData();
   const seo = data?.seo;
   return {
-    title: seo?.metaTitle || "Euler Motors — Commercial Electric Vehicles for India's Future",
+    title: seo?.metaTitle || "Electric Commercial Vehicles | Euler Motors",
     description:
       seo?.metaDescription ||
-      "Euler Motors manufactures high-performance commercial electric vehicles designed for tough Indian roads and maximum fleet profitability.",
+      "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
     keywords: seo?.keywords || "electric vehicles, commercial ev, euler storm, euler turbo, cargo ev",
   };
 }
@@ -203,13 +203,13 @@ export default async function Home() {
         />
 
         <PromoCard
-          eyebrow={data.neoPromo?.eyebrow ?? "Presenting the future of Auto"}
-          title={data.neoPromo?.title ?? "Neo by Euler"}
+          eyebrow={data.neoPromo?.eyebrow ?? "ELECTRIC 3-WHEELER COMMERCIAL MOBILITY"}
+          title={data.neoPromo?.title ?? "Meet Neo by Euler."}
           body={
             data.neoPromo?.body ??
-            "Smaller three wheelers for city delivery. HiRange and HiCity. Sold and serviced by the same 112 dealers."
+            "Discover HiLoad EV, HiRange EV and HiCity EV, designed for urban and semi-urban passenger mobility and cargo deliveries."
           }
-          cta={data.neoPromo?.ctaLabel ?? "Explore Neo"}
+          cta={data.neoPromo?.ctaLabel ?? "Explore Neo by Euler"}
           image={mediaUrl(data.neoPromo?.image, "/assets/neo/product.webp")}
           mobileImage={data.neoPromo?.mobileImage ? mediaUrl(data.neoPromo.mobileImage) : undefined}
           imageAlt={data.neoPromo?.imageAlt ?? "Neo by Euler three-wheelers"}

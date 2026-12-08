@@ -4,9 +4,9 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Storm EV T1500 | Euler Motors - 1.5-Tonne Electric Goods Carrier Pickup",
+  title: "Storm EV T1500 | Electric Truck",
   description:
-    "Euler Storm EV T1500 is India's leading 1.5-tonne commercial electric goods carrier with 1,500 kg payload, 8-foot deck length, and liquid-cooled battery technology.",
+    "Explore Storm EV T1500, a heavy-duty electric cargo vehicle with 1,500 kg payload capacity, 140+ km RealRange™ and fast charging.",
 };
 
 export default function StormT1500Page() {

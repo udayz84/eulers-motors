@@ -28,10 +28,10 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getAboutPageData();
   const seo = data?.seo;
-  const title = seo?.metaTitle || "About Euler Motors — Driving India's Electric Future";
+  const title = seo?.metaTitle || "About Euler Motors | Our Story";
   const description =
     seo?.metaDescription ||
-    "Learn about Euler Motors, our leadership team, manufacturing excellence, ESG commitments, milestones, and commercial electric vehicle journey across India.";
+    "Discover Euler Motors and its vision for transforming commercial mobility through electric vehicles, innovation and technology.";
   const shareImageUrl = seo?.shareImage ? mediaUrl(seo.shareImage) : "";
 
   return {

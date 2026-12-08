@@ -14,21 +14,51 @@ const ASSET = "/assets/products/";
 const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? p : `${ASSET}${p}`;
 
 const STATS = [
-  { value: "150+", unit: "km", label: "RealRange™" },
-  { value: "768", unit: "kg", label: "Certified Payload" },
-  { value: "88.55", unit: "Nm", label: "Peak Torque" },
-  { value: "3.5-4", unit: "hrs", label: "Charging Time" },
-];
-
-const HILOAD_VARIANTS = [
-  { name: "HiLoad TR", range: "164 km ARAI", price: "₹4.32 L", image: "vehicle-hiload-ev-clean.png" },
-  { name: "HiLoad XR (Extended Range)", range: "198 km ARAI", price: "₹3.92 L", image: "vehicle-hiload-ev-clean.png" },
-  { name: "HiLoad DV (170 cu. ft.)", range: "164 km ARAI", price: "₹4.20 L", image: "vehicle-hiload-ev-clean.png" },
-  { name: "HiLoad PV (Open Deck)", range: "164 km ARAI", price: "₹4.10 L", image: "vehicle-hiload-ev-clean.png" },
+  { value: "120", unit: "km", label: "Real Range" },
+  { value: "52", unit: "kmph", label: "Maximum Speed" },
+  { value: "9.6", unit: "kWh", label: "Battery Energy" },
+  { value: "4 hr 36 min", unit: "", label: "Full Charging Time" },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
-type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string };
+type HeroVariant = {
+  name: string;
+  fullName?: string;
+  range: string;
+  price: string;
+  image: string;
+  tagline?: string;
+  stats?: HeroStat[];
+};
+
+const HILOAD_VARIANTS: HeroVariant[] = [
+  {
+    name: "HiLoad SR",
+    range: "120 km Real Range",
+    price: "₹3.92 L",
+    image: "vehicle-hiload-ev-clean.png",
+    tagline: "Designed for everyday cargo movement with 120 km of real-world range.",
+    stats: [
+      { value: "120", unit: "km", label: "Real Range" },
+      { value: "52", unit: "kmph", label: "Maximum Speed" },
+      { value: "9.6", unit: "kWh", label: "Battery Energy" },
+      { value: "4 hr 36 min", unit: "", label: "Full Charging Time" },
+    ],
+  },
+  {
+    name: "HiLoad XR",
+    range: "155 km Real Range",
+    price: "₹4.32 L",
+    image: "vehicle-hiload-ev-clean.png",
+    tagline: "More range for your daily operations. Delivers up to 155 km on a single charge.",
+    stats: [
+      { value: "155", unit: "km", label: "Real Range" },
+      { value: "702 kg (FB)", unit: "/ 672 (PV) / 587 (DV)", label: "Payload" },
+      { value: "52", unit: "kmph", label: "Maximum Speed" },
+      { value: "4 hr 19 min", unit: "", label: "Full Charging Time" },
+    ],
+  },
+];
 
 type VariantSelectorProps = {
   selectedIndex: number;
@@ -321,11 +351,6 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
     setVariantsExpanded(false);
   };
   // CMS-driven content with hardcoded fallbacks (careers page pattern)
-  const stats: HeroStat[] = VERIFY_CMS
-    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : data?.stats?.length
-    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : STATS;
   const variants: HeroVariant[] = data?.variants?.length
     ? data.variants.map((v) => ({
         name: v.name,
@@ -337,10 +362,18 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
     : VERIFY_CMS
     ? []
     : HILOAD_VARIANTS;
-  const tagline = VERIFY_CMS ? data?.tagline ?? "" : data?.tagline || "Xtra load needs Xtra performance. India\u2019s highest-rated electric cargo 3-wheeler with up to 688 kg payload, 170 km range, and 88.55 Nm peak torque.";
-  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
-
   const selected = variants[selectedVariant];
+  const stats: HeroStat[] = VERIFY_CMS
+    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : data?.stats?.length
+    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : selected?.stats ?? STATS;
+  const tagline = VERIFY_CMS
+    ? data?.tagline ?? ""
+    : data?.tagline ||
+      selected?.tagline ||
+      "Designed for everyday cargo movement with 120 km of real-world range.";
+  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   return (
     <section

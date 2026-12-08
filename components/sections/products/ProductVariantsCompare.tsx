@@ -105,34 +105,24 @@ const MOBILE_TOTAL_WIDTH =
 
 export const HILOAD_VARIANTS: VariantData[] = [
   {
-    name: "HiLoad TR",
-    price: 432000,
-    bodyType: "3-wheel cargo EV",
-    payload: "768 kg (certified)",
-    range: "164 km ARAI (120+ km RealRange™)",
-    runningCost: "₹0.85/km",
-    fullCharge: "3.5 - 4 hrs (AC)",
-    cargoSpace: "170 cu. ft. container",
-  },
-  {
-    name: "HiLoad XR (Extended Range)",
+    name: "HiLoad SR",
     price: 392000,
-    bodyType: "3-wheel cargo EV",
-    payload: "763 kg (certified)",
-    range: "198 km ARAI (150+ km RealRange™)",
+    bodyType: "SR · 8 kW · 52 kmph",
+    payload: "—",
+    range: "120 km Real Range (160 km cert.)",
     runningCost: "₹0.85/km",
-    fullCharge: "3.5 - 4 hrs (AC)",
-    cargoSpace: "170 cu. ft. container",
+    fullCharge: "4 hr 36 min (2.2 kW)",
+    cargoSpace: "9.6 kWh Battery",
   },
   {
-    name: "HiLoad DV (Delivery Van)",
-    price: 420000,
-    bodyType: "3-wheel container EV",
-    payload: "768 kg",
-    range: "164 km ARAI",
+    name: "HiLoad XR",
+    price: 432000,
+    bodyType: "XR · 11 kW · 52 kmph",
+    payload: "702 kg (FB) / 672 kg (PV) / 587 kg (DV)",
+    range: "155 km Real Range (223 km cert.)",
     runningCost: "₹0.85/km",
-    fullCharge: "3.5 - 4 hrs (AC)",
-    cargoSpace: "120 - 170 cu. ft.",
+    fullCharge: "4 hr 19 min (3.3 kW)",
+    cargoSpace: "12.96 kWh Battery",
   },
 ];
 
@@ -140,65 +130,55 @@ export const TURBO_VARIANTS: VariantData[] = [
   {
     name: "Turbo EV 1000 City",
     price: 599000,
-    bodyType: "4-wheel 1-tonne EV",
+    bodyType: "N1 · 15 kW · 65 kmph",
     payload: "1,000 kg",
-    range: "197 km ARAI (~135 km RealRange™)",
+    range: "135 km Real Range (197 km cert.)",
     runningCost: "₹0.98/km",
-    fullCharge: "4 - 4.5 hrs (AC)",
-    cargoSpace: "2.5 m loading deck",
+    fullCharge: "4–4.5 hrs (10%-80%)",
+    cargoSpace: "200 cu. ft. · 7.6 ft deck",
   },
   {
-    name: "Turbo EV 1000 FC",
-    price: 649000,
-    bodyType: "4-wheel fast charge EV",
-    payload: "1,000 kg",
-    range: "200+ km ARAI (~140 km RealRange™)",
-    runningCost: "₹0.98/km",
-    fullCharge: "15 min (50 km DC)",
-    cargoSpace: "2.5 m loading deck",
-  },
-  {
-    name: "Turbo EV 1000 Maxx",
+    name: "Turbo EV 1000 Range Maxx",
     price: 699000,
-    bodyType: "4-wheel extended EV",
-    payload: "1,000 kg (up to 1,209 kg FB)",
-    range: "267 km ARAI (~180 km RealRange™)",
+    bodyType: "N1 · 30 kW · 70 kmph",
+    payload: "1,000 kg",
+    range: "180 ± 10 km Real Range (267 km cert.)",
     runningCost: "₹0.98/km",
-    fullCharge: "5 - 5.5 hrs (AC) / DC Fast",
-    cargoSpace: "2.5 m loading deck",
+    fullCharge: "5–6 hrs (10%-80%)",
+    cargoSpace: "220 cu. ft. · 8.3 ft deck",
+  },
+  {
+    name: "Turbo EV 1000 Fast Charge",
+    price: 649000,
+    bodyType: "N1 · 20 kW · 70 kmph",
+    payload: "1,000 kg",
+    range: "140 ± 10 km Real Range",
+    runningCost: "₹0.98/km",
+    fullCharge: "4.5–5 hrs (10%-80%)",
+    cargoSpace: "220 cu. ft. · 8.3 ft deck",
   },
 ];
 
 export const STORM_T1500_VARIANTS: VariantData[] = [
   {
-    name: "T1500 Delivery Van (DV)",
-    price: 1280000,
-    bodyType: "4-wheel container EV",
-    payload: "1,500 kg",
-    range: "210 km (ARAI)",
-    runningCost: "₹1.15/km",
-    fullCharge: "15 min (50 km)",
-    cargoSpace: "260 cu. ft. container",
-  },
-  {
-    name: "T1500 Pickup Van (PV)",
+    name: "T1500 – 220 cu. ft.",
     price: 1250000,
-    bodyType: "4-wheel open deck EV",
+    bodyType: "T1500 · 30 kW · 70 kmph",
     payload: "1,500 kg",
-    range: "210 km (ARAI)",
+    range: "140+ km Real Range (210 km cert.)",
     runningCost: "₹1.15/km",
-    fullCharge: "15 min (50 km)",
-    cargoSpace: "8.35 ft open deck",
+    fullCharge: "6 hrs (3.3 kW) | 4 hrs (6.6 kW)",
+    cargoSpace: "220 cu. ft.",
   },
   {
-    name: "T1500 Flatbed (FB)",
-    price: 1260000,
-    bodyType: "4-wheel flatbed EV",
+    name: "T1500 – 260 cu. ft.",
+    price: 1280000,
+    bodyType: "T1500 · 30 kW · 70 kmph",
     payload: "1,500 kg",
-    range: "210 km (ARAI)",
+    range: "140+ km Real Range (210 km cert.)",
     runningCost: "₹1.15/km",
-    fullCharge: "15 min (50 km)",
-    cargoSpace: "Flatbed loading deck",
+    fullCharge: "6 hrs (3.3 kW) | 4 hrs (6.6 kW)",
+    cargoSpace: "260 cu. ft.",
   },
 ];
 
@@ -213,9 +193,11 @@ export const STORM_T1500_VARIANTS: VariantData[] = [
 export default function ProductVariantsCompare({
   variants = VARIANTS,
   truckImg = TRUCK_IMG,
+  heading,
 }: {
   variants?: VariantData[];
   truckImg?: string;
+  heading?: string;
 } = {}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const mobileTotalWidth = MOBILE_INITIAL_LEFT + variants.length * MOBILE_STEP + 20;
@@ -231,9 +213,13 @@ export default function ProductVariantsCompare({
         <div className="flex w-full flex-col items-start gap-[14px]">
           <Eyebrow label="VARIANTS" icons="navy" />
           <h2 className="w-full font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[1.15] tracking-[-0.56px] text-ink">
-            Compare variants
-            <br />
-            side by side.
+            {heading || (
+              <>
+                Compare variants
+                <br />
+                side by side.
+              </>
+            )}
           </h2>
         </div>
 
@@ -388,7 +374,7 @@ export default function ProductVariantsCompare({
             <div className="flex flex-col items-start gap-4">
               <Eyebrow label="VARIANTS" icons="navy" />
               <h2 className="w-full max-w-[539px] font-display text-[32px] font-semibold not-italic leading-[1.15] tracking-[-0.64px] text-ink sm:text-[42px] xl:text-[52px] xl:tracking-[-1.04px]">
-                Compare variants side by side.
+                {heading || "Compare variants side by side."}
               </h2>
             </div>
 

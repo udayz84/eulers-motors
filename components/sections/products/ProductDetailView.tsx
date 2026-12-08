@@ -73,6 +73,238 @@ const PRODUCT_CONFIG: Record<
   },
 };
 
+const LR200_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
+  title: "The Strength Behind Every Delivery",
+  cards: [
+    {
+      title: "Extended Range",
+      description: "200+ km of real range with a certified payload of 1,500 kg.",
+    },
+    {
+      title: "Motor Performance",
+      description: "35 kW peak power and 160 Nm peak torque.",
+    },
+    {
+      title: "Three Drive Modes",
+      description: "Range, Thunder and Rhino modes for different driving requirements.",
+    },
+    {
+      title: "Fast Charging",
+      description: "Get 100 km of range with just 15 minutes of DC fast charging.",
+    },
+    {
+      title: "Advanced Safety",
+      description: "ADAS, night vision, dash cam and reverse camera are included.",
+    },
+    {
+      title: "Cargo Capacity",
+      description: "330 cu. ft. container volume with a 10 ft. deck length.",
+    },
+  ],
+};
+
+const LR200_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
+  {
+    id: "turbo-ev-1000-city",
+    name: "Turbo EV 1000 City",
+    image: "/assets/other-vehicles/turbo-ev-1000.png",
+    ground: "#4B423F",
+    href: "/products/turbo-ev-1000",
+    stats: [
+      { label: "On one charge", value: "135", unit: "km" },
+      { label: "Load capacity", value: "1,000", unit: "kg" },
+      { label: "Max speed", value: "65", unit: "kmph" },
+      { label: "Charging time", value: "4–4.5", unit: "hrs" },
+    ],
+  },
+  {
+    id: "turbo-ev-1000-range-maxx",
+    name: "Turbo EV 1000 Range Maxx",
+    image: "/assets/other-vehicles/turbo-ev-1000.png",
+    ground: "#4B423F",
+    href: "/products/turbo-ev-1000",
+    stats: [
+      { label: "On one charge", value: "180 ± 10", unit: "km" },
+      { label: "Load capacity", value: "1,000", unit: "kg" },
+      { label: "Max speed", value: "70", unit: "kmph" },
+      { label: "Charging time", value: "5–6", unit: "hrs" },
+    ],
+  },
+  {
+    id: "turbo-ev-1000-fast-charge",
+    name: "Turbo EV 1000 Fast Charge",
+    image: "/assets/other-vehicles/turbo-ev-1000.png",
+    ground: "#4B423F",
+    href: "/products/turbo-ev-1000",
+    stats: [
+      { label: "On one charge", value: "140 ± 10", unit: "km" },
+      { label: "Load capacity", value: "1,000", unit: "kg" },
+      { label: "Max speed", value: "70", unit: "kmph" },
+      { label: "Charging time", value: "4.5–5", unit: "hrs" },
+    ],
+  },
+  {
+    id: "hiload-sr",
+    name: "HiLoad SR",
+    image: "/assets/other-vehicles/hiload-ev.png",
+    ground: "#524F56",
+    href: "/products/hiload-ev",
+    stats: [
+      { label: "On one charge", value: "120", unit: "km" },
+      { label: "Max speed", value: "52", unit: "kmph" },
+      { label: "Charging time", value: "4 hrs 36 min", unit: "" },
+    ],
+  },
+  {
+    id: "hiload-xr",
+    name: "HiLoad XR",
+    image: "/assets/other-vehicles/hiload-ev.png",
+    ground: "#524F56",
+    href: "/products/hiload-ev",
+    stats: [
+      { label: "On one charge", value: "155", unit: "km" },
+      { label: "Load capacity", value: "702", unit: "kg (FB)" },
+      { label: "Max speed", value: "52", unit: "kmph" },
+      { label: "Charging time", value: "4 hrs 19 min", unit: "" },
+    ],
+  },
+  {
+    id: "storm-ev-t1500",
+    name: "Storm EV T1500",
+    image: "/assets/other-vehicles/storm-ev-t1500.png",
+    ground: "#4B423F",
+    href: "/products/storm-ev-t1500",
+    stats: [
+      { label: "On one charge", value: "140+", unit: "km" },
+      { label: "Load capacity", value: "1,500", unit: "kg" },
+      { label: "Max speed", value: "70", unit: "kmph" },
+      { label: "Charging time", value: "6 hrs", unit: "(3.3 kW AC)" },
+    ],
+  },
+];
+
+const T1500_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
+  title: "The Strength Behind Every Delivery",
+  cards: [
+    {
+      title: "Heavy-Duty Payload",
+      description: "Carries a certified payload of 1,500 kg with 140+ km of real range.",
+    },
+    {
+      title: "Motor Performance",
+      description: "30 kW peak motor power and 140 Nm peak torque.",
+    },
+    {
+      title: "Three Drive Modes",
+      description: "Range, Thunder and Rhino modes for different driving requirements.",
+    },
+    {
+      title: "Fast Charging",
+      description: "Get 100 km of range with 30 minutes of DC fast charging.",
+    },
+    {
+      title: "Advanced Safety",
+      description: "ADAS, night vision, dash cam and reverse camera are included.",
+    },
+    {
+      title: "Heavy-Duty Chassis",
+      description: "Heavy-duty ladder frame chassis with increased thickness to bear extreme loads.",
+    },
+  ],
+};
+
+const T1500_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
+  ...LR200_OTHER_VEHICLES_FALLBACK.slice(0, 5),
+  {
+    id: "storm-ev-lr200",
+    name: "Storm EV LongRange 200",
+    image: "/assets/other-vehicles/storm-ev-lr200.webp",
+    ground: "#4B423F",
+    href: "/products/lr200",
+    stats: [
+      { label: "On one charge", value: "200+", unit: "km" },
+      { label: "Load capacity", value: "1,500", unit: "kg" },
+      { label: "Max speed", value: "70", unit: "kmph" },
+      { label: "Charging time", value: "5 hrs", unit: "(6.6 kW AC)" },
+    ],
+  },
+];
+
+const TURBO_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
+  title: "The Strength Behind Every Delivery",
+  cards: [
+    {
+      title: "Real-World Range",
+      description: "135 km of real range with a certified payload capacity of 1,000 kg.",
+    },
+    {
+      title: "Motor Performance",
+      description: "15 kW peak power and 120 Nm peak torque for cargo operations.",
+    },
+    {
+      title: "Drive Modes",
+      description: "Range and Thunder modes let you choose between two driving modes.",
+    },
+    {
+      title: "Braking & Control",
+      description: "Regenerative braking and hill hold assist are built into the vehicle.",
+    },
+    {
+      title: "Battery Protection",
+      description: "IP67-rated battery protection with a water wading height of 1 foot.",
+    },
+    {
+      title: "Cargo Capacity",
+      description: "200 cu. ft. loadbody volume with a 7.6 ft. external deck length.",
+    },
+  ],
+};
+
+const TURBO_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
+  LR200_OTHER_VEHICLES_FALLBACK[3], // HiLoad SR
+  LR200_OTHER_VEHICLES_FALLBACK[4], // HiLoad XR
+  LR200_OTHER_VEHICLES_FALLBACK[5], // Storm EV T1500
+  T1500_OTHER_VEHICLES_FALLBACK[5], // Storm EV LongRange 200
+];
+
+const HILOAD_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
+  title: "The Strength Behind Every Delivery.",
+  cards: [
+    {
+      title: "Real-World Range",
+      description: "120 km of real range for everyday cargo operations.",
+    },
+    {
+      title: "Motor Performance",
+      description: "8 kW peak power and 55 Nm peak torque.",
+    },
+    {
+      title: "Drive Modes",
+      description: "ECO and THUNDER modes for different driving requirements.",
+    },
+    {
+      title: "Battery Capacity",
+      description: "9.6 kWh lithium-ion battery with a nominal voltage of 48 V.",
+    },
+    {
+      title: "Battery Protection",
+      description: "IP67-rated battery protection with a water wading height of 250 mm.",
+    },
+    {
+      title: "Easy Manoeuvrability",
+      description: "3.4 m turning radius and 21% gradeability for everyday operations.",
+    },
+  ],
+};
+
+const HILOAD_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
+  LR200_OTHER_VEHICLES_FALLBACK[0], // Turbo EV 1000 City
+  LR200_OTHER_VEHICLES_FALLBACK[1], // Turbo EV 1000 Range Maxx
+  LR200_OTHER_VEHICLES_FALLBACK[2], // Turbo EV 1000 Fast Charge
+  LR200_OTHER_VEHICLES_FALLBACK[5], // Storm EV T1500
+  T1500_OTHER_VEHICLES_FALLBACK[5], // Storm EV LongRange 200
+];
+
 /** Hardcoded other-vehicle cards kept as fallback stats/colors per canonical slug. */
 const OTHER_VEHICLE_FALLBACKS: Record<string, VehicleCard> = {
   "storm-ev-lr200": {
@@ -215,9 +447,33 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
     ? mapVariants(product?.variantsCompare) ?? []
     : mapVariants(product?.variantsCompare) ?? config.variantsFallback;
   const truckImg = mapTruckImage(product?.variantsCompare, config.truckImgFallback);
+  const isLr200 = slug === "storm-ev-lr200";
+  const isT1500 = slug === "storm-ev-t1500";
+  const isTurbo = slug === "turbo-ev-1000";
+  const isHiLoad = slug === "hiload-ev";
   const otherVehicles = VERIFY_CMS
     ? mapOtherVehicles(product?.otherVehicles?.items) ?? []
-    : mapOtherVehicles(product?.otherVehicles?.items);
+    : mapOtherVehicles(product?.otherVehicles?.items) ??
+      (isLr200
+        ? LR200_OTHER_VEHICLES_FALLBACK
+        : isT1500
+          ? T1500_OTHER_VEHICLES_FALLBACK
+          : isTurbo
+            ? TURBO_OTHER_VEHICLES_FALLBACK
+            : isHiLoad
+              ? HILOAD_OTHER_VEHICLES_FALLBACK
+              : undefined);
+  const overviewData =
+    product?.overview ??
+    (isLr200
+      ? LR200_OVERVIEW_FALLBACK
+      : isT1500
+        ? T1500_OVERVIEW_FALLBACK
+        : isTurbo
+          ? TURBO_OVERVIEW_FALLBACK
+          : isHiLoad
+            ? HILOAD_OVERVIEW_FALLBACK
+            : undefined);
   const reviews = VERIFY_CMS
     ? mapReviews(product?.reviews) ?? []
     : mapReviews(product?.reviews);
@@ -227,17 +483,46 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
     <>
       <main className="overflow-clip">
         <Hero data={product?.hero} />
-        <ProductSpecs specContent={specContent} />
+        <ProductSpecs
+          specContent={specContent}
+          title={
+            isLr200 || isT1500 || isTurbo || isHiLoad
+              ? "Smart Features. Stronger Performance."
+              : undefined
+          }
+        />
         <SavingsCalculator />
-        <ProductVariantsCompare variants={variants} truckImg={truckImg} />
-        <ProductLoanCalculator defaultVehicleIndex={config.loanDefaultVehicleIndex} />
+        <ProductVariantsCompare
+          variants={variants}
+          truckImg={truckImg}
+          heading={isTurbo ? "Compare Turbo variants side by side" : undefined}
+        />
+        <ProductLoanCalculator
+          defaultVehicleIndex={config.loanDefaultVehicleIndex}
+          title={
+            isLr200
+              ? "Get Your Long EV on Easy EMIs"
+              : isT1500
+                ? "Get Your Storm EV on Easy EMIs"
+                : isTurbo
+                  ? "Get Your Turbo EV on Easy EMIs"
+                  : isHiLoad
+                    ? "Get Your HiLoad on Easy EMIs"
+                    : undefined
+          }
+          description={
+            isLr200 || isT1500 || isTurbo || isHiLoad
+              ? "Explore vehicle financing options and calculate your monthly EMI. Adjust the down payment and loan tenure to find a plan that works for you."
+              : undefined
+          }
+        />
         <CustomerReviews
           autoScrollOnMobile={false}
           reviews={reviews}
           eyebrow={product?.reviews?.length ? "Customer stories" : undefined}
           title={product?.reviews?.length ? "What our customers say" : undefined}
         />
-        <ProductOverview data={product?.overview} />
+        <ProductOverview data={overviewData} />
         <ProductOtherVehicles currentVehicleId={slug} vehicles={otherVehicles} />
         <ContactSection />
       </main>

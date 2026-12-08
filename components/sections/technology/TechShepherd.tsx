@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PagerBar from "@/components/ui/PagerBar";
+import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyShepherdSection } from "@/types/strapi";
 
@@ -19,9 +23,102 @@ export default function TechShepherd({ data }: TechShepherdProps) {
   const primaryCta = data?.cta;
   const secondaryCta = data?.secondaryCta;
   const features = data?.features || [];
+  const loopedFeatures = features.length > 0 ? [...features, ...features] : [];
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const desktopRowRef = useRef<HTMLDivElement>(null);
+  const mobileRowRef = useRef<HTMLDivElement>(null);
+  const isVisibleRef = useRef(true);
+  const isInteractingRef = useRef(false);
+  const interactionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pauseBriefly = (ms = 600) => {
+    isInteractingRef.current = true;
+    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    interactionTimerRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
+    }, ms);
+  };
+
+  useDraggableScroll(desktopRowRef, {
+    onDragStart: () => {
+      isInteractingRef.current = true;
+      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    },
+    onDragEnd: () => pauseBriefly(400),
+  });
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      isVisibleRef.current = true;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (features.length === 0) return;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    let animId = 0;
+    let lastTime: number | null = null;
+    let accumulator = 0;
+
+    const tick = (now: number) => {
+      if (lastTime === null) lastTime = now;
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const isDesktop = window.innerWidth >= 768;
+      const container = isDesktop ? desktopRowRef.current : mobileRowRef.current;
+
+      if (container && isVisibleRef.current && !isInteractingRef.current) {
+        const halfWidth = container.scrollWidth / 2;
+        if (halfWidth > 1) {
+          const speed = isDesktop ? 50 : 36; // px/sec
+          accumulator += speed * delta;
+          if (accumulator >= 1) {
+            const advance = Math.floor(accumulator);
+            accumulator -= advance;
+            container.scrollLeft += advance;
+            if (container.scrollLeft >= halfWidth) {
+              container.scrollLeft -= halfWidth;
+            }
+          }
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(animId);
+      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    };
+  }, [features.length]);
 
   return (
-    <section id="technology-app" className="relative bg-[#f3f4f5]" aria-label={eyebrow || "Shepherd app"}>
+    <section
+      ref={sectionRef}
+      id="technology-app"
+      className="relative bg-[#f3f4f5]"
+      aria-label={eyebrow || "Shepherd app"}
+    >
       {/* Desktop & Tablet view */}
       <div className="relative mx-auto hidden h-[620px] w-full max-w-[1440px] overflow-clip md:block lg:h-[668px] min-[1440px]:px-[80px] min-[1440px]:py-[62px]">
         {appImageUrl && (
@@ -77,16 +174,16 @@ export default function TechShepherd({ data }: TechShepherdProps) {
         />
       </div>
 
-      {features.length > 0 && (
+      {loopedFeatures.length > 0 && (
         <div
           id="shepherd-features-row"
-          className="snap-row absolute left-0 top-[375px] hidden w-full items-center gap-3 md:flex md:top-[385px] lg:top-[418.69px]"
+          ref={desktopRowRef}
+          className="no-scrollbar absolute left-0 top-[375px] hidden w-full items-center gap-3 overflow-x-auto cursor-grab active:cursor-grabbing select-none md:flex md:top-[385px] lg:top-[418.69px]"
         >
-          <div aria-hidden="true" className="shrink-0 min-[1440px]:!w-[max(80px,calc((100vw-1440px)/2+80px))]" style={{ width: "calc(max(16px, (100vw - 1440px) / 2 + 24px))" }} />
-          {features.map((feature, idx) => {
+          {loopedFeatures.map((feature, idx) => {
             const iconUrl = mediaUrl(feature.icon);
             return (
-              <article key={feature.id ?? `${feature.title}-${idx}`} data-carousel-card className="flex h-[138.8px] w-[320px] shrink-0 snap-start flex-col items-start gap-2.5 overflow-clip rounded-lg bg-white p-4 md:w-[360px] md:p-5 lg:w-[420px] lg:gap-3">
+              <article key={`${feature.id ?? feature.title}-${idx}`} data-carousel-card className="flex h-[138.8px] w-[320px] shrink-0 flex-col items-start gap-2.5 overflow-clip rounded-lg bg-white p-4 md:w-[360px] md:p-5 lg:w-[420px] lg:gap-3">
                 <div className="flex w-full items-center gap-2">
                   {iconUrl && (
                     <div className="flex size-[38px] shrink-0 items-center justify-center rounded-[5.25px] bg-[#eff3f8] p-[6px] md:size-[42px] md:p-[7px]">
@@ -137,14 +234,22 @@ export default function TechShepherd({ data }: TechShepherdProps) {
           <div aria-hidden className="absolute left-[-581.19px] top-[294.79px] h-[233.914px] w-[1526.493px] bg-[#f3f4f5] blur-[47.1px]" />
         </div>
 
-        {features.length > 0 && (
+        {loopedFeatures.length > 0 && (
           <div className="absolute left-0 right-0 top-[466px]">
             <div className="relative">
-              <div className="snap-row gap-3 px-5">
-                {features.map((f, idx) => {
+              <div
+                ref={mobileRowRef}
+                onTouchStart={() => {
+                  isInteractingRef.current = true;
+                  if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+                }}
+                onTouchEnd={() => pauseBriefly(800)}
+                className="no-scrollbar flex w-full items-center gap-3 overflow-x-auto px-5"
+              >
+                {loopedFeatures.map((f, idx) => {
                   const iconUrl = mediaUrl(f.icon);
                   return (
-                    <article key={f.id ?? `${f.title}-${idx}`} data-carousel-card className="flex w-[280px] shrink-0 snap-start flex-col items-start gap-2 overflow-clip rounded-[8px] bg-white p-[14px]">
+                    <article key={`${f.id ?? f.title}-${idx}`} data-carousel-card className="flex w-[280px] shrink-0 flex-col items-start gap-2 overflow-clip rounded-[8px] bg-white p-[14px]">
                       <div className="flex w-full items-center gap-2">
                         {iconUrl && (
                           <div className="flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#eff3f8]">

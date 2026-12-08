@@ -49,6 +49,10 @@ export interface AboutEulerProps {
  */
 export default function AboutEuler({ data }: AboutEulerProps = {}) {
   const eyebrow = data?.eyebrow || "About Euler";
+  const title = data?.title || "Engineering electric mobility for Indian businesses.";
+  const description =
+    data?.description ||
+    "Euler Motors designs and builds electric commercial vehicles for India’s cargo and logistics needs, with a focus on performance, reliability and the realities of everyday business operations.";
   const sourceCards =
     data?.cards && data.cards.length > 0
       ? data.cards.map((card, idx) => {
@@ -201,7 +205,7 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
       <div className="relative mx-auto w-full max-w-[1440px]">
         <div className="flex w-full flex-col items-center px-5 py-[26px] sm:px-8 sm:py-9 lg:px-[80px] lg:pt-[62px] lg:pb-[42px]">
           {/* Header */}
-          <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col items-center justify-center gap-3 sm:gap-4 text-center relative shrink-0 w-full">
             <div className="content-stretch flex gap-[4px] items-center relative shrink-0 lg:hidden">
               <div className="absolute h-[16px] left-[3.43px] top-0 w-[116.978px] overflow-hidden">
                 <Image
@@ -244,6 +248,16 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
                 {eyebrow}
               </p>
             </div>
+            {title && (
+              <h2 className="w-full max-w-[780px] font-display text-[26px] sm:text-[32px] lg:text-[42px] font-semibold leading-[1.15] tracking-[-0.56px] lg:tracking-[-0.84px] text-white">
+                {title}
+              </h2>
+            )}
+            {description && (
+              <p className="w-full max-w-[680px] font-sans text-[12px] sm:text-[14px] lg:text-[16px] font-normal leading-[1.5] text-white/90">
+                {description}
+              </p>
+            )}
           </div>
         </div>
       </div>

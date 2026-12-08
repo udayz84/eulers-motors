@@ -10,10 +10,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const product = await getProductDetail("storm-ev-lr200");
 
   return {
-    title: product?.metaTitle || "Storm EV LR 200 | Euler Motors - Commercial 4-Wheeler EV",
+    title: product?.metaTitle || "Storm EV LongRange 200 | Euler Motors",
     description:
       product?.metaDescription ||
-      "Built for long city and highway runs. 1,200 kg payload, 200 km range, and liquid-cooled battery technology.",
+      "Discover Storm EV LongRange 200 with 200+ km RealRange™, 1,500 kg payload capacity and advanced vehicle features.",
   };
 }
 

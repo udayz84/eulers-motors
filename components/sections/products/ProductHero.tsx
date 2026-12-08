@@ -15,16 +15,16 @@ const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? 
 
 /** Stats entries */
 const STATS = [
-  { value: "200+", unit: "km", label: "RealRange™" },
-  { value: "1,500", unit: "kg", label: "Load Capacity" },
-  { value: "₹1.05", unit: "/km", label: "Running Cost" },
-  { value: "15", unit: "min", label: "100 km Fast Charge" },
+  { value: "200+", unit: "km", label: "Real Range" },
+  { value: "1,500", unit: "kg", label: "Certified Payload" },
+  { value: "70", unit: "kmph", label: "Maximum Speed" },
+  { value: "100 km", unit: "in 15 minutes", label: "DC Fast Charging" },
 ];
 
 const VARIANTS = [
-  { name: "LR 200 DV", fullName: "Storm EV LR 200 DV", range: "200+ km RealRange™", price: "₹13.94 L", image: "vehicle-storm-lr200-clean.png" },
-  { name: "LR 200 PV", fullName: "Storm EV LR 200 PV", range: "200+ km RealRange™", price: "₹13.49 L", image: "vehicle-storm-lr200-clean.png" },
-  { name: "LR 200 FB", fullName: "Storm EV LR 200 FB", range: "200+ km RealRange™", price: "₹13.60 L", image: "vehicle-storm-lr200-clean.png" },
+  { name: "LR 200 DV", fullName: "Storm EV LongRange 200", range: "200+ km RealRange™", price: "₹13.94 L", image: "vehicle-storm-lr200-clean.png" },
+  { name: "LR 200 PV", fullName: "Storm EV LongRange 200 PV", range: "200+ km RealRange™", price: "₹13.49 L", image: "vehicle-storm-lr200-clean.png" },
+  { name: "LR 200 FB", fullName: "Storm EV LongRange 200 FB", range: "200+ km RealRange™", price: "₹13.60 L", image: "vehicle-storm-lr200-clean.png" },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
@@ -380,7 +380,10 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
     : VERIFY_CMS
     ? []
     : VARIANTS;
-  const tagline = VERIFY_CMS ? data?.tagline ?? "" : data?.tagline || "Built for intercity and long highway runs. 1,500 kg payload with 200+ km RealRange™ and CCS2 fast charging.";
+  const tagline = VERIFY_CMS
+    ? data?.tagline ?? ""
+    : data?.tagline ||
+      "Built for long-distance cargo runs. Delivers 200+ km of real range on a single charge.";
   const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   const selected = variants[selectedVariant];

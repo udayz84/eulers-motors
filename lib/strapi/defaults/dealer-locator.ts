@@ -282,9 +282,9 @@ export const DEFAULT_DEALER_LOCATOR_PAGE: DealerLocatorPageData = {
     },
   },
   seo: {
-    metaTitle: "Find an Euler Motors Dealer, Charging Station, or Service Center Near You",
+    metaTitle: "Find an Euler Motors Dealer",
     metaDescription:
-      "Locate authorized Euler Motors dealers, fast charging stations, and certified service centers across India. Book a doorstep test drive today.",
+      "Find an Euler Motors showroom or authorised dealer near you. Explore electric vehicles and connect with our sales team.",
     keywords: "euler dealer locator, euler service center, ev charging station, euler motors showroom",
   },
 };
@@ -498,9 +498,9 @@ export const DEFAULT_CHARGING_STATIONS_PAGE: ChargingStationsPageData = {
     ],
   },
   seo: {
-    metaTitle: "Find an Euler Motors Dealer, Charging Station, or Service Center Near You",
+    metaTitle: "EV Charging Stations | Euler Motors",
     metaDescription:
-      "Locate authorized Euler Motors dealers, fast charging stations, and certified service centers across India. Book a doorstep test drive today.",
+      "Explore Euler Motors' charging network and find electric vehicle charging stations for convenient and accessible charging.",
     keywords: "euler dealer locator, euler service center, ev charging station, euler motors showroom",
   },
 };

@@ -12,7 +12,7 @@ type VehicleOption = {
 };
 
 const VEHICLES: VehicleOption[] = [
-  { name: "Strom EV LR 200", price: 1149000, thumb: "/assets/products/vehicle-storm-lr200.png" },
+  { name: "Storm EV LongRange 200", price: 1149000, thumb: "/assets/products/vehicle-storm-lr200.png" },
   { name: "Storm EV T1500", price: 1280000, thumb: "/assets/products/vehicle-storm-t1500.png" },
   { name: "Turbo EV 1000", price: 599000, thumb: "/assets/products/vehicle-turbo-1000.png" },
   { name: "HiLoad EV", price: 392000, thumb: "/assets/products/vehicle-hiload-ev.png" },
@@ -95,7 +95,15 @@ function LoanRangeSlider({
  * Loans Section / EMI Calculator
  * Sourced directly from Figma mobile specs & desktop responsiveness.
  */
-export default function ProductLoanCalculator({ defaultVehicleIndex = 0 }: { defaultVehicleIndex?: number } = {}) {
+export default function ProductLoanCalculator({
+  defaultVehicleIndex = 0,
+  title,
+  description,
+}: {
+  defaultVehicleIndex?: number;
+  title?: string;
+  description?: string;
+} = {}) {
   const [selectedVehicle, setSelectedVehicle] = useState(defaultVehicleIndex);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [downPaymentPct, setDownPaymentPct] = useState(15);
@@ -133,13 +141,17 @@ export default function ProductLoanCalculator({ defaultVehicleIndex = 0 }: { def
 
               {/* Subheading */}
               <h2 className="w-full self-stretch font-display text-[28px] sm:text-[38px] font-semibold leading-[115%] tracking-[-0.56px] text-white lg:max-w-[430px] lg:text-[42px] xl:text-[52px] xl:tracking-[-1.04px]">
-                Loan approved in <br className="lg:hidden" />48 hours.
+                {title || (
+                  <>
+                    Loan approved in <br className="lg:hidden" />48 hours.
+                  </>
+                )}
               </h2>
 
               {/* Body Text */}
               <p className="w-full font-sans text-[12px] sm:text-[14px] font-normal leading-normal text-[#C3C3C3] lg:max-w-[484px] lg:text-[16px]">
-                We work with 14 banks and finance companies. There is a separate desk for you. Move the
-                slider to see your EMI.
+                {description ||
+                  "We work with 14 banks and finance companies. There is a separate desk for you. Move the slider to see your EMI."}
               </p>
 
               {/* Partner element */}

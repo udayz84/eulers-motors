@@ -7,21 +7,21 @@ import type { StrapiServiceGuidelines } from "@/types/strapi";
 const ASSET = "/assets/service-page/guidelines/";
 
 const DOS = [
-  "Book your service slot in advance via the app or website",
-  "Carry your vehicle registration and warranty documents",
-  "Report any unusual sounds, vibrations or warning lights clearly",
-  "Keep your vehicle battery above 20% when bringing it in",
-  "Follow the recommended service schedule (every 10,000 km or 6 months)",
-  "Collect your service summary report before leaving",
+  "Book your service through an authorised Euler service channel.",
+  "Keep your vehicle registration and warranty documents handy.",
+  "Report unusual sounds, vibrations or dashboard warnings.",
+  "Follow the recommended charging practices for your vehicle.",
+  "Follow the service schedule recommended by Euler Motors.",
+  "Review your service summary before leaving the centre.",
 ];
 
 const DONTS = [
-  "Don't attempt to open or repair the battery pack yourself",
-  "Don't ignore dashboard warning lights or error codes",
-  "Don't skip scheduled maintenance visits",
-  "Don't use non-approved accessories or aftermarket parts",
-  "Don't charge with damaged cables or unauthorized chargers",
-  "Don't modify the vehicle wiring or electrical system",
+  "Don’t attempt to open or repair the battery pack yourself.",
+  "Don’t ignore dashboard warning lights or error messages.",
+  "Don’t delay recommended maintenance or inspections.",
+  "Don’t use unauthorised accessories or replacement parts.",
+  "Don’t charge with damaged cables or incompatible equipment.",
+  "Don’t modify the vehicle’s wiring or electrical systems without authorisation.",
 ];
 
 function Eyebrow() {
@@ -180,10 +180,10 @@ export default function ServiceGuidelines({
   data?: StrapiServiceGuidelines;
 }) {
   // CMS-driven copy with hardcoded fallbacks (careers page pattern)
-  const title = data?.title || "Do's and Don'ts at Our Service Centres";
+  const title = data?.title || "Do’s and Don’ts for Your Euler Vehicle";
   const subtitle =
     data?.subtitle ||
-    "Follow these guidelines to ensure a smooth and safe service experience for your Euler vehicle.";
+    "Follow these guidelines for a safer service experience and better vehicle care.";
   const cmsDos = data?.dos?.map((d) => d.text).filter((t): t is string => Boolean(t?.trim()));
   const cmsDonts = data?.donts?.map((d) => d.text).filter((t): t is string => Boolean(t?.trim()));
   const dos = cmsDos?.length ? cmsDos : DOS;

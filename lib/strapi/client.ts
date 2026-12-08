@@ -45,6 +45,7 @@ import { defaultInsightsPageData } from "./defaults/insights";
 import { defaultCareersPageData, defaultCareerPositions } from "./defaults/careers";
 import { defaultNavbarData, defaultFooterData } from "./defaults/chrome";
 import { defaultServiceCentersPageData } from "./defaults/service-centers";
+import { DEFAULT_TECHNOLOGY_PAGE } from "./defaults/technology";
 import {
   defaultPrivacyPolicyPageData,
   defaultRefundPolicyPageData,
@@ -1281,7 +1282,7 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
       populate,
       revalidate: 60,
     },
-    {} as StrapiTechnologyPageData
+    DEFAULT_TECHNOLOGY_PAGE
   );
 }
 

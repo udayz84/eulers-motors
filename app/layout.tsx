@@ -11,9 +11,9 @@ const manrope = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Euler Motors — Electric goods vehicles, India ke liye.",
+  title: "Electric Commercial Vehicles | Euler Motors",
   description:
-    "Electric three-wheelers built for Indian roads. Explore Storm EV, Turbo EV, HiLoad EV and Neo by Euler. Calculate your savings and book a test drive.",
+    "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
 };
 
 export default function RootLayout({

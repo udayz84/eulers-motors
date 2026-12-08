@@ -13,16 +13,16 @@ export type SpecRow = { icon: string; label: string; value: string };
 
 export type SpecContent = Record<string, { rows: SpecRow[]; image: string; imageAlt: string }>;
 
-/** Features tab rows — Figma 3241:17072 */
+/** Features tab rows — Storm EV LongRange 200 */
 const FEATURES: SpecRow[] = [
-  { icon: "spec-ic-phone.svg", label: "Telematics", value: "Shepherd app, included" },
-  { icon: "spec-ic-location.svg", label: "Live location", value: "Yes" },
-  { icon: "spec-ic-charge.svg", label: "State of charge on phone", value: "Yes" },
-  { icon: "spec-ic-analytics.svg", label: "Driver score", value: "Yes" },
-  { icon: "spec-ic-bell.svg", label: "Service alerts", value: "Predictive" },
-  { icon: "spec-ic-clock.svg", label: "Trip history", value: "12 months" },
-  { icon: "spec-ic-target.svg", label: "Geofencing", value: "Yes" },
-  { icon: "spec-ic-doc.svg", label: "Fleet API", value: "On request" },
+  { icon: "spec-ic-target.svg", label: "ADAS", value: "Enabled" },
+  { icon: "spec-ic-phone.svg", label: "Chimera Infotainment", value: "Enabled" },
+  { icon: "spec-ic-doc.svg", label: "Dash Cam", value: "Enabled" },
+  { icon: "spec-ic-location.svg", label: "Reverse Camera", value: "Enabled" },
+  { icon: "spec-ic-bell.svg", label: "Night Vision", value: "Enabled" },
+  { icon: "spec-ic-charge.svg", label: "Rear Hill Hold", value: "Enabled" },
+  { icon: "spec-ic-clock.svg", label: "Digital Lock", value: "Enabled" },
+  { icon: "spec-ic-analytics.svg", label: "Live Camera Feed", value: "Enabled" },
 ];
 
 export const SPEC_CONTENT: SpecContent = {
@@ -121,13 +121,14 @@ export const HILOAD_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: strin
   },
   Features: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Telematics", value: "Euler Shepherd IoT App" },
-      { icon: "spec-ic-location.svg", label: "Live Location Tracking", value: "Yes, included" },
-      { icon: "spec-ic-charge.svg", label: "State of Charge on Phone", value: "Yes, real-time" },
-      { icon: "spec-ic-analytics.svg", label: "Tyres", value: "Radial Tubeless 145 R12 (30% wider)" },
-      { icon: "spec-ic-bell.svg", label: "Water Wading Height", value: "1 Foot wading capability" },
-      { icon: "spec-ic-clock.svg", label: "Trip History & Reports", value: "12 months on cloud" },
-      { icon: "spec-ic-target.svg", label: "Braking", value: "Regenerative Braking" },
+      { icon: "spec-ic-location.svg", label: "Drive Modes", value: "ECO / THUNDER" },
+      { icon: "spec-ic-target.svg", label: "Regenerative Braking", value: "Yes" },
+      { icon: "spec-ic-phone.svg", label: "Vehicle Tracking", value: "Yes" },
+      { icon: "spec-ic-bell.svg", label: "Battery Protection (IP67)", value: "Yes" },
+      { icon: "spec-ic-analytics.svg", label: "Battery Thermal Management", value: "No" },
+      { icon: "spec-ic-charge.svg", label: "Emission Free", value: "Yes" },
+      { icon: "spec-ic-clock.svg", label: "Water Wading Height", value: "250 mm" },
+      { icon: "spec-ic-doc.svg", label: "Headlights", value: "LED" },
     ],
     image: `${ASSET}spec-image.png`,
     imageAlt: "Euler HiLoad EV telematics features",
@@ -190,11 +191,14 @@ export const TURBO_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: string
   },
   Features: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Telematics", value: "Euler Shepherd IoT app included" },
-      { icon: "spec-ic-location.svg", label: "Live Tracking", value: "Yes, GPS & SoC enabled" },
-      { icon: "spec-ic-bell.svg", label: "Service Alerts", value: "Predictive fleet maintenance" },
-      { icon: "spec-ic-target.svg", label: "Suspension", value: "3/8-Leaf springs optimized" },
-      { icon: "spec-ic-doc.svg", label: "Fleet API", value: "On request" },
+      { icon: "spec-ic-location.svg", label: "Drive Modes", value: "Range / Thunder" },
+      { icon: "spec-ic-target.svg", label: "Hill Hold Assist", value: "Yes" },
+      { icon: "spec-ic-phone.svg", label: "Vehicle Tracking", value: "Yes" },
+      { icon: "spec-ic-charge.svg", label: "Regenerative Braking", value: "Yes" },
+      { icon: "spec-ic-bell.svg", label: "Battery Protection (IP67)", value: "Yes" },
+      { icon: "spec-ic-analytics.svg", label: "Battery Thermal Management", value: "No (City / Range Maxx) · Yes (Fast Charge)" },
+      { icon: "spec-ic-clock.svg", label: "Water Wading Height", value: "1 Foot" },
+      { icon: "spec-ic-doc.svg", label: "Headlights", value: "Integrated Projector Headlamps" },
     ],
     image: `${ASSET}spec-image.png`,
     imageAlt: "Euler Turbo EV 1000 telematics features",
@@ -257,11 +261,14 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
   },
   Features: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Telematics", value: "Euler Shepherd IoT app enabled" },
-      { icon: "spec-ic-location.svg", label: "Live Location", value: "Yes, real-time tracking" },
-      { icon: "spec-ic-bell.svg", label: "Lighting", value: "Sequential LED Headlamps + DRL" },
-      { icon: "spec-ic-target.svg", label: "Tyres", value: "185 R14 LT 8PR Commercial Tyres" },
-      { icon: "spec-ic-clock.svg", label: "Fleet History", value: "12 months data log on cloud" },
+      { icon: "spec-ic-target.svg", label: "ADAS", value: "Enabled" },
+      { icon: "spec-ic-phone.svg", label: "Chimera Infotainment", value: "Enabled" },
+      { icon: "spec-ic-doc.svg", label: "Dash Cam", value: "Enabled" },
+      { icon: "spec-ic-location.svg", label: "Reverse Camera", value: "Enabled" },
+      { icon: "spec-ic-bell.svg", label: "Night Vision", value: "Enabled" },
+      { icon: "spec-ic-charge.svg", label: "Hill Hold", value: "Enabled" },
+      { icon: "spec-ic-clock.svg", label: "Digital Lock", value: "Enabled" },
+      { icon: "spec-ic-analytics.svg", label: "Live Camera Feed", value: "Enabled" },
     ],
     image: `${ASSET}spec-image.png`,
     imageAlt: "Euler Storm EV T1500 telematics features",
@@ -297,8 +304,10 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
  */
 export default function ProductSpecs({
   specContent = SPEC_CONTENT,
+  title = "Know Your Vehicle Better",
 }: {
   specContent?: SpecContent;
+  title?: string;
 } = {}) {
   const content = specContent || SPEC_CONTENT;
   const tabs = Object.keys(content).length ? Object.keys(content) : TABS;
@@ -321,7 +330,7 @@ export default function ProductSpecs({
               <p className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-none tracking-[0.6px] text-navy lg:text-[14px] lg:tracking-[0.7px]">Specifications</p>
             </div>
             <h2 className="w-full font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[115%] tracking-[-0.56px] text-ink lg:whitespace-nowrap lg:text-[52px] lg:tracking-[-1.04px]">
-              Know Your Vehicle Better
+              {title}
             </h2>
           </div>
           <Button href="#book-test-drive" className="max-lg:hidden">Download Spec sheet</Button>

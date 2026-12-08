@@ -14,20 +14,64 @@ const ASSET = "/assets/products/";
 const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? p : `${ASSET}${p}`;
 
 const STATS = [
-  { value: "267", unit: "km", label: "Max Certified Range" },
-  { value: "1,000", unit: "kg", label: "Certified Payload" },
-  { value: "140", unit: "Nm", label: "Peak Torque" },
-  { value: "15", unit: "min", label: "Fast Charge (50km)" },
-];
-
-const TURBO_VARIANTS = [
-  { name: "Turbo EV 1000 City", range: "197 km ARAI", price: "₹5.99 L", image: "vehicle-turbo-1000-clean.png" },
-  { name: "Turbo EV 1000 FC", range: "200+ km ARAI", price: "₹6.49 L", image: "vehicle-turbo-1000-clean.png" },
-  { name: "Turbo EV 1000 Maxx", range: "267 km ARAI", price: "₹6.99 L", image: "vehicle-turbo-1000-clean.png" },
+  { value: "135", unit: "km", label: "Real Range" },
+  { value: "1,000", unit: "kg", label: "Payload" },
+  { value: "65", unit: "kmph", label: "Maximum Speed" },
+  { value: "4–4.5", unit: "hours", label: "Charging Time (10%-80%)" },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
-type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string };
+type HeroVariant = {
+  name: string;
+  fullName?: string;
+  range: string;
+  price: string;
+  image: string;
+  tagline?: string;
+  stats?: HeroStat[];
+};
+
+const TURBO_VARIANTS: HeroVariant[] = [
+  {
+    name: "Turbo EV 1000 City",
+    range: "135 km Real Range",
+    price: "₹5.99 L",
+    image: "vehicle-turbo-1000-clean.png",
+    tagline: "Built for everyday cargo movement. Delivers up to 135 km of real-world range.",
+    stats: [
+      { value: "135", unit: "km", label: "Real Range" },
+      { value: "1,000", unit: "kg", label: "Payload" },
+      { value: "65", unit: "kmph", label: "Maximum Speed" },
+      { value: "4–4.5", unit: "hours", label: "Charging Time (10%-80%)" },
+    ],
+  },
+  {
+    name: "Turbo EV 1000 Range Maxx",
+    range: "180 ± 10 km Real Range",
+    price: "₹6.99 L",
+    image: "vehicle-turbo-1000-clean.png",
+    tagline: "Go further with extended range. Delivers up to 180 ± 10 km on a single charge.",
+    stats: [
+      { value: "180 ± 10", unit: "km", label: "Real Range" },
+      { value: "1,000", unit: "kg", label: "Payload" },
+      { value: "70", unit: "kmph", label: "Maximum Speed" },
+      { value: "5–6", unit: "hours", label: "Charging Time (10%-80%)" },
+    ],
+  },
+  {
+    name: "Turbo EV 1000 Fast Charge",
+    range: "140 ± 10 km Real Range",
+    price: "₹6.49 L",
+    image: "vehicle-turbo-1000-clean.png",
+    tagline: "Designed for demanding cargo operations with CCS2 fast charging support.",
+    stats: [
+      { value: "140 ± 10", unit: "km", label: "Real Range" },
+      { value: "1,000", unit: "kg", label: "Payload" },
+      { value: "70", unit: "kmph", label: "Maximum Speed" },
+      { value: "3.3", unit: "kW", label: "On-board Charger" },
+    ],
+  },
+];
 
 type VariantSelectorProps = {
   selectedIndex: number;
@@ -320,11 +364,6 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
     setVariantsExpanded(false);
   };
   // CMS-driven content with hardcoded fallbacks (careers page pattern)
-  const stats: HeroStat[] = VERIFY_CMS
-    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : data?.stats?.length
-    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : STATS;
   const variants: HeroVariant[] = data?.variants?.length
     ? data.variants.map((v) => ({
         name: v.name,
@@ -336,10 +375,18 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
     : VERIFY_CMS
     ? []
     : TURBO_VARIANTS;
-  const tagline = VERIFY_CMS ? data?.tagline ?? "" : data?.tagline || "World\u2019s first 1-tonne commercial EV truck. 1,000 kg payload capacity, up to 220 km certified range, and 140 Nm peak torque.";
-  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
-
   const selected = variants[selectedVariant];
+  const stats: HeroStat[] = VERIFY_CMS
+    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : data?.stats?.length
+    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : selected?.stats ?? STATS;
+  const tagline = VERIFY_CMS
+    ? data?.tagline ?? ""
+    : data?.tagline ||
+      selected?.tagline ||
+      "Built for everyday cargo movement. Delivers up to 135 km of real-world range.";
+  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   return (
     <section

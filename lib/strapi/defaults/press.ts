@@ -3,7 +3,7 @@ import type { StrapiInPressPageData } from "@/types/strapi";
 export const defaultInPressPageData: StrapiInPressPageData = {
   hero: {
     eyebrow: "Newsroom",
-    title: "In the News",
+    title: "The Latest from Euler Motors",
     description:
       "See the latest media coverage, company announcements and industry updates from Euler Motors.",
     ctaLabel: "Download Media Kit",

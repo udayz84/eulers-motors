@@ -14,6 +14,7 @@ import {
   mapDealerLocatorHeroProps,
   VERIFY_CMS,
 } from "@/lib/strapi/client";
+import { defaultServiceCentersPageData } from "@/lib/strapi/defaults/service-centers";
 
 export const revalidate = 60;
 
@@ -21,11 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getServiceCentersPageData();
   const seo = data?.seo;
   return {
-    title: seo?.metaTitle || data?.hero?.title || "Find an Euler Motors Authorized Service Center",
+    title: seo?.metaTitle || data?.hero?.title || "EV Service Centres | Euler Motors",
     description:
       seo?.metaDescription ||
       data?.hero?.subtitle ||
-      "Authorized Euler service centers with genuine parts and certified experts across India.",
+      "Find Euler Motors service centres for electric vehicle maintenance, repairs and support. Explore doorstep servicing with Euler Prime.",
     keywords: seo?.keywords || "euler service center, commercial ev repairs, euler workshop, euler parts",
   };
 }
@@ -53,10 +54,13 @@ export default async function ServiceCentersPage() {
         <PrimeBanner
           isServicePage={true}
           eyebrow="EULER PRIME"
-          title={data.primeBanner?.title}
-          description={data.primeBanner?.body}
-          ctaLabel={data.primeBanner?.ctaLabel}
-          features={(data.primeBanner?.stats ?? []).map((s) => ({ value: s.value, label: s.label ?? "" }))}
+          title={data.primeBanner?.title || defaultServiceCentersPageData.primeBanner?.title}
+          description={data.primeBanner?.body || defaultServiceCentersPageData.primeBanner?.body}
+          ctaLabel={data.primeBanner?.ctaLabel || defaultServiceCentersPageData.primeBanner?.ctaLabel}
+          features={(data.primeBanner?.stats?.length
+            ? data.primeBanner.stats
+            : defaultServiceCentersPageData.primeBanner?.stats ?? []
+          ).map((s) => ({ value: s.value, label: s.label ?? "" }))}
         />
         <ServiceInstantChat data={data.supportSection} />
         <ChargingStationFaq
