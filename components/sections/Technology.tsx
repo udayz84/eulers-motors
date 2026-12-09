@@ -26,27 +26,27 @@ export interface TechnologyProps {
 const DEFAULT_CARDS: TechnologyCardItem[] = [
   {
     tag: "01 / Battery",
-    title: "Full range, even in every weather condition",
+    title: "Performance through every season.",
     description:
-      "Indian summers, winter chills and monsoon conditions can affect battery performance. Our liquid-cooled battery helps manage heat & cold weather, while the battery system is designed to handle varying weather conditions and keep your business moving.",
+      "Liquid cooling keeps battery temperatures stable across summers, winters and monsoons.",
   },
   {
     tag: "02 / Comfort & Safety",
-    title: "Comfortable for an 11-hour day.",
+    title: "Comfort built for the workday.",
     description:
-      "Spacious cabin, electronic power steering, comfortable seats, infotainment system, ADAS and reverse camera for a more comfortable, confident drive.",
+      "Spacious cabin, comfortable seating, power steering and integrated features make every drive easier.",
   },
   {
     tag: "03 / Shepherd App",
-    title: "Your entire fleet, one app.",
+    title: "Your fleet. One dashboard.",
     description:
-      "Manage real-time vehicle tracking, locate charging stations and book slots, set geofences, manage fleet operations, use digital locks and receive regular service alerts with the Shepherd mobile app.",
+      "Track vehicles, charging, operations and service alerts through the Shepherd mobile app.",
   },
   {
     tag: "04 / Performance",
-    title: "Climbs a slope on a full load.",
+    title: "Power through demanding terrain.",
     description:
-      "Industry-leading torque and selectable driving modes deliver strong pulling power across steep slopes, flyovers and rough roads, even with a full load.",
+      "Torque and driving modes tackle steep slopes, rough roads and demanding conditions.",
   },
 ];
 

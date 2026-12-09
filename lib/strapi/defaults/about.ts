@@ -250,7 +250,7 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
     eyebrow: "ABOUT EULER MOTORS",
     title: "Driving India’s Electric Future Forward",
     description:
-      "Euler Motors is shaping the future of commercial mobility and passenger mobility in India through electric vehicles engineered for performance, reliability and the evolving needs of businesses and commuters.",
+      "Euler Motors shapes commercial and passenger mobility in India with electric vehicles for performance, reliability and evolving needs. ",
     desktopImage: "/assets/about-euler/desktop-bg-new.png",
     mobileImage: "/assets/about-euler/mobile-bg-new.png",
     mobileOverlayImage: "/assets/about-euler/mobile-overlay-new.png",
@@ -263,54 +263,54 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
     cards: [
       {
         badge: "OUR PURPOSE",
-        title: "Accelerating electric mobility",
+        title: "Built for Business Needs",
         description:
-          "We believe that the future is electric. We build commercial EVs to help accelerate this transition across India.",
+          "Electric vehicles that help businesses perform better, spend less and grow.",
         stat: "",
         mobileImage: "/assets/about-euler/card-1-mobile.png",
         desktopImage: "/assets/about-euler/card-1-desktop.png",
       },
       {
-        badge: "ENGINEERING & INNOVATION",
-        title: "Ideas engineered into action",
+        badge: "INNOVATION",
+        title: "Engineering That Moves You",
         description:
-          "Our focus on engineering and innovation is reflected in more than 50 patents filed.",
+          "50+ patents filed, turning engineering expertise into practical innovations.",
         stat: "",
         mobileImage: "/assets/about-euler/card-2-mobile.png",
         desktopImage: "/assets/about-euler/card-2-desktop.png",
       },
       {
         badge: "OUR APPROACH",
-        title: "Made for India, from India",
+        title: "Built for Real-World Work",
         description:
-          "We are focused on advancing electric commercial mobility with vehicles developed for the Indian market.",
+          "Designed for daily operations, with performance and reliability at the core.",
         stat: "",
         mobileImage: "/assets/about-euler/card-3-mobile.png",
         desktopImage: "/assets/about-euler/card-3-desktop.png",
       },
       {
         badge: "OUR PEOPLE",
-        title: "Driven by the people behind the progress",
+        title: "A Team Driven by Ambition",
         description:
-          "A team of 100+ members works towards advancing Euler Motors' electric mobility vision.",
+          "100+ people across engineering and technology, shaping commercial mobility.",
         stat: "",
         mobileImage: "/assets/about-euler/card-1-mobile.png",
         desktopImage: "/assets/about-euler/card-1-desktop.png",
       },
       {
         badge: "OUR PROGRESS",
-        title: "From belief to vehicles on the road",
+        title: "Real Progress on the Road",
         description:
-          "With 1,000+ EVs on the road, Euler's electric mobility vision is taking shape in the real world.",
+          "1,000+ EVs on the road, bringing our vision for electric mobility to life.",
         stat: "",
         mobileImage: "/assets/about-euler/card-2-mobile.png",
         desktopImage: "/assets/about-euler/card-2-desktop.png",
       },
       {
         badge: "OUR BACKING",
-        title: "A vision backed by conviction",
+        title: "Built for Long-Term Growth",
         description:
-          "Leading global investors back Euler Motors' vision for electric mobility and its ambition to accelerate adoption.",
+          "Leading global investors back our growth and the shift to electric mobility.",
         stat: "",
         mobileImage: "/assets/about-euler/card-3-mobile.png",
         desktopImage: "/assets/about-euler/card-3-desktop.png",
@@ -320,9 +320,9 @@ export const DEFAULT_ABOUT_PAGE: StrapiAboutPageData = {
   beliefSection: {
     eyebrow: "Customers",
     mobileEyebrow: "Our Belief",
-    title: "Commercial mobility, shaped by real-world needs",
+    title: "Commercial Mobility, Built for Real-World Needs",
     description:
-      "Every delivery business faces different demands. From navigating Indian roads to managing operating costs, Euler Motors focuses on the challenges that matter to the people who depend on their vehicles every day.",
+      "From Indian roads to operating costs, we focus on what matters to businesses that keep India moving.",
     cards: [
       {
         title: "Built around the demands of daily business",

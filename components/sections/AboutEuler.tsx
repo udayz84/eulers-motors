@@ -69,7 +69,9 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
       })
       : BASE_CARDS;
 
-  const displayCards = sourceCards.map((c) => ({ ...c, uniqueKey: `card-${c.id}` }));
+  const displayCards = [0, 1].flatMap((copy) =>
+    sourceCards.map((c) => ({ ...c, uniqueKey: `card-${copy}-${c.id}` }))
+  );
 
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -83,9 +85,9 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
   const updateProgress = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    if (max > 0) {
-      setScrollProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
+    const halfWidth = el.scrollWidth / 2;
+    if (halfWidth > 1) {
+      setScrollProgress(Math.min(1, Math.max(0, (el.scrollLeft % halfWidth) / halfWidth)));
     } else {
       setScrollProgress(0);
     }
@@ -148,7 +150,7 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
     return () => observer.disconnect();
   }, []);
 
-  // Continuous auto-scroll loop (speed = 50px/s, stops at the end, does NOT pause on hover)
+  // Seamless infinite auto-scroll loop (speed = 50px/s desktop, 36px/s mobile)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
@@ -159,29 +161,28 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
 
     const tick = (now: number) => {
       if (lastTime === null) lastTime = now;
-      const delta = (now - lastTime) / 1000;
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
-      const isDesktop = window.innerWidth >= 1024;
       if (
-        isDesktop &&
         isVisibleRef.current &&
         !isInteractingRef.current &&
         !isDraggingRef.current
       ) {
         const row = scrollRef.current;
         if (row) {
-          const maxScroll = row.scrollWidth - row.clientWidth;
-          if (maxScroll > 1) {
-            accumulator += 50 * delta;
+          const halfWidth = row.scrollWidth / 2;
+          if (halfWidth > 1) {
+            const speed = window.innerWidth >= 1024 ? 50 : 36;
+            accumulator += speed * delta;
             if (accumulator >= 1) {
               const advance = Math.floor(accumulator);
               accumulator -= advance;
-
-              if (row.scrollLeft < maxScroll - 1) {
-                row.scrollLeft = Math.min(maxScroll, row.scrollLeft + advance);
-                updateProgress();
+              row.scrollLeft += advance;
+              if (row.scrollLeft >= halfWidth) {
+                row.scrollLeft -= halfWidth;
               }
+              updateProgress();
             }
           }
         }

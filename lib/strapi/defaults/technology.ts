@@ -28,21 +28,18 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
       "Every technology we build is designed to make your business more efficient, productive and profitable.",
     philosophyCards: [
       {
-        title: "Optimised Load Capacity",
-        description:
-          "Smart chassis design, battery integration and tyre engineering help optimise vehicle space and load handling.",
+        title: "Load Optimisation",
+        description: "Smart design for better space and load use.",
         icon: "/uploads/tech_philosophy_cost_87aaa2ee99.webp",
       },
       {
-        title: "Reliable Performance",
-        description:
-          "Technology designed to support consistent performance through demanding daily operations.",
+        title: "Reliable Every Day",
+        description: "Reliable through demanding daily operations.",
         icon: "/uploads/tech_philosophy_downtime_577daaf3f0.webp",
       },
       {
         title: "Smarter Driving",
-        description:
-          "Driver assistance, visibility and connected features designed to support safer, more informed driving.",
+        description: "More visibility for safer, smarter driving.",
         icon: "/uploads/tech_philosophy_service_7078688082.webp",
       },
     ],
@@ -57,63 +54,63 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
         eyebrow: "01 | CHASSIS DESIGN",
         title: "Strength at the Core.",
         description:
-          "A chassis engineered for structural strength, stability and optimised vehicle packaging.",
+          "A strong, stable chassis engineered for optimised vehicle packaging.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_20bd8cbfaa.webp",
       },
       {
         eyebrow: "02 | LIQUID COOLING",
         title: "Temperature. Under Control.",
         description:
-          "Liquid cooling helps manage battery temperature during charging and discharging, supporting battery performance and longevity.",
+          "Liquid cooling manages battery temperature through charge and discharge.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_copy_61e1e4af72.webp",
       },
       {
         eyebrow: "03 | ADAS",
         title: "Added Awareness on Every Drive.",
         description:
-          "Driver assistance technologies designed to support driving awareness and safety, depending on the system.",
+          "Depending on the system, driver assistance supports awareness and safety.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_copy_2_e9c09e9d10.webp",
       },
       {
         eyebrow: "04 | SHEPHERD APP",
         title: "See More. Save More.",
         description:
-          "The Shepherd App puts your entire fleet on one screen. Monitor battery levels, live vehicle locations and service reminders to plan smarter and manage your operations.",
+          "Track battery, live locations and service reminders across your fleet.",
         image: "/uploads/shepherd_dashboard_34ad02294a.webp",
       },
       {
         eyebrow: "05 | CHIMERA",
         title: "Connected Through Chimera.",
         description:
-          "The Chimera infotainment system brings together its integrated in-cabin features through a digital interface.",
+          "An integrated digital interface brings in-cabin features together.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_20bd8cbfaa.webp",
       },
       {
         eyebrow: "06 | NIGHT VISION",
         title: "See Beyond the Darkness.",
         description:
-          "Night vision technology helps improve visibility in low-light conditions and identify obstacles and objects at night, depending on the system.",
+          "Night vision improves low-light visibility and helps identify obstacles.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_copy_61e1e4af72.webp",
       },
       {
         eyebrow: "07 | INCREASED TYRE SIZE",
         title: "Designed to Handle the Load.",
         description:
-          "Larger tyre dimensions designed to support load handling and road stability across demanding operating conditions.",
+          "Larger tyres support load handling and stability in demanding conditions.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_copy_2_e9c09e9d10.webp",
       },
       {
         eyebrow: "08 | BATTERY INTEGRATION",
         title: "Integrated by Design.",
         description:
-          "The battery is integrated within the chassis structure, helping optimise vehicle packaging and supporting better weight distribution.",
+          "Chassis-integrated battery design optimises packaging and weight balance.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_20bd8cbfaa.webp",
       },
       {
         eyebrow: "09 | PAYLOAD PERFORMANCE",
         title: "Made for Demanding Loads.",
         description:
-          "Engineering focused on increasing load-carrying capacity to meet the demands of commercial operations.",
+          "Engineered to increase load capacity for demanding commercial operations.",
         image: "/uploads/02_TECHNOLOGY_306_u188px_copy_61e1e4af72.webp",
       },
     ],

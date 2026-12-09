@@ -37,15 +37,15 @@ async function main() {
       ...tech.hero,
       title: 'Innovation built into every drive.',
       subtitle: 'Powering every move with Intelligent Engineering.',
-      uptimeValue: '50+',
+      uptimeValue: '5+',
       uptimeUnit: 'Patents Filed',
       uptimeDescription: 'Engineering innovation developed for India’s electric mobility needs.',
       cta: { ...tech.hero.cta, label: 'Book a Test Drive' },
       philosophyDescription: 'Every technology we build is designed to make your business more efficient, productive and profitable.',
       philosophyCards: [
-        { title: 'Optimised Load Capacity', description: 'Smart chassis design, battery integration and tyre engineering help optimise vehicle space and load handling.' },
-        { title: 'Reliable Performance', description: 'Technology designed to support consistent performance through demanding daily operations.' },
-        { title: 'Smarter Driving', description: 'Driver assistance, visibility and connected features designed to support safer, more informed driving.' },
+        { title: 'Load Optimisation', description: 'Smart design for better space and load use.' },
+        { title: 'Reliable Every Day', description: 'Reliable through demanding daily operations.' },
+        { title: 'Smarter Driving', description: 'More visibility for safer, smarter driving.' },
       ],
     };
 
@@ -55,15 +55,15 @@ async function main() {
     const loadSection = {
       ...tech.loadSection,
       cards: [
-        { eyebrow: '01 | CHASSIS DESIGN', title: 'Strength at the Core.', description: 'A chassis engineered for structural strength, stability and optimised vehicle packaging.' },
-        { eyebrow: '02 | LIQUID COOLING', title: 'Temperature. Under Control.', description: 'Liquid cooling helps manage battery temperature during charging and discharging, supporting battery performance and longevity.' },
-        { eyebrow: '03 | ADAS', title: 'Added Awareness on Every Drive.', description: 'Driver assistance technologies designed to support driving awareness and safety, depending on the system.' },
-        { eyebrow: '04 | SHEPHERD APP', title: 'See More. Save More.', description: 'The Shepherd App puts your entire fleet on one screen. Monitor battery levels, live vehicle locations and service reminders to plan smarter and manage your operations.' },
-        { eyebrow: '05 | CHIMERA', title: 'Connected Through Chimera.', description: 'The Chimera infotainment system brings together its integrated in-cabin features through a digital interface.' },
-        { eyebrow: '06 | NIGHT VISION', title: 'See Beyond the Darkness.', description: 'Night vision technology helps improve visibility in low-light conditions and identify obstacles and objects at night, depending on the system.' },
-        { eyebrow: '07 | INCREASED TYRE SIZE', title: 'Designed to Handle the Load.', description: 'Larger tyre dimensions designed to support load handling and road stability across demanding operating conditions.' },
-        { eyebrow: '08 | BATTERY INTEGRATION', title: 'Integrated by Design.', description: 'The battery is integrated within the chassis structure, helping optimise vehicle packaging and supporting better weight distribution.' },
-        { eyebrow: '09 | PAYLOAD PERFORMANCE', title: 'Made for Demanding Loads.', description: 'Engineering focused on increasing load-carrying capacity to meet the demands of commercial operations.' },
+        { eyebrow: '01 | CHASSIS DESIGN', title: 'Strength at the Core.', description: 'A strong, stable chassis engineered for optimised vehicle packaging.' },
+        { eyebrow: '02 | LIQUID COOLING', title: 'Temperature. Under Control.', description: 'Liquid cooling manages battery temperature through charge and discharge.' },
+        { eyebrow: '03 | ADAS', title: 'Added Awareness on Every Drive.', description: 'Depending on the system, driver assistance supports awareness and safety.' },
+        { eyebrow: '04 | SHEPHERD APP', title: 'See More. Save More.', description: 'Track battery, live locations and service reminders across your fleet.' },
+        { eyebrow: '05 | CHIMERA', title: 'Connected Through Chimera.', description: 'An integrated digital interface brings in-cabin features together.' },
+        { eyebrow: '06 | NIGHT VISION', title: 'See Beyond the Darkness.', description: 'Night vision improves low-light visibility and helps identify obstacles.' },
+        { eyebrow: '07 | INCREASED TYRE SIZE', title: 'Designed to Handle the Load.', description: 'Larger tyres support load handling and stability in demanding conditions.' },
+        { eyebrow: '08 | BATTERY INTEGRATION', title: 'Integrated by Design.', description: 'Chassis-integrated battery design optimises packaging and weight balance.' },
+        { eyebrow: '09 | PAYLOAD PERFORMANCE', title: 'Made for Demanding Loads.', description: 'Engineered to increase load capacity for demanding commercial operations.' },
       ],
     };
 
