@@ -370,7 +370,7 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, "${ASSET}vehicle-turbo-1000-clean.png") : "${ASSET}vehicle-turbo-1000-clean.png",
+        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-turbo-1000-clean.png`) : `${ASSET}vehicle-turbo-1000-clean.png`,
       }))
     : VERIFY_CMS
     ? []

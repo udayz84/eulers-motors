@@ -330,7 +330,7 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, "${ASSET}vehicle-storm-t1500-clean.png") : "${ASSET}vehicle-storm-t1500-clean.png",
+        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-storm-t1500-clean.png`) : `${ASSET}vehicle-storm-t1500-clean.png`,
       }))
     : VERIFY_CMS
     ? []

@@ -375,7 +375,7 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, "${ASSET}vehicle-storm-lr200-clean.png") : "${ASSET}vehicle-storm-lr200-clean.png",
+        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-storm-lr200-clean.png`) : `${ASSET}vehicle-storm-lr200-clean.png`,
       }))
     : VERIFY_CMS
     ? []

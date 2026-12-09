@@ -357,7 +357,7 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, "${ASSET}vehicle-hiload-ev-clean.png") : "${ASSET}vehicle-hiload-ev-clean.png",
+        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-hiload-ev-clean.png`) : `${ASSET}vehicle-hiload-ev-clean.png`,
       }))
     : VERIFY_CMS
     ? []

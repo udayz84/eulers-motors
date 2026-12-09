@@ -92,16 +92,18 @@ const getMobileValueFontSize = (val: string) => {
 };
 
 // Layout positioning constants
-const DESKTOP_INITIAL_LEFT = 266.93;
-const DESKTOP_STEP = 323.67;
+const DESKTOP_TABLE_WIDTH = 1277;
+const DESKTOP_PADDING_X = 32;
+const DESKTOP_LABEL_WIDTH = 242;
+const DESKTOP_TRUCK_WIDTH = 185.096;
+const DESKTOP_VARIANTS_START = DESKTOP_PADDING_X + DESKTOP_LABEL_WIDTH; // 274px
+const DESKTOP_VARIANTS_WIDTH = DESKTOP_TABLE_WIDTH - DESKTOP_PADDING_X * 2 - DESKTOP_LABEL_WIDTH; // 971px
 
 const MOBILE_INITIAL_LEFT = 108.801;
 const MOBILE_STEP = 156;
 const MOBILE_TRUCK_WIDTH = 73.534;
 const MOBILE_TRUCK_INITIAL_LEFT =
   MOBILE_INITIAL_LEFT + (MOBILE_STEP - MOBILE_TRUCK_WIDTH) / 2;
-const MOBILE_TOTAL_WIDTH =
-  MOBILE_INITIAL_LEFT + VARIANTS.length * MOBILE_STEP + 20;
 
 export const HILOAD_VARIANTS: VariantData[] = [
   {
@@ -200,7 +202,17 @@ export default function ProductVariantsCompare({
   heading?: string;
 } = {}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const safeSelectedIndex = Math.min(selectedIndex, Math.max(variants.length - 1, 0));
   const mobileTotalWidth = MOBILE_INITIAL_LEFT + variants.length * MOBILE_STEP + 20;
+
+  // Dynamic desktop geometry so 2, 3, or N variants align with their trucks and highlight box
+  const variantCount = Math.max(variants.length, 1);
+  const desktopColSpan = DESKTOP_VARIANTS_WIDTH / variantCount;
+  const desktopHighlightWidth = variantCount === 3 ? 348 : Math.min(desktopColSpan - 24, 420);
+  const desktopHighlightLeft =
+    DESKTOP_VARIANTS_START +
+    safeSelectedIndex * desktopColSpan +
+    (desktopColSpan - desktopHighlightWidth) / 2;
 
   return (
     <section
@@ -392,20 +404,25 @@ export default function ProductVariantsCompare({
           <div className="w-full overflow-x-auto pb-4 xl:overflow-x-visible">
             <div className="relative h-[612px] w-[1277px] shrink-0 max-xl:mx-auto">
               {/* Truck Renders sitting on top of the table (Figma 2861:7786) */}
-              <div className="absolute left-[352.53px] top-[9px] flex items-center gap-[136px]">
+              <div className="relative h-[156px] w-full">
                 {variants.map((variant, i) => {
-                  const isSelected = selectedIndex === i;
+                  const isSelected = safeSelectedIndex === i;
+                  const truckLeft =
+                    DESKTOP_VARIANTS_START +
+                    i * desktopColSpan +
+                    (desktopColSpan - DESKTOP_TRUCK_WIDTH) / 2;
                   return (
                     <button
                       key={variant.name}
                       type="button"
                       onClick={() => setSelectedIndex(i)}
                       aria-label={`Select ${variant.name} Truck`}
-                      className={`relative h-[119.284px] w-[185.096px] shrink-0 cursor-pointer transition-all duration-300 focus:outline-none ${
+                      className={`absolute top-[9px] h-[119.284px] w-[185.096px] shrink-0 cursor-pointer transition-all duration-300 focus:outline-none ${
                         isSelected
                           ? "scale-105 drop-shadow-[0_8px_16px_rgba(14,47,109,0.18)]"
                           : "opacity-80 hover:scale-[1.03] hover:opacity-100"
                       }`}
+                      style={{ left: `${truckLeft}px` }}
                     >
                       <Image
                         src={truckImg}
@@ -421,13 +438,14 @@ export default function ProductVariantsCompare({
               </div>
 
               {/* Table Card (Figma 2861:7736) */}
-              <div className="absolute bottom-0 left-0 flex h-[456px] w-[1277px] items-center justify-between overflow-hidden rounded-[12px] border border-[#ccc] bg-white px-8 py-[42px]">
+              <div className="relative flex h-[456px] w-[1277px] items-center overflow-hidden rounded-[12px] border border-[#ccc] bg-white px-8 py-[42px]">
                 {/* Highlight Column for selected variant — animated transition */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 flex h-[456px] w-[348px] -translate-y-1/2 flex-col justify-between overflow-hidden rounded-[4px] transition-[left] duration-300 ease-in-out"
+                  className="pointer-events-none absolute top-1/2 flex h-[456px] -translate-y-1/2 flex-col justify-between overflow-hidden rounded-[4px] transition-[left,width] duration-300 ease-in-out"
                   style={{
-                    left: `${DESKTOP_INITIAL_LEFT + selectedIndex * DESKTOP_STEP}px`,
+                    width: `${desktopHighlightWidth}px`,
+                    left: `${desktopHighlightLeft}px`,
                     backgroundImage:
                       "linear-gradient(180deg, rgba(29, 111, 255, 0.2) 0%, rgba(29, 111, 255, 0.04) 35.26%, rgba(29, 111, 255, 0.04) 75%, rgba(29, 111, 255, 0.2) 100%)",
                   }}
@@ -452,9 +470,9 @@ export default function ProductVariantsCompare({
                   ))}
                 </div>
 
-                {/* Columns 2-4: Interactive Variants */}
+                {/* Columns 2..N: Interactive Variants */}
                 {variants.map((variant, i) => {
-                  const isSelected = selectedIndex === i;
+                  const isSelected = safeSelectedIndex === i;
                   return (
                     <div
                       key={variant.name}
@@ -469,7 +487,8 @@ export default function ProductVariantsCompare({
                       tabIndex={0}
                       aria-label={`Select ${variant.name}`}
                       aria-pressed={isSelected}
-                      className="relative z-10 flex h-[372px] w-[312.143px] shrink-0 cursor-pointer flex-col items-center justify-between select-none focus:outline-none"
+                      className="relative z-10 flex h-[372px] shrink-0 cursor-pointer flex-col items-center justify-between select-none focus:outline-none"
+                      style={{ width: `${desktopColSpan}px` }}
                     >
                       <div className="flex h-[44px] w-full items-center justify-center">
                         <div
