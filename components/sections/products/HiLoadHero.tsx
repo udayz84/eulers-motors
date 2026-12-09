@@ -6,6 +6,7 @@ import Arrow from "@/components/ui/Arrow";
 import VehicleGroundShadow from "@/components/ui/VehicleGroundShadow";
 import type { StrapiProductHero } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
+import { useProductVariant } from "./ProductVariantContext";
 
 const ASSET = "/assets/products/";
 
@@ -321,7 +322,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
 }
 
 export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
-  const [selectedVariant, setSelectedVariant] = useState(0);
+  const variantCtx = useProductVariant();
+  const [localSelectedVariant, setLocalSelectedVariant] = useState(0);
+  const selectedVariant = variantCtx ? variantCtx.selectedIndex : localSelectedVariant;
+  const setSelectedVariant = variantCtx ? variantCtx.setSelectedIndex : setLocalSelectedVariant;
   const [variantsExpanded, setVariantsExpanded] = useState(false);
   const desktopPanelRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
@@ -358,21 +362,27 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
         range: v.range || "",
         price: v.price || "",
         image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-hiload-ev-clean.png`) : `${ASSET}vehicle-hiload-ev-clean.png`,
+        tagline: v.tagline || undefined,
+        stats: v.stats?.length
+          ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+          : undefined,
       }))
     : VERIFY_CMS
     ? []
     : HILOAD_VARIANTS;
   const selected = variants[selectedVariant];
-  const stats: HeroStat[] = VERIFY_CMS
+  const stats: HeroStat[] = selected?.stats?.length
+    ? selected.stats
+    : VERIFY_CMS
     ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
     : data?.stats?.length
     ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : selected?.stats ?? STATS;
-  const tagline = VERIFY_CMS
-    ? data?.tagline ?? ""
-    : data?.tagline ||
-      selected?.tagline ||
-      "Designed for everyday cargo movement with 120 km of real-world range.";
+    : STATS;
+  const tagline =
+    selected?.tagline ||
+    (VERIFY_CMS
+      ? data?.tagline ?? ""
+      : data?.tagline || "Designed for everyday cargo movement with 120 km of real-world range.");
   const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   return (
@@ -493,11 +503,11 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* Bottom-right horizontal stats */}
-        <div className="absolute bottom-0 right-20 flex w-[720px] items-center justify-between rounded-t-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
+        <div className="absolute bottom-0 right-20 flex w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-t-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
               {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}
-              <div className="flex w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
+              <div className="flex min-w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
                 <p className="font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.4px] text-ink">
                   {s.value} <span className="font-sans text-[14px] font-medium">{s.unit}</span>
                 </p>

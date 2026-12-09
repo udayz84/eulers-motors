@@ -20,6 +20,24 @@
     "price": {
       "type": "string"
     },
+    "tagline": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    },
+    "specCategories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-category"
+    },
+    "overviewCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.overview-card"
+    },
     "image": {
       "type": "media",
       "multiple": false,

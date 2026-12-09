@@ -31,6 +31,7 @@ const REVALIDATABLE_MODELS = [
   'api::refund-policy.refund-policy',
   'api::terms-conditions.terms-conditions',
   'api::product.product',
+  'api::product-variant.product-variant',
   'api::review.review',
   'api::article.article',
   'api::dealer.dealer',

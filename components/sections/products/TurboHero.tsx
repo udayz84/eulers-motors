@@ -6,6 +6,7 @@ import Arrow from "@/components/ui/Arrow";
 import VehicleGroundShadow from "@/components/ui/VehicleGroundShadow";
 import type { StrapiProductHero } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
+import { useProductVariant } from "./ProductVariantContext";
 
 const ASSET = "/assets/products/";
 
@@ -214,7 +215,7 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
 function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, variants }: VariantSelectorProps & { variants: HeroVariant[] }) {
   const selected = variants[selectedIndex];
   return (
-    <div className="relative z-30 flex w-[285px] flex-col gap-3 rounded-lg border border-white/30 bg-white/20 p-[14px] shadow-sm backdrop-blur-[12px]">
+    <div className="relative z-30 flex w-fit min-w-[285px] max-w-[380px] flex-col gap-3 rounded-lg border border-white/30 bg-white/20 p-[14px] shadow-sm backdrop-blur-[12px]">
       <p className="w-full font-sans text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-[#0E2F6D]">
         Variants
       </p>
@@ -228,12 +229,12 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
         aria-controls="turbo-desktop-variant-options"
         className="flex w-full items-center justify-between gap-3 rounded-[12px] bg-white py-[6px] pl-2 pr-3.5 text-left shadow-sm transition-colors hover:bg-white/90"
       >
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex flex-1 items-center gap-2.5 min-w-0">
           <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[6px] bg-[#D9D9D9]">
             <Image src={`${variantImg(selected.image)}`} alt="" fill sizes="42px" className="object-contain p-0.5" />
           </div>
-          <div className="flex flex-col justify-center gap-1 min-w-0">
-            <p className="whitespace-nowrap font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0E2F6D]">
+          <div className="flex flex-col justify-center gap-1 min-w-0 flex-1">
+            <p className="truncate font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0E2F6D]">
               {selected.name}
             </p>
             <div className="flex items-center gap-1">
@@ -334,7 +335,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
 }
 
 export default function TurboHero({ data }: { data?: StrapiProductHero }) {
-  const [selectedVariant, setSelectedVariant] = useState(0);
+  const variantCtx = useProductVariant();
+  const [localSelectedVariant, setLocalSelectedVariant] = useState(0);
+  const selectedVariant = variantCtx ? variantCtx.selectedIndex : localSelectedVariant;
+  const setSelectedVariant = variantCtx ? variantCtx.setSelectedIndex : setLocalSelectedVariant;
   const [variantsExpanded, setVariantsExpanded] = useState(false);
   const desktopPanelRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
@@ -371,21 +375,27 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         range: v.range || "",
         price: v.price || "",
         image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-turbo-1000-clean.png`) : `${ASSET}vehicle-turbo-1000-clean.png`,
+        tagline: v.tagline || undefined,
+        stats: v.stats?.length
+          ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+          : undefined,
       }))
     : VERIFY_CMS
     ? []
     : TURBO_VARIANTS;
   const selected = variants[selectedVariant];
-  const stats: HeroStat[] = VERIFY_CMS
+  const stats: HeroStat[] = selected?.stats?.length
+    ? selected.stats
+    : VERIFY_CMS
     ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
     : data?.stats?.length
     ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : selected?.stats ?? STATS;
-  const tagline = VERIFY_CMS
-    ? data?.tagline ?? ""
-    : data?.tagline ||
-      selected?.tagline ||
-      "Built for everyday cargo movement. Delivers up to 135 km of real-world range.";
+    : STATS;
+  const tagline =
+    selected?.tagline ||
+    (VERIFY_CMS
+      ? data?.tagline ?? ""
+      : data?.tagline || "Built for everyday cargo movement. Delivers up to 135 km of real-world range.");
   const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   return (
@@ -506,11 +516,11 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* Bottom-right horizontal stats */}
-        <div className="absolute bottom-0 right-20 flex w-[720px] items-center justify-between rounded-t-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
+        <div className="absolute bottom-0 right-20 flex w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-t-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
               {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}
-              <div className="flex w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
+              <div className="flex min-w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
                 <p className="font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.4px] text-ink">
                   {s.value} <span className="font-sans text-[14px] font-medium">{s.unit}</span>
                 </p>

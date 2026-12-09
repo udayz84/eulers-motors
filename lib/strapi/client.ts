@@ -1074,7 +1074,12 @@ export async function getProductDetail(slug: string): Promise<StrapiProductDetai
       variantsCompare: {
         populate: {
           truckImage: { populate: "*" },
-          variants: { populate: "*" },
+          variants: {
+            populate: {
+              image: { populate: "*" },
+              specRows: { populate: "*" },
+            },
+          },
         },
       },
       hero: {
@@ -1085,6 +1090,18 @@ export async function getProductDetail(slug: string): Promise<StrapiProductDetai
           variants: {
             populate: {
               image: { populate: "*" },
+              stats: { populate: "*" },
+              specCategories: {
+                populate: {
+                  rows: { populate: "*" },
+                  image: { populate: "*" },
+                },
+              },
+              overviewCards: {
+                populate: {
+                  image: { populate: "*" },
+                },
+              },
             },
           },
           mainImage: { populate: "*" },
@@ -1117,6 +1134,25 @@ export async function getProductDetail(slug: string): Promise<StrapiProductDetai
         },
       },
       reviews: { populate: "*" },
+      variants: {
+        sort: ["order:asc"],
+        populate: {
+          image: { populate: "*" },
+          stats: { populate: "*" },
+          specCategories: {
+            populate: {
+              rows: { populate: "*" },
+              image: { populate: "*" },
+            },
+          },
+          overviewCards: {
+            populate: {
+              image: { populate: "*" },
+            },
+          },
+          compareRows: { populate: "*" },
+        },
+      },
     },
     revalidate: 60,
   });

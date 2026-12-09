@@ -23,8 +23,9 @@ import ProductVariantsCompare, {
 import ProductLoanCalculator from "@/components/sections/products/ProductLoanCalculator";
 import ProductOverview from "@/components/sections/products/ProductOverview";
 import ProductOtherVehicles, { type VehicleCard } from "@/components/sections/products/ProductOtherVehicles";
+import { ProductVariantProvider } from "@/components/sections/products/ProductVariantContext";
 import { getProductDetail, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
-import { mapSpecContent, mapVariants, mapTruckImage } from "./mapProduct";
+import { mapSpecCategories, mapSpecContent, mapVariants, mapTruckImage } from "./mapProduct";
 
 export type ProductKey = "storm-ev-lr200" | "hiload-ev" | "turbo-ev-1000" | "storm-ev-t1500";
 
@@ -478,13 +479,76 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
     ? mapReviews(product?.reviews) ?? []
     : mapReviews(product?.reviews);
   const { Hero } = config;
+  const collectionVariants = Array.isArray(product?.variants) ? product.variants : [];
+  const heroVariants = collectionVariants.length
+    ? collectionVariants.map((v) => ({
+        id: v.id,
+        name: v.name,
+        fullName: v.fullName || v.name,
+        range: v.range || "",
+        price: v.price || "",
+        image: v.image,
+        tagline: v.tagline,
+        stats: v.stats,
+        specCategories: v.specCategories,
+        overviewCards: v.overviewCards,
+      }))
+    : Array.isArray(product?.hero?.variants)
+      ? product.hero.variants
+      : [];
+
+  const heroData = product?.hero
+    ? {
+        ...product.hero,
+        variants: heroVariants.length ? heroVariants : product.hero.variants,
+      }
+    : heroVariants.length
+      ? { variants: heroVariants }
+      : undefined;
+
+  const fallbackVariantNames: Record<ProductKey, string[]> = {
+    "hiload-ev": ["HiLoad SR", "HiLoad XR"],
+    "turbo-ev-1000": ["Turbo EV 1000 City", "Turbo EV 1000 Range Maxx", "Turbo EV 1000 Fast Charge"],
+    "storm-ev-t1500": ["T1500 – 220 cu. ft.", "T1500 – 260 cu. ft."],
+    "storm-ev-lr200": ["LR 200 DV", "LR 200 PV", "LR 200 FB"],
+  };
+  const heroVariantNames =
+    heroVariants.length ? heroVariants.map((v) => v.name) : fallbackVariantNames[slug];
+
+  const compareVariants = collectionVariants.some((v) => v.compareRows?.length)
+    ? collectionVariants.map((v, idx) => {
+        const cmpMatch = Array.isArray(variants) ? variants[idx] : undefined;
+        return {
+          name: v.name,
+          price: v.priceNumeric ?? cmpMatch?.price ?? 0,
+          bodyType: cmpMatch?.bodyType ?? "",
+          payload: cmpMatch?.payload ?? "",
+          range: v.range || cmpMatch?.range || "",
+          runningCost: cmpMatch?.runningCost ?? "",
+          fullCharge: cmpMatch?.fullCharge ?? "",
+          cargoSpace: cmpMatch?.cargoSpace ?? "",
+          specRows: v.compareRows?.length
+            ? v.compareRows.map((r) => ({ label: r.label, value: r.value }))
+            : cmpMatch?.specRows,
+        };
+      })
+    : variants;
+
+  const variantSpecContent: Record<string, SpecContent> = {};
+  const variantOverviewCards: Record<string, import("@/types/strapi").StrapiOverviewCard[]> = {};
+  for (const v of heroVariants) {
+    const mappedSpecs = mapSpecCategories(v.specCategories);
+    if (mappedSpecs) variantSpecContent[v.name] = mappedSpecs;
+    if (v.overviewCards?.length) variantOverviewCards[v.name] = v.overviewCards;
+  }
 
   return (
-    <>
+    <ProductVariantProvider variantNames={heroVariantNames}>
       <main className="overflow-clip">
-        <Hero data={product?.hero} />
+        <Hero data={heroData} />
         <ProductSpecs
           specContent={specContent}
+          variantSpecContent={Object.keys(variantSpecContent).length ? variantSpecContent : undefined}
           title={
             isLr200 || isT1500 || isTurbo || isHiLoad
               ? "Smart Features. Stronger Performance."
@@ -493,7 +557,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         />
         <SavingsCalculator />
         <ProductVariantsCompare
-          variants={variants}
+          variants={compareVariants}
           truckImg={truckImg}
           heading={isTurbo ? "Compare Turbo variants side by side" : undefined}
         />
@@ -522,10 +586,13 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           eyebrow={product?.reviews?.length ? "Customer stories" : undefined}
           title={product?.reviews?.length ? "What our customers say" : undefined}
         />
-        <ProductOverview data={overviewData} />
+        <ProductOverview
+          data={overviewData}
+          variantOverviewCards={Object.keys(variantOverviewCards).length ? variantOverviewCards : undefined}
+        />
         <ProductOtherVehicles currentVehicleId={slug} vehicles={otherVehicles} />
         <ContactSection />
       </main>
-    </>
+    </ProductVariantProvider>
   );
 }

@@ -113,6 +113,7 @@ export interface StrapiVariantDetail {
   runningCost?: string;
   fullCharge?: string;
   cargoSpace?: string;
+  specRows?: StrapiSpecRow[];
   image?: StrapiMedia | string;
 }
 
@@ -131,6 +132,10 @@ export interface StrapiVariantOption {
   fullName?: string;
   range?: string;
   price?: string;
+  tagline?: string;
+  stats?: StrapiStat[];
+  specCategories?: StrapiSpecCategory[];
+  overviewCards?: StrapiOverviewCard[];
   image?: StrapiMedia | string;
 }
 
@@ -307,6 +312,24 @@ export interface StrapiOtherVehiclesSection {
   items?: StrapiOtherVehicleItem[];
 }
 
+export interface StrapiProductVariant {
+  id?: number;
+  documentId?: string;
+  name: string;
+  fullName?: string;
+  slug: string;
+  order?: number;
+  range?: string;
+  price?: string;
+  priceNumeric?: number;
+  image?: StrapiMedia | string;
+  tagline?: string;
+  stats?: StrapiStat[];
+  specCategories?: StrapiSpecCategory[];
+  overviewCards?: StrapiOverviewCard[];
+  compareRows?: StrapiSpecRow[];
+}
+
 export interface StrapiProductDetail extends ProductItem {
   metaTitle?: string;
   metaDescription?: string;
@@ -317,6 +340,7 @@ export interface StrapiProductDetail extends ProductItem {
   loanCalculator?: StrapiProductLoanCalculator;
   otherVehicles?: StrapiOtherVehiclesSection;
   reviews?: ReviewItem[];
+  variants?: StrapiProductVariant[];
 }
 
 export interface ReviewItem {

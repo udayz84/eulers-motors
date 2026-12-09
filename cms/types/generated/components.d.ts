@@ -1648,6 +1648,7 @@ export interface ProductVariantDetail extends Struct.ComponentSchema {
     priceNumeric: Schema.Attribute.Decimal;
     range: Schema.Attribute.String;
     runningCost: Schema.Attribute.String;
+    specRows: Schema.Attribute.Component<'product.spec-row', true>;
   };
 }
 
@@ -1662,8 +1663,12 @@ export interface ProductVariantOption extends Struct.ComponentSchema {
     fullName: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     name: Schema.Attribute.String & Schema.Attribute.Required;
+    overviewCards: Schema.Attribute.Component<'product.overview-card', true>;
     price: Schema.Attribute.String;
     range: Schema.Attribute.String;
+    specCategories: Schema.Attribute.Component<'product.spec-category', true>;
+    stats: Schema.Attribute.Component<'shared.stat-item', true>;
+    tagline: Schema.Attribute.Text;
   };
 }
 

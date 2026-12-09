@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { useProductVariant } from "./ProductVariantContext";
 
 const ASSET = "/assets/products/";
 
@@ -304,12 +305,20 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
  */
 export default function ProductSpecs({
   specContent = SPEC_CONTENT,
+  variantSpecContent,
   title = "Know Your Vehicle Better",
 }: {
   specContent?: SpecContent;
+  variantSpecContent?: Record<string, SpecContent>;
   title?: string;
 } = {}) {
-  const content = specContent || SPEC_CONTENT;
+  const variantCtx = useProductVariant();
+  const selectedVariantName = variantCtx?.selectedVariantName;
+  const variantOverride = selectedVariantName ? variantSpecContent?.[selectedVariantName] : undefined;
+  const content: SpecContent = {
+    ...(specContent || SPEC_CONTENT),
+    ...(variantOverride || {}),
+  };
   const tabs = Object.keys(content).length ? Object.keys(content) : TABS;
   const [activeTab, setActiveTab] = useState(tabs[0] || "Battery");
   const currentSpec = content[activeTab] || SPEC_CONTENT[activeTab];

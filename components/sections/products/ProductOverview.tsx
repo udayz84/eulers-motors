@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
-import type { StrapiProductOverviewSection } from "@/types/strapi";
+import type { StrapiOverviewCard, StrapiProductOverviewSection } from "@/types/strapi";
+import { useProductVariant } from "./ProductVariantContext";
 
 interface CardVisualConfig {
   image: string;
@@ -88,10 +89,25 @@ const FALLBACK_CARDS = [
  */
 export default function ProductOverview({
   data,
+  variantOverviewCards,
 }: {
   data?: StrapiProductOverviewSection;
+  variantOverviewCards?: Record<string, StrapiOverviewCard[]>;
 }) {
-  const baseCards = data?.cards?.length ? data.cards : FALLBACK_CARDS;
+  const variantCtx = useProductVariant();
+  const allCards = data?.cards?.length ? data.cards : FALLBACK_CARDS;
+  const selectedVariantName = variantCtx?.selectedVariantName;
+  const perVariantCards =
+    selectedVariantName && variantOverviewCards?.[selectedVariantName]?.length
+      ? variantOverviewCards[selectedVariantName]
+      : null;
+  const variantMatchedCards =
+    !perVariantCards &&
+    selectedVariantName &&
+    allCards.some((c) => "badge" in c && c.badge === selectedVariantName)
+      ? allCards.filter((c) => "badge" in c && c.badge === selectedVariantName)
+      : null;
+  const baseCards = perVariantCards ?? variantMatchedCards ?? allCards;
   const displayCards = baseCards.map((cardItem, baseIdx) => ({
     cardItem: cardItem ?? FALLBACK_CARDS[baseIdx % FALLBACK_CARDS.length],
     visual: CARD_VISUALS[baseIdx % CARD_VISUALS.length],

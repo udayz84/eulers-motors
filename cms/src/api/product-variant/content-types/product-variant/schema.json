@@ -1,0 +1,76 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_variants",
+  "info": {
+    "singularName": "product-variant",
+    "pluralName": "product-variants",
+    "displayName": "Product Variant",
+    "description": "Individual vehicle variants linked to a parent Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "fullName": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "range": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "priceNumeric": {
+      "type": "decimal"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    },
+    "specCategories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-category"
+    },
+    "overviewCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.overview-card"
+    },
+    "compareRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-row"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "variants"
+    }
+  }
+}

@@ -17,6 +17,7 @@ export type VariantData = {
   runningCost: string;
   fullCharge: string;
   cargoSpace: string;
+  specRows?: { label: string; value: string }[];
 };
 
 export const STORM_LR200_VARIANTS: VariantData[] = [
@@ -214,6 +215,19 @@ export default function ProductVariantsCompare({
     safeSelectedIndex * desktopColSpan +
     (desktopColSpan - desktopHighlightWidth) / 2;
 
+  const customLabels = variants[0]?.specRows?.length
+    ? variants[0].specRows.map((r) => r.label)
+    : null;
+  const rowLabels = customLabels ?? LABELS;
+  const getRowValues = (v: VariantData) =>
+    customLabels && v.specRows?.length ? v.specRows.map((r) => r.value) : VALUES(v);
+
+  const mobileCardHeight = Math.max(286, 40 + (1 + rowLabels.length) * 31);
+  const mobileColHeight = mobileCardHeight - 40;
+  const desktopColHeight = Math.max(372, (1 + rowLabels.length) * 46);
+  const desktopTableHeight = Math.max(456, desktopColHeight + 84);
+  const desktopTotalHeight = 156 + desktopTableHeight;
+
   return (
     <section
       aria-label="Compare variants side by side"
@@ -266,8 +280,8 @@ export default function ProductVariantsCompare({
             </div>
 
             <div
-              className="relative h-[286px] shrink-0 rounded-[9.6px] border-[0.8px] border-[#ccc] bg-white p-5 pl-[108.801px]"
-              style={{ width: `${mobileTotalWidth}px` }}
+              className="relative shrink-0 rounded-[9.6px] border-[0.8px] border-[#ccc] bg-white p-5 pl-[108.801px]"
+              style={{ width: `${mobileTotalWidth}px`, height: `${mobileCardHeight}px` }}
             >
               {/* Label column */}
               <div
@@ -279,12 +293,12 @@ export default function ProductVariantsCompare({
               >
                 <div className="flex h-[28px] w-full items-center">
                   <p className="w-full whitespace-nowrap font-sans text-[12px] font-semibold leading-[1.2] text-[#4a4f57]">
-                    Variants
+                    {customLabels ? "Variant" : "Variants"}
                   </p>
                 </div>
-                {LABELS.map((label) => (
+                {rowLabels.map((label) => (
                   <div key={label} className="flex h-[28px] w-full items-center">
-                    <p className="w-full whitespace-nowrap font-sans text-[12px] font-semibold leading-[1.2] text-[#4a4f57]">
+                    <p className="w-full truncate font-sans text-[11px] font-semibold leading-[1.2] text-[#4a4f57]">
                       {label}
                     </p>
                   </div>
@@ -323,8 +337,9 @@ export default function ProductVariantsCompare({
                     tabIndex={0}
                     aria-label={`Select ${variant.name}`}
                     aria-pressed={isSelected}
-                    className="absolute flex h-[246px] cursor-pointer flex-col items-center justify-between py-0 select-none focus:outline-none"
+                    className="absolute flex cursor-pointer flex-col items-center justify-between py-0 select-none focus:outline-none"
                     style={{
+                      height: `${mobileColHeight}px`,
                       width: `${MOBILE_STEP}px`,
                       left: `${MOBILE_INITIAL_LEFT + i * MOBILE_STEP}px`,
                       top: "20px",
@@ -343,7 +358,7 @@ export default function ProductVariantsCompare({
                         </p>
                       </div>
                     </div>
-                    {VALUES(variant).map((value, vi) => (
+                    {getRowValues(variant).map((value, vi) => (
                       <div key={vi} className="flex h-[28px] w-full items-center justify-center px-1 text-center">
                         <p
                           className={`w-full text-center font-sans font-bold tracking-[-0.06px] transition-colors duration-200 ${
@@ -402,7 +417,10 @@ export default function ProductVariantsCompare({
 
           {/* Comparison Table Area (Figma 2861:7735) */}
           <div className="w-full overflow-x-auto pb-4 xl:overflow-x-visible">
-            <div className="relative h-[612px] w-[1277px] shrink-0 max-xl:mx-auto">
+            <div
+              className="relative w-[1277px] shrink-0 max-xl:mx-auto"
+              style={{ height: `${desktopTotalHeight}px` }}
+            >
               {/* Truck Renders sitting on top of the table (Figma 2861:7786) */}
               <div className="relative h-[156px] w-full">
                 {variants.map((variant, i) => {
@@ -438,11 +456,14 @@ export default function ProductVariantsCompare({
               </div>
 
               {/* Table Card (Figma 2861:7736) */}
-              <div className="relative flex h-[456px] w-[1277px] items-center overflow-hidden rounded-[12px] border border-[#ccc] bg-white px-8 py-[42px]">
+              <div
+                className="relative flex w-[1277px] items-center overflow-hidden rounded-[12px] border border-[#ccc] bg-white px-8 py-[42px]"
+                style={{ height: `${desktopTableHeight}px` }}
+              >
                 {/* Highlight Column for selected variant — animated transition */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 flex h-[456px] -translate-y-1/2 flex-col justify-between overflow-hidden rounded-[4px] transition-[left,width] duration-300 ease-in-out"
+                  className="pointer-events-none absolute top-0 bottom-0 flex flex-col justify-between overflow-hidden rounded-[4px] transition-[left,width] duration-300 ease-in-out"
                   style={{
                     width: `${desktopHighlightWidth}px`,
                     left: `${desktopHighlightLeft}px`,
@@ -455,13 +476,16 @@ export default function ProductVariantsCompare({
                 </div>
 
                 {/* Column 1: Labels (Figma 2861:7740) */}
-                <div className="relative z-10 flex h-[372px] w-[242px] shrink-0 flex-col items-start justify-between">
+                <div
+                  className="relative z-10 flex w-[242px] shrink-0 flex-col items-start justify-between"
+                  style={{ height: `${desktopColHeight}px` }}
+                >
                   <div className="flex h-[44px] w-full items-center">
                     <p className="font-sans text-[16px] font-semibold leading-[1.3] text-[#4a4f57]">
-                      Variants
+                      {customLabels ? "Variant" : "Variants"}
                     </p>
                   </div>
-                  {LABELS.map((label) => (
+                  {rowLabels.map((label) => (
                     <div key={label} className="flex h-[42px] w-full items-center">
                       <p className="w-full font-sans text-[16px] font-semibold leading-[1.3] text-[#4a4f57]">
                         {label}
@@ -487,8 +511,8 @@ export default function ProductVariantsCompare({
                       tabIndex={0}
                       aria-label={`Select ${variant.name}`}
                       aria-pressed={isSelected}
-                      className="relative z-10 flex h-[372px] shrink-0 cursor-pointer flex-col items-center justify-between select-none focus:outline-none"
-                      style={{ width: `${desktopColSpan}px` }}
+                      className="relative z-10 flex shrink-0 cursor-pointer flex-col items-center justify-between select-none focus:outline-none"
+                      style={{ width: `${desktopColSpan}px`, height: `${desktopColHeight}px` }}
                     >
                       <div className="flex h-[44px] w-full items-center justify-center">
                         <div
@@ -503,7 +527,7 @@ export default function ProductVariantsCompare({
                           </p>
                         </div>
                       </div>
-                      {VALUES(variant).map((value, vi) => (
+                      {getRowValues(variant).map((value, vi) => (
                         <div key={vi} className="flex h-[42px] w-full items-center justify-center px-2 text-center">
                           <p
                             className={`max-w-full text-center font-sans font-bold tracking-[-0.1px] transition-colors duration-200 ${

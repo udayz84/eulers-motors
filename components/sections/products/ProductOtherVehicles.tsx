@@ -146,10 +146,9 @@ export default function ProductOtherVehicles({
     ? vehicles
     : ALL_OTHER_VEHICLES;
   const displayVehicles = currentVehicleId
-    ? sourceVehicles.filter((v) => v.id !== currentVehicleId).slice(0, 3)
+    ? sourceVehicles.filter((v) => v.id !== currentVehicleId)
     : VEHICLES;
 
-  // Display exactly the 3 other vehicles (no infinite loop/duplication)
   const loopedVehicles = displayVehicles;
 
   const [scrollProgress, setScrollProgress] = useState(0);

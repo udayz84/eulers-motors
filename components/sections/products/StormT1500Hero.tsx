@@ -6,6 +6,7 @@ import Arrow from "@/components/ui/Arrow";
 import VehicleGroundShadow from "@/components/ui/VehicleGroundShadow";
 import type { StrapiProductHero } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
+import { useProductVariant } from "./ProductVariantContext";
 
 const ASSET = "/assets/products/";
 
@@ -26,7 +27,7 @@ const STORM_T1500_VARIANTS = [
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
-type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string };
+type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string; tagline?: string; stats?: HeroStat[] };
 
 type VariantSelectorProps = {
   selectedIndex: number;
@@ -289,7 +290,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
 }
 
 export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
-  const [selectedVariant, setSelectedVariant] = useState(0);
+  const variantCtx = useProductVariant();
+  const [localSelectedVariant, setLocalSelectedVariant] = useState(0);
+  const selectedVariant = variantCtx ? variantCtx.selectedIndex : localSelectedVariant;
+  const setSelectedVariant = variantCtx ? variantCtx.setSelectedIndex : setLocalSelectedVariant;
   const [variantsExpanded, setVariantsExpanded] = useState(false);
   const desktopPanelRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
@@ -319,11 +323,6 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
     setVariantsExpanded(false);
   };
   // CMS-driven content with hardcoded fallbacks (careers page pattern)
-  const stats: HeroStat[] = VERIFY_CMS
-    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : data?.stats?.length
-    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : STATS;
   const variants: HeroVariant[] = data?.variants?.length
     ? data.variants.map((v) => ({
         name: v.name,
@@ -331,17 +330,29 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
         range: v.range || "",
         price: v.price || "",
         image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-storm-t1500-clean.png`) : `${ASSET}vehicle-storm-t1500-clean.png`,
+        tagline: v.tagline || undefined,
+        stats: v.stats?.length
+          ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+          : undefined,
       }))
     : VERIFY_CMS
     ? []
     : STORM_T1500_VARIANTS;
-  const tagline = VERIFY_CMS
-    ? data?.tagline ?? ""
-    : data?.tagline ||
-      "Built for heavy-duty cargo operations. Carries up to 1,500 kg with 140+ km of real range.";
-  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
-
   const selected = variants[selectedVariant];
+  const stats: HeroStat[] = selected?.stats?.length
+    ? selected.stats
+    : VERIFY_CMS
+    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : data?.stats?.length
+    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+    : STATS;
+  const tagline =
+    selected?.tagline ||
+    (VERIFY_CMS
+      ? data?.tagline ?? ""
+      : data?.tagline ||
+        "Built for heavy-duty cargo operations. Carries up to 1,500 kg with 140+ km of real range.");
+  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
 
   return (
     <section

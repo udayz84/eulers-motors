@@ -36,6 +36,11 @@
     "cargoSpace": {
       "type": "string"
     },
+    "specRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-row"
+    },
     "image": {
       "type": "media",
       "multiple": false,
