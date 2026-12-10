@@ -6,12 +6,9 @@ import Eyebrow from "../ui/Eyebrow";
 import {
   DEFAULT_TCO_INPUTS,
   EULER_VEHICLES,
-  TcoVehicle,
   compareTco,
   competitorsFor,
   formatInr,
-  maintenancePaisaPerKm,
-  monthlyBreakdown,
   resolveCompetitor,
 } from "@/lib/tco";
 
@@ -95,12 +92,14 @@ function RangeSlider({
 
 /**
  * Savings calculator (desktop 1:1471 · mobile 1:4689).
- * The static chart image is gone: the left column now renders the live TCO
- * result — Euler vs competitor monthly profit, doughnut and period savings —
- * computed by lib/tco.ts from the selected vehicle, fuel competitor and the
- * two sliders. Projection uses the handoff's "spec" behaviour (EMI deducted
- * across the whole period) pending Marketing's answer on §7.1 — see
- * docs/tco-client-questions.md.
+ * The left column renders the live TCO result — Euler vs competitor monthly
+ * profit as the handoff-approved doughnut (§5), per-vehicle ownership-period
+ * totals and the monthly/period deltas — computed by lib/tco.ts from the
+ * selected vehicle, fuel competitor and the two sliders. Loan assumptions
+ * (§4: 10% down · 12% interest · 36-month tenure) are displayed under the
+ * sliders per client feedback point 3 (10 Dec). Projection uses the
+ * handoff's "spec" behaviour (EMI deducted across the whole period) pending
+ * Marketing's answer on §7.1 — see docs/tco-client-questions.md.
  */
 export interface SavingsCalculatorProps {
   eyebrow?: string;
@@ -112,10 +111,11 @@ export interface SavingsCalculatorProps {
 export default function SavingsCalculator({
   eyebrow = "Savings calculator",
   title = " Save more on operating costs.",
-  defaultDailyKm = 60,
+  defaultDailyKm = 100,
   defaultYears = 5,
 }: SavingsCalculatorProps = {}) {
-  const [vehicleId, setVehicleId] = useState("storm-t1500");
+  // Default vehicle per handoff §2: Euler Turbo EV.
+  const [vehicleId, setVehicleId] = useState("turbo-ev");
   const [competitorId, setCompetitorId] = useState<string | undefined>(undefined);
   const [km, setKm] = useState(Math.min(300, Math.max(20, defaultDailyKm || 20)));
   const [years, setYears] = useState(Math.min(10, Math.max(1, defaultYears || 5)));
@@ -140,81 +140,25 @@ export default function SavingsCalculator({
   const extraPositive = extra >= 0;
   const periodLabel = `${years} ${years === 1 ? "year" : "years"}`;
 
-  // 4 Comparison bars (Petrol, Diesel, CNG, Euler EV) matching the visual design
-  const bars = useMemo(() => {
-    const vehicleCompetitors = competitorsFor(vehicleId);
-    let dieselComp = vehicleCompetitors.find((c) => c.fuel === "diesel");
-    let cngComp = vehicleCompetitors.find((c) => c.fuel === "cng");
-    let petrolComp = vehicleCompetitors.find((c) => c.fuel === "petrol");
+  // §5 doughnut: each profit clamped at 0, share of the combined total
+  // (engine-computed). Restored per client feedback point 3.
+  const eulerShare = result.chart.euler.sharePercent;
+  const competitorShare = result.chart.competitor.sharePercent;
+  const donutCircumference = 2 * Math.PI * 100;
+  const bothAtLoss =
+    result.euler.netMonthlyProfit <= 0 && result.competitor.netMonthlyProfit <= 0;
+  const competitorFuelLabel =
+    competitor.fuel === "cng" ? "CNG" : competitor.fuel === "diesel" ? "diesel" : "petrol";
 
-    if (!petrolComp) {
-      const baseComp = dieselComp || vehicleCompetitors[0];
-      if (baseComp) {
-        petrolComp = {
-          id: `${vehicleId}-synthetic-petrol`,
-          name: "Other Petrol",
-          isEulerProduct: false,
-          vehicleType: baseComp.vehicleType,
-          fuel: "petrol",
-          exShowroomPrice: Math.round(baseComp.exShowroomPrice * 0.86),
-          mileage: Math.max(10, Math.round(baseComp.mileage * 0.88)),
-          maintenancePaisaPerKm: maintenancePaisaPerKm("petrol"),
-          competitorToId: vehicleId,
-        };
-      }
-    }
-
-    const fuelConfigs = [
-      { comp: petrolComp, label: "with petrol", key: "petrol" },
-      { comp: dieselComp, label: "with diesel", key: "diesel" },
-      { comp: cngComp, label: "with CNG", key: "cng" },
-    ].filter((f): f is { comp: TcoVehicle; label: string; key: string } => Boolean(f.comp));
-
-    const competitorItems = fuelConfigs.map(({ comp: c, label, key }) => {
-      const breakdown = monthlyBreakdown(c, {
-        ...DEFAULT_TCO_INPUTS,
-        dailyKm: km,
-        ownershipYears: years,
-      });
-      return {
-        key: c.id || key,
-        fuel: c.fuel,
-        label,
-        value: breakdown.netMonthlyProfit,
-        selected: c.id === competitor.id || c.fuel === competitor.fuel,
-        euler: false,
-      };
-    });
-
-    const eulerItem = {
-      key: "euler",
-      fuel: "electric" as const,
-      label: "with Euler EV",
-      value: result.euler.netMonthlyProfit,
-      selected: true,
-      euler: true,
-    };
-
-    const items = [...competitorItems, eulerItem];
-    const maxVal = Math.max(...items.map((i) => i.value), 1);
-
-    return items.map((item) => ({
-      ...item,
-      // Scaled so the lowest bar has enough height for the chamfered top (min 28%, max 94%)
-      heightPct: Math.max(28, Math.min(94, Math.round((Math.max(item.value, 0) / maxVal) * 94))),
-    }));
-  }, [vehicleId, competitor.id, competitor.fuel, km, years, result.euler.netMonthlyProfit]);
-
-  // Compute profit percentage over competitor
-  const compProfit = useMemo(() => {
-    return monthlyBreakdown(competitor, {
-      ...DEFAULT_TCO_INPUTS,
-      dailyKm: km,
-      ownershipYears: years,
-    }).netMonthlyProfit;
-  }, [competitor, km, years]);
-
-  const extraPercent = compProfit > 0 ? ((extra / compProfit) * 100).toFixed(1) : "50.9";
+  // Profit difference % — from the TCO engine, which returns 0 when the
+  // competitor runs at zero/negative profit (handoff §5; client-confirmed
+  // 10 Dec feedback point 1). Never hardcode a fallback here.
+  const extraPercent = result.profitDifferencePercent.toFixed(1);
+  const lessPercent = Math.abs(result.profitDifferencePercent).toFixed(1);
+  // When Euler underperforms AND the competitor also runs at a loss, a
+  // percentage is meaningless (engine forces 0) — show only the ₹ amount
+  // (client feedback point 2 / handoff §7.6).
+  const competitorRunsAtProfit = result.competitor.netMonthlyProfit > 0;
 
   return (
     <section className="bg-deep py-[42px] lg:pt-[52px] lg:pb-[48px]" aria-label="Savings calculator">
@@ -242,195 +186,160 @@ export default function SavingsCalculator({
                   {formatInr(extra)}
                 </span>
                 <span className="font-sans text-xs sm:text-sm font-medium text-[#8ea2c6] tracking-wide">
-                  {extraPositive ? `+${extraPercent}% more profit per month` : `${formatInr(Math.abs(extra))} less profit per month`}
+                  {extraPositive
+                    ? `+${extraPercent}% more profit per month`
+                    : competitorRunsAtProfit
+                      ? `${lessPercent}% less profit per month`
+                      : `${formatInr(Math.abs(extra))} less profit per month`}
                 </span>
               </div>
 
-              {/* 4 Chamfered Bar Graphs */}
-              <div className="flex h-[280px] sm:h-[310px] lg:h-[330px] items-end justify-between gap-2.5 sm:gap-6 lg:gap-8 px-1 sm:px-3 pt-6">
-                {bars.map((bar) => {
-                  return (
-                    <div
-                      key={bar.key}
-                      onClick={() => {
-                        if (!bar.euler && bar.key !== competitor.id) {
-                          setCompetitorId(bar.key);
-                        }
-                      }}
-                      className="group flex flex-1 flex-col items-start justify-end h-full min-w-0 cursor-pointer"
+              {/* §5 Doughnut — Euler vs selected competitor monthly profit,
+                  each clamped at 0 (handoff-approved chart; client feedback
+                  point 3). Shares come from the TCO engine. */}
+              <div className="flex flex-col items-center gap-5 py-2">
+                <svg viewBox="0 0 240 240" className="h-[210px] w-[210px] sm:h-[250px] sm:w-[250px]" role="img" aria-label="Monthly profit share: Euler EV versus selected competitor">
+                  <defs>
+                    <linearGradient id="euler-donut-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#00e5ff" />
+                      <stop offset="100%" stopColor="#1d6fff" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(255,255,255,0.10)" strokeWidth="28" />
+                  {competitorShare > 0 && (
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="100"
+                      fill="none"
+                      stroke="#9aa9c2"
+                      strokeWidth="28"
+                      strokeDasharray={`${(competitorShare / 100) * donutCircumference} ${donutCircumference}`}
+                      transform="rotate(-90 120 120)"
+                    />
+                  )}
+                  {eulerShare > 0 && (
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="100"
+                      fill="none"
+                      stroke="url(#euler-donut-grad)"
+                      strokeWidth="28"
+                      strokeDasharray={`${(eulerShare / 100) * donutCircumference} ${donutCircumference}`}
+                      strokeDashoffset={-(competitorShare / 100) * donutCircumference}
+                      transform="rotate(-90 120 120)"
+                    />
+                  )}
+                  {/* §5: slice labels show each clamped share (whole %); the
+                      center shows the separately-calculated profit difference
+                      percentage — different denominators, per handoff §6
+                      (63%/37% slices with 66.9% center). */}
+                  {bothAtLoss ? (
+                    <>
+                      <text x="120" y="114" textAnchor="middle" className="fill-white/70" style={{ fontSize: 13, fontWeight: 600 }}>
+                        Both run
+                      </text>
+                      <text x="120" y="134" textAnchor="middle" className="fill-white/70" style={{ fontSize: 13, fontWeight: 600 }}>
+                        at a loss
+                      </text>
+                    </>
+                  ) : (
+                    <>
+                      <text x="120" y="114" textAnchor="middle" className="fill-white" style={{ fontSize: 26, fontWeight: 700 }}>
+                        {extraPositive ? "+" : "−"}
+                        {Math.abs(result.profitDifferencePercent).toFixed(1)}%
+                      </text>
+                      <text x="120" y="136" textAnchor="middle" className="fill-[#8ea2c6]" style={{ fontSize: 12, fontWeight: 500 }}>
+                        profit difference
+                      </text>
+                    </>
+                  )}
+                  {eulerShare >= 8 && (
+                    <text
+                      x={120 + 100 * Math.cos((-90 + (competitorShare + eulerShare / 2) * 3.6) * (Math.PI / 180))}
+                      y={120 + 100 * Math.sin((-90 + (competitorShare + eulerShare / 2) * 3.6) * (Math.PI / 180)) + 4}
+                      textAnchor="middle"
+                      className="fill-white"
+                      style={{ fontSize: 13, fontWeight: 700 }}
                     >
-                      {/* Bar wrapper animated to height */}
-                      <div
-                        className="relative w-full flex flex-col justify-end transition-[height] duration-500 ease-out"
-                        style={{ height: `${bar.heightPct}%` }}
-                      >
-                        {/* Pin Dot & Value/Label Stack above the bar */}
-                        <div className="absolute left-0 bottom-full flex flex-col items-start pb-1">
-                          <div className="flex flex-col items-start whitespace-nowrap mb-1.5">
-                            <span
-                              className={`font-display text-[13px] sm:text-[15px] lg:text-[16px] font-bold leading-tight ${
-                                bar.euler
-                                  ? "text-white drop-shadow-[0_0_8px_rgba(0,212,255,0.6)]"
-                                  : "text-white/95"
-                              }`}
-                            >
-                              {formatInr(bar.value)}
-                            </span>
-                            <span
-                              className={`font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-medium leading-normal ${
-                                bar.euler ? "text-[#38bdf8] font-semibold" : "text-[#8ea2c6]"
-                              }`}
-                            >
-                              {bar.label}
-                            </span>
-                          </div>
-
-                          {/* Pin dot node */}
-                          <div className="relative flex items-center mb-1">
-                            <span
-                              className={`block size-[6px] rounded-full transition-transform group-hover:scale-125 ${
-                                bar.euler
-                                  ? "bg-[#00f0ff] shadow-[0_0_10px_#00f0ff]"
-                                  : "bg-white/80 group-hover:bg-white"
-                              }`}
-                            />
-                          </div>
-
-                          {/* Dashed vertical pin line from dot to top-left of bar */}
-                          <div
-                            className={`h-4 sm:h-5 w-px border-l border-dashed ${
-                              bar.euler ? "border-[#00f0ff]" : "border-white/40"
-                            }`}
-                          />
-                        </div>
-
-                        {/* Chamfered SVG bar */}
-                        <div className="relative w-full h-full min-h-[45px] transition-transform duration-200 group-hover:-translate-y-0.5">
-                          <svg
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
-                            className="size-full overflow-visible"
-                          >
-                            <defs>
-                              {/* Glass gradient for competitor bars */}
-                              <linearGradient id={`comp-glass-${bar.key}`} x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(255, 255, 255, 0.25)" />
-                                <stop offset="40%" stopColor="rgba(255, 255, 255, 0.08)" />
-                                <stop offset="100%" stopColor="rgba(255, 255, 255, 0.01)" />
-                              </linearGradient>
-
-                              {/* Base rich royal blue to electric cyan vertical gradient */}
-                              <linearGradient id="euler-base-grad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#144fe6" />
-                                <stop offset="30%" stopColor="#0b2c8a" />
-                                <stop offset="70%" stopColor="#0854c4" />
-                                <stop offset="100%" stopColor="#00d4ff" />
-                              </linearGradient>
-
-                              {/* Vertical 3D fluted ribs pattern overlay */}
-                              <pattern id="euler-fluted-3d" width="6" height="24" patternUnits="userSpaceOnUse">
-                                <rect x="0" y="0" width="2" height="24" fill="rgba(255, 255, 255, 0.22)" />
-                                <rect x="2" y="0" width="2" height="24" fill="rgba(0, 212, 255, 0.3)" />
-                                <rect x="4" y="0" width="2" height="24" fill="rgba(0, 0, 0, 0.32)" />
-                              </pattern>
-
-                              {/* Glow filter for Euler top highlight */}
-                              <filter id="glow-cyan-top" x="-20%" y="-20%" width="140%" height="140%">
-                                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                                <feMerge>
-                                  <feMergeNode in="blur" />
-                                  <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                              </filter>
-                            </defs>
-
-                            {/* Main polygon fill (flat top 0..52, sloped 52..100) */}
-                            <path
-                              d="M 0 0 L 52 0 L 100 24 L 100 100 L 0 100 Z"
-                              fill={bar.euler ? "url(#euler-base-grad)" : `url(#comp-glass-${bar.key})`}
-                            />
-
-                            {/* Fluted 3D ribbed glass texture on Euler EV */}
-                            {bar.euler && (
-                              <path
-                                d="M 0 0 L 52 0 L 100 24 L 100 100 L 0 100 Z"
-                                fill="url(#euler-fluted-3d)"
-                              />
-                            )}
-
-                            {/* Crisp top contour highlight stroke */}
-                            <path
-                              d="M 0 0 L 52 0 L 100 24"
-                              fill="none"
-                              stroke={bar.euler ? "#ffffff" : "rgba(255, 255, 255, 0.95)"}
-                              strokeWidth={bar.euler ? "2.5" : "1.8"}
-                              strokeLinecap="round"
-                              style={bar.euler ? { filter: "url(#glow-cyan-top)" } : undefined}
-                            />
-
-                            {/* Left dashed edge line */}
-                            <line
-                              x1="0.5"
-                              y1="0"
-                              x2="0.5"
-                              y2="100"
-                              stroke={bar.euler ? "rgba(0, 229, 255, 0.55)" : "rgba(255, 255, 255, 0.32)"}
-                              strokeDasharray="3 3"
-                              strokeWidth="1"
-                            />
-
-                            {/* Middle inflection dashed line */}
-                            <line
-                              x1="52"
-                              y1="0"
-                              x2="52"
-                              y2="100"
-                              stroke={bar.euler ? "rgba(0, 229, 255, 0.55)" : "rgba(255, 255, 255, 0.32)"}
-                              strokeDasharray="3 3"
-                              strokeWidth="1"
-                            />
-
-                            {/* Right dashed edge line */}
-                            <line
-                              x1="99.5"
-                              y1="24"
-                              x2="99.5"
-                              y2="100"
-                              stroke={bar.euler ? "rgba(0, 229, 255, 0.55)" : "rgba(255, 255, 255, 0.32)"}
-                              strokeDasharray="3 3"
-                              strokeWidth="1"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                      {eulerShare}%
+                    </text>
+                  )}
+                  {competitorShare >= 8 && (
+                    <text
+                      x={120 + 100 * Math.cos((-90 + (competitorShare / 2) * 3.6) * (Math.PI / 180))}
+                      y={120 + 100 * Math.sin((-90 + (competitorShare / 2) * 3.6) * (Math.PI / 180)) + 4}
+                      textAnchor="middle"
+                      className="fill-[#121212]"
+                      style={{ fontSize: 13, fontWeight: 700 }}
+                    >
+                      {competitorShare}%
+                    </text>
+                  )}
+                </svg>
+                {/* §5 legend — per-vehicle monthly profit values */}
+                <div className="flex w-full max-w-[420px] flex-col gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2.5 text-[12px] font-medium text-white sm:text-[13px]">
+                      <span aria-hidden className="size-3 shrink-0 rounded-full bg-[#1d6fff]" />
+                      <span className="truncate">with Euler EV</span>
+                    </span>
+                    <span className="whitespace-nowrap font-display text-[14px] font-bold text-white sm:text-[16px]">
+                      {formatInr(result.euler.netMonthlyProfit)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2.5 text-[12px] font-medium text-white sm:text-[13px]">
+                      <span aria-hidden className="size-3 shrink-0 rounded-full bg-[#9aa9c2]" />
+                      <span className="truncate">{`with ${competitorFuelLabel}`}</span>
+                    </span>
+                    <span className="whitespace-nowrap font-display text-[14px] font-bold text-white/90 sm:text-[16px]">
+                      {formatInr(result.competitor.netMonthlyProfit)}
+                    </span>
+                  </div>
+                </div>
               </div>
-
               {/* Ownership-period projection summary */}
-              <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <p
-                  className={`text-xs sm:text-sm font-bold leading-[1.2] ${
-                    extraPositive ? "text-[#6fcf97]" : "text-[#ff7a7a]"
-                  }`}
-                >
-                  {extraPositive
-                    ? `${formatInr(extra)} more profit every month vs ${competitor.fuel === "cng" ? "CNG" : competitor.fuel}`
-                    : `${formatInr(Math.abs(extra))} less profit every month vs ${competitor.fuel === "cng" ? "CNG" : competitor.fuel}`}
-                </p>
-                <p className="text-xs text-white sm:text-sm">
-                  <span className="text-white/70">
-                    Over <span className="font-semibold text-white">{periodLabel}</span>:
-                  </span>{" "}
-                  <span
-                    className={`font-bold ${extraPositive ? "text-[#6fcf97]" : "text-[#ff7a7a]"}`}
+              <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+                {/* §5 per-vehicle ownership-period totals (client feedback point 3) */}
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  <p className="text-xs font-bold leading-[1.3] text-white sm:text-sm">
+                    Euler EV over {periodLabel}:{" "}
+                    <span className={result.eulerPeriodProfit >= 0 ? "text-[#6fcf97]" : "text-[#ff7a7a]"}>
+                      {formatInr(result.eulerPeriodProfit)}
+                    </span>
+                  </p>
+                  <p className="text-xs font-bold leading-[1.3] text-white sm:text-sm">
+                    {competitor.name} over {periodLabel}:{" "}
+                    <span className={result.competitorPeriodProfit >= 0 ? "text-[#6fcf97]" : "text-[#ff7a7a]"}>
+                      {formatInr(result.competitorPeriodProfit)}
+                    </span>
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <p
+                    className={`text-xs sm:text-sm font-bold leading-[1.2] ${
+                      extraPositive ? "text-[#6fcf97]" : "text-[#ff7a7a]"
+                    }`}
                   >
                     {extraPositive
-                      ? `${formatInr(result.periodExtraProfit)} extra savings`
-                      : `${formatInr(Math.abs(result.periodExtraProfit))} less savings`}
-                  </span>
-                </p>
+                      ? `${formatInr(extra)} more profit every month vs ${competitorFuelLabel}`
+                      : `${formatInr(Math.abs(extra))} less profit every month vs ${competitorFuelLabel}`}
+                  </p>
+                  <p className="text-xs text-white sm:text-sm">
+                    <span className="text-white/70">
+                      Over <span className="font-semibold text-white">{periodLabel}</span>:
+                    </span>{" "}
+                    <span
+                      className={`font-bold ${extraPositive ? "text-[#6fcf97]" : "text-[#ff7a7a]"}`}
+                    >
+                      {extraPositive
+                        ? `${formatInr(result.periodExtraProfit)} extra savings`
+                        : `${formatInr(Math.abs(result.periodExtraProfit))} less savings`}
+                    </span>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -542,6 +451,14 @@ export default function SavingsCalculator({
               maxLabel="10 year"
               onChange={(v) => setYears(v)}
             />
+            {/* §4 loan assumptions — displayed per client feedback point 3.
+                Read from DEFAULT_TCO_INPUTS so the shown values can never
+                drift from the engine. */}
+            <p className="text-[11px] font-medium leading-normal text-white/60">
+              EMI basis: {DEFAULT_TCO_INPUTS.downPaymentPercent}% down payment ·{" "}
+              {DEFAULT_TCO_INPUTS.annualInterestPercent}% annual interest ·{" "}
+              {DEFAULT_TCO_INPUTS.loanTenureMonths}-month loan tenure.
+            </p>
           </div>
         </div>
       </div>
