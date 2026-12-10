@@ -51,7 +51,7 @@ export default function ServiceInstantChat({
           data-node-id="4859:10111"
           className="grid w-full grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-[24px]"
         >
-          {/* Left Card — Customer Support + Centered Euler Care Sticker */}
+          {/* Left Card — Customer Support + Euler Care Contact Details */}
           <div
             data-node-id="4859:10112"
             className="flex flex-col justify-between gap-6 rounded-[16px] bg-white p-6 shadow-[0_8px_28px_rgba(14,47,109,0.06)] sm:p-[32px]"
@@ -71,19 +71,57 @@ export default function ServiceInstantChat({
 
             <div
               data-node-id="4859:10120"
-              className="mt-auto flex w-full items-center justify-center pt-2"
+              className="mt-auto pt-2"
             >
-              <div
-                data-node-id="4859:10121"
-                className="w-full max-w-[320px] sm:max-w-[340px]"
-              >
-                <Image
-                  src={`${ASSET}instant-chat/euler-care-sticker.png`}
-                  alt="Euler Care Centralised Customer Helpdesk — 1800-2128-2128"
-                  width={629}
-                  height={322}
-                  className="h-auto w-full rounded-[10px] object-contain drop-shadow-[0_8px_20px_rgba(14,47,109,0.12)]"
-                />
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e8edf5] pb-3">
+                <span className="inline-flex items-center gap-2 font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0e2f6d] lg:text-[14px]">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                  </svg>
+                  Euler Care
+                </span>
+                <span className="font-sans text-[12px] font-normal uppercase tracking-[0.05em] text-[#4a4f57] lg:text-[13px]">
+                  Centralised Customer Helpdesk
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-5">
+                <a
+                  href="tel:180021282128"
+                  className="group flex shrink-0 flex-col items-start gap-[6px]"
+                >
+                  <span className="font-sans text-[14px] font-normal leading-[22px] text-[#4a4f57] lg:text-[16px]">
+                    {helplineLabelText}
+                  </span>
+                  <span className="font-display text-[20px] font-semibold leading-[24px] tracking-[-0.44px] text-[#121212] transition-colors group-hover:text-[#0e2f6d] group-hover:underline lg:text-[22px]">
+                    1800-2128-2128
+                  </span>
+                </a>
+
+                <div className="hidden h-10 w-px shrink-0 bg-[#dfe6f2] lg:block" />
+
+                <a
+                  href="mailto:customer.support@eulermotors.com"
+                  className="group flex min-w-0 flex-col items-start gap-[6px]"
+                >
+                  <span className="font-sans text-[14px] font-normal leading-[22px] text-[#4a4f57] lg:text-[16px]">
+                    Email Support
+                  </span>
+                  <span className="break-all font-display text-[16px] font-semibold leading-[24px] tracking-[-0.32px] text-[#121212] transition-colors group-hover:text-[#0e2f6d] group-hover:underline sm:break-normal lg:text-[17px]">
+                    customer.support@eulermotors.com
+                  </span>
+                </a>
               </div>
             </div>
           </div>
