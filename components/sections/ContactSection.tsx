@@ -5,6 +5,15 @@ import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
 import { HomeContactFormData } from "@/types/strapi";
+import {
+  submitLead,
+  leadDataFromForm,
+  enquiryTabValue,
+  currentPagePath,
+} from "@/lib/leads";
+
+/** Shown after a successful submission. */
+const THANK_YOU_MESSAGE = "Thank you! We will call you within one working day.";
 
 /** Vehicles listed on the page (navbar Product menu / showcase) */
 const DEFAULT_VEHICLES = [
@@ -175,6 +184,27 @@ export default function ContactSection({
   const [activeTabIdx, setActiveTabIdx] = useState(0);
   const currentTab = tabConfigs[activeTabIdx] || tabConfigs[0];
 
+  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitState === "submitting") return;
+    setSubmitState("submitting");
+    setSubmitError("");
+    const result = await submitLead("general-enquiry", {
+      ...leadDataFromForm(event.currentTarget),
+      enquiryTab: enquiryTabValue(activeTabIdx),
+      sourcePage: currentPagePath(),
+    });
+    if (result.ok) {
+      setSubmitState("submitted");
+    } else {
+      setSubmitError(result.error);
+      setSubmitState("error");
+    }
+  };
+
   const currentContacts =
     contacts !== undefined
       ? contacts
@@ -230,7 +260,10 @@ export default function ContactSection({
           {/* mobile: the form card sits above the contact rows */}
           <div className="flex flex-col gap-2.5 lg:contents">
             {/* form card — mobile variant */}
-            <div className="flex w-full flex-col gap-3 rounded-[10px] bg-surface p-4 lg:hidden">
+            <form
+              onSubmit={handleSubmit}
+              className="flex w-full flex-col gap-3 rounded-[10px] bg-surface p-4 lg:hidden"
+            >
               <div className="flex flex-col gap-1.5">
                 <h3 className="text-2xl font-bold leading-[1.15] tracking-[-0.48px] text-ink">
                   {effectiveHeading}
@@ -258,9 +291,11 @@ export default function ContactSection({
                   );
                 })}
               </div>
+              <input type="hidden" name="customLabel" value={currentTab.custom[0].replace(/\s*\*+\s*$/, "").trim()} />
               <div className="flex gap-1.5">
                 <Field
                   key={`${currentTab.id}-mob-f1`}
+                  name="name"
                   label={currentTab.field1[0]}
                   placeholder={currentTab.field1[1]}
                   required={currentTab.field1Required}
@@ -268,19 +303,27 @@ export default function ContactSection({
                 />
                 <Field
                   key={`${currentTab.id}-mob-f2`}
+                  name="mobile"
                   label={currentTab.field2[0]}
                   placeholder={currentTab.field2[1]}
                   required={currentTab.field2Required}
                   mobile
                 />
               </div>
-              <Button href="/products" variant="dark" arrow="white" className="w-full">
+              <Button type="submit" variant="dark" arrow="white" className="w-full" disabled={submitState === "submitting"}>
                 {currentTab.cta}
               </Button>
-              <p className="text-center text-[12px] font-medium text-ink">
-                {effectiveDisclaimer}
-              </p>
-            </div>
+              {submitState === "submitted" ? (
+                <p className="text-center text-[12px] font-medium text-ink">{THANK_YOU_MESSAGE}</p>
+              ) : (
+                <p className="text-center text-[12px] font-medium text-ink">
+                  {effectiveDisclaimer}
+                </p>
+              )}
+              {submitState === "error" && (
+                <p className="text-center text-[12px] font-medium text-chip-red">{submitError}</p>
+              )}
+            </form>
 
             {/* contact cards */}
             {currentContacts.length > 0 && (
@@ -300,7 +343,10 @@ export default function ContactSection({
         </div>
 
         {/* form card — desktop variant */}
-        <div className="hidden w-[517px] shrink-0 flex-col gap-8 rounded-2xl bg-surface p-8 lg:flex">
+        <form
+          onSubmit={handleSubmit}
+          className="hidden w-[517px] shrink-0 flex-col gap-8 rounded-2xl bg-surface p-8 lg:flex"
+        >
           <div className="flex flex-col gap-3">
             <h3 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-ink">
               {effectiveHeading}
@@ -328,15 +374,18 @@ export default function ContactSection({
               );
             })}
           </div>
+          <input type="hidden" name="customLabel" value={currentTab.custom[0].replace(/\s*\*+\s*$/, "").trim()} />
           <div className="flex gap-3">
             <Field
               key={`${currentTab.id}-desk-f1`}
+              name="name"
               label={currentTab.field1[0]}
               placeholder={currentTab.field1[1]}
               required={currentTab.field1Required}
             />
             <Field
               key={`${currentTab.id}-desk-f2`}
+              name="mobile"
               label={currentTab.field2[0]}
               placeholder={currentTab.field2[1]}
               required={currentTab.field2Required}
@@ -349,6 +398,7 @@ export default function ContactSection({
             </span>
             <div className="relative">
               <select
+                name="vehicle"
                 defaultValue=""
                 required={currentTab.vehicleRequired}
                 className="h-[46px] w-full appearance-none rounded-[13px] border border-hairline bg-white px-4 text-[12px] font-medium text-ink backdrop-blur-[8.15px] outline-none"
@@ -375,12 +425,14 @@ export default function ContactSection({
           <div className="flex gap-3">
             <Field
               key={`${currentTab.id}-desk-city`}
+              name="city"
               label={currentTab.city[0]}
               placeholder={currentTab.city[1]}
               required={currentTab.cityRequired}
             />
             <Field
               key={`${currentTab.id}-desk-custom`}
+              name="customValue"
               label={currentTab.custom[0]}
               placeholder={currentTab.custom[1]}
               required={currentTab.customRequired}
@@ -389,6 +441,7 @@ export default function ContactSection({
           <label className="flex items-start gap-2.5">
             <input
               type="checkbox"
+              name="consent"
               className="mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] bg-no-repeat bg-center checked:border-deep-card checked:bg-deep-card checked:bg-[url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4 10.5 8 14.5 16 6%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')]"
             />
             <span className="text-[14px] leading-snug text-ink">
@@ -396,14 +449,21 @@ export default function ContactSection({
             </span>
           </label>
           <div className="flex flex-col gap-3">
-            <Button href="/products" variant="dark" arrow="white" className="w-full">
+            <Button type="submit" variant="dark" arrow="white" className="w-full" disabled={submitState === "submitting"}>
               {currentTab.cta}
             </Button>
-            <p className="text-center text-[12px] text-ink">
-              {effectiveDisclaimer}
-            </p>
+            {submitState === "submitted" ? (
+              <p className="text-center text-[12px] text-ink">{THANK_YOU_MESSAGE}</p>
+            ) : (
+              <p className="text-center text-[12px] text-ink">
+                {effectiveDisclaimer}
+              </p>
+            )}
+            {submitState === "error" && (
+              <p className="text-center text-[12px] text-chip-red">{submitError}</p>
+            )}
           </div>
-        </div>
+        </form>
       </div>
     </section>
   );
@@ -425,11 +485,13 @@ function ContactCard({ icon, title, sub }: { icon: string; title: string; sub: s
 }
 
 function Field({
+  name,
   label,
   placeholder,
   mobile = false,
   required = true,
 }: {
+  name?: string;
   label: string;
   placeholder: string;
   mobile?: boolean;
@@ -456,6 +518,7 @@ function Field({
         {showAsterisk ? " *" : ""}
       </span>
       <input
+        name={name}
         type={isPhone ? "tel" : "text"}
         inputMode={isPhone || isNum ? "numeric" : undefined}
         placeholder={placeholder}

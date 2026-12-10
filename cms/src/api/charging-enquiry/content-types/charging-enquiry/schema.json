@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "charging_enquiries",
+  "info": {
+    "singularName": "charging-enquiry",
+    "pluralName": "charging-enquiries",
+    "displayName": "Charging Enquiry",
+    "description": "Leads from the \"Host a charging point\" form on the charging-stations page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true,
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "city": {
+      "type": "string"
+    },
+    "whatYouHave": {
+      "type": "string",
+      "description": "Property type offered for hosting (Petrol Pump / Warehouse / Land)"
+    },
+    "consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sourcePage": {
+      "type": "string",
+      "description": "Path of the page the lead was submitted from"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "converted", "closed"],
+      "default": "new",
+      "required": true
+    },
+    "notes": {
+      "type": "text",
+      "description": "Internal follow-up notes (sales team)"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dealer_enquiries",
+  "info": {
+    "singularName": "dealer-enquiry",
+    "pluralName": "dealer-enquiries",
+    "displayName": "Dealer Enquiry",
+    "description": "Leads from the dealer-locator page contact form"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true,
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "city": {
+      "type": "string"
+    },
+    "vehicle": {
+      "type": "string"
+    },
+    "customLabel": {
+      "type": "string",
+      "description": "Label of the tab-specific field (Kilometres per day / Quantity of vehicles / Fleet size)"
+    },
+    "customValue": {
+      "type": "string"
+    },
+    "enquiryTab": {
+      "type": "enumeration",
+      "enum": ["test-drive", "price-enquiry", "fleet-solutions"],
+      "default": "test-drive",
+      "required": true
+    },
+    "consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sourcePage": {
+      "type": "string",
+      "description": "Path of the page the lead was submitted from"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "converted", "closed"],
+      "default": "new",
+      "required": true
+    },
+    "notes": {
+      "type": "text",
+      "description": "Internal follow-up notes (sales team)"
+    }
+  }
+}

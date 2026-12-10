@@ -5,6 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import CarouselArrows from "@/components/ui/CarouselArrows";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
+import {
+  submitLead,
+  leadDataFromForm,
+  enquiryTabValue,
+  currentPagePath,
+} from "@/lib/leads";
 import type { MappedInsightArticle } from "./mapArticle";
 
 const RELATED_CARDS_FALLBACK = [
@@ -156,10 +162,42 @@ function ShareActions({ title }: { title: string }) {
 
 function BookTestDriveCard() {
   const [tab, setTab] = useState("Test drive");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const continueEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+  /** First non-empty string value — desktop and mobile layouts use different field names. */
+  const pick = (...values: (string | boolean | undefined)[]): string =>
+    (values.find((v) => typeof v === "string" && v.length > 0) as string | undefined) ?? "";
+
+  const continueEnquiry = async (
+    event: React.FormEvent<HTMLFormElement>,
+    deviceVariant: "desktop" | "mobile"
+  ) => {
     event.preventDefault();
-    window.location.assign("/products#book-test-drive");
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError("");
+    const data = leadDataFromForm(event.currentTarget);
+    const result = await submitLead("insights-enquiry", {
+      name: pick(data["desktop-name"], data["name"]),
+      mobile: pick(data["desktop-mobile"], data["mobile"]),
+      vehicle: pick(data["desktop-vehicle"], data["vehicle"]),
+      city: pick(data["desktop-city"], data["city"]),
+      state: data["state"],
+      pincode: data["pincode"],
+      product: data["product"],
+      kilometresPerDay: data["kilometres"],
+      consent: data["contact-consent"] === "on",
+      deviceVariant,
+      enquiryTab: enquiryTabValue(tab),
+      sourcePage: currentPagePath(),
+    });
+    if (result.ok) {
+      window.location.assign("/products#book-test-drive");
+    } else {
+      setSubmitError(result.error);
+    }
+    setSubmitting(false);
   };
 
   return (
@@ -184,7 +222,7 @@ function BookTestDriveCard() {
           </button>
         ))}
       </div>
-      <form onSubmit={continueEnquiry} className="hidden w-full flex-col gap-8 lg:contents">
+      <form onSubmit={(e) => continueEnquiry(e, "desktop")} className="hidden w-full flex-col gap-8 lg:contents">
         <div className="grid w-full grid-cols-2 gap-3">
           <label className="flex min-w-0 flex-col gap-1 text-[12px] font-medium leading-normal text-[#212125]">
             Name *
@@ -218,14 +256,17 @@ function BookTestDriveCard() {
           <span>Euler Motors and its dealers may contact me about this enquiry. Privacy policy.</span>
         </label>
         <div className="flex w-full flex-col gap-3">
-          <button type="submit" className="inline-flex h-[50.477px] w-fit items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white transition-colors hover:bg-[#0c2c66]">
+          <button type="submit" disabled={submitting} className="inline-flex h-[50.477px] w-fit items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white transition-colors hover:bg-[#0c2c66] disabled:opacity-60 disabled:hover:bg-[#121212]">
             {tab === "Test drive" ? "Confirm test drive" : tab === "Fleet" ? "Talk to our fleet team" : "Get price list"}
             <Image src="/assets/insights/figma-fleet-arrow.svg" alt="" width={22} height={14} aria-hidden="true" />
           </button>
           <p className="w-full text-center text-[12px] font-medium leading-normal text-[#121212]">We never share your number with anyone else. No spam calls.</p>
+          {submitError && (
+            <p className="w-full text-center text-[12px] font-medium leading-normal text-chip-red">{submitError}</p>
+          )}
         </div>
       </form>
-      <form onSubmit={continueEnquiry} className="grid grid-cols-2 gap-x-1.5 gap-y-3 lg:gap-3">
+      <form onSubmit={(e) => continueEnquiry(e, "mobile")} className="grid grid-cols-2 gap-x-1.5 gap-y-3 lg:gap-3">
         <label className="order-2 flex min-w-0 flex-col gap-1 text-[12px] font-medium leading-normal text-[#212125] lg:order-1">
           Name *
           <input name="name" autoComplete="name" required placeholder="Full name" className="h-9 min-w-0 rounded-[8px] border border-[#ededed] bg-white px-4 text-[12px] outline-none focus:border-[#1d6fff] lg:h-[46px] lg:rounded-[13px]" />
@@ -266,10 +307,13 @@ function BookTestDriveCard() {
         <label className="hidden min-w-0 flex-col gap-1 text-[12px] font-medium leading-normal text-[#212125] lg:order-5 lg:flex">
           Kilometres per day*<input name="kilometres" placeholder="150" className="h-[46px] min-w-0 rounded-[13px] border border-[#ededed] bg-white px-4 text-[12px] outline-none focus:border-[#1d6fff]" />
         </label>
-        <button type="submit" className="order-8 col-span-2 mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-5 font-display text-[12px] font-bold leading-none text-white transition-colors hover:bg-[#0e2f6d] lg:order-6 lg:h-[50px] lg:px-6 lg:text-[16px] lg:font-semibold">
+        <button type="submit" disabled={submitting} className="order-8 col-span-2 mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-5 font-display text-[12px] font-bold leading-none text-white transition-colors hover:bg-[#0e2f6d] disabled:opacity-60 disabled:hover:bg-[#121212] lg:order-6 lg:h-[50px] lg:px-6 lg:text-[16px] lg:font-semibold">
           {tab === "Test drive" ? "Confirm test drive" : tab === "Fleet" ? "Talk to our fleet team" : "Get price list"}
           <svg aria-hidden="true" viewBox="0 0 22 14" className="h-3 w-[18.857px] lg:h-[14px] lg:w-[22px]" fill="none"><path d="M1 7h19m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
+        {submitError && (
+          <p className="order-9 col-span-2 text-center text-[12px] font-medium leading-normal text-chip-red">{submitError}</p>
+        )}
       </form>
       <p className="w-full max-w-[271px] self-center text-center text-[12px] font-medium leading-normal text-[#121212]">We never share your number with anyone else. No spam calls.</p>
     </aside>

@@ -719,6 +719,52 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiChargingEnquiryChargingEnquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'charging_enquiries';
+  info: {
+    description: 'Leads from the "Host a charging point" form on the charging-stations page';
+    displayName: 'Charging Enquiry';
+    pluralName: 'charging-enquiries';
+    singularName: 'charging-enquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::charging-enquiry.charging-enquiry'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 10;
+      }>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePage: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'converted', 'closed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whatYouHave: Schema.Attribute.String;
+  };
+}
+
 export interface ApiChargingStationChargingStation
   extends Struct.CollectionTypeSchema {
   collectionName: 'charging_stations';
@@ -799,6 +845,59 @@ export interface ApiChargingStationsPageChargingStationsPage
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiDealerEnquiryDealerEnquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'dealer_enquiries';
+  info: {
+    description: 'Leads from the dealer-locator page contact form';
+    displayName: 'Dealer Enquiry';
+    pluralName: 'dealer-enquiries';
+    singularName: 'dealer-enquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customLabel: Schema.Attribute.String;
+    customValue: Schema.Attribute.String;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::dealer-enquiry.dealer-enquiry'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 10;
+      }>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePage: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'converted', 'closed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    vehicle: Schema.Attribute.String;
   };
 }
 
@@ -1014,6 +1113,59 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiGeneralEnquiryGeneralEnquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'general_enquiries';
+  info: {
+    description: 'Leads from the "What are you looking for?" contact form (home, about, FAQ, technology and product pages)';
+    displayName: 'General Enquiry';
+    pluralName: 'general-enquiries';
+    singularName: 'general-enquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customLabel: Schema.Attribute.String;
+    customValue: Schema.Attribute.String;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::general-enquiry.general-enquiry'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 10;
+      }>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePage: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'converted', 'closed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    vehicle: Schema.Attribute.String;
+  };
+}
+
 export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
   collectionName: 'home_pages';
   info: {
@@ -1103,6 +1255,62 @@ export interface ApiInPressPageInPressPage extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiInsightsEnquiryInsightsEnquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'insights_enquiries';
+  info: {
+    description: 'Leads from the "Book a test drive" card on insights article pages';
+    displayName: 'Insights Enquiry';
+    pluralName: 'insights-enquiries';
+    singularName: 'insights-enquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    deviceVariant: Schema.Attribute.Enumeration<['desktop', 'mobile']>;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    kilometresPerDay: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::insights-enquiry.insights-enquiry'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 10;
+      }>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    pincode: Schema.Attribute.String;
+    product: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePage: Schema.Attribute.String;
+    state: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'converted', 'closed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    vehicle: Schema.Attribute.String;
   };
 }
 
@@ -1218,6 +1426,58 @@ export interface ApiNavbarNavbar extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNeoTestDriveNeoTestDrive
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'neo_test_drives';
+  info: {
+    description: 'Leads from the Neo "Book a test drive" form (Neo home, Neo about, Neo product pages)';
+    displayName: 'Neo Test Drive';
+    pluralName: 'neo-test-drives';
+    singularName: 'neo-test-drive';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    kilometresPerDay: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::neo-test-drive.neo-test-drive'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 10;
+      }>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePage: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'converted', 'closed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    vehicle: Schema.Attribute.String;
   };
 }
 
@@ -2174,19 +2434,24 @@ declare module '@strapi/strapi' {
       'api::award.award': ApiAwardAward;
       'api::career-position.career-position': ApiCareerPositionCareerPosition;
       'api::careers-page.careers-page': ApiCareersPageCareersPage;
+      'api::charging-enquiry.charging-enquiry': ApiChargingEnquiryChargingEnquiry;
       'api::charging-station.charging-station': ApiChargingStationChargingStation;
       'api::charging-stations-page.charging-stations-page': ApiChargingStationsPageChargingStationsPage;
+      'api::dealer-enquiry.dealer-enquiry': ApiDealerEnquiryDealerEnquiry;
       'api::dealer-locator-page.dealer-locator-page': ApiDealerLocatorPageDealerLocatorPage;
       'api::dealer.dealer': ApiDealerDealer;
       'api::esg-report.esg-report': ApiEsgReportEsgReport;
       'api::faq-page.faq-page': ApiFaqPageFaqPage;
       'api::faq.faq': ApiFaqFaq;
       'api::footer.footer': ApiFooterFooter;
+      'api::general-enquiry.general-enquiry': ApiGeneralEnquiryGeneralEnquiry;
       'api::home-page.home-page': ApiHomePageHomePage;
       'api::in-press-page.in-press-page': ApiInPressPageInPressPage;
+      'api::insights-enquiry.insights-enquiry': ApiInsightsEnquiryInsightsEnquiry;
       'api::insights-page.insights-page': ApiInsightsPageInsightsPage;
       'api::leadership-member.leadership-member': ApiLeadershipMemberLeadershipMember;
       'api::navbar.navbar': ApiNavbarNavbar;
+      'api::neo-test-drive.neo-test-drive': ApiNeoTestDriveNeoTestDrive;
       'api::privacy-policy.privacy-policy': ApiPrivacyPolicyPrivacyPolicy;
       'api::product-variant.product-variant': ApiProductVariantProductVariant;
       'api::product.product': ApiProductProduct;

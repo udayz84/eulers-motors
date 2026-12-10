@@ -4,6 +4,12 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { DealerContactSectionData, StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
+import {
+  submitLead,
+  leadDataFromForm,
+  enquiryTabValue,
+  currentPagePath,
+} from "@/lib/leads";
 
 const ASSET = "/assets/dealer-contact/";
 
@@ -72,10 +78,12 @@ function ContactCard({
 }
 
 function Field({
+  name,
   label,
   placeholder,
   required = true,
 }: {
+  name?: string;
   label: string;
   placeholder: string;
   required?: boolean;
@@ -94,6 +102,7 @@ function Field({
         {showAsterisk ? " *" : ""}
       </span>
       <input
+        name={name}
         type={isPhone ? "tel" : "text"}
         inputMode={isPhone ? "numeric" : undefined}
         placeholder={placeholder}
@@ -121,11 +130,13 @@ function Field({
 }
 
 function SelectField({
+  name,
   label,
   placeholder,
   options,
   required = true,
 }: {
+  name?: string;
   label: string;
   placeholder: string;
   options: string[];
@@ -142,6 +153,7 @@ function SelectField({
       </span>
       <span className="relative block">
         <select
+          name={name}
           defaultValue=""
           required={showAsterisk}
           className="h-[36px] w-full appearance-none rounded-[8px] border border-[#ededed] bg-white px-4 font-sans text-xs leading-[1.15] text-[#121212] backdrop-blur-[8.15px] outline-none lg:h-[46px] lg:rounded-[13px]"
@@ -401,6 +413,8 @@ export default function DealerContactSection({
 
   const [activeTabIdx, setActiveTabIdx] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const currentTab = tabConfigs[activeTabIdx] || tabConfigs[0];
 
   const activeCards = cards !== undefined ? cards : DEFAULT_CARDS;
@@ -548,10 +562,12 @@ export default function DealerContactSection({
           <form
             noValidate
             className="contents"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
+              if (submitting) return;
+              const form = e.currentTarget;
               const visibleControls = Array.from(
-                e.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")
+                form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")
               ).filter((el) => el.offsetParent !== null);
               for (const el of visibleControls) {
                 if (el.required && !el.value.trim()) {
@@ -563,18 +579,33 @@ export default function DealerContactSection({
                   return;
                 }
               }
-              setSubmitted(true);
+              setSubmitting(true);
+              setSubmitError("");
+              const result = await submitLead("dealer-enquiry", {
+                ...leadDataFromForm(form),
+                enquiryTab: enquiryTabValue(activeTabIdx),
+                sourcePage: currentPagePath(),
+              });
+              if (result.ok) {
+                setSubmitted(true);
+              } else {
+                setSubmitError(result.error);
+              }
+              setSubmitting(false);
             }}
           >
+            <input type="hidden" name="customLabel" value={currentTab.custom[0].replace(/\s*\*+\s*$/, "").trim()} />
             <div className="grid w-full grid-cols-2 gap-1.5 lg:gap-3">
               <Field
                 key={`${currentTab.id}-f1`}
+                name="name"
                 label={currentTab.field1[0]}
                 placeholder={currentTab.field1[1]}
                 required={currentTab.field1Required}
               />
               <Field
                 key={`${currentTab.id}-f2`}
+                name="mobile"
                 label={currentTab.field2[0]}
                 placeholder={currentTab.field2[1]}
                 required={currentTab.field2Required}
@@ -583,6 +614,7 @@ export default function DealerContactSection({
             <div className="hidden w-full lg:block">
               <SelectField
                 key={`${currentTab.id}-veh`}
+                name="vehicle"
                 label={currentTab.vehicleSelect[0]}
                 placeholder={currentTab.vehicleSelect[1]}
                 options={activeVehicles}
@@ -592,12 +624,14 @@ export default function DealerContactSection({
             <div className="hidden w-full grid-cols-2 gap-3 lg:grid">
               <Field
                 key={`${currentTab.id}-city`}
+                name="city"
                 label={currentTab.city[0]}
                 placeholder={currentTab.city[1]}
                 required={currentTab.cityRequired}
               />
               <Field
                 key={`${currentTab.id}-custom`}
+                name="customValue"
                 label={currentTab.custom[0]}
                 placeholder={currentTab.custom[1]}
                 required={currentTab.customRequired}
@@ -606,6 +640,7 @@ export default function DealerContactSection({
             <label className="hidden w-full items-start gap-2.5 font-sans text-sm leading-[1.4] text-[#121212] lg:flex">
               <input
                 type="checkbox"
+                name="consent"
                 className="mt-0.5 size-5 shrink-0 appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c2c66]"
               />
               <span>{effectivePrivacyNotice}</span>
@@ -613,7 +648,8 @@ export default function DealerContactSection({
             <div className="flex w-full flex-col items-center gap-3">
               <button
                 type="submit"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-5 font-display text-xs font-bold text-white lg:h-[50.477px] lg:w-full lg:px-6 lg:text-base lg:font-semibold hover:bg-black transition-colors cursor-pointer"
+                disabled={submitting}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-5 font-display text-xs font-bold text-white lg:h-[50.477px] lg:w-full lg:px-6 lg:text-base lg:font-semibold hover:bg-black transition-colors cursor-pointer disabled:opacity-60 disabled:hover:bg-[#121212]"
               >
                 <span>{currentTab.cta}</span>
                 <Image
@@ -640,6 +676,11 @@ export default function DealerContactSection({
               ) : (
                 <p className="w-[271px] text-center font-sans text-xs leading-normal text-[#121212] lg:w-full">
                   {effectiveDisclaimer}
+                </p>
+              )}
+              {submitError && (
+                <p className="w-full text-center font-sans text-xs font-medium leading-normal text-chip-red">
+                  {submitError}
                 </p>
               )}
             </div>

@@ -1,0 +1,76 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insights_enquiries",
+  "info": {
+    "singularName": "insights-enquiry",
+    "pluralName": "insights-enquiries",
+    "displayName": "Insights Enquiry",
+    "description": "Leads from the \"Book a test drive\" card on insights article pages"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true,
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "description": "State (mobile form only)"
+    },
+    "pincode": {
+      "type": "string",
+      "description": "Pincode (mobile form only)"
+    },
+    "vehicle": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string",
+      "description": "Product of interest (mobile form only)"
+    },
+    "kilometresPerDay": {
+      "type": "string"
+    },
+    "enquiryTab": {
+      "type": "enumeration",
+      "enum": ["test-drive", "price-enquiry", "fleet-solutions"],
+      "default": "test-drive",
+      "required": true
+    },
+    "deviceVariant": {
+      "type": "enumeration",
+      "enum": ["desktop", "mobile"],
+      "description": "Which layout variant of the form was submitted"
+    },
+    "consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sourcePage": {
+      "type": "string",
+      "description": "Path of the article page the lead was submitted from"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "converted", "closed"],
+      "default": "new",
+      "required": true
+    },
+    "notes": {
+      "type": "text",
+      "description": "Internal follow-up notes (sales team)"
+    }
+  }
+}

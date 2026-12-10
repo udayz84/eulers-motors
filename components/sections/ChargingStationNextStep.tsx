@@ -5,8 +5,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChargingContactSectionData } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
+import { submitLead, currentPagePath } from "@/lib/leads";
 
 const asset = "/assets/charging-station-next-step/";
+
+/** Shown after a successful submission. */
+const THANK_YOU_MESSAGE = "Thank you! We will call you within one working day.";
 
 export interface ChargingStationNextStepProps {
   data?: ChargingContactSectionData;
@@ -285,6 +289,30 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [city, setCity] = useState("");
+  const [consentChecked, setConsentChecked] = useState(false);
+  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitState === "submitting") return;
+    setSubmitState("submitting");
+    setSubmitError("");
+    const result = await submitLead("charging-enquiry", {
+      name,
+      mobile,
+      city,
+      whatYouHave,
+      consent: consentChecked,
+      sourcePage: currentPagePath(),
+    });
+    if (result.ok) {
+      setSubmitState("submitted");
+    } else {
+      setSubmitError(result.error);
+      setSubmitState("error");
+    }
+  };
 
   const eyebrow = data?.eyebrow || "Next step";
   const title = data?.title || "Host a charging point.";
@@ -452,7 +480,7 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
           </p>
         </div>
 
-        <form className="flex flex-col gap-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-8">
           <div className="flex gap-3 max-[480px]:flex-col">
             <InputField
               label={nameLabel}
@@ -493,17 +521,26 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
           <label className="flex w-full items-center gap-[10px] font-sans text-[14px] leading-normal text-[#121212]">
             <input
               type="checkbox"
-              className="size-5 shrink-0 appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c2c66]"
+              checked={consentChecked}
+              onChange={(e) => setConsentChecked(e.target.checked)}
+              className="size-5 shrink-0 cursor-pointer appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c2c66]"
             />
             <span>{privacyNotice}</span>
           </label>
-          <Link
-            href="/products"
-            className="flex h-[50.477px] w-fit items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white hover:bg-black transition-colors"
+          <button
+            type="submit"
+            disabled={submitState === "submitting"}
+            className="flex h-[50.477px] w-fit cursor-pointer items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white hover:bg-black transition-colors disabled:opacity-60 disabled:hover:bg-[#121212]"
           >
             {ctaLabel}
             <Image src={`${asset}arrow.svg`} alt="" width={22} height={14} aria-hidden="true" />
-          </Link>
+          </button>
+          {submitState === "submitted" && (
+            <p className="font-sans text-[14px] font-medium leading-normal text-[#0e2f6d]">{THANK_YOU_MESSAGE}</p>
+          )}
+          {submitState === "error" && (
+            <p className="font-sans text-[12px] font-medium leading-normal text-chip-red">{submitError}</p>
+          )}
         </form>
       </div>
 
@@ -539,15 +576,18 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
           </p>
         </div>
         <div className="flex flex-col gap-4 items-center w-full">
-          <div className="relative w-full rounded-2xl bg-[#f3f4f5] p-4 sm:p-6 flex flex-col justify-center items-center gap-3 sm:gap-4 shrink-0">
-            <div className="flex flex-col gap-[6px] items-start relative shrink-0 text-[#121212] w-full">
-              <p className="font-sans font-bold leading-[1.15] relative shrink-0 text-[20px] sm:text-[24px] tracking-[-0.48px]">
-                {formHeading}
-              </p>
-              <p className="font-sans text-[12px] sm:text-[13px] leading-normal text-[#121212]">
-                {formSubheading}
-              </p>
-            </div>
+            <form
+              onSubmit={handleSubmit}
+              className="relative w-full rounded-2xl bg-[#f3f4f5] p-4 sm:p-6 flex flex-col justify-center items-center gap-3 sm:gap-4 shrink-0"
+            >
+              <div className="flex flex-col gap-[6px] items-start relative shrink-0 text-[#121212] w-full">
+                <p className="font-sans font-bold leading-[1.15] relative shrink-0 text-[20px] sm:text-[24px] tracking-[-0.48px]">
+                  {formHeading}
+                </p>
+                <p className="font-sans text-[12px] sm:text-[13px] leading-normal text-[#121212]">
+                  {formSubheading}
+                </p>
+              </div>
             <div className="flex gap-2 sm:gap-3 items-start relative shrink-0 w-full">
               <div className="flex flex-1 flex-col gap-1 items-start min-w-0">
                 <label className="font-sans font-medium leading-normal text-[#212125] text-[12px] whitespace-nowrap">
@@ -613,9 +653,10 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
               />
             </div>
             <div className="flex flex-col gap-3 items-center justify-center relative shrink-0 w-full">
-              <Link
-                href="/products"
-                className="bg-[#121212] cursor-pointer flex w-full gap-2 h-[44px] sm:h-[48px] items-center justify-center px-5 rounded-[4px] hover:bg-black transition-colors"
+              <button
+                type="submit"
+                disabled={submitState === "submitting"}
+                className="bg-[#121212] cursor-pointer flex w-full gap-2 h-[44px] sm:h-[48px] items-center justify-center px-5 rounded-[4px] hover:bg-black transition-colors disabled:opacity-60 disabled:hover:bg-[#121212]"
               >
                 <span className="font-display font-semibold text-[13px] sm:text-[14px] text-white whitespace-nowrap">
                   {ctaLabel}
@@ -628,12 +669,23 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
                     className="object-contain"
                   />
                 </div>
-              </Link>
-              <p className="font-sans font-medium leading-normal text-[#121212] text-[11px] sm:text-[12px] text-center w-full">
-                {disclaimer}
-              </p>
+              </button>
+              {submitState === "submitted" ? (
+                <p className="font-sans font-medium leading-normal text-[#0e2f6d] text-[11px] sm:text-[12px] text-center w-full">
+                  {THANK_YOU_MESSAGE}
+                </p>
+              ) : (
+                <p className="font-sans font-medium leading-normal text-[#121212] text-[11px] sm:text-[12px] text-center w-full">
+                  {disclaimer}
+                </p>
+              )}
+              {submitState === "error" && (
+                <p className="font-sans font-medium leading-normal text-chip-red text-[11px] sm:text-[12px] text-center w-full">
+                  {submitError}
+                </p>
+              )}
             </div>
-          </div>
+          </form>
           <div className="flex flex-col gap-2.5 sm:gap-3 items-stretch w-full shrink-0">
             {cards.map((card, i) => {
               const isLocation = card.icon === "location" || card.icon.includes("location");

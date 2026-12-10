@@ -2,6 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import {
+  submitLead,
+  leadDataFromForm,
+  enquiryTabValue,
+  currentPagePath,
+} from "@/lib/leads";
+
+/** Shown after a successful submission. */
+const THANK_YOU_MESSAGE = "Thank you! We will call you within one working day.";
 
 const A = "/assets/neo/contact/";
 const CONTACTS = [
@@ -102,11 +111,13 @@ function Tabs({
 }
 
 function InputField({
+  name,
   label,
   placeholder,
   type = "text",
   required = false,
 }: {
+  name?: string;
   label: string;
   placeholder: string;
   type?: string;
@@ -116,6 +127,7 @@ function InputField({
     <label className="flex min-w-0 flex-1 flex-col gap-1 font-sans text-[12px] font-medium text-[#212125]">
       <span className="whitespace-nowrap">{label}</span>
       <input
+        name={name}
         type={type}
         placeholder={placeholder}
         required={required}
@@ -125,11 +137,12 @@ function InputField({
   );
 }
 
-function ArrowButton({ kind, mobile = false }: { kind: ContactKind; mobile?: boolean }) {
+function ArrowButton({ kind, mobile = false, disabled }: { kind: ContactKind; mobile?: boolean; disabled?: boolean }) {
   return (
       <button
         type="submit"
-        className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] bg-[linear-gradient(108deg,#00ff87_28.559%,#1d6fff_124.97%)] text-white ${
+        disabled={disabled}
+        className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] bg-[linear-gradient(108deg,#00ff87_28.559%,#1d6fff_124.97%)] text-white disabled:opacity-60 ${
         mobile ? "gap-2 pl-3 pr-[2px] py-[2px]" : "h-[42px] gap-5 pl-6 pr-[2px]"
       }`}
     >
@@ -151,6 +164,26 @@ export default function NeoContactSection({
   sectionId?: string;
 }) {
   const [kind, setKind] = useState<ContactKind>("Test drive");
+  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitState === "submitting") return;
+    setSubmitState("submitting");
+    setSubmitError("");
+    const result = await submitLead("neo-test-drive", {
+      ...leadDataFromForm(event.currentTarget),
+      enquiryTab: enquiryTabValue(kind),
+      sourcePage: currentPagePath(),
+    });
+    if (result.ok) {
+      setSubmitState("submitted");
+    } else {
+      setSubmitError(result.error);
+      setSubmitState("error");
+    }
+  };
 
   if (mode === "mobile") {
     return (
@@ -171,7 +204,7 @@ export default function NeoContactSection({
 
           <div className="flex flex-col gap-[10px] min-[640px]:max-[1023px]:grid min-[640px]:max-[1023px]:grid-cols-2 min-[640px]:max-[1023px]:gap-4">
             <form
-              onSubmit={(event) => event.preventDefault()}
+              onSubmit={handleSubmit}
               className="flex w-full flex-col gap-3 rounded-[10px] bg-[#f3f4f5] p-4"
             >
               <div className="flex flex-col gap-[6px]">
@@ -184,14 +217,25 @@ export default function NeoContactSection({
               </div>
               <Tabs kind={kind} onChange={setKind} mobile />
               <div className="grid w-full grid-cols-2 gap-[6px]">
-                <InputField label="Name *" placeholder="Full name" required />
-                <InputField label="Mobile number *" placeholder="10 digit" type="tel" required />
+                <InputField name="name" label="Name *" placeholder="Full name" required />
+                <InputField name="mobile" label="Mobile number *" placeholder="10 digit" type="tel" required />
               </div>
               <div className="flex flex-col items-center gap-3">
-                <ArrowButton kind={kind} mobile />
-                <p className="m-0 max-w-[271px] text-center font-sans text-[12px] leading-[16px]">
-                  We never share your number with anyone else. No spam calls.
-                </p>
+                <ArrowButton kind={kind} mobile disabled={submitState === "submitting"} />
+                {submitState === "submitted" ? (
+                  <p className="m-0 max-w-[271px] text-center font-sans text-[12px] leading-[16px]">
+                    {THANK_YOU_MESSAGE}
+                  </p>
+                ) : (
+                  <p className="m-0 max-w-[271px] text-center font-sans text-[12px] leading-[16px]">
+                    We never share your number with anyone else. No spam calls.
+                  </p>
+                )}
+                {submitState === "error" && (
+                  <p className="m-0 text-center font-sans text-[12px] font-medium leading-[16px] text-chip-red">
+                    {submitError}
+                  </p>
+                )}
               </div>
             </form>
             <div className="flex flex-col gap-2">
@@ -246,7 +290,7 @@ export default function NeoContactSection({
       </div>
 
       <form
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={handleSubmit}
         className="relative z-10 mt-[36.477px] flex h-[647px] w-full flex-col justify-center gap-8 rounded-[16px] bg-[#f3f4f5] p-8 max-[767px]:mx-auto max-[767px]:mt-0 max-[767px]:h-auto max-[767px]:min-h-0 max-[767px]:max-w-[517px] max-[640px]:p-5"
       >
         <div className="flex flex-col gap-3">
@@ -261,14 +305,14 @@ export default function NeoContactSection({
         <Tabs kind={kind} onChange={setKind} />
 
         <div className="grid grid-cols-2 gap-3">
-          <InputField label="Name *" placeholder="Full name" required />
-          <InputField label="Mobile number *" placeholder="10 digit" type="tel" required />
+          <InputField name="name" label="Name *" placeholder="Full name" required />
+          <InputField name="mobile" label="Mobile number *" placeholder="10 digit" type="tel" required />
         </div>
 
         <label className="flex flex-col gap-1 font-sans text-[12px] font-medium text-[#212125]">
           <span>Which vehicle *</span>
           <span className="relative block">
-            <select required defaultValue="" className="h-[46px] w-full cursor-pointer appearance-none rounded-[13px] border border-[#ededed] bg-white pl-4 pr-10 text-[12px] text-[#9ca3af] outline-none focus:border-[#0abf8b]">
+            <select name="vehicle" required defaultValue="" className="h-[46px] w-full cursor-pointer appearance-none rounded-[13px] border border-[#ededed] bg-white pl-4 pr-10 text-[12px] text-[#9ca3af] outline-none focus:border-[#0abf8b]">
               <option value="" disabled>Not sure, please suggest one</option>
               <option>Neo HiRANGE</option>
               <option>Neo HiCITY</option>
@@ -278,23 +322,36 @@ export default function NeoContactSection({
         </label>
 
         <div className="grid grid-cols-2 gap-3">
-          <InputField label="City *" placeholder="Mumbai" required />
-          <InputField label="Kilometres per day*" placeholder="150" type="number" required />
+          <InputField name="city" label="City *" placeholder="Mumbai" required />
+          <InputField name="kilometresPerDay" label="Kilometres per day*" placeholder="150" type="number" required />
         </div>
 
         <label className="flex items-start gap-[10px] font-sans text-[14px] font-medium leading-[1.2]">
-          <input type="checkbox" className="mt-0.5 size-5 shrink-0 appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c1530] checked:ring-2 checked:ring-inset checked:ring-white" />
+          <input type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 appearance-none rounded-full border border-[#0c1530] bg-[rgba(12,21,48,0.04)] checked:bg-[#0c1530] checked:ring-2 checked:ring-inset checked:ring-white" />
           <span>
             Euler Motors and its dealers may contact me about this enquiry. {" "}
             <a href="/privacy-policy" className="text-inherit underline">Privacy policy.</a>
           </span>
         </label>
 
-        <div className="flex w-full items-start justify-center gap-8 max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-3">
-          <p className="m-0 flex-1 font-sans text-[12px] font-medium leading-[1.2] max-[640px]:text-center">
-            We never share your number with anyone else. No spam calls.
-          </p>
-          <ArrowButton kind={kind} />
+        <div className="flex w-full flex-col gap-3">
+          <div className="flex w-full items-start justify-center gap-8 max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-3">
+            {submitState === "submitted" ? (
+              <p className="m-0 flex-1 font-sans text-[12px] font-medium leading-[1.2] max-[640px]:text-center">
+                {THANK_YOU_MESSAGE}
+              </p>
+            ) : (
+              <p className="m-0 flex-1 font-sans text-[12px] font-medium leading-[1.2] max-[640px]:text-center">
+                We never share your number with anyone else. No spam calls.
+              </p>
+            )}
+            <ArrowButton kind={kind} disabled={submitState === "submitting"} />
+          </div>
+          {submitState === "error" && (
+            <p className="m-0 text-center font-sans text-[12px] font-medium leading-[1.2] text-chip-red">
+              {submitError}
+            </p>
+          )}
         </div>
       </form>
       </section>

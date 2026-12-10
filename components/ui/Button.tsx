@@ -11,6 +11,7 @@ type ButtonProps = {
   href?: string;
   type?: "button" | "submit";
   onClick?: (e: MouseEvent<HTMLElement>) => void;
+  disabled?: boolean;
 };
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -35,6 +36,7 @@ export default function Button({
   href,
   type = "button",
   onClick,
+  disabled,
 }: ButtonProps) {
   const arrowColor: ArrowColor =
     arrow === "none"
@@ -68,13 +70,13 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} onClick={onClick} className={cls}>
+      <a href={href} onClick={onClick} className={`${cls}${disabled ? " opacity-60 pointer-events-none" : ""}`}>
         {content}
       </a>
     );
   }
   return (
-    <button type={type} onClick={onClick} className={cls}>
+    <button type={type} onClick={onClick} disabled={disabled} className={cls}>
       {content}
     </button>
   );
