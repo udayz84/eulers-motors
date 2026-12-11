@@ -15,10 +15,13 @@
       "type": "string",
       "default": "Trusted network partners"
     },
-    "partners": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.partner-logo"
+    "logos": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

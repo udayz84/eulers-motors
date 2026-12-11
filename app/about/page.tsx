@@ -84,11 +84,25 @@ export default async function AboutPage() {
     getEsgReports(),
   ]);
 
-  const faqItems = (data?.faqs?.length ? data.faqs : data?.faqSection?.items)?.map((item) => ({
+  const faqItems = (data?.faqSection?.faqs?.length
+    ? data.faqSection.faqs
+    : data?.faqs?.length
+      ? data.faqs
+      : data?.faqSection?.items
+  )?.map((item) => ({
     question: item.question,
     answer: item.answer,
     category: item.category,
   }));
+
+  const timelineMilestones = [...(data?.timelineSection?.milestones?.length
+    ? data.timelineSection.milestones
+    : milestones
+  )].sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
+
+  const recognitionAwards = data?.recognitionSection?.awards?.length
+    ? data.recognitionSection.awards
+    : awards;
 
   // Leadership members come from the About page relation; fall back to the
   // collection fetch when the relation is empty or Strapi is unavailable.
@@ -103,11 +117,11 @@ export default async function AboutPage() {
         <AboutHero data={data?.hero} />
         <AboutEuler data={data?.eulerSection} />
         <AboutBelief data={data?.beliefSection} />
-        <Timeline sectionData={data?.timelineSection} milestones={milestones} />
+        <Timeline sectionData={data?.timelineSection} milestones={timelineMilestones} />
         <Factory data={data?.factorySection} />
         <Leadership sectionData={data?.leadershipSection} members={leadershipMembers} />
         <PartnersInvestors data={data?.partnersSection} />
-        <Recognition sectionData={data?.recognitionSection} awards={awards} />
+        <Recognition sectionData={data?.recognitionSection} awards={recognitionAwards} />
         <AboutEsG data={data?.esgSection} />
         <AboutReports sectionData={data?.reportsSection} reports={reports} />
         <Hiring data={data?.hiringSection} />

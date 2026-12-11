@@ -12,10 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "hero": {
+    "pageHero": {
       "type": "component",
       "repeatable": false,
-      "component": "dealer.hero"
+      "component": "dealer.page-hero"
     },
     "partnersSection": {
       "type": "component",
@@ -25,12 +25,7 @@
     "faqSection": {
       "type": "component",
       "repeatable": false,
-      "component": "dealer.faq-section"
-    },
-    "faqs": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::faq.faq"
+      "component": "dealer.charging-faq-section"
     },
     "chargingContactSection": {
       "type": "component",
@@ -41,11 +36,6 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
-    },
-    "pageHero": {
-      "type": "component",
-      "repeatable": false,
-      "component": "dealer.page-hero"
     }
   }
 }

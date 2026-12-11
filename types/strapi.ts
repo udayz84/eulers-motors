@@ -723,7 +723,9 @@ export interface StrapiFaqSection {
   eyebrow?: string;
   title?: string;
   image?: StrapiMedia;
+  mobileImage?: StrapiMedia;
   items?: StrapiFaqItem[];
+  faqs?: StrapiFaqItem[] | null;
 }
 
 export interface ChargingFormData {
@@ -792,6 +794,7 @@ export interface PartnersSectionData {
   id?: number;
   eyebrow?: string;
   title?: string;
+  logos?: StrapiMedia[] | null;
   partners?: PartnerLogoItem[];
 }
 
@@ -807,13 +810,13 @@ export interface DealerLocatorPageData {
 export interface ChargingStationsPageData {
   id?: number;
   documentId?: string;
+  pageHero?: StrapiPageHero;
   hero?: DealerLocatorHeroData;
   partnersSection?: PartnersSectionData;
-  faqs?: StrapiFaqItem[] | null;
   faqSection?: StrapiFaqSection;
+  faqs?: StrapiFaqItem[] | null;
   chargingContactSection?: ChargingContactSectionData;
   seo?: StrapiSEO;
-  pageHero?: StrapiPageHero;
 }
 
 /**
@@ -1396,6 +1399,7 @@ export interface StrapiTechnologyFaqSection {
   allCategoryLabel?: string;
   image?: StrapiMedia | string;
   items?: StrapiTechnologyFaqItem[];
+  faqs?: StrapiFaqItem[] | null;
 }
 
 export interface StrapiTechnologyShepherdFeature {
@@ -1491,6 +1495,7 @@ export interface StrapiAboutTimelineSection {
   eyebrow?: string;
   title?: string;
   description?: string;
+  milestones?: StrapiTimelineMilestone[] | null;
 }
 
 export interface StrapiAboutFactorySection {
@@ -1515,6 +1520,7 @@ export interface StrapiAboutRecognitionSection {
   eyebrow?: string;
   title?: string;
   image?: StrapiMedia | string;
+  awards?: StrapiAward[] | null;
 }
 
 export interface StrapiAboutEsgCard {
@@ -1599,7 +1605,7 @@ export interface StrapiLeadershipMember {
   documentId?: string;
   name: string;
   role?: string;
-  slug: string;
+  slug?: string;
   desktopPhoto?: StrapiMedia | string;
   mobilePhoto?: StrapiMedia | string;
   isActive?: boolean;

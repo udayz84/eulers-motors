@@ -127,6 +127,7 @@ async function updateLayouts() {
         'timelineSection',
         'factorySection',
         'leadershipSection',
+        'leadershipMembers',
         'partnersSection',
         'recognitionSection',
         'esgSection',
@@ -137,11 +138,98 @@ async function updateLayouts() {
         'seo',
       ];
       config.layouts.edit = aboutOrder.map((name) => [{ name, size: 12 }]);
+      if (config.metadatas) delete config.metadatas.faqs;
       await app.db.query('strapi::core-store').update({
         where: { key: aboutKey },
         data: { value: JSON.stringify(config) },
       });
       console.log('✅ Updated About Page Content Manager layout in core_store');
+    }
+
+    // 6. Charging Stations Page
+    const chargingKey = 'plugin_content_manager_configuration_content_types::api::charging-stations-page.charging-stations-page';
+    const chargingConfigRow = await app.db.query('strapi::core-store').findOne({ where: { key: chargingKey } });
+    if (chargingConfigRow) {
+      const config = JSON.parse(chargingConfigRow.value);
+      const chargingOrder = [
+        'pageHero',
+        'partnersSection',
+        'faqSection',
+        'chargingContactSection',
+        'seo',
+      ];
+      config.layouts.edit = chargingOrder.map((name) => [{ name, size: 12 }]);
+      if (config.metadatas) {
+        delete config.metadatas.faqs;
+        delete config.metadatas.hero;
+        if (config.metadatas.pageHero?.edit) config.metadatas.pageHero.edit.label = 'Hero (Charging Stations)';
+        if (config.metadatas.partnersSection?.edit) config.metadatas.partnersSection.edit.label = 'Trusted Partners Section';
+        if (config.metadatas.faqSection?.edit) config.metadatas.faqSection.edit.label = 'FAQ Section';
+        if (config.metadatas.chargingContactSection?.edit) config.metadatas.chargingContactSection.edit.label = 'Host a Charging Point (Contact Section)';
+      }
+      await app.db.query('strapi::core-store').update({
+        where: { key: chargingKey },
+        data: { value: JSON.stringify(config) },
+      });
+      console.log('✅ Updated Charging Stations Page Content Manager layout in core_store');
+    }
+
+    // 7. Shared Partners Section component (place multi-upload `logos` right under eyebrow/title)
+    const partnersCompKey = 'plugin_content_manager_configuration_components::shared.partners-section';
+    const partnersCompRow = await app.db.query('strapi::core-store').findOne({ where: { key: partnersCompKey } });
+    if (partnersCompRow) {
+      const config = JSON.parse(partnersCompRow.value);
+      config.layouts.edit = [
+        [{ name: 'eyebrow', size: 6 }, { name: 'title', size: 6 }],
+        [{ name: 'logos', size: 12 }],
+      ];
+      config.metadatas = config.metadatas || {};
+      delete config.metadatas.partners;
+      config.metadatas.logos = {
+        edit: {
+          label: 'Brand Logos (Bulk Upload)',
+          description: 'Upload all partner/brand logos at once.',
+          placeholder: '',
+          visible: true,
+          editable: true,
+        },
+        list: {
+          label: 'logos',
+          searchable: false,
+          sortable: false,
+        },
+      };
+      await app.db.query('strapi::core-store').update({
+        where: { key: partnersCompKey },
+        data: { value: JSON.stringify(config) },
+      });
+      console.log('✅ Updated Shared Partners Section layout in core_store');
+    }
+
+    // 8. Service Centers Page
+    const serviceKey = 'plugin_content_manager_configuration_content_types::api::service-centers-page.service-centers-page';
+    const serviceConfigRow = await app.db.query('strapi::core-store').findOne({ where: { key: serviceKey } });
+    if (serviceConfigRow) {
+      const config = JSON.parse(serviceConfigRow.value);
+      const serviceOrder = [
+        'hero',
+        'nextStep',
+        'preventiveAdvice',
+        'primeBanner',
+        'supportSection',
+        'faqSection',
+        'guidelines',
+        'seo',
+      ];
+      config.layouts.edit = serviceOrder.map((name) => [{ name, size: 12 }]);
+      if (config.metadatas) {
+        delete config.metadatas.faqs;
+      }
+      await app.db.query('strapi::core-store').update({
+        where: { key: serviceKey },
+        data: { value: JSON.stringify(config) },
+      });
+      console.log('✅ Updated Service Centers Page Content Manager layout in core_store');
     }
 
     console.log('🎉 All Content Manager layouts successfully updated to match UI order with SEO last!');

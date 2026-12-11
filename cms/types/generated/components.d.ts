@@ -197,6 +197,7 @@ export interface AboutRecognitionSection extends Struct.ComponentSchema {
     icon: 'star';
   };
   attributes: {
+    awards: Schema.Attribute.Relation<'oneToMany', 'api::award.award'>;
     eyebrow: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Recognition'>;
     image: Schema.Attribute.Media<'images'>;
@@ -235,6 +236,10 @@ export interface AboutTimelineSection extends Struct.ComponentSchema {
     description: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'Euler Motors is an Indian electric vehicle company focused on building reliable commercial vehicles for businesses that move India every day.'>;
     eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Timeline'>;
+    milestones: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::timeline-milestone.timeline-milestone'
+    >;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Milestones That Shaped Euler'>;
   };
@@ -551,6 +556,23 @@ export interface DealerChargingContactSection extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'Euler Motors may contact me about this enquiry.'>;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Host a charging point.'>;
+  };
+}
+
+export interface DealerChargingFaqSection extends Struct.ComponentSchema {
+  collectionName: 'components_dealer_charging_faq_sections';
+  info: {
+    description: 'Charging stations FAQ section linked to FAQ collection';
+    displayName: 'Charging FAQ Section';
+    icon: 'question';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'FAQ'>;
+    faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
+    image: Schema.Attribute.Media<'images'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Frequently Asked Questions'>;
   };
 }
 
@@ -1893,7 +1915,7 @@ export interface SharedPartnersSection extends Struct.ComponentSchema {
   attributes: {
     eyebrow: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Partners and investors'>;
-    partners: Schema.Attribute.Component<'shared.partner-logo', true>;
+    logos: Schema.Attribute.Media<'images', true>;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Trusted network partners'>;
   };
@@ -2032,8 +2054,8 @@ export interface TechnologyFaqSection extends Struct.ComponentSchema {
     allCategoryLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'All'>;
     eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'FAQ'>;
+    faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
     image: Schema.Attribute.Media<'images'>;
-    items: Schema.Attribute.Component<'technology.faq-item', true>;
     subtitle: Schema.Attribute.Text;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Frequently asked questions'>;
@@ -2301,6 +2323,7 @@ declare module '@strapi/strapi' {
       'chrome.social-link': ChromeSocialLink;
       'chrome.vehicle-card': ChromeVehicleCard;
       'dealer.charging-contact-section': DealerChargingContactSection;
+      'dealer.charging-faq-section': DealerChargingFaqSection;
       'dealer.charging-form': DealerChargingForm;
       'dealer.contact-card': DealerContactCard;
       'dealer.contact-section': DealerContactSection;

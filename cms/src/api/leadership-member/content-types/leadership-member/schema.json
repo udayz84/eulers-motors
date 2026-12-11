@@ -19,11 +19,6 @@
     "role": {
       "type": "string"
     },
-    "slug": {
-      "type": "uid",
-      "targetField": "name",
-      "required": true
-    },
     "desktopPhoto": {
       "type": "media",
       "multiple": false,

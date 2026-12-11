@@ -50,12 +50,7 @@
     "faqSection": {
       "type": "component",
       "repeatable": false,
-      "component": "dealer.faq-section"
-    },
-    "faqs": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::faq.faq"
+      "component": "dealer.charging-faq-section"
     }
   }
 }

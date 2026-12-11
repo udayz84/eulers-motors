@@ -645,9 +645,6 @@ export function mapDealerLocatorHeroProps(
 export async function getDealerLocatorPageData(): Promise<DealerLocatorPageData> {
   const populate = {
     seo: { populate: "*" },
-    hero: {
-      populate: DEALER_HERO_POPULATE,
-    },
     pageHero: {
       populate: {
         mapImage: { populate: "*" },
@@ -682,9 +679,6 @@ export async function getDealerLocatorPageData(): Promise<DealerLocatorPageData>
 export async function getChargingStationsPageData(): Promise<ChargingStationsPageData> {
   const populate = {
     seo: { populate: "*" },
-    hero: {
-      populate: DEALER_HERO_POPULATE,
-    },
     pageHero: {
       populate: {
         mapImage: { populate: "*" },
@@ -699,20 +693,16 @@ export async function getChargingStationsPageData(): Promise<ChargingStationsPag
     },
     partnersSection: {
       populate: {
-        partners: {
-          populate: {
-            logo: { populate: "*" },
-          },
-        },
+        logos: { populate: "*" },
       },
     },
     faqSection: {
       populate: {
-        items: { populate: "*" },
+        faqs: { populate: "*" },
         image: { populate: "*" },
+        mobileImage: { populate: "*" },
       },
     },
-    faqs: { populate: "*" },
   };
 
   return getSingleType<ChargingStationsPageData>(
@@ -827,12 +817,11 @@ export async function getServiceCentersPageData(): Promise<StrapiServiceCentersP
     },
     faqSection: {
       populate: {
-        items: { populate: "*" },
+        faqs: { populate: "*" },
         image: { populate: "*" },
         mobileImage: { populate: "*" },
       },
     },
-    faqs: { populate: "*" },
     seo: { populate: "*" },
   };
 
@@ -1272,10 +1261,9 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
     faqSection: {
       populate: {
         image: { populate: "*" },
-        items: { populate: "*" },
+        faqs: { populate: "*" },
       },
     },
-    faqs: { populate: "*" },
     shepherdSection: {
       populate: {
         appImage: { populate: "*" },
@@ -1354,7 +1342,16 @@ export async function getAboutPageData(): Promise<StrapiAboutPageData> {
         },
       },
     },
-    timelineSection: { populate: "*" },
+    timelineSection: {
+      populate: {
+        milestones: {
+          populate: {
+            desktopImage: { populate: "*" },
+            mobileImage: { populate: "*" },
+          },
+        },
+      },
+    },
     factorySection: {
       populate: {
         cta: { populate: "*" },
@@ -1371,17 +1368,18 @@ export async function getAboutPageData(): Promise<StrapiAboutPageData> {
     },
     partnersSection: {
       populate: {
-        partners: {
-          populate: {
-            logo: { populate: "*" },
-          },
-        },
+        logos: { populate: "*" },
       },
     },
     recognitionSection: {
       populate: {
         image: { populate: "*" },
         mobileImage: { populate: "*" },
+        awards: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
       },
     },
     esgSection: {
@@ -1420,11 +1418,11 @@ export async function getAboutPageData(): Promise<StrapiAboutPageData> {
     },
     faqSection: {
       populate: {
-        items: { populate: "*" },
+        faqs: { populate: "*" },
         image: { populate: "*" },
+        mobileImage: { populate: "*" },
       },
     },
-    faqs: { populate: "*" },
     seo: { populate: "*" },
   };
 

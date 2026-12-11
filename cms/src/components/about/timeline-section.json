@@ -18,6 +18,11 @@
     "description": {
       "type": "text",
       "default": "Euler Motors is an Indian electric vehicle company focused on building reliable commercial vehicles for businesses that move India every day."
+    },
+    "milestones": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::timeline-milestone.timeline-milestone"
     }
   }
 }

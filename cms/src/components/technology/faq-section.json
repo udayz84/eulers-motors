@@ -28,10 +28,10 @@
       "required": false,
       "allowedTypes": ["images"]
     },
-    "items": {
-      "type": "component",
-      "repeatable": true,
-      "component": "technology.faq-item"
+    "faqs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::faq.faq"
     }
   }
 }

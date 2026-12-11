@@ -111,7 +111,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
     milestones && milestones.length > 0
       ? milestones.map((m, idx) => {
         const descLines = (m.description || "").split("\n");
-        const desktopImg = mediaUrl(m.desktopImage);
+        const desktopImg = mediaUrl(m.desktopImage || m.mobileImage);
         const fallbackBg = idx % 2 === 0 ? CARD_BG_BASE : CARD_BG_TOP;
         const isDefaultTimelineAsset =
           !desktopImg ||
@@ -125,7 +125,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
           descLine1: descLines[0] || "",
           descLine2: descLines.slice(1).join(" "),
           badges: parseBadges(m.badges),
-          mobileImage: mediaUrl(m.mobileImage, "/assets/timeline/mobile-timeline-1.png"),
+          mobileImage: mediaUrl(m.mobileImage || m.desktopImage, "/assets/timeline/mobile-timeline-1.png"),
           background: isDefaultTimelineAsset
             ? fallbackBg
             : `url('${desktopImg}') center / cover no-repeat, #D9D9D9`,

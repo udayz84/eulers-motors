@@ -26,6 +26,11 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "awards": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::award.award"
     }
   }
 }

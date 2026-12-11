@@ -63,7 +63,16 @@ export default async function TechnologyPage() {
         <TechManufacturing data={data.manufacturing} />
         <TechKnowVehicle data={data.knowVehicle} />
         <TechCharging data={data.chargingSection} />
-        <TechFaq data={{ ...data.faqSection, items: data.faqs?.length ? data.faqs : data.faqSection?.items }} />
+        <TechFaq
+          data={{
+            ...data.faqSection,
+            items: data.faqSection?.faqs?.length
+              ? data.faqSection.faqs
+              : data.faqs?.length
+                ? data.faqs
+                : data.faqSection?.items,
+          }}
+        />
         <TechShepherd data={data.shepherdSection} />
         <TechProof data={data.proofSection} />
         <CustomerReviews

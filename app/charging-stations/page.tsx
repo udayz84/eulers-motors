@@ -35,7 +35,12 @@ export default async function ChargingStationsPage() {
 
   const faqSection = data?.faqSection;
   const heroProps = mapDealerLocatorHeroProps(data?.hero, { chargingStations }, data?.pageHero);
-  const faqItems = (data.faqs?.length ? data.faqs : faqSection?.items)?.map((item) => ({
+  const faqItems = (faqSection?.faqs?.length
+    ? faqSection.faqs
+    : data.faqs?.length
+      ? data.faqs
+      : faqSection?.items
+  )?.map((item) => ({
     question: item.question,
     answer: item.answer,
     category: item.category,

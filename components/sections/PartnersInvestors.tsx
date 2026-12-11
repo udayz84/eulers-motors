@@ -48,7 +48,18 @@ export default function PartnersInvestors({
   const sectionTitle = data?.title || title || "Trusted by investors.";
 
   const partnersList =
-    data?.partners && data.partners.length > 0
+    data?.logos && data.logos.length > 0
+      ? data.logos.map((logo) => {
+          const ratio =
+            logo.width && logo.height ? logo.width / logo.height : 1.64;
+          return {
+            src: mediaUrl(logo, ""),
+            alt: logo.alternativeText || "Partner logo",
+            width: Math.round(ratio * 35.704),
+            desktopWidth: Math.round(ratio * 100),
+          };
+        })
+      : data?.partners && data.partners.length > 0
       ? data.partners.map((p) => {
           const matchedDefault = DEFAULT_PARTNERS.find(
             (d) => d.alt.toLowerCase() === (p.name || "").toLowerCase()

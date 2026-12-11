@@ -38,7 +38,12 @@ export default async function ServiceCentersPage() {
   ]);
 
   const heroProps = mapDealerLocatorHeroProps(undefined, { serviceCenters }, data?.hero);
-  const faqItems = (data.faqs?.length ? data.faqs : data.faqSection?.items)?.map((item) => ({
+  const faqItems = (data.faqSection?.faqs?.length
+    ? data.faqSection.faqs
+    : data.faqs?.length
+      ? data.faqs
+      : data.faqSection?.items
+  )?.map((item) => ({
     question: item.question,
     answer: item.answer,
     category: item.category,
