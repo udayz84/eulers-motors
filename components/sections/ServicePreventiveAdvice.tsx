@@ -243,12 +243,10 @@ export default function ServicePreventiveAdvice({
             const advance = Math.floor(accumulator);
             accumulator -= advance;
 
-            if (container.scrollLeft >= maxScroll - 2) {
-              container.scrollLeft = 0;
-            } else {
-              container.scrollLeft += advance;
+            if (container.scrollLeft < maxScroll - 1) {
+              container.scrollLeft = Math.min(maxScroll, container.scrollLeft + advance);
+              updateProgress();
             }
-            updateProgress();
           }
         }
       }

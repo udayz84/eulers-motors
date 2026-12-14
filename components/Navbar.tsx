@@ -302,11 +302,10 @@ function MenuCardLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className={`${
-        isHome
-          ? "flex h-full flex-col justify-center gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
-          : "flex h-full flex-col justify-center gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
-      }${className ? ` ${className}` : ""}`}
+      className={`${isHome
+        ? "flex h-full flex-col justify-center gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
+        : "flex h-full flex-col justify-center gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
+        }${className ? ` ${className}` : ""}`}
     >
       <span className="text-[15px] font-semibold leading-[1.2] text-ink">{item.label}</span>
       {item.desc && <span className="text-[13px] leading-[1.3] text-ink-3">{item.desc}</span>}

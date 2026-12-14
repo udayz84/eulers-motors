@@ -1304,7 +1304,7 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
     "technology-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 0,
     },
     DEFAULT_TECHNOLOGY_PAGE
   );

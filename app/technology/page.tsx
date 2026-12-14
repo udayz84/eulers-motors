@@ -14,7 +14,7 @@ import TechShepherd from "@/components/sections/technology/TechShepherd";
 import TechProof from "@/components/sections/technology/TechProof";
 import { getTechnologyPageData, mediaUrl } from "@/lib/strapi/client";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getTechnologyPageData();
