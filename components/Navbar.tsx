@@ -31,7 +31,7 @@ const DROPDOWNS: Record<"Product" | "Company" | "Support", { heading: string; it
     items: [
       { label: "About us", desc: "EV Revolution for India", href: "/about" },
       { label: "Leadership", desc: "Founders and board", href: "/about#leadership" },
-      { label: "Careers", desc: "Find the right role for you.", href: "/careers" },
+      { label: "Careers", desc: "Find your right role", href: "/careers" },
       { label: "In press", desc: "News and media kit", href: "/in-press" },
     ],
   },
@@ -63,8 +63,6 @@ const PRODUCT_MOBILE: readonly { label: string; desc?: string; href?: string }[]
   { label: "Storm EV T1500", desc: "1,500 kg", href: "/products/storm-ev-t1500" },
   { label: "HiLoad EV", desc: "688 kg", href: "/products/hiload-ev" },
   { label: "Turbo EV 1000", desc: "1,000 kg", href: "/products/turbo-ev-1000" },
-  { label: "Neo HiRange", href: "/products" },
-  { label: "Neo HiCity", href: "/products" },
 ];
 
 /** Product mega-menu data (Figma "Property 1=Component 4" variant of Component 20) */
@@ -287,11 +285,13 @@ function MenuCardLink({
   item,
   isHome,
   href: propHref,
+  className,
   onNavigate,
 }: {
   item: { label: string; desc?: string; href?: string };
   isHome: boolean;
   href?: string;
+  className?: string;
   onNavigate?: () => void;
 }) {
   const href =
@@ -302,11 +302,11 @@ function MenuCardLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className={
+      className={`${
         isHome
-          ? "flex flex-col gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
-          : "flex flex-col gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
-      }
+          ? "flex h-full flex-col justify-center gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
+          : "flex h-full flex-col justify-center gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
+      }${className ? ` ${className}` : ""}`}
     >
       <span className="text-[15px] font-semibold leading-[1.2] text-ink">{item.label}</span>
       {item.desc && <span className="text-[13px] leading-[1.3] text-ink-3">{item.desc}</span>}
@@ -323,8 +323,8 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
   const navLinks = VERIFY_CMS
     ? data?.links ?? []
     : data?.links?.length
-    ? data.links
-    : NAV_LINKS;
+      ? data.links
+      : NAV_LINKS;
   const link = (i: number) => navLinks[i] ?? NAV_LINKS[i];
   const dropdowns: typeof DROPDOWNS = {
     Product: DROPDOWNS.Product,
@@ -341,11 +341,14 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
         : DROPDOWNS.Support.items,
     },
   };
-  const productMobile = VERIFY_CMS
+  const rawProductMobile = VERIFY_CMS
     ? data?.productLinks ?? []
     : data?.productLinks?.length
-    ? data.productLinks
-    : PRODUCT_MOBILE;
+      ? data.productLinks
+      : PRODUCT_MOBILE;
+  const productMobile = rawProductMobile.filter(
+    (item) => !/neo\s*(hirange|hicity)/i.test(item.label)
+  );
   const mapMega = (category: "4-Wheelers" | "3-Wheelers") =>
     (data?.megaVehicles ?? [])
       .filter((v) => (v.category ?? "4-Wheelers") === category)
@@ -443,11 +446,10 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
 
       <div ref={navRef} onMouseLeave={() => { if (!menuOpen) setOpenDropdown(null); }}>
         <nav
-          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${
-            isHome
-              ? "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:bg-black/40 lg:backdrop-blur-[30px]"
-              : "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px]"
-          }`}
+          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${isHome
+            ? "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:bg-black/40 lg:backdrop-blur-[30px]"
+            : "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px]"
+            }`}
           aria-label="Main navigation"
         >
           {/* mobile: hamburger — Figma "menu-01" icon (1:5204): 13.6×12.1
@@ -518,9 +520,8 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
                   <Link
                     href={link(0).href}
                     onClick={() => setOpenDropdown(null)}
-                    className={`flex items-center text-[14px] font-semibold transition-colors ${
-                      isHome ? "text-white hover:text-white/80" : "text-ink hover:text-ink/80"
-                    }`}
+                    className={`flex items-center text-[14px] font-semibold transition-colors ${isHome ? "text-white hover:text-white/80" : "text-ink hover:text-ink/80"
+                      }`}
                   >
                     {link(0).label}
                   </Link>
@@ -749,7 +750,7 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
                     setOpenDropdown(null);
                   }}
                 >
-                  <div className="grid grid-cols-2 gap-2.5 pb-4">
+                  <div className="grid auto-rows-fr grid-cols-2 gap-2.5 pb-4">
                     {productMobile.map((item) => (
                       <MenuCardLink
                         key={item.label}
@@ -820,7 +821,7 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
                 </Link>
                 {/* COMPANY */}
                 <MenuRow label={link(1).label} open={openDropdown === "Company"} onToggle={() => toggleDropdown("Company")} isHome={isHome}>
-                  <div className={isHome ? "grid grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
+                  <div className={isHome ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
                     {dropdowns.Company.items.map((item) => (
                       <MenuCardLink
                         key={item.label}
@@ -836,12 +837,13 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
                 </MenuRow>
                 {/* SUPPORT */}
                 <MenuRow label={link(3).label} open={openDropdown === "Support"} onToggle={() => toggleDropdown("Support")} isHome={isHome}>
-                  <div className={isHome ? "grid grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
-                    {dropdowns.Support.items.map((item) => (
+                  <div className={isHome ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
+                    {dropdowns.Support.items.map((item, i, arr) => (
                       <MenuCardLink
                         key={item.label}
                         item={item}
                         isHome={isHome}
+                        className={arr.length % 2 === 1 && i === arr.length - 1 ? "col-span-2" : undefined}
                         onNavigate={() => {
                           setMenuOpen(false);
                           setOpenDropdown(null);

@@ -19,7 +19,7 @@ const STATS = [
   { value: "200+", unit: "km", label: "Real Range" },
   { value: "1,500", unit: "kg", label: "Certified Payload" },
   { value: "70", unit: "kmph", label: "Maximum Speed" },
-  { value: "100 km", unit: "in 15 minutes", label: "DC Fast Charging" },
+  { value: "15", unit: "min", label: "100 km DC Fast Charge" },
 ];
 
 const VARIANTS = [
@@ -213,7 +213,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
   return (
     <div className="relative z-10 flex w-full flex-col self-stretch rounded-[8px] bg-white/20 p-[14px] backdrop-blur-[12px] border border-white/30 shadow-sm">
       {/* Row 1 */}
-      <div className="flex w-full items-center justify-between pb-2.5">
+      <div className="flex w-full items-start justify-between pb-2.5">
         {/* Spec 1 */}
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
@@ -225,7 +225,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         </div>
 
         {/* Divider */}
-        <div className="h-[38px] w-[1px] bg-[#121212]/15" />
+        <div className="w-[1px] self-stretch bg-[#121212]/15" />
 
         {/* Spec 2 */}
         <div className="flex flex-1 flex-col items-start pl-4">
@@ -242,12 +242,11 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
       <div className="h-[1px] w-full bg-[#121212]/15" />
 
       {/* Row 2 */}
-      <div className="flex w-full items-center justify-between pt-2.5">
+      <div className="flex w-full items-start justify-between pt-2.5">
         {/* Spec 3 */}
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[2].value}
-            <span className="font-sans text-[14px] font-medium">{stats[2].unit}</span>
+            {stats[2].value} <span className="font-sans text-[14px] font-medium">{stats[2].unit}</span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[2].label}
@@ -255,7 +254,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         </div>
 
         {/* Divider */}
-        <div className="h-[38px] w-[1px] bg-[#121212]/15" />
+        <div className="w-[1px] self-stretch bg-[#121212]/15" />
 
         {/* Spec 4 */}
         <div className="flex flex-1 flex-col items-start pl-4">
@@ -402,7 +401,7 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
   return (
     <section
       aria-label={selected.fullName}
-      className="relative w-full overflow-hidden bg-white max-lg:overflow-visible max-lg:h-[762px] sm:max-lg:h-[820px] max-lg:w-full lg:h-[800px]"
+      className="relative w-full overflow-hidden bg-white max-lg:min-h-[762px] max-lg:h-auto sm:max-lg:min-h-[820px] max-lg:w-full lg:h-[800px]"
     >
       {/* Mobile background: Homepage perspective warehouse tunnel */}
       <div aria-hidden className="absolute inset-0 overflow-hidden lg:hidden">
@@ -414,20 +413,6 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
           sizes="100vw"
           className="object-cover object-bottom"
         />
-        {/* Mobile Storm EV LR 200 vehicle cutout positioned in the tunnel */}
-        <div
-          className="pointer-events-none absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[430px] aspect-[1672/941] max-w-full"
-        >
-          <VehicleGroundShadow vehicleId="storm-ev-lr-200" className="top-[92%] w-[84%] h-[48px] sm:h-[62px]" />
-          <Image
-            src="/assets/products/vehicle-storm-lr200-clean.png"
-            alt="Storm EV LR 200"
-            fill
-            priority
-            sizes="420px"
-            className="relative z-10 object-contain"
-          />
-        </div>
       </div>
 
       {/* Desktop background: Homepage perspective warehouse tunnel */}
@@ -479,6 +464,19 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
             <span>{ctaLabel}</span>
             <Arrow color="white" />
           </a>
+        </div>
+
+        {/* In-flow vehicle cutout between header and thumbnails so neither can overlap */}
+        <div className="pointer-events-none relative mx-auto my-3 w-[310px] sm:w-[400px] aspect-[1672/941] max-w-full shrink-0">
+          <VehicleGroundShadow vehicleId="storm-ev-lr-200" className="top-[92%] w-[84%] h-[48px] sm:h-[62px]" />
+          <Image
+            src="/assets/products/vehicle-storm-lr200-clean.png"
+            alt="Storm EV LR 200"
+            fill
+            priority
+            sizes="420px"
+            className="relative z-10 object-contain"
+          />
         </div>
 
         {/* Bottom group */}

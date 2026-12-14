@@ -162,10 +162,9 @@ export default function Insights({
                   <Image
                     src={imgSrc}
                     alt=""
-                    width={592}
-                    height={407}
+                    fill
                     sizes="(max-width:1024px) 324px, 427px"
-                    className="w-full h-auto object-cover"
+                    className="object-cover object-center"
                   />
                 )}
                 {hasOverlay && (

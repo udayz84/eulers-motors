@@ -306,10 +306,12 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
 export default function ProductSpecs({
   specContent = SPEC_CONTENT,
   variantSpecContent,
+  eyebrow = "Specifications",
   title = "Know Your Vehicle Better",
 }: {
   specContent?: SpecContent;
   variantSpecContent?: Record<string, SpecContent>;
+  eyebrow?: string;
   title?: string;
 } = {}) {
   const variantCtx = useProductVariant();
@@ -336,7 +338,7 @@ export default function ProductSpecs({
             <div className="relative flex h-4 items-center gap-1 lg:h-6 lg:gap-1.5 lg:py-1">
               <Image src={`${ASSET}spec-badge-left.svg`} alt="" aria-hidden width={149} height={20} className="absolute left-[3px] top-1/2 h-4 w-[117px] -translate-y-1/2 lg:h-5 lg:w-[149px]" />
               <Image src={`${ASSET}spec-badge-icon.svg`} alt="" aria-hidden width={18.821} height={20.355} className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />
-              <p className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-none tracking-[0.6px] text-navy lg:text-[14px] lg:tracking-[0.7px]">Specifications</p>
+              <p className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-none tracking-[0.6px] text-navy lg:text-[14px] lg:tracking-[0.7px]">{eyebrow}</p>
             </div>
             <h2 className="w-full font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[115%] tracking-[-0.56px] text-ink lg:whitespace-nowrap lg:text-[52px] lg:tracking-[-1.04px]">
               {title}

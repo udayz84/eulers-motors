@@ -24,7 +24,7 @@ import ProductLoanCalculator from "@/components/sections/products/ProductLoanCal
 import ProductOverview from "@/components/sections/products/ProductOverview";
 import ProductOtherVehicles, { type VehicleCard } from "@/components/sections/products/ProductOtherVehicles";
 import { ProductVariantProvider } from "@/components/sections/products/ProductVariantContext";
-import { getProductDetail, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
+import { getHomePageData, getProductDetail, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import { mapSpecCategories, mapSpecContent, mapVariants, mapTruckImage } from "./mapProduct";
 
 export type ProductKey = "storm-ev-lr200" | "hiload-ev" | "turbo-ev-1000" | "storm-ev-t1500";
@@ -439,7 +439,10 @@ export const PRODUCT_ALIASES: Record<string, ProductKey> = {
  */
 export default async function ProductDetailView({ slug }: { slug: ProductKey }) {
   const config = PRODUCT_CONFIG[slug];
-  const product = await getProductDetail(slug);
+  const [product, homeData] = await Promise.all([
+    getProductDetail(slug),
+    getHomePageData(),
+  ]);
 
   const specContent = VERIFY_CMS
     ? mapSpecContent(product?.specs) ?? {}
@@ -549,22 +552,35 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         <ProductSpecs
           specContent={specContent}
           variantSpecContent={Object.keys(variantSpecContent).length ? variantSpecContent : undefined}
+          eyebrow={product?.specs?.eyebrow || undefined}
           title={
-            isLr200 || isT1500 || isTurbo || isHiLoad
+            product?.specs?.title ||
+            (isLr200 || isT1500 || isTurbo || isHiLoad
               ? "Smart Features. Stronger Performance."
-              : undefined
+              : undefined)
           }
         />
-        <SavingsCalculator />
+        <SavingsCalculator
+          eyebrow={homeData.savingsCalculator?.eyebrow}
+          title={homeData.savingsCalculator?.title}
+          defaultDailyKm={homeData.savingsCalculator?.defaultDailyKm}
+          defaultYears={homeData.savingsCalculator?.defaultYears}
+        />
         <ProductVariantsCompare
           variants={compareVariants}
           truckImg={truckImg}
-          heading={isTurbo ? "Compare Turbo variants side by side" : undefined}
+          eyebrow={product?.variantsCompare?.eyebrow || undefined}
+          heading={
+            product?.variantsCompare?.title ||
+            (isTurbo ? "Compare Turbo variants side by side" : undefined)
+          }
         />
         <ProductLoanCalculator
           defaultVehicleIndex={config.loanDefaultVehicleIndex}
+          eyebrow={product?.loanCalculator?.eyebrow || undefined}
           title={
-            isLr200
+            product?.loanCalculator?.title ||
+            (isLr200
               ? "Get Your Long EV on Easy EMIs"
               : isT1500
                 ? "Get Your Storm EV on Easy EMIs"
@@ -572,13 +588,19 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
                   ? "Get Your Turbo EV on Easy EMIs"
                   : isHiLoad
                     ? "Get Your HiLoad on Easy EMIs"
-                    : undefined
+                    : undefined)
           }
           description={
-            isLr200 || isT1500 || isTurbo || isHiLoad
+            product?.loanCalculator?.subtitle ||
+            (isLr200 || isT1500 || isTurbo || isHiLoad
               ? "Explore vehicle financing options and calculate your monthly EMI. Adjust the down payment and loan tenure to find a plan that works for you."
-              : undefined
+              : undefined)
           }
+          defaultDownPayment={product?.loanCalculator?.defaultDownPayment ?? undefined}
+          defaultTenureMonths={product?.loanCalculator?.defaultTenureMonths ?? undefined}
+          defaultInterestRate={product?.loanCalculator?.defaultInterestRate ?? undefined}
+          ctaLabel={product?.loanCalculator?.cta?.label || undefined}
+          ctaHref={product?.loanCalculator?.cta?.href || undefined}
         />
         <CustomerReviews
           autoScrollOnMobile={false}
@@ -591,7 +613,14 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           variantOverviewCards={Object.keys(variantOverviewCards).length ? variantOverviewCards : undefined}
         />
         <ProductOtherVehicles currentVehicleId={slug} vehicles={otherVehicles} />
-        <ContactSection />
+        <ContactSection
+          eyebrow={homeData.contactSection?.eyebrow}
+          title={homeData.contactSection?.title}
+          description={homeData.contactSection?.description}
+          phone={homeData.contactSection?.phone}
+          email={homeData.contactSection?.email}
+          form={homeData.contactSection?.form}
+        />
       </main>
     </ProductVariantProvider>
   );

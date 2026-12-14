@@ -186,21 +186,21 @@ export default function PrimeBanner({
         {/* features — 2-column grid on tablet/desktop to keep height compact and clear of the vehicle */}
         {currentFeatures.length > 0 && (
           <div
-            className={`w-full max-w-[353px] rounded-[5.5px] bg-navy/40 p-2.5 backdrop-blur-[6px] glass-rim md:max-w-none md:rounded-[10px] md:p-3.5 lg:p-4 min-[1440px]:p-5 ${
+            className={`w-full rounded-[5.5px] bg-navy/40 p-3 backdrop-blur-[6px] glass-rim md:max-w-none md:rounded-[10px] md:p-3.5 lg:p-4 min-[1440px]:p-5 ${
               currentFeatures.length > 3
-                ? "flex flex-col items-start gap-[11px] md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-3 lg:gap-x-6 lg:gap-y-3.5"
-                : "flex flex-col items-start gap-[11px] md:flex-row md:flex-wrap md:items-center md:gap-4 min-[1440px]:flex-nowrap min-[1440px]:gap-5"
+                ? "flex flex-col items-stretch gap-3 md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-3 lg:gap-x-6 lg:gap-y-3.5"
+                : "flex flex-col items-stretch gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4 min-[1440px]:flex-nowrap min-[1440px]:gap-5"
             }`}
           >
             {currentFeatures.map((f, i) => (
               <Fragment key={`${f.value}-${i}`}>
-                <div className="flex items-center gap-[5.5px] md:flex-col md:items-start md:gap-1.5">
-                  <span className="font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5] md:text-[16px] lg:text-[18px] lg:tracking-[-0.36px] min-[1440px]:text-[20px] min-[1440px]:tracking-[-0.4px]">
+                <div className="flex items-start gap-2.5 md:flex-col md:items-start md:gap-1.5">
+                  <span className="w-[96px] shrink-0 font-display text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#f3f4f5] md:w-auto md:text-[16px] lg:text-[18px] lg:tracking-[-0.36px] min-[1440px]:text-[20px] min-[1440px]:tracking-[-0.4px]">
                     {f.value}
                   </span>
-                  {/* mobile separator — sits between value and label */}
-                  <span aria-hidden className="h-[4.4px] w-[5px] shrink-0 rounded-full bg-white/50 md:hidden" />
-                  <span className="text-[12px] leading-snug text-[#ccc] md:text-[13px] min-[1440px]:text-[14px]">
+                  {/* mobile separator — fixed column alignment between value and label */}
+                  <span aria-hidden className="mt-[5.5px] size-[5px] shrink-0 rounded-full bg-white/50 md:hidden" />
+                  <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#ccc] md:flex-none md:text-[13px] min-[1440px]:text-[14px]">
                     {f.label}
                   </span>
                 </div>

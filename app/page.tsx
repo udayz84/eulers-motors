@@ -17,7 +17,7 @@ import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import { getHomePageData, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import { ProductItem } from "@/types/strapi";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomePageData();

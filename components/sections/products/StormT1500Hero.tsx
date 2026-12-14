@@ -18,7 +18,7 @@ const STATS = [
   { value: "140+", unit: "km", label: "Real Range" },
   { value: "1,500", unit: "kg", label: "Certified Payload" },
   { value: "70", unit: "kmph", label: "Maximum Speed" },
-  { value: "100 km", unit: "in 30 minutes*", label: "DC Fast Charging" },
+  { value: "30", unit: "min*", label: "100 km DC Fast Charge" },
 ];
 
 const STORM_T1500_VARIANTS = [
@@ -246,7 +246,7 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
 function SpecsGrid({ stats }: { stats: HeroStat[] }) {
   return (
     <div className="relative z-10 flex w-full flex-col items-center justify-center rounded-[8px] border border-white/40 bg-white/20 p-2.5 shadow-sm backdrop-blur-[12px]">
-      <div className="flex w-full items-center justify-between pb-2.5">
+      <div className="flex w-full items-start justify-between pb-2.5">
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
             {stats[0].value} <span className="font-sans text-[14px] font-medium">{stats[0].unit}</span>
@@ -255,7 +255,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
             {stats[0].label}
           </p>
         </div>
-        <div className="h-[38px] w-[1px] bg-[#121212]/15" />
+        <div className="w-[1px] self-stretch bg-[#121212]/15" />
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
             {stats[1].value} <span className="font-sans text-[14px] font-medium">{stats[1].unit}</span>
@@ -266,7 +266,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         </div>
       </div>
       <div className="h-[1px] w-full bg-[#121212]/15" />
-      <div className="flex w-full items-center justify-between pt-2.5">
+      <div className="flex w-full items-start justify-between pt-2.5">
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
             {stats[2].value} <span className="font-sans text-[14px] font-medium">{stats[2].unit}</span>
@@ -275,7 +275,7 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
             {stats[2].label}
           </p>
         </div>
-        <div className="h-[38px] w-[1px] bg-[#121212]/15" />
+        <div className="w-[1px] self-stretch bg-[#121212]/15" />
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
             {stats[3].value} <span className="font-sans text-[14px] font-medium">{stats[3].unit}</span>
@@ -357,7 +357,7 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
   return (
     <section
       aria-label={selected.fullName}
-      className="relative w-full overflow-hidden bg-white max-lg:overflow-visible max-lg:h-[762px] sm:max-lg:h-[820px] max-lg:w-full lg:h-[800px]"
+      className="relative w-full overflow-hidden bg-white max-lg:min-h-[762px] max-lg:h-auto sm:max-lg:min-h-[820px] max-lg:w-full lg:h-[800px]"
     >
       {/* Mobile background: Homepage perspective warehouse tunnel */}
       <div aria-hidden className="absolute inset-0 overflow-hidden lg:hidden">
@@ -369,20 +369,6 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
           sizes="100vw"
           className="object-cover object-bottom"
         />
-        {/* Mobile Storm EV vehicle cutout positioned in the tunnel */}
-        <div
-          className="pointer-events-none absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[430px] aspect-[1672/941] max-w-full"
-        >
-          <VehicleGroundShadow vehicleId="storm-ev-t1500" className="top-[92%] w-[84%] h-[48px] sm:h-[62px]" />
-          <Image
-            src="/assets/products/vehicle-storm-t1500-clean.png"
-            alt="Euler Storm EV T1500"
-            fill
-            priority
-            sizes="420px"
-            className="relative z-10 object-contain"
-          />
-        </div>
       </div>
 
       {/* Desktop background: Homepage perspective warehouse tunnel */}
@@ -433,6 +419,19 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
             <span>{ctaLabel}</span>
             <Arrow color="white" />
           </a>
+        </div>
+
+        {/* In-flow vehicle cutout between header and thumbnails so neither can overlap */}
+        <div className="pointer-events-none relative mx-auto my-3 w-[310px] sm:w-[400px] aspect-[1672/941] max-w-full shrink-0">
+          <VehicleGroundShadow vehicleId="storm-ev-t1500" className="top-[92%] w-[84%] h-[48px] sm:h-[62px]" />
+          <Image
+            src="/assets/products/vehicle-storm-t1500-clean.png"
+            alt="Euler Storm EV T1500"
+            fill
+            priority
+            sizes="420px"
+            className="relative z-10 object-contain"
+          />
         </div>
 
         <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3">

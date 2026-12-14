@@ -196,10 +196,12 @@ export const STORM_T1500_VARIANTS: VariantData[] = [
 export default function ProductVariantsCompare({
   variants = VARIANTS,
   truckImg = TRUCK_IMG,
+  eyebrow = "VARIANTS",
   heading,
 }: {
   variants?: VariantData[];
   truckImg?: string;
+  eyebrow?: string;
   heading?: string;
 } = {}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -237,7 +239,7 @@ export default function ProductVariantsCompare({
       <div className="mx-auto flex w-full max-w-[680px] flex-col items-center gap-5 px-5 sm:px-8 py-[42px] sm:py-[50px] lg:hidden">
         {/* Header */}
         <div className="flex w-full flex-col items-start gap-[14px]">
-          <Eyebrow label="VARIANTS" icons="navy" />
+          <Eyebrow label={eyebrow} icons="navy" />
           <h2 className="w-full font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[1.15] tracking-[-0.56px] text-ink">
             {heading || (
               <>
@@ -399,7 +401,7 @@ export default function ProductVariantsCompare({
           {/* Heading + Action Buttons (Figma 2861:7716) */}
           <div className="flex w-full flex-col items-start justify-between gap-6 xl:flex-row xl:items-end">
             <div className="flex flex-col items-start gap-4">
-              <Eyebrow label="VARIANTS" icons="navy" />
+              <Eyebrow label={eyebrow} icons="navy" />
               <h2 className="w-full max-w-[539px] font-display text-[32px] font-semibold not-italic leading-[1.15] tracking-[-0.64px] text-ink sm:text-[42px] xl:text-[52px] xl:tracking-[-1.04px]">
                 {heading || "Compare variants side by side."}
               </h2>

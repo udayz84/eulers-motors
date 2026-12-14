@@ -416,7 +416,7 @@ export async function getHomePageData(): Promise<HomePageData> {
     "home-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 0,
     },
     DEFAULT_HOME_PAGE
   );
@@ -1143,7 +1143,7 @@ export async function getProductDetail(slug: string): Promise<StrapiProductDetai
         },
       },
     },
-    revalidate: 60,
+    revalidate: 0,
   });
 
   return response?.data?.[0] ?? null;

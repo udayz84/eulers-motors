@@ -123,7 +123,7 @@ export default async function AboutPage() {
         <PartnersInvestors data={data?.partnersSection} />
         <Recognition sectionData={data?.recognitionSection} awards={recognitionAwards} />
         <AboutEsG data={data?.esgSection} />
-        <AboutReports sectionData={data?.reportsSection} reports={reports} />
+        {/* <AboutReports sectionData={data?.reportsSection} reports={reports} /> */}
         <Hiring data={data?.hiringSection} />
         <ContactSection
           eyebrow={data?.contactSection?.eyebrow}

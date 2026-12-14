@@ -97,20 +97,32 @@ function LoanRangeSlider({
  */
 export default function ProductLoanCalculator({
   defaultVehicleIndex = 0,
+  eyebrow = "LOAN",
   title,
   description,
+  defaultDownPayment = 15,
+  defaultTenureMonths = 48,
+  defaultInterestRate = 10.5,
+  ctaLabel = "Check Eligibility",
+  ctaHref = "#book-test-drive",
 }: {
   defaultVehicleIndex?: number;
+  eyebrow?: string;
   title?: string;
   description?: string;
+  defaultDownPayment?: number;
+  defaultTenureMonths?: number;
+  defaultInterestRate?: number;
+  ctaLabel?: string;
+  ctaHref?: string;
 } = {}) {
   const [selectedVehicle, setSelectedVehicle] = useState(defaultVehicleIndex);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [downPaymentPct, setDownPaymentPct] = useState(15);
-  const [months, setMonths] = useState(48);
+  const [downPaymentPct, setDownPaymentPct] = useState(defaultDownPayment);
+  const [months, setMonths] = useState(defaultTenureMonths);
 
   const vehicle = VEHICLES[selectedVehicle];
-  const interestRate = 10.5;
+  const interestRate = defaultInterestRate;
 
   // Monthly EMI Calculation: P * r * (1+r)^n / ((1+r)^n - 1)
   const principal = vehicle.price * (1 - downPaymentPct / 100);
@@ -136,7 +148,7 @@ export default function ProductLoanCalculator({
             <div className="flex w-full flex-col items-start gap-[14px] self-stretch">
               {/* Heading / Eyebrow */}
               <div className="flex w-full items-center gap-[4px] self-stretch font-sans text-[12px] font-bold uppercase tracking-[0.6px] text-white">
-                <Eyebrow label="LOAN" dark icons="white" />
+                <Eyebrow label={eyebrow} dark icons="white" />
               </div>
 
               {/* Subheading */}
@@ -229,7 +241,7 @@ export default function ProductLoanCalculator({
               <div className="font-sans text-[16px] leading-[1.2] tracking-[-0.48px] text-[#c3c3c3]">
                 <p>per month</p>
                 <p>
-                  <strong className="font-semibold text-white">at 10.5%</strong> interest
+                  <strong className="font-semibold text-white">at {interestRate}%</strong> interest
                 </p>
               </div>
             </div>
@@ -243,7 +255,7 @@ export default function ProductLoanCalculator({
             <div className="flex flex-col items-start font-sans text-[12px] leading-tight text-[#c3c3c3]">
               <span>per month</span>
               <span>
-                <strong className="font-semibold text-white">at 10.5%</strong> interest
+                <strong className="font-semibold text-white">at {interestRate}%</strong> interest
               </span>
             </div>
           </div>
@@ -369,10 +381,10 @@ export default function ProductLoanCalculator({
             {/* CTA Button + Disclaimer */}
             <div className="mt-1 flex flex-col gap-3 pt-1">
               <a
-                href="#book-test-drive"
+                href={ctaHref}
                 className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[6px] bg-white font-sans text-[14px] font-semibold text-[#041231] shadow-md transition-all hover:bg-[#f3f4f5] active:scale-[0.99] lg:h-[50px] lg:text-[16px]"
               >
-                <span>Check Eligibility</span>
+                <span>{ctaLabel}</span>
                 <Arrow color="ink" />
               </a>
 

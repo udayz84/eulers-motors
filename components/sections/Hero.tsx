@@ -328,10 +328,12 @@ export default function Hero({ slides }: HeroProps = {}) {
                 )}
                 {slide.headline && (
                   <h1
-                    className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[960px] xl:max-w-[1040px] font-display font-semibold text-white [text-wrap:balance] ${
-                      isLongHeadline
-                        ? "text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
-                        : "text-[32px] leading-[1.15] tracking-[-0.64px] sm:text-[34px] sm:leading-[1.2] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
+                    className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[1060px] xl:max-w-[1160px] font-display font-semibold text-white [text-wrap:balance] text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] ${
+                      headlineLen > 80
+                        ? "lg:text-[32px] xl:text-[36px] lg:leading-[1.15] lg:tracking-[-0.72px]"
+                        : isLongHeadline
+                        ? "lg:text-[36px] xl:text-[38px] lg:leading-[1.15] lg:tracking-[-0.76px]"
+                        : "lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
                     } lg:text-center`}
                   >
                     {slide.headline}

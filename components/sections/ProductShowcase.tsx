@@ -350,94 +350,72 @@ export default function ProductShowcase({
               mobile (1:4629): white/20 glass, r12, p16 — glass-rim-card is
               the sampled GLASS rim (bright hairline all round, TL brighter) */}
           <div className="glass-rim-card w-full rounded-[12px] bg-white/20 p-4 backdrop-blur-[100px] sm:p-5 lg:w-[757px] lg:rounded-[18px] lg:p-6">
-            <h3 className="mb-6 font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-ink lg:mb-[27px] lg:text-[28px] lg:tracking-[-0.56px]">
+            <h3 className="mb-4 font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-ink lg:mb-[27px] lg:text-[28px] lg:tracking-[-0.56px]">
               {current.title}
             </h3>
 
-            {/* mobile: range + capacity split by a vertical hairline, charge
-                time below (1:4634–1:4656) · desktop: 3 stats separated by
-                flex-1 white/40 hairlines (line 84, 1:1342) — lg:contents
-                dissolves the mobile row into the desktop flex row */}
-            <div className="flex flex-col gap-5 lg:h-[58px] lg:flex-row lg:items-center lg:gap-[10px]">
-              <div className="flex items-center gap-[17px] lg:contents">
-                {/* Spec 1: Range per charge — icon 22 in a 38px white box
-                    (mobile 1:4636) · 28 in a 52px box (desktop 1:1344) */}
-                <div className="flex flex-1 items-center gap-2 lg:flex-none lg:gap-2.5">
-                  <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[4px] bg-white lg:size-[52px] lg:rounded-[8px]">
-                    <Image
-                      src="/assets/products/icon-gauge.svg"
-                      alt=""
-                      width={28}
-                      height={28}
+            {/* mobile: 3 balanced full-width rows separated by horizontal hairlines ·
+                desktop: 3 stats separated by flex-1 white/40 vertical hairlines */}
+            <div className="flex flex-col gap-3.5 lg:h-[58px] lg:flex-row lg:items-center lg:gap-[10px]">
+              {[
+                {
+                  icon: "/assets/products/icon-gauge.svg",
+                  size: 28,
+                  iconClass: "size-[22px] lg:size-7",
+                  label: "Range per charge",
+                  value: current.specs.range,
+                },
+                {
+                  icon: "/assets/products/icon-package.svg",
+                  size: 24,
+                  iconClass: "size-[20px] lg:size-6",
+                  label: "Payload capacity",
+                  value: current.specs.capacity,
+                },
+                {
+                  icon: "/assets/products/icon-cost.svg",
+                  size: 24,
+                  iconClass: "size-[20px] lg:size-6",
+                  label: "Running Cost",
+                  value: current.specs.runningCost ?? "₹1.05/km",
+                },
+              ].map((spec, index) => (
+                <div key={spec.label} className="contents">
+                  {index > 0 && (
+                    <div
                       aria-hidden
-                      className="size-[22px] lg:size-7"
-                    />
-                  </span>
-                  <span className="flex flex-col gap-[2px]">
-                    <span className="text-[12px] font-normal leading-[normal] text-ink lg:text-[16px]">
-                      Range per charge
+                      className="h-px w-full bg-white/40 lg:flex lg:h-full lg:w-auto lg:flex-1 lg:items-center lg:justify-center lg:bg-transparent"
+                    >
+                      <div className="hidden lg:block lg:h-full lg:w-px lg:bg-white/40" />
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between gap-3 lg:flex-none lg:justify-start lg:gap-2.5">
+                    <div className="flex items-center gap-2.5 lg:contents">
+                      <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[4px] bg-white lg:size-[52px] lg:rounded-[8px]">
+                        <Image
+                          src={spec.icon}
+                          alt=""
+                          width={spec.size}
+                          height={spec.size}
+                          aria-hidden
+                          className={spec.iconClass}
+                        />
+                      </span>
+                      <span className="text-[13px] font-normal leading-[normal] text-ink lg:hidden">
+                        {spec.label}
+                      </span>
+                    </div>
+                    <span className="flex flex-col items-end lg:items-start lg:gap-[2px]">
+                      <span className="hidden text-[16px] font-normal leading-[normal] text-ink lg:inline">
+                        {spec.label}
+                      </span>
+                      <span className="font-display text-[16px] font-bold leading-[1.15] tracking-[-0.32px] text-ink lg:text-[28px] lg:tracking-[-0.56px]">
+                        {spec.value}
+                      </span>
                     </span>
-                    <span className="font-display text-[16px] font-bold leading-[1.15] tracking-[-0.32px] text-ink lg:text-[28px] lg:tracking-[-0.56px]">
-                      {current.specs.range}
-                    </span>
-                  </span>
+                  </div>
                 </div>
-
-                {/* divider — line 84 hairline (white/40): mobile self-stretch
-                    between range & capacity · desktop flex-1 centered (1:1342) */}
-                <div aria-hidden className="flex self-stretch lg:h-full lg:flex-1 lg:items-center lg:justify-center">
-                  <div className="h-full w-px bg-white/40" />
-                </div>
-
-                {/* Spec 2: Payload capacity — icon 20 (mobile 1:4645) · 24 (desktop 1:1354) */}
-                <div className="flex flex-1 items-center gap-2 lg:flex-none lg:gap-2.5">
-                  <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[4px] bg-white lg:size-[52px] lg:rounded-[8px]">
-                    <Image
-                      src="/assets/products/icon-package.svg"
-                      alt=""
-                      width={24}
-                      height={24}
-                      aria-hidden
-                      className="size-[20px] lg:size-6"
-                    />
-                  </span>
-                  <span className="flex flex-col gap-[2px]">
-                    <span className="text-[12px] font-normal leading-[normal] text-ink lg:text-[16px]">
-                      Payload capacity
-                    </span>
-                    <span className="font-display text-[16px] font-bold leading-[1.15] tracking-[-0.32px] text-ink lg:text-[28px] lg:tracking-[-0.56px]">
-                      {current.specs.capacity}
-                    </span>
-                  </span>
-                </div>
-              </div>
-
-              {/* desktop hairline between capacity and running cost (line 84) */}
-              <div aria-hidden className="hidden lg:flex lg:h-full lg:flex-1 lg:items-center lg:justify-center">
-                <div className="h-full w-px bg-white/40" />
-              </div>
-
-              {/* Spec 3: Running Cost — icon 20 (mobile 1:4652) · 24 (desktop 1:1361) */}
-              <div className="flex flex-1 items-center gap-2 lg:flex-none lg:gap-2.5">
-                <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[4px] bg-white lg:size-[52px] lg:rounded-[8px]">
-                  <Image
-                    src="/assets/products/icon-cost.svg"
-                    alt=""
-                    width={24}
-                    height={24}
-                    aria-hidden
-                    className="size-[20px] lg:size-6"
-                  />
-                </span>
-                <span className="flex flex-col gap-[2px]">
-                  <span className="text-[12px] font-normal leading-[normal] text-ink lg:text-[16px]">
-                    Running Cost
-                  </span>
-                  <span className="font-display text-[16px] font-bold leading-[1.15] tracking-[-0.32px] text-ink lg:text-[28px] lg:tracking-[-0.56px]">
-                    {current.specs.runningCost ?? "₹1.05/km"}
-                  </span>
-                </span>
-              </div>
+              ))}
             </div>
           </div>
 
