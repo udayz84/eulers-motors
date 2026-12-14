@@ -145,7 +145,7 @@ export default function AboutEsG({ data }: AboutEsGProps = {}) {
 
         {/* Impact cards — desktop row of 3 · mobile snap row of 2 + indicator */}
         <div className="flex flex-col gap-4 lg:gap-0">
-          <div className="snap-row -mx-5 sm:-mx-8 gap-2.5 sm:gap-4 px-5 sm:px-8 lg:mx-0 lg:gap-4 xl:gap-5 lg:items-stretch lg:overflow-visible lg:px-0">
+          <div className="snap-row -mx-5 sm:-mx-8 gap-2.5 sm:gap-4 px-5 sm:px-8 scroll-px-5 sm:scroll-px-8 lg:mx-0 lg:gap-4 xl:gap-5 lg:items-stretch lg:overflow-visible lg:px-0 lg:scroll-px-0">
             {cards.map((card, i) => (
               <article
                 key={`${safeIndex}-${card.id || card.number}-${i}`}

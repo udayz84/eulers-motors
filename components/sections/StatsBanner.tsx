@@ -20,12 +20,37 @@ export const DEFAULT_STATS: Stat[] = [
   { value: "08", unit: "yrs", label: "Battery warranty" },
 ];
 
-function StatValue({ value, unit }: { value: string; unit?: string }) {
+function StatValue({ value, unit, mobile }: { value: string; unit?: string; mobile?: boolean }) {
+  const trimmedUnit = unit?.trim();
+  const hasTrailingPlus = Boolean(mobile && trimmedUnit && trimmedUnit !== "+" && trimmedUnit.endsWith("+"));
+  const unitBase = hasTrailingPlus ? trimmedUnit!.slice(0, -1) : trimmedUnit;
+
   return (
-    <span className="whitespace-nowrap font-display text-[40px] font-semibold leading-[1.15] tracking-[-0.78px] text-white lg:text-[44.167px] lg:tracking-[-0.8833px]">
+    <span
+      className={
+        mobile
+          ? "whitespace-nowrap font-display text-[30px] sm:text-[34px] font-semibold leading-[1.1] tracking-[-0.6px] text-white"
+          : "whitespace-nowrap font-display text-[40px] font-semibold leading-[1.15] tracking-[-0.78px] text-white lg:text-[44.167px] lg:tracking-[-0.8833px]"
+      }
+    >
       {value}{" "}
-      {unit && (
-        <span className="text-[16px] font-bold font-sans leading-[1.15] lg:text-[22px]">{unit}</span>
+      {trimmedUnit && (
+        <span
+          className={
+            mobile
+              ? `${
+                  trimmedUnit === "+"
+                    ? "text-[24px] sm:text-[26px] align-middle"
+                    : "inline-flex items-center gap-[1px] text-[15px] sm:text-[16px]"
+                } font-bold font-sans leading-[1.15] text-[#8BB8FF]`
+              : "text-[16px] font-bold font-sans leading-[1.15] lg:text-[22px]"
+          }
+        >
+          {unitBase}
+          {hasTrailingPlus && (
+            <span className="text-[18px] sm:text-[20px] font-bold leading-none">+</span>
+          )}
+        </span>
       )}
     </span>
   );
@@ -58,59 +83,27 @@ export default function StatsBanner({ stats }: { stats?: Stat[] } = {}) {
         className="pointer-events-none hidden object-cover lg:block"
       />
 
-      {/* mobile glows (Figma 1:4543/1:4544 — Ellipse 3426 white · 3427 blue):
-          438.233×325.137 and 602.244×446.821, anchored left calc(50% + 23.84px),
-          tops 347.23 / 365.55 — clipped by the band so light rises off the bottom edge */}
+      {/* Mobile-only blue ombre glow */}
       <div
         aria-hidden
-        className="absolute left-[calc(50%_+_23.84px)] top-[347.23px] h-[325.137px] w-[438.233px] -translate-x-1/2 lg:hidden"
-      >
-        <div className="absolute inset-[-36.11%_-26.79%]">
-          <Image
-            src="/assets/mobile/stats-ellipse-1.svg"
-            alt=""
-            fill
-            sizes="674px"
-            className="pointer-events-none"
-          />
-        </div>
-      </div>
-      <div
-        aria-hidden
-        className="absolute left-[calc(50%_+_23.84px)] top-[365.55px] h-[446.821px] w-[602.244px] -translate-x-1/2 lg:hidden"
-      >
-        <div className="absolute inset-[-26.27%_-19.49%]">
-          <Image
-            src="/assets/mobile/stats-ellipse-2.svg"
-            alt=""
-            fill
-            sizes="837px"
-            className="pointer-events-none"
-          />
-        </div>
-      </div>
+        className="pointer-events-none absolute inset-0 lg:hidden"
+        style={{
+          background:
+            "radial-gradient(110% 85% at 90% 5%, rgba(56, 132, 255, 0.45) 0%, rgba(14, 47, 109, 0.3) 48%, rgba(4, 18, 49, 0) 82%), radial-gradient(95% 80% at 10% 95%, rgba(74, 140, 255, 0.34) 0%, rgba(4, 18, 49, 0) 72%)",
+        }}
+      />
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[14px] px-5 py-6 lg:justify-center lg:px-[60px] lg:py-[42px]">
-        {/* mobile grid: centered rows of two flat stat cells split by hairlines, last cell alone */}
-        <div className="flex w-full flex-col gap-[14px] lg:hidden">
-          {Array.from({ length: Math.ceil(currentStats.length / 2) }).map((_, ri) => {
-            const first = currentStats[ri * 2];
-            const second = currentStats[ri * 2 + 1];
-
-            if (!second) {
-              return (
-                <div key={ri} className="flex h-[115px] justify-center">
-                  <MobileCard stat={first} />
-                </div>
-              );
-            }
-
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[14px] px-5 py-7 lg:justify-center lg:px-[60px] lg:py-[42px]">
+        {/* mobile: Option 4 — two-tone split cards (metric top / tinted label footer) */}
+        <div className="grid w-full grid-cols-2 gap-3 lg:hidden">
+          {currentStats.map((stat, i) => {
+            const isLastOdd = currentStats.length % 2 === 1 && i === currentStats.length - 1;
             return (
-              <div key={ri} className="flex h-[115px] items-center justify-center gap-3">
-                <MobileCard stat={first} />
-                <MobileDivider />
-                <MobileCard stat={second} />
-              </div>
+              <MobileCard
+                key={stat.label || i}
+                stat={stat}
+                className={isLastOdd ? "col-span-2" : undefined}
+              />
             );
           })}
         </div>
@@ -150,11 +143,19 @@ export default function StatsBanner({ stats }: { stats?: Stat[] } = {}) {
   );
 }
 
-function MobileCard({ stat }: { stat: Stat }) {
+function MobileCard({ stat, className }: { stat: Stat; className?: string }) {
   return (
-    <div className="flex h-[115px] w-[162px] flex-col items-center justify-center gap-[2.8px] overflow-clip rounded-[16.8px] px-[1.4px] py-3">
-      <StatValue value={stat.valueMobile ?? stat.value} unit={stat.unitMobile ?? stat.unit} />
-      <p className="text-center text-[16px] font-bold leading-normal text-white">{stat.label}</p>
+    <div
+      className={`flex flex-col justify-between overflow-hidden rounded-[14px] border border-white/15 bg-white/[0.04] backdrop-blur-sm${
+        className ? ` ${className}` : ""
+      }`}
+    >
+      <div className="flex flex-1 items-center justify-center px-3 py-5 text-center">
+        <StatValue value={stat.valueMobile ?? stat.value} unit={stat.unitMobile ?? stat.unit} mobile />
+      </div>
+      <div className="flex min-h-[48px] items-center justify-center border-t border-white/10 bg-white/[0.08] px-3 py-2 text-center">
+        <p className="text-[12px] sm:text-[13px] font-semibold leading-tight text-white/90">{stat.label}</p>
+      </div>
     </div>
   );
 }
