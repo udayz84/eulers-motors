@@ -67,11 +67,11 @@ const PRODUCT_MOBILE: readonly { label: string; desc?: string; href?: string }[]
 
 /** Product mega-menu data (Figma "Property 1=Component 4" variant of Component 20) */
 const MEGA_4W = [
-  { name: "Storm EV LR 200", payload: "1,500 kg", img: "/assets/products/vehicle-storm-lr200.png", href: "/products/lr200" },
-  { name: "Storm EV T1500", payload: "1,500 kg", img: "/assets/products/vehicle-storm-t1500.png", href: "/products/storm-ev-t1500" },
-  { name: "Turbo EV 1000", payload: "1,000 kg", img: "/assets/products/vehicle-turbo-1000.png", href: "/products/turbo-ev-1000" },
+  { name: "Storm EV LR 200", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png", href: "/products/lr200" },
+  { name: "Storm EV T1500", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_T1500_1440_862px_8617cc8191.png", href: "/products/storm-ev-t1500" },
+  { name: "Turbo EV 1000", payload: "1,000 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_3_421fc1a1c6.png", href: "/products/turbo-ev-1000" },
 ];
-const MEGA_3W = [{ name: "HiLoad EV", payload: "688 kg", img: "/assets/products/vehicle-hiload-ev.png", href: "/products/hiload-ev" }];
+const MEGA_3W = [{ name: "HiLoad EV", payload: "688 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_2_0f412a5115.png", href: "/products/hiload-ev" }];
 
 /** Figma card: 200×267, #F3F4F5, radius 16; image 180×180 white/radius 12; ink arrow FAB */
 function ProductCard({
@@ -93,8 +93,8 @@ function ProductCard({
       onClick={onNavigate}
       className="group relative block h-[267px] w-[200px] cursor-pointer rounded-2xl bg-[#F3F4F5] p-[10px] pb-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="flex h-[180px] w-[180px] items-center justify-center rounded-xl bg-white p-2">
-        <Image src={img} alt={name} width={164} height={164} className="h-[164px] w-[164px] rounded-lg object-contain transition-transform duration-200 group-hover:scale-105" />
+      <div className="flex h-[180px] w-[180px] items-center justify-center overflow-hidden rounded-xl bg-white">
+        <Image src={img} alt={name} width={180} height={180} className="h-[180px] w-[180px] rounded-lg object-contain scale-[1.55] transition-transform duration-200 group-hover:scale-[1.65]" />
       </div>
       <div className="mt-[15px] pl-[14px]">
         <p className="text-[16px] font-bold leading-[18px] text-ink">{name}</p>
@@ -317,7 +317,13 @@ function MenuCardLink({
  * Sticky glass navbar (Figma "Component 20" / mobile "Component 26").
  * Top gradient strip: linear 90deg #1D6FFF → #4A8CFF 50% → #347EFF 75% → #4A8CFF.
  */
-export default function Navbar({ data }: { data?: StrapiNavbarData }) {
+export default function Navbar({
+  data,
+  productImages,
+}: {
+  data?: StrapiNavbarData;
+  productImages?: Record<string, string>;
+}) {
   // CMS-driven chrome with hardcoded fallbacks (careers page pattern)
   const navLinks = VERIFY_CMS
     ? data?.links ?? []
@@ -355,7 +361,9 @@ export default function Navbar({ data }: { data?: StrapiNavbarData }) {
         name: v.name,
         payload: v.payload || "",
         href: v.href,
-        img: v.image ? mediaUrl(v.image) : "/assets/products/vehicle-storm-lr200.png",
+        img:
+          (v.href && productImages?.[v.href]) ||
+          (v.image ? mediaUrl(v.image) : "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png"),
       }));
   const mega4w = VERIFY_CMS ? mapMega("4-Wheelers") : data?.megaVehicles?.length ? mapMega("4-Wheelers") : MEGA_4W;
   const mega3w = VERIFY_CMS ? mapMega("3-Wheelers") : data?.megaVehicles?.length ? mapMega("3-Wheelers") : MEGA_3W;

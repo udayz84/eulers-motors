@@ -79,10 +79,17 @@ const VEHICLES: VehicleData[] = [
 ];
 
 const VEHICLE_SCENE_STYLES: Record<string, string> = {
-  "hiload-ev": "w-[68%] h-[62%] top-[19%]",
-  "storm-ev-t1500": "w-[66%] h-[60%] top-[20%]",
+  "hiload-ev": "w-[66%] h-[60%] top-[20%]",
+  "storm-ev-t1500": "w-[66%] h-[60%] top-[20.5%]",
   "storm-ev-lr-200": "w-[66%] h-[60%] top-[24%]",
-  "turbo-ev-1000": "w-[66%] h-[60%] top-[20%]",
+  "turbo-ev-1000": "w-[66%] h-[60%] top-[21%]",
+};
+
+const VEHICLE_SHADOW_TOP: Record<string, string> = {
+  "hiload-ev": "top-[74.5%] -rotate-[2.5deg]",
+  "storm-ev-t1500": "top-[74%] -rotate-[2.5deg]",
+  "storm-ev-lr-200": "top-[68.5%] -rotate-[2.5deg]",
+  "turbo-ev-1000": "top-[74%] -rotate-[2.5deg]",
 };
 
 export interface ProductShowcaseProps {
@@ -165,6 +172,16 @@ export default function ProductShowcase({
             VEHICLE_SCENE_STYLES[current.id] || "w-[66%] h-[60%] top-[25%]"
           }`}
         >
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute left-1/2 ${
+              VEHICLE_SHADOW_TOP[current.id] || "top-[75%]"
+            } h-[34px] w-[58%] -translate-x-1/2 rounded-full blur-[6px] xl:h-[42px]`}
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
+            }}
+          />
           <Image
             src={current.image}
             alt={current.title}
@@ -234,7 +251,7 @@ export default function ProductShowcase({
                       alt={vehicle.tabLabel}
                       fill
                       sizes="(min-width: 1024px) 120px, 80px"
-                      className={`object-contain scale-[1.45] ${isActive ? "drop-shadow-[0_5px_6px_rgba(14,47,109,0.35)]" : ""}`}
+                      className={`object-contain scale-[1.2] ${isActive ? "drop-shadow-[0_5px_6px_rgba(14,47,109,0.35)]" : ""}`}
                     />
                   </span>
                   <span className="whitespace-nowrap text-center text-[12px] font-bold leading-[1.15] tracking-[-0.24px] text-ink lg:text-[16px] lg:tracking-[-0.32px]">
@@ -257,6 +274,16 @@ export default function ProductShowcase({
               key={current.id}
               className="animate-fadeIn relative flex h-full w-full items-center justify-center"
             >
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute left-1/2 ${
+                  VEHICLE_SHADOW_TOP[current.id] || "top-[75%]"
+                } h-[22px] w-[60%] -translate-x-1/2 rounded-full blur-[4px]`}
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
+                }}
+              />
               <Image
                 src={current.mobileImage || current.image}
                 alt={current.title}
