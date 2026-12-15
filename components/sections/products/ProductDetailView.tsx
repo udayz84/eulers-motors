@@ -450,7 +450,9 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const variants = VERIFY_CMS
     ? mapVariants(product?.variantsCompare) ?? []
     : mapVariants(product?.variantsCompare) ?? config.variantsFallback;
-  const truckImg = mapTruckImage(product?.variantsCompare, config.truckImgFallback);
+  const truckImg = product?.image
+    ? mediaUrl(product.image, config.truckImgFallback)
+    : mapTruckImage(product?.variantsCompare, config.truckImgFallback);
   const isLr200 = slug === "storm-ev-lr200";
   const isT1500 = slug === "storm-ev-t1500";
   const isTurbo = slug === "turbo-ev-1000";
@@ -522,9 +524,26 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const heroVariantNames =
     heroVariants.length ? heroVariants.map((v) => v.name) : fallbackVariantNames[slug];
 
+  const showcaseImagesBySlug = Object.fromEntries(
+    (homeData.productShowcase?.products ?? [])
+      .map((p) => {
+        const img = p.image ? mediaUrl(p.image) : "";
+        return p.slug && img ? [p.slug, img] : null;
+      })
+      .filter((entry): entry is [string, string] => Boolean(entry))
+  );
+
   const compareVariants =
     isLr200 || isT1500
-      ? variants
+      ? variants.map((v) => {
+          const lower = v.name.toLowerCase();
+          const img = lower.includes("1500")
+            ? showcaseImagesBySlug["storm-ev-t1500"] || (isT1500 ? truckImg : undefined)
+            : lower.includes("lr") || lower.includes("200") || lower.includes("long")
+              ? showcaseImagesBySlug["storm-ev-lr200"] || (isLr200 ? truckImg : undefined)
+              : undefined;
+          return img ? { ...v, image: img } : v;
+        })
       : collectionVariants.some((v) => v.compareRows?.length)
         ? collectionVariants.map((v, idx) => {
             const cmpMatch = Array.isArray(variants) ? variants[idx] : undefined;

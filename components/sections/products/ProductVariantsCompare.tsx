@@ -17,6 +17,7 @@ export type VariantData = {
   runningCost: string;
   fullCharge: string;
   cargoSpace: string;
+  image?: string;
   specRows?: { label: string; value: string }[];
 };
 
@@ -239,7 +240,7 @@ export default function ProductVariantsCompare({
                     style={{ left: `${MOBILE_TRUCK_INITIAL_LEFT + i * MOBILE_STEP}px` }}
                   >
                     <Image
-                      src={truckImg}
+                      src={variant.image || truckImg}
                       alt={`${variant.name} Truck`}
                       fill
                       sizes="74px"
@@ -414,7 +415,7 @@ export default function ProductVariantsCompare({
                       style={{ left: `${truckLeft}px` }}
                     >
                       <Image
-                        src={truckImg}
+                        src={variant.image || truckImg}
                         alt={`${variant.name} Truck`}
                         fill
                         sizes="185px"

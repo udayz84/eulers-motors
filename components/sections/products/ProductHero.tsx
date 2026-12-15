@@ -538,11 +538,11 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* Bottom-right horizontal stats */}
-        <div className="absolute bottom-0 right-20 flex w-[720px] items-center justify-between rounded-t-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
+        <div className="absolute bottom-8 right-20 flex w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
               {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}
-              <div className="flex w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
+              <div className="flex min-w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
                 <p className="font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.4px] text-ink">
                   {s.value} <span className="font-sans text-[14px] font-medium">{s.unit}</span>
                 </p>
