@@ -964,6 +964,7 @@ export interface HomeContactSection extends Struct.ComponentSchema {
     email: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'NEXT STEP'>;
     form: Schema.Attribute.Component<'home.contact-form', false>;
+    image: Schema.Attribute.Media<'images'>;
     phone: Schema.Attribute.String;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Ready to make the switch?'>;

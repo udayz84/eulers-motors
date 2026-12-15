@@ -22,7 +22,7 @@ export type VariantData = {
 
 export const STORM_LR200_VARIANTS: VariantData[] = [
   {
-    name: "LR 200 Delivery Van (DV)",
+    name: "Storm EV LongRange 200",
     price: 1394000,
     bodyType: "4-wheel 10-ft container EV",
     payload: "1,500 kg",
@@ -32,24 +32,14 @@ export const STORM_LR200_VARIANTS: VariantData[] = [
     cargoSpace: "330 cu. ft. container (10 ft deck)",
   },
   {
-    name: "LR 200 Pickup Van (PV)",
-    price: 1349000,
-    bodyType: "4-wheel 10-ft open deck EV",
+    name: "Storm EV T1500",
+    price: 1250000,
+    bodyType: "4-wheel 8.2 / 10-ft container EV",
     payload: "1,500 kg",
-    range: "200+ km RealRange™ (260 km cert.)",
-    runningCost: "₹1.05/km",
-    fullCharge: "15 min (100 km DC)",
-    cargoSpace: "10 ft open cargo deck",
-  },
-  {
-    name: "LR 200 Flatbed (FB)",
-    price: 1360000,
-    bodyType: "4-wheel 10-ft flatbed EV",
-    payload: "1,500 kg",
-    range: "200+ km RealRange™ (260 km cert.)",
-    runningCost: "₹1.05/km",
-    fullCharge: "15 min (100 km DC)",
-    cargoSpace: "10 ft flatbed platform",
+    range: "140+ km Real Range (210 km cert.)",
+    runningCost: "₹1.15/km",
+    fullCharge: "30 min (100 km DC) | 6 hrs AC",
+    cargoSpace: "220 / 260 cu. ft.",
   },
 ];
 
@@ -162,28 +152,7 @@ export const TURBO_VARIANTS: VariantData[] = [
   },
 ];
 
-export const STORM_T1500_VARIANTS: VariantData[] = [
-  {
-    name: "T1500 – 220 cu. ft.",
-    price: 1250000,
-    bodyType: "T1500 · 30 kW · 70 kmph",
-    payload: "1,500 kg",
-    range: "140+ km Real Range (210 km cert.)",
-    runningCost: "₹1.15/km",
-    fullCharge: "6 hrs (3.3 kW) | 4 hrs (6.6 kW)",
-    cargoSpace: "220 cu. ft.",
-  },
-  {
-    name: "T1500 – 260 cu. ft.",
-    price: 1280000,
-    bodyType: "T1500 · 30 kW · 70 kmph",
-    payload: "1,500 kg",
-    range: "140+ km Real Range (210 km cert.)",
-    runningCost: "₹1.15/km",
-    fullCharge: "6 hrs (3.3 kW) | 4 hrs (6.6 kW)",
-    cargoSpace: "260 cu. ft.",
-  },
-];
+export const STORM_T1500_VARIANTS: VariantData[] = STORM_LR200_VARIANTS;
 
 /**
  * Compare variants side by side — Figma node 2861:7715

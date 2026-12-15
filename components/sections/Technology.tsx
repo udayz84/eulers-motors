@@ -74,8 +74,14 @@ export default function Technology({
   const card1Img = card1.image ? mediaUrl(card1.image) : undefined;
   const card1MobileImg = card1.mobileImage ? mediaUrl(card1.mobileImage) : card1Img;
 
+  const card2Img = card2.image ? mediaUrl(card2.image) : undefined;
+  const card2MobileImg = card2.mobileImage ? mediaUrl(card2.mobileImage) : card2Img;
+
   const card3Img = card3.image ? mediaUrl(card3.image) : undefined;
   const card3MobileImg = card3.mobileImage ? mediaUrl(card3.mobileImage) : card3Img;
+
+  const card4Img = card4.image ? mediaUrl(card4.image) : undefined;
+  const card4MobileImg = card4.mobileImage ? mediaUrl(card4.mobileImage) : card4Img;
 
   return (
     <section id="technology" className="bg-white" aria-label="Technology">
@@ -152,40 +158,61 @@ export default function Technology({
                   descW="max-lg:max-w-full lg:max-w-[465px]"
                 />
               </article>
-              <article className="relative h-[250px] w-full overflow-clip rounded-xl sm:h-[300px] lg:h-[431px] lg:flex-1 lg:rounded-3xl">
-                {/* desktop: cabin interior · mobile: truck exterior photo (Figma node 2437:3959) */}
-                <Image
-                  src="/assets/technology/card-safety.png"
-                  alt=""
-                  fill
-                  sizes="(max-width:1024px) 393px, 741px"
-                  className="object-cover max-lg:hidden"
-                />
-                {/* mobile: the truck split from its background */}
-                <Image
-                  src="/assets/technology/card-safety-mobile-bg.png"
-                  alt=""
-                  fill
-                  sizes="393px"
-                  className="object-fill lg:hidden"
-                />
-                <Image
-                  src="/assets/technology/card-safety-mobile-truck.png"
-                  alt=""
-                  width={1909}
-                  height={1040}
-                  sizes="240px"
-                  className="pointer-events-none absolute -bottom-6 right-[-15px] w-[82%] [-webkit-mask-image:linear-gradient(to_bottom_right,transparent_15%,black_45%)] [mask-image:linear-gradient(to_bottom_right,transparent_15%,black_45%)] lg:hidden"
-                />
-                {/* mobile scrim behind the top-left heading (Figma 1:4800: #d0d9e9 fade) */}
-                <div aria-hidden className="absolute inset-x-0 top-0 h-[103px] bg-gradient-to-b from-[#d0d9e9] to-transparent lg:hidden" />
-                {/* desktop glow — Ellipse 3424 svg (Figma 1:1648 / 2437:3960): container 811.56×184.94
-                    at (-79.29, -16.87), svg oversized via insets -85.11%/-19.39% */}
-                <div aria-hidden className="absolute left-[-79.29px] top-[-16.87px] hidden h-[184.94px] w-[811.56px] lg:block">
-                  <div className="absolute inset-[-85.11%_-19.39%]">
-                    <Image src="/assets/technology/ellipse.svg" alt="" fill sizes="1127px" className="pointer-events-none" />
-                  </div>
-                </div>
+              <article className="relative h-[250px] w-full overflow-clip rounded-xl bg-[#d9e1eb] sm:h-[300px] lg:h-[431px] lg:flex-1 lg:rounded-3xl">
+                {card2Img ? (
+                  <>
+                    <Image
+                      src={card2Img}
+                      alt={card2.title}
+                      fill
+                      sizes="(max-width:1024px) 393px, 741px"
+                      className="object-cover max-lg:hidden"
+                    />
+                    <Image
+                      src={card2MobileImg || card2Img}
+                      alt={card2.title}
+                      fill
+                      sizes="393px"
+                      className="object-cover lg:hidden"
+                    />
+                  </>
+                ) : (
+                  <>
+                    {/* desktop: cabin interior · mobile: truck exterior photo (Figma node 2437:3959) */}
+                    <Image
+                      src="/assets/technology/card-safety.png"
+                      alt=""
+                      fill
+                      sizes="(max-width:1024px) 393px, 741px"
+                      className="object-cover max-lg:hidden"
+                    />
+                    {/* mobile: the truck split from its background */}
+                    <Image
+                      src="/assets/technology/card-safety-mobile-bg.png"
+                      alt=""
+                      fill
+                      sizes="393px"
+                      className="object-fill lg:hidden"
+                    />
+                    <Image
+                      src="/assets/technology/card-safety-mobile-truck.png"
+                      alt=""
+                      width={1909}
+                      height={1040}
+                      sizes="240px"
+                      className="pointer-events-none absolute -bottom-6 right-[-15px] w-[82%] [-webkit-mask-image:linear-gradient(to_bottom_right,transparent_15%,black_45%)] [mask-image:linear-gradient(to_bottom_right,transparent_15%,black_45%)] lg:hidden"
+                    />
+                    {/* mobile scrim behind the top-left heading (Figma 1:4800: #d0d9e9 fade) */}
+                    <div aria-hidden className="absolute inset-x-0 top-0 h-[103px] bg-gradient-to-b from-[#d0d9e9] to-transparent lg:hidden" />
+                    {/* desktop glow — Ellipse 3424 svg (Figma 1:1648 / 2437:3960): container 811.56×184.94
+                        at (-79.29, -16.87), svg oversized via insets -85.11%/-19.39% */}
+                    <div aria-hidden className="absolute left-[-79.29px] top-[-16.87px] hidden h-[184.94px] w-[811.56px] lg:block">
+                      <div className="absolute inset-[-85.11%_-19.39%]">
+                        <Image src="/assets/technology/ellipse.svg" alt="" fill sizes="1127px" className="pointer-events-none" />
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 <CardHeading
                   className="z-10 left-[14px] top-[14px] w-[281px] lg:left-[28px] lg:top-[30px] lg:w-[534px]"
@@ -287,22 +314,47 @@ export default function Technology({
                   )}
                 </div>
               </article>
-              <article className="relative h-[250px] w-full overflow-clip rounded-xl bg-[#d9e1eb] sm:h-[290px] lg:h-[343px] lg:flex-1 lg:rounded-3xl">
-                {/* desktop: Figma node 2437:3954 */}
-                <Image
-                  src="/assets/technology/card-perf.png"
-                  alt=""
-                  fill
-                  sizes="(max-width:1024px) 393px, 589px"
-                  className="pointer-events-none object-cover object-bottom max-lg:hidden"
-                />
-                <Image
-                  src="/assets/technology/card-perf-mobile.png"
-                  alt=""
-                  fill
-                  sizes="393px"
-                  className="object-cover scale-[1.25] -translate-y-[10%] translate-x-[10%] lg:hidden"
-                />
+              <article className={`relative h-[250px] w-full overflow-clip rounded-xl ${card4Img ? "bg-[#c4d3e5]" : "bg-[#d9e1eb]"} sm:h-[290px] lg:h-[343px] lg:flex-1 lg:rounded-3xl`}>
+                {card4Img ? (
+                  <>
+                    <Image
+                      src={card4Img}
+                      alt={card4.title}
+                      fill
+                      sizes="(max-width:1024px) 393px, 589px"
+                      className="pointer-events-none object-cover object-top -translate-y-[12%] max-lg:hidden"
+                    />
+                    <Image
+                      src={card4MobileImg || card4Img}
+                      alt={card4.title}
+                      fill
+                      sizes="393px"
+                      className="pointer-events-none object-cover object-top -translate-y-[10%] lg:hidden"
+                    />
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-[#c4d3e5] via-[#c4d3e5]/70 to-transparent"
+                    />
+                  </>
+                ) : (
+                  <>
+                    {/* desktop: Figma node 2437:3954 */}
+                    <Image
+                      src="/assets/technology/card-perf.png"
+                      alt=""
+                      fill
+                      sizes="(max-width:1024px) 393px, 589px"
+                      className="pointer-events-none object-cover object-bottom max-lg:hidden"
+                    />
+                    <Image
+                      src="/assets/technology/card-perf-mobile.png"
+                      alt=""
+                      fill
+                      sizes="393px"
+                      className="object-cover scale-[1.25] -translate-y-[10%] translate-x-[10%] lg:hidden"
+                    />
+                  </>
+                )}
                 <CardHeading
                   className="z-10 bottom-[14px] left-[14px] lg:bottom-[21px] lg:left-[36px] lg:w-[534px]"
                   num={card4.tag || "04 / Performance"}

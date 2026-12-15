@@ -161,7 +161,7 @@ function DesktopChip({
         type="button"
         aria-pressed="true"
         onClick={onSelect}
-        className="relative flex h-[110px] w-[135.6px] shrink-0 flex-col items-center justify-center gap-[8px] overflow-hidden rounded-[7.2px] border-[1.2px] border-[#256dec] px-[12px] py-[7.2px] cursor-pointer min-[1440px]:h-[115.6px]"
+        className="relative flex h-[96px] min-w-[96px] flex-1 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[7.2px] border-[1.2px] border-[#256dec] px-2 py-2 cursor-pointer min-[1440px]:h-[115.6px] min-[1440px]:w-[135.6px] min-[1440px]:flex-none min-[1440px]:gap-[8px] min-[1440px]:px-[12px] min-[1440px]:py-[7.2px]"
         style={{
           backgroundImage:
             "linear-gradient(-31.352deg,#0e2f6d 10.379%,#1d6fff 90.974%),linear-gradient(90deg,#121212 0%,#121212 100%)",
@@ -171,10 +171,10 @@ function DesktopChip({
           <img
             src={icon}
             alt=""
-            className="h-[58px] max-w-[104px] w-auto shrink-0 object-contain rounded-[4px]"
+            className="h-[44px] max-w-[84px] w-auto shrink-0 object-contain rounded-[4px] min-[1440px]:h-[58px] min-[1440px]:max-w-[104px]"
           />
         )}
-        <p className="w-full text-center font-sans text-[16px] font-bold leading-normal text-white">
+        <p className="w-full text-center font-sans text-[12px] font-bold leading-tight text-white min-[1280px]:text-[14px] min-[1440px]:text-[16px] min-[1440px]:leading-normal">
           {label}
         </p>
       </button>
@@ -186,17 +186,17 @@ function DesktopChip({
       type="button"
       aria-pressed="false"
       onClick={onSelect}
-      className="relative flex h-[110px] w-[135.6px] shrink-0 flex-col items-center justify-center gap-[8px] overflow-hidden rounded-[7.2px] border-[1.2px] border-[rgba(204,204,204,0.12)] bg-[#121212] px-[12px] py-[7.2px] opacity-80 cursor-pointer min-[1440px]:h-[115.6px]"
+      className="relative flex h-[96px] min-w-[96px] flex-1 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[7.2px] border-[1.2px] border-[rgba(204,204,204,0.12)] bg-[#121212] px-2 py-2 opacity-80 cursor-pointer min-[1440px]:h-[115.6px] min-[1440px]:w-[135.6px] min-[1440px]:flex-none min-[1440px]:gap-[8px] min-[1440px]:px-[12px] min-[1440px]:py-[7.2px]"
     >
       {glow}
       {icon && (
         <img
           src={icon}
           alt=""
-          className="relative h-[58px] max-w-[104px] w-auto shrink-0 object-contain rounded-[4px] opacity-60"
+          className="relative h-[44px] max-w-[84px] w-auto shrink-0 object-contain rounded-[4px] opacity-60 min-[1440px]:h-[58px] min-[1440px]:max-w-[104px]"
         />
       )}
-      <p className="relative w-full text-center font-sans text-[16px] font-bold leading-normal text-[#ccc] opacity-50">
+      <p className="relative w-full text-center font-sans text-[12px] font-bold leading-tight text-[#ccc] opacity-50 min-[1280px]:text-[14px] min-[1440px]:text-[16px] min-[1440px]:leading-normal">
         {label}
       </p>
     </button>
@@ -326,26 +326,26 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
       </div>
 
       {/* Desktop & Tablet view */}
-      <div className="relative mx-auto hidden min-h-[644px] w-full max-w-[1440px] overflow-clip text-white md:flex md:px-6 md:py-10 lg:px-10 lg:py-10 min-[1440px]:px-0 min-[1440px]:py-0">
-        {/* Responsive layout for md/lg - simplified centered layout */}
-        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col gap-8 md:flex-row md:items-start md:justify-between lg:gap-10 min-[1440px]:hidden">
-          <div className="flex flex-col items-start gap-3 md:gap-4">
-            {eyebrow && <Eyebrow label={eyebrow} dark />}
-            {title && (
-              <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white md:text-[32px] lg:text-[42px]">
-                {title}
-              </h2>
-            )}
-            {subtitle && (
-              <p className="max-w-[400px] font-sans text-[14px] leading-normal text-white/90 md:text-[16px]">
-                {subtitle}
-              </p>
-            )}
-          </div>
+      <div className="relative mx-auto hidden min-h-[644px] w-full max-w-[1440px] overflow-clip text-white md:flex md:px-6 md:py-10 lg:px-12 lg:pr-20 lg:py-12 min-[1440px]:px-0 min-[1440px]:py-0">
+        {/* Responsive 2-column layout for md/lg/xl (<1440px): left = header + vehicle, right = chips + details */}
+        <div className="relative mx-auto grid w-full max-w-[1260px] grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10 min-[1440px]:hidden">
+          <div className="flex flex-col items-start gap-6">
+            <div className="flex flex-col items-start gap-3 md:gap-4">
+              {eyebrow && <Eyebrow label={eyebrow} dark />}
+              {title && (
+                <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white md:text-[34px] lg:text-[38px]">
+                  {title}
+                </h2>
+              )}
+              {subtitle && (
+                <p className="max-w-[440px] font-sans text-[14px] leading-normal text-white/90 md:text-[15px]">
+                  {subtitle}
+                </p>
+              )}
+            </div>
 
-          <div className="flex w-full flex-col items-center gap-8 md:flex-row md:items-start md:gap-10">
             {/* Vehicle Graphic with Leader Line */}
-            <div className="relative flex h-[300px] w-full max-w-[500px] shrink-0 items-center justify-center md:h-[350px] lg:h-[400px]">
+            <div className="relative flex h-[280px] w-full max-w-[520px] items-center justify-center md:h-[320px] lg:h-[340px]">
               <div className="relative h-full w-full mix-blend-lighten">
                 {vehicleImage && (
                   <img src={vehicleImage} alt={title || "Euler vehicle breakdown"} className="size-full object-contain" />
@@ -371,60 +371,60 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
                 </div>
               )}
             </div>
+          </div>
 
-            {/* Chips + Details Card */}
-            <div className="flex w-full min-w-0 flex-1 flex-col gap-6">
-              {parts.length > 0 && (
-                <div
-                  ref={tabletChipsRef}
-                  className="no-scrollbar flex w-full min-w-0 items-center gap-2.5 overflow-x-auto overflow-y-hidden pr-4 cursor-grab active:cursor-grabbing select-none"
-                  onWheel={(event) => {
-                    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-                    if (delta !== 0) {
-                      event.currentTarget.scrollLeft += delta;
-                      event.preventDefault();
-                    }
-                  }}
-                >
-                  {parts.map((part, i) => (
-                    <DesktopChip
-                      key={part.id ?? `${part.partName}-${i}`}
-                      label={part.partName}
-                      icon={mediaUrl(part.icon)}
-                      active={activeIndex === i}
-                      onSelect={() => setSelectedChip(i)}
-                    />
-                  ))}
-                </div>
-              )}
+          {/* Chips + Details Card */}
+          <div className="flex w-full min-w-0 flex-col gap-5">
+            {parts.length > 0 && (
+              <div
+                ref={tabletChipsRef}
+                className="no-scrollbar flex w-full min-w-0 items-center gap-2.5 overflow-x-auto overflow-y-hidden cursor-grab active:cursor-grabbing select-none"
+                onWheel={(event) => {
+                  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+                  if (delta !== 0) {
+                    event.currentTarget.scrollLeft += delta;
+                    event.preventDefault();
+                  }
+                }}
+              >
+                {parts.map((part, i) => (
+                  <DesktopChip
+                    key={part.id ?? `${part.partName}-${i}`}
+                    label={part.partName}
+                    icon={mediaUrl(part.icon)}
+                    active={activeIndex === i}
+                    onSelect={() => setSelectedChip(i)}
+                  />
+                ))}
+              </div>
+            )}
 
-              {selectedPart && (
-                <div className="w-full rounded-lg border border-[rgba(204,204,204,0.12)] bg-[linear-gradient(180deg,rgba(18,18,18,0.2)_41.677%,rgba(0,0,0,0.2)_100%)] p-4 md:p-5 lg:p-6 overflow-hidden">
-                  <div className="flex flex-col items-start gap-4 md:gap-5">
-                    <h3 className="w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] md:text-[20px] shrink-0">
-                      {selectedPart.title}
-                    </h3>
-                    <div className="flex w-full flex-col items-start gap-2 overflow-hidden">
-                      {details.map((detail, idx) => (
-                        <div key={`${detail.label}-${idx}`} className="flex w-full flex-col items-start gap-1.5 rounded-lg bg-black p-3 md:p-3.5 shrink-0">
-                          {detail.label && (
-                            <p
-                              className="whitespace-nowrap font-sans text-[15px] font-bold leading-[1.15] tracking-[-0.3px] md:text-[16px] shrink-0"
-                              style={{ color: detail.accent ? "#1d6fff" : "#ccc" }}
-                            >
-                              {detail.label}
-                            </p>
-                          )}
-                          <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 md:text-[15px]">
-                            {detail.body}
+            {selectedPart && (
+              <div className="w-full rounded-lg border border-[rgba(204,204,204,0.12)] bg-[linear-gradient(180deg,rgba(18,18,18,0.2)_41.677%,rgba(0,0,0,0.2)_100%)] p-4 md:p-5 lg:p-6 overflow-hidden">
+                <div className="flex flex-col items-start gap-4 md:gap-5">
+                  <h3 className="w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] md:text-[20px] shrink-0">
+                    {selectedPart.title}
+                  </h3>
+                  <div className="flex w-full flex-col items-start gap-2 overflow-hidden">
+                    {details.map((detail, idx) => (
+                      <div key={`${detail.label}-${idx}`} className="flex w-full flex-col items-start gap-1.5 rounded-lg bg-black p-3 md:p-3.5 shrink-0">
+                        {detail.label && (
+                          <p
+                            className="whitespace-nowrap font-sans text-[15px] font-bold leading-[1.15] tracking-[-0.3px] md:text-[16px] shrink-0"
+                            style={{ color: detail.accent ? "#1d6fff" : "#ccc" }}
+                          >
+                            {detail.label}
                           </p>
-                        </div>
-                      ))}
-                    </div>
+                        )}
+                        <p className="w-full font-sans text-[14px] leading-[1.4] tracking-[-0.28px] text-[#ccc] opacity-80 md:text-[15px]">
+                          {detail.body}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 

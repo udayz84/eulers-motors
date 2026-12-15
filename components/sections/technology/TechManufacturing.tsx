@@ -58,40 +58,21 @@ export default function TechManufacturing({ data }: TechManufacturingProps) {
               </p>
             )}
           </div>
-
-          <button
-            type="button"
-            aria-label={title ? `Play ${title} film` : "Play manufacturing film"}
-            onClick={handlePlay}
-            className="absolute left-1/2 top-1/2 size-[44px] -translate-x-1/2 -translate-y-1/2 md:size-[48px] lg:size-[52px] cursor-pointer"
-          >
-            <img src={`${A}/mfg__imgContainer.svg`} alt="" className="absolute inset-0 size-full max-w-none" />
-          </button>
         </div>
       </div>
 
-      <div className="relative mx-auto h-[620px] w-full max-w-[480px] overflow-clip bg-[#041231] md:hidden">
+      <div className="relative mx-auto h-[560px] sm:h-[620px] w-full overflow-hidden bg-[#041231] md:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[#041231]" />
           {mobileImage && (
-            <div className="absolute inset-0 overflow-hidden">
-              <img src={mobileImage} alt="" className="absolute left-[-49.26%] top-0 h-full w-[192.4%] max-w-none object-cover" />
-            </div>
+            <img src={mobileImage} alt="" className="h-full w-full object-cover object-top" />
           )}
         </div>
 
-        <div className="absolute left-[-66.16px] top-[409.47px] h-[285.986px] w-[534.271px] blur-[102.15px]">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-[16px]" />
-        </div>
-
-        <button
-          type="button"
-          aria-label={title ? `Play ${title} film` : "Play factory film"}
-          onClick={handlePlay}
-          className="absolute left-1/2 top-1/2 size-[37.174px] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-        >
-          <img src={`${A}/mfg__imgContainer.svg`} alt="" className="absolute inset-0 size-full max-w-none" />
-        </button>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+        />
 
         {(videoBadgeLabel || videoBadgeTag) && (
           <div className="absolute left-[17.36px] top-[17.8px] flex items-center justify-center gap-2 rounded-[54.247px] bg-white px-[6.51px] py-[2.17px]">

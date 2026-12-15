@@ -24,21 +24,25 @@ export default function PolicyHero({
   return (
     <section
       aria-label={`${title} Banner`}
-      className="policy-hero relative flex w-full items-center justify-center overflow-x-clip overflow-y-visible bg-[#1d6fff] lg:h-[480px] lg:w-full lg:max-w-full"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(90deg,transparent 0,transparent 67px,rgba(0,0,0,.12) 68px),repeating-linear-gradient(0deg,transparent 0,transparent 67px,rgba(0,0,0,.12) 68px),linear-gradient(272deg,#0e2f6d -63.51%,#1d6fff 87.23%)",
-      }}
+      className={`policy-hero relative flex w-full items-center justify-center overflow-x-clip overflow-y-visible ${photo ? "bg-[#dce8f8]" : "bg-[#1d6fff]"} lg:h-[480px] lg:w-full lg:max-w-full`}
+      style={
+        photo
+          ? undefined
+          : {
+              backgroundImage:
+                "repeating-linear-gradient(90deg,transparent 0,transparent 67px,rgba(0,0,0,.12) 68px),repeating-linear-gradient(0deg,transparent 0,transparent 67px,rgba(0,0,0,.12) 68px),linear-gradient(272deg,#0e2f6d -63.51%,#1d6fff 87.23%)",
+            }
+      }
     >
       {image && (
         <div
           aria-hidden
-          className="absolute inset-0 z-0 bg-cover"
-          style={{ backgroundImage: `url('${image}')`, backgroundPosition: "center 70%" }}
+          className="absolute inset-0 z-0 bg-cover bg-no-repeat lg:top-[64px]"
+          style={{ backgroundImage: `url('${image}')`, backgroundPosition: "center top" }}
         />
       )}
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 pt-[108px] pb-8 text-center sm:px-8 sm:pt-[124px] sm:pb-12 md:px-12 md:pt-[140px] md:pb-16 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-0 lg:pb-0 ${
+        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 pt-[108px] pb-8 text-center sm:px-8 sm:pt-[124px] sm:pb-12 md:px-12 md:pt-[140px] md:pb-16 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-14 lg:pb-0 ${
           photo ? "items-start lg:text-left text-white lg:text-[#121212]" : "items-center text-white"
         }`}
       >

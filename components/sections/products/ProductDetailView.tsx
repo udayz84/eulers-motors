@@ -503,10 +503,14 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const heroData = product?.hero
     ? {
         ...product.hero,
+        mainImage: product.hero.mainImage || product.image,
         variants: heroVariants.length ? heroVariants : product.hero.variants,
       }
-    : heroVariants.length
-      ? { variants: heroVariants }
+    : heroVariants.length || product?.image
+      ? {
+          ...(product?.image ? { mainImage: product.image } : {}),
+          ...(heroVariants.length ? { variants: heroVariants } : {}),
+        }
       : undefined;
 
   const fallbackVariantNames: Record<ProductKey, string[]> = {
@@ -518,24 +522,27 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const heroVariantNames =
     heroVariants.length ? heroVariants.map((v) => v.name) : fallbackVariantNames[slug];
 
-  const compareVariants = collectionVariants.some((v) => v.compareRows?.length)
-    ? collectionVariants.map((v, idx) => {
-        const cmpMatch = Array.isArray(variants) ? variants[idx] : undefined;
-        return {
-          name: v.name,
-          price: v.priceNumeric ?? cmpMatch?.price ?? 0,
-          bodyType: cmpMatch?.bodyType ?? "",
-          payload: cmpMatch?.payload ?? "",
-          range: v.range || cmpMatch?.range || "",
-          runningCost: cmpMatch?.runningCost ?? "",
-          fullCharge: cmpMatch?.fullCharge ?? "",
-          cargoSpace: cmpMatch?.cargoSpace ?? "",
-          specRows: v.compareRows?.length
-            ? v.compareRows.map((r) => ({ label: r.label, value: r.value }))
-            : cmpMatch?.specRows,
-        };
-      })
-    : variants;
+  const compareVariants =
+    isLr200 || isT1500
+      ? variants
+      : collectionVariants.some((v) => v.compareRows?.length)
+        ? collectionVariants.map((v, idx) => {
+            const cmpMatch = Array.isArray(variants) ? variants[idx] : undefined;
+            return {
+              name: v.name,
+              price: v.priceNumeric ?? cmpMatch?.price ?? 0,
+              bodyType: cmpMatch?.bodyType ?? "",
+              payload: cmpMatch?.payload ?? "",
+              range: v.range || cmpMatch?.range || "",
+              runningCost: cmpMatch?.runningCost ?? "",
+              fullCharge: cmpMatch?.fullCharge ?? "",
+              cargoSpace: cmpMatch?.cargoSpace ?? "",
+              specRows: v.compareRows?.length
+                ? v.compareRows.map((r) => ({ label: r.label, value: r.value }))
+                : cmpMatch?.specRows,
+            };
+          })
+        : variants;
 
   const variantSpecContent: Record<string, SpecContent> = {};
   const variantOverviewCards: Record<string, import("@/types/strapi").StrapiOverviewCard[]> = {};
@@ -565,6 +572,24 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           title={homeData.savingsCalculator?.title}
           defaultDailyKm={homeData.savingsCalculator?.defaultDailyKm}
           defaultYears={homeData.savingsCalculator?.defaultYears}
+          vehicleImages={Object.fromEntries(
+            (homeData.productShowcase?.products ?? [])
+              .map((p) => {
+                const key =
+                  p.slug === "storm-ev-t1500"
+                    ? "storm-t1500"
+                    : p.slug === "storm-ev-lr200"
+                      ? "storm-lr200"
+                      : p.slug === "turbo-ev-1000"
+                        ? "turbo-ev"
+                        : p.slug === "hiload-ev"
+                          ? "hiload-ev"
+                          : null;
+                const img = p.image ? mediaUrl(p.image) : "";
+                return key && img ? [key, img] : null;
+              })
+              .filter((entry): entry is [string, string] => Boolean(entry))
+          )}
         />
         <ProductVariantsCompare
           variants={compareVariants}
@@ -572,7 +597,11 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           eyebrow={product?.variantsCompare?.eyebrow || undefined}
           heading={
             product?.variantsCompare?.title ||
-            (isTurbo ? "Compare Turbo variants side by side" : undefined)
+            (isTurbo
+              ? "Compare Turbo variants side by side"
+              : isLr200 || isT1500
+                ? "Compare Storm EV LR200 & T1500"
+                : undefined)
           }
         />
         <ProductLoanCalculator
@@ -619,6 +648,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           description={homeData.contactSection?.description}
           phone={homeData.contactSection?.phone}
           email={homeData.contactSection?.email}
+          image={homeData.contactSection?.image ? mediaUrl(homeData.contactSection.image) : undefined}
           form={homeData.contactSection?.form}
         />
       </main>

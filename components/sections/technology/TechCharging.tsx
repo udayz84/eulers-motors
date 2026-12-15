@@ -282,7 +282,7 @@ export default function TechCharging({ data }: TechChargingProps) {
       </div>
 
       {/* Desktop & Tablet charging guide */}
-      <div className="mx-auto hidden w-full max-w-[1440px] flex-col items-center gap-8 px-6 py-10 md:flex md:gap-10 md:px-10 lg:gap-[42px] lg:px-[80px] lg:py-[101px]">
+      <div className="mx-auto hidden w-full max-w-[1440px] flex-col items-center gap-8 px-6 py-10 md:flex md:gap-10 md:px-10 lg:gap-[42px] lg:px-10 xl:px-14 min-[1440px]:px-[80px] lg:py-16 min-[1440px]:py-[101px]">
         <div className="flex w-full flex-col items-center gap-4 text-center">
           {eyebrow && (
             <div className="relative flex h-[21px] items-center gap-[6px]">
@@ -332,8 +332,8 @@ export default function TechCharging({ data }: TechChargingProps) {
         </div>
 
         {/* Showcase Container */}
-        <div className="flex w-full flex-col items-center justify-center gap-8 rounded-[20px] border border-[#E2E6EE] bg-gradient-to-b from-[#f8fafc] to-[#eef2f8] p-6 shadow-sm md:p-8 xl:flex-row xl:gap-8 xl:p-10 min-[1440px]:gap-[62px]">
-          <div className="flex w-full max-w-[460px] shrink-0 flex-col items-start justify-center gap-5">
+        <div className="flex w-full flex-col items-center justify-center gap-8 rounded-[20px] border border-[#E2E6EE] bg-gradient-to-b from-[#f8fafc] to-[#eef2f8] p-6 shadow-sm md:p-8 lg:flex-row lg:items-center lg:gap-6 lg:p-6 xl:gap-8 xl:p-10 min-[1440px]:gap-[62px]">
+          <div className="flex w-full max-w-[460px] shrink-0 flex-col items-start justify-center gap-5 lg:w-[310px] xl:w-[390px] min-[1440px]:w-[460px]">
             {activeImgUrl && (
               <div className="relative h-[220px] w-full overflow-hidden rounded-[16px] bg-white border border-[#E2E6EE] shadow-[0_2px_12px_rgba(0,0,0,0.03)] md:h-[240px]">
                 <img
@@ -378,7 +378,7 @@ export default function TechCharging({ data }: TechChargingProps) {
 
           {/* Do's and Don'ts Checklist */}
           {(dos.length > 0 || donts.length > 0) && (
-            <div className="flex w-full flex-col sm:flex-row shrink-0 items-center justify-center gap-5 xl:w-auto">
+            <div className="flex w-full flex-col sm:flex-row items-center justify-center gap-5 lg:min-w-0 lg:flex-1 lg:items-stretch lg:gap-3.5 xl:gap-5 min-[1440px]:w-auto min-[1440px]:flex-none">
               {dos.length > 0 && <ChargingList title={dosTitle} kind="do" items={dos} />}
               {donts.length > 0 && <ChargingList title={dontsTitle} kind="dont" items={donts} />}
             </div>
@@ -391,12 +391,12 @@ export default function TechCharging({ data }: TechChargingProps) {
 
 function ChargingList({ title, kind, items }: { title: string; kind: "do" | "dont"; items: string[] }) {
   return (
-    <div className="flex w-[320px] sm:w-[323px] flex-col items-start gap-[11px]">
+    <div className="flex w-[320px] sm:w-[323px] lg:w-auto lg:min-w-0 lg:flex-1 min-[1440px]:w-[323px] min-[1440px]:flex-none flex-col items-start gap-[11px]">
       <div className="relative flex h-[32px] w-full items-center px-5">
         <img aria-hidden src={`${A}/charging-${kind === "do" ? "dos" : "donts"}-tab.svg`} alt="" className="absolute left-[10px] top-[-5.53px]" />
         <span className="relative z-10 text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-white">{title}</span>
       </div>
-      <div className="flex w-full flex-col gap-[14px] rounded-[16px] border border-[#E2E6EE] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+      <div className="flex w-full flex-1 flex-col gap-[14px] rounded-[16px] border border-[#E2E6EE] bg-white p-5 lg:p-3.5 xl:p-4 min-[1440px]:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
         {items.map((item, index) => (
           <Fragment key={`${item}-${index}`}>
             {index > 0 && <img aria-hidden src={`${A}/charging-divider.svg`} alt="" className="block opacity-70" />}

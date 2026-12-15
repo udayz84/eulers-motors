@@ -229,6 +229,24 @@ export default async function Home() {
           title={data.savingsCalculator?.title}
           defaultDailyKm={data.savingsCalculator?.defaultDailyKm}
           defaultYears={data.savingsCalculator?.defaultYears}
+          vehicleImages={Object.fromEntries(
+            (data.productShowcase?.products ?? [])
+              .map((p) => {
+                const key =
+                  p.slug === "storm-ev-t1500"
+                    ? "storm-t1500"
+                    : p.slug === "storm-ev-lr200"
+                      ? "storm-lr200"
+                      : p.slug === "turbo-ev-1000"
+                        ? "turbo-ev"
+                        : p.slug === "hiload-ev"
+                          ? "hiload-ev"
+                          : null;
+                const img = p.image ? mediaUrl(p.image) : "";
+                return key && img ? [key, img] : null;
+              })
+              .filter((entry): entry is [string, string] => Boolean(entry))
+          )}
         />
 
         <PromoCard
@@ -351,6 +369,7 @@ export default async function Home() {
           description={data.contactSection?.description}
           phone={data.contactSection?.phone}
           email={data.contactSection?.email}
+          image={data.contactSection?.image ? mediaUrl(data.contactSection.image) : undefined}
           form={data.contactSection?.form}
         />
 

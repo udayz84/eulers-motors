@@ -398,6 +398,7 @@ export async function getHomePageData(): Promise<HomePageData> {
     enterpriseDealer: { populate: "*" },
     contactSection: {
       populate: {
+        image: { populate: "*" },
         form: {
           populate: {
             tabs: { populate: "*" },
@@ -1035,7 +1036,7 @@ export async function getTermsConditionsPageData(): Promise<StrapiTermsCondition
     "terms-conditions",
     {
       populate,
-      revalidate: 60,
+      revalidate: 0,
     },
     defaultTermsConditionsPageData
   );
@@ -1050,6 +1051,7 @@ export async function getProductDetail(slug: string): Promise<StrapiProductDetai
   const response = await fetchStrapi<StrapiProductDetail[]>("products", {
     filters: { slug: { $eq: slug } },
     populate: {
+      image: { populate: "*" },
       specs: {
         populate: {
           categories: {
@@ -1290,6 +1292,7 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
     },
     contactSection: {
       populate: {
+        image: { populate: "*" },
         form: {
           populate: {
             tabs: { populate: "*" },
@@ -1409,6 +1412,7 @@ export async function getAboutPageData(): Promise<StrapiAboutPageData> {
     },
     contactSection: {
       populate: {
+        image: { populate: "*" },
         form: {
           populate: {
             tabs: { populate: "*" },

@@ -22,17 +22,19 @@ export default function Factory({ data }: FactoryProps = {}) {
 
   return (
     <section className="relative overflow-hidden" aria-label="Factory">
-      {/* Mobile Layout (Figma 2929:14988 — 393×620 frame) */}
-      <div
-        className="relative h-[620px] sm:h-[680px] w-full lg:hidden"
-        style={{
-          background:
-            `url('${mobileBg}') -342.233px 0px / 283.969% 100% no-repeat, linear-gradient(0deg, #041231 0%, #041231 100%) #fff`,
-        }}
-      >
-        <div className="absolute blur-[102.15px] h-[285.986px] left-[-66.16px] top-[409.47px] w-[534.271px]">
-          <div aria-hidden className="absolute backdrop-blur-[16px] bg-[rgba(0,0,0,0.6)] inset-0 pointer-events-none" />
-        </div>
+      {/* Mobile Layout */}
+      <div className="relative h-[460px] sm:h-[540px] w-full overflow-hidden bg-[#041231] lg:hidden">
+        <Image
+          src={mobileBg}
+          alt={title}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+        />
         <div className="absolute bottom-[20px] sm:bottom-[36px] content-stretch flex flex-col gap-[12px] sm:gap-[16px] items-start left-[20px] sm:left-[36px] w-[calc(100%-40px)] sm:w-[calc(100%-72px)] max-w-[540px]">
           <div className="content-stretch flex gap-[4px] items-center relative shrink-0 w-full">
             <div className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] overflow-hidden">
@@ -80,31 +82,6 @@ export default function Factory({ data }: FactoryProps = {}) {
             </div>
           </Link>
         </div>
-        {data?.videoUrl ? (
-          <a
-            href={data.videoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Play factory video"
-            className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[37.174px] sm:size-[50px] top-1/2"
-          >
-            <Image
-              src="/assets/factory/mobile-play.svg"
-              alt=""
-              fill
-              className="object-cover"
-            />
-          </a>
-        ) : (
-          <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[37.174px] sm:size-[50px] top-1/2">
-            <Image
-              src="/assets/factory/mobile-play.svg"
-              alt=""
-              fill
-              className="object-cover"
-            />
-          </div>
-        )}
       </div>
 
       {/* Desktop Layout */}
@@ -118,6 +95,10 @@ export default function Factory({ data }: FactoryProps = {}) {
                 alt=""
                 fill
                 className="object-cover"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/90 via-black/50 to-transparent"
               />
             </div>
             <div className="absolute bottom-[40px] left-[40px] flex w-[636px] flex-col items-start gap-[16px]">
@@ -167,31 +148,6 @@ export default function Factory({ data }: FactoryProps = {}) {
                 </div>
               </Link>
             </div>
-            {data?.videoUrl ? (
-              <a
-                href={data.videoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Play factory video"
-                className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[52px] top-1/2"
-              >
-                <Image
-                  src="/assets/factory/desktop-play.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </a>
-            ) : (
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[52px] top-1/2">
-                <Image
-                  src="/assets/factory/desktop-play.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            )}
           </div>
         </div>
       </div>

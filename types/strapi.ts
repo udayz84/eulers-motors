@@ -568,6 +568,7 @@ export interface HomePageData {
     description?: string;
     phone?: string;
     email?: string;
+    image?: StrapiMedia | string;
     form?: HomeContactFormData;
   };
   enterpriseDealer?: {

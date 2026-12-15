@@ -17,10 +17,10 @@ import {
    Storm EV LR 200 runs on placeholder calculator data pending Marketing
    validation (docs/tco-client-questions.md Q10). */
 const VEHICLE_CHIPS = [
-  { id: "storm-t1500", name: "Storm EV T1500", capacity: "1,500 kg", crop: [-5.8, -125.03, 319.14, 213.66] as const },
-  { id: "storm-lr200", name: "Storm EV LR 200", capacity: "1,200 kg", crop: [-215.19, -125.87, 319.14, 213.66] as const },
-  { id: "turbo-ev", name: "Turbo EV 1000", capacity: "1,000 kg", crop: [0, 0, 319.14, 213.66] as const },
-  { id: "hiload-ev", name: "HiLoad EV", capacity: "688 kg", crop: [-279.52, -14.06, 397.73, 266.27] as const },
+  { id: "storm-t1500", name: "Storm EV T1500", capacity: "1,500 kg", fallbackImage: "/assets/products/vehicle-storm-t1500-clean.webp" },
+  { id: "storm-lr200", name: "Storm EV LR 200", capacity: "1,200 kg", fallbackImage: "/assets/products/vehicle-storm-lr200-clean.webp" },
+  { id: "turbo-ev", name: "Turbo EV 1000", capacity: "1,000 kg", fallbackImage: "/assets/products/vehicle-turbo-1000-clean.webp" },
+  { id: "hiload-ev", name: "HiLoad EV", capacity: "688 kg", fallbackImage: "/assets/products/vehicle-hiload-ev-clean.webp" },
 ];
 
 /**
@@ -106,6 +106,7 @@ export interface SavingsCalculatorProps {
   title?: string;
   defaultDailyKm?: number;
   defaultYears?: number;
+  vehicleImages?: Record<string, string>;
 }
 
 export default function SavingsCalculator({
@@ -113,6 +114,7 @@ export default function SavingsCalculator({
   title = " Save more on operating costs.",
   defaultDailyKm = 100,
   defaultYears = 5,
+  vehicleImages,
 }: SavingsCalculatorProps = {}) {
   // Default vehicle per handoff §2: Euler Turbo EV.
   const [vehicleId, setVehicleId] = useState("turbo-ev");
@@ -373,22 +375,13 @@ export default function SavingsCalculator({
                 >
                   {/* white tile: 42×42 mobile (r4) · 58×58 desktop (r12) */}
                   <span className="relative h-[42px] w-[42px] shrink-0 rounded-[4px] bg-white lg:h-[58px] lg:w-[58px] lg:rounded-xl">
-                    <span className="absolute inset-[5.79px] overflow-hidden rounded-[5.799px] lg:inset-2 lg:rounded-[8.008px]">
+                    <span className="absolute inset-1 overflow-hidden rounded-[5.799px] lg:inset-1.5 lg:rounded-[8.008px]">
                       <Image
-                        src="/assets/calculator/vehicle.png"
-                        alt=""
-                        width={947}
-                        height={634}
-                        sizes="134px"
-                        className="absolute max-w-none"
-                        style={
-                          {
-                            left: `${v.crop[0]}%`,
-                            top: `${v.crop[1]}%`,
-                            width: `${v.crop[2]}%`,
-                            height: `${v.crop[3]}%`,
-                          } as React.CSSProperties
-                        }
+                        src={vehicleImages?.[v.id] || v.fallbackImage}
+                        alt={v.name}
+                        fill
+                        sizes="(min-width: 1024px) 58px, 42px"
+                        className="object-contain scale-[1.15]"
                       />
                     </span>
                   </span>

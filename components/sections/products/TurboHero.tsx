@@ -3,7 +3,6 @@
 import { Fragment, useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Arrow from "@/components/ui/Arrow";
-import VehicleGroundShadow from "@/components/ui/VehicleGroundShadow";
 import type { StrapiProductHero } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import { useProductVariant } from "./ProductVariantContext";
@@ -397,6 +396,9 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
       ? data?.tagline ?? ""
       : data?.tagline || "Built for everyday cargo movement. Delivers up to 135 km of real-world range.");
   const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
+  const heroVehicleImg = data?.mainImage
+    ? mediaUrl(data.mainImage, variantImg(selected?.image || "vehicle-turbo-1000-clean.png"))
+    : variantImg(selected?.image || "vehicle-turbo-1000-clean.png");
 
   return (
     <section
@@ -433,14 +435,13 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         aria-hidden
         className="absolute bottom-0 left-1/2 hidden aspect-[1440/874] w-full max-w-[1440px] -translate-x-1/2 pointer-events-none lg:block"
       >
-        <div className="absolute left-1/2 -translate-x-1/2 w-[56%] h-[52%] top-[25.5%]">
-          <VehicleGroundShadow vehicleId="turbo-ev-1000" className="top-[93%] w-[84%] h-[68px] xl:h-[78px]" />
+        <div className="absolute left-1/2 -translate-x-1/2 w-[68%] h-[62%] top-[25%]">
           <Image
-            src="/assets/products/vehicle-turbo-1000-clean.png"
+            src={heroVehicleImg}
             alt="Euler Turbo EV 1000"
             fill
             sizes="(min-width: 1440px) 900px, 65vw"
-            className="object-contain"
+            className="object-contain drop-shadow-[0_14px_12px_rgba(4,18,49,0.22)]"
             priority
             quality={100}
           />
@@ -466,15 +467,14 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* In-flow vehicle cutout between header and thumbnails so neither can overlap */}
-        <div className="pointer-events-none relative mx-auto my-3 w-[310px] sm:w-[400px] aspect-[1672/941] max-w-full shrink-0">
-          <VehicleGroundShadow vehicleId="turbo-ev-1000" className="top-[92%] w-[84%] h-[48px] sm:h-[62px]" />
+        <div className="pointer-events-none relative mx-auto my-1 w-full max-w-[400px] sm:max-w-[460px] aspect-[1672/941] shrink-0">
           <Image
-            src="/assets/products/vehicle-turbo-1000-clean.png"
+            src={heroVehicleImg}
             alt="Euler Turbo EV 1000"
             fill
             priority
-            sizes="420px"
-            className="relative z-10 object-contain"
+            sizes="460px"
+            className={`relative z-10 object-contain drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)] ${data?.mainImage ? "scale-[1.22]" : "scale-[1.1]"}`}
           />
         </div>
 

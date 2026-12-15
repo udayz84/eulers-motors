@@ -6,7 +6,7 @@ import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import PolicyAccordion from "@/components/sections/legal/PolicyAccordion";
 import { getTermsConditionsPageData, mediaUrl } from "@/lib/strapi/client";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getTermsConditionsPageData();
@@ -65,7 +65,7 @@ export default async function TermsConditionsPage() {
             label={heroLabel}
             title={heroTitle}
             description={heroDescription}
-            image={heroMobileImage}
+            image={heroImage}
           />
         </div>
         <div className="relative mx-auto flex w-full flex-col items-center justify-center gap-6 bg-white px-5 py-8 sm:gap-8 sm:px-8 sm:py-10 lg:w-full lg:max-w-none lg:gap-0 lg:px-8 xl:px-0 lg:pb-[62px] lg:pt-[64px]" aria-labelledby="terms-title">

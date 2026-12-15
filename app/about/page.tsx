@@ -131,6 +131,7 @@ export default async function AboutPage() {
           description={data?.contactSection?.description}
           phone={data?.contactSection?.phone}
           email={data?.contactSection?.email}
+          image={data?.contactSection?.image ? mediaUrl(data.contactSection.image) : undefined}
           form={data?.contactSection?.form}
         />
         <ChargingStationFaq

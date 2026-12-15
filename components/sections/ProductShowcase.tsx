@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Arrow from "../ui/Arrow";
 import Eyebrow from "../ui/Eyebrow";
-import VehicleGroundShadow from "../ui/VehicleGroundShadow";
 import VehicleCompareModal from "./VehicleCompareModal";
 
 export type VehicleData = {
@@ -80,10 +79,10 @@ const VEHICLES: VehicleData[] = [
 ];
 
 const VEHICLE_SCENE_STYLES: Record<string, string> = {
-  "hiload-ev": "w-[62%] h-[57.5%] top-[21%]",
-  "storm-ev-t1500": "w-[56%] h-[52%] top-[25.5%]",
-  "storm-ev-lr-200": "w-[56%] h-[52%] top-[25.5%]",
-  "turbo-ev-1000": "w-[56%] h-[52%] top-[25.5%]",
+  "hiload-ev": "w-[68%] h-[62%] top-[19%]",
+  "storm-ev-t1500": "w-[66%] h-[60%] top-[20%]",
+  "storm-ev-lr-200": "w-[66%] h-[60%] top-[20%]",
+  "turbo-ev-1000": "w-[66%] h-[60%] top-[20%]",
 };
 
 export interface ProductShowcaseProps {
@@ -163,19 +162,15 @@ export default function ProductShowcase({
         <div
           key={current.id}
           className={`animate-fadeIn absolute left-1/2 -translate-x-1/2 ${
-            VEHICLE_SCENE_STYLES[current.id] || "w-[56%] h-[52%] top-[25.5%]"
+            VEHICLE_SCENE_STYLES[current.id] || "w-[66%] h-[60%] top-[25%]"
           }`}
         >
-          <VehicleGroundShadow
-            vehicleId={current.id}
-            className="top-[93%] w-[84%] h-[68px] xl:h-[78px]"
-          />
           <Image
             src={current.image}
             alt={current.title}
             fill
             sizes="(min-width: 1440px) 900px, 65vw"
-            className="relative z-10 object-contain"
+            className="relative z-10 object-contain drop-shadow-[0_14px_12px_rgba(4,18,49,0.22)]"
             quality={100}
             priority
           />
@@ -280,21 +275,17 @@ export default function ProductShowcase({
             Desktop maintains the bottom-anchored scene box with arrow controls. */}
         <div className="relative flex h-[210px] xs:h-[230px] sm:h-[260px] w-full items-center justify-center my-2 sm:my-3 lg:my-6 lg:h-auto lg:min-h-[420px]">
           {/* Mobile active vehicle display */}
-          <div className="relative h-full w-full max-w-[340px] xs:max-w-[360px] sm:max-w-[420px] lg:hidden">
+          <div className="relative h-full w-full max-w-[360px] xs:max-w-[390px] sm:max-w-[440px] lg:hidden">
             <div
               key={current.id}
               className="animate-fadeIn relative flex h-full w-full items-center justify-center"
             >
-              <VehicleGroundShadow
-                vehicleId={current.id}
-                className="top-[86%] w-[86%] h-[38px]"
-              />
               <Image
                 src={current.mobileImage || current.image}
                 alt={current.title}
                 fill
-                sizes="(max-width: 640px) 360px, 420px"
-                className="relative z-10 object-contain"
+                sizes="(max-width: 640px) 390px, 440px"
+                className="relative z-10 object-contain scale-[1.12] drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)]"
                 quality={100}
                 priority
               />
