@@ -640,14 +640,14 @@ export default function CompareSection({
             alt=""
             width={544}
             height={907}
-            className="absolute left-[720px] top-[-45px]"
+            className="absolute left-1/2 top-[-45px]"
           />
           <Image
             src="/assets/compare/truck-big.svg"
             alt=""
             width={226}
             height={938}
-            className="absolute left-[720px] top-[50px]"
+            className="absolute left-1/2 top-[50px]"
           />
         </div>
       </div>
@@ -715,10 +715,10 @@ export default function CompareSection({
             divider y201.57 · promo y679 within the 1440×800 section) ───── */}
       <div className="relative mx-auto hidden h-[585.43px] w-full max-w-[1440px] lg:block pointer-events-none">
         {/* labels (y277.38) */}
-        <p className="absolute left-[279.47px] top-[62.81px] font-display text-[32px] font-semibold leading-[normal] tracking-[-0.64px] text-[#ccc]">
+        <p className="absolute left-1/4 top-[62.81px] -translate-x-1/2 whitespace-nowrap font-display text-[32px] font-semibold leading-[normal] tracking-[-0.64px] text-[#ccc]">
           Without Euler
         </p>
-        <div className="absolute left-[987.92px] top-[62.81px] flex items-center gap-[14px]">
+        <div className="absolute left-3/4 top-[62.81px] flex -translate-x-1/2 items-center gap-[14px] whitespace-nowrap">
           <p className="font-display text-[32px] font-semibold leading-[normal] tracking-[-0.64px] text-white">With</p>
           <Image
             src="/assets/compare/logo-small.svg"
@@ -742,7 +742,7 @@ export default function CompareSection({
           width={599}
           height={3}
           aria-hidden
-          className="pointer-events-none absolute left-[721.17px] top-[-13px] h-[2.5px] w-[598.535px] origin-top-left rotate-90"
+          className="pointer-events-none absolute left-1/2 top-[-13px] h-[2.5px] w-[598.535px] origin-top-left rotate-90"
         />
 
         {/* Quiz promo banner — adaptive width with justify-between so longer subtitles and CTA buttons never clip */}

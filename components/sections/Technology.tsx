@@ -356,10 +356,10 @@ export default function Technology({
                   </>
                 )}
                 <CardHeading
-                  className="z-10 bottom-[14px] left-[14px] lg:bottom-[21px] lg:left-[36px] lg:w-[534px]"
+                  className="z-10 inset-x-[14px] bottom-[14px] lg:inset-x-[30px] lg:bottom-[24px]"
                   num={card4.tag || "04 / Performance"}
                   title={card4.title}
-                  descW="max-lg:max-w-[315px] lg:max-w-[484px]"
+                  descW="lg:max-w-[484px]"
                   desc={card4.description}
                 />
               </article>
@@ -397,7 +397,7 @@ function CardHeading({
   className?: string;
 }) {
   return (
-    <div className={`absolute flex flex-col gap-2.5 sm:gap-3 ${className}`}>
+    <div className={`absolute flex flex-col items-start gap-2.5 sm:gap-3 ${className}`}>
       <p className="font-display text-[12px] font-bold leading-[10.75px] tracking-[1.19px] text-ink-3 lg:text-[11px] lg:leading-[17.82px] lg:tracking-[1.98px]">
         {num}
       </p>
