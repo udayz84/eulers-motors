@@ -374,16 +374,14 @@ export default function SavingsCalculator({
                   }`}
                 >
                   {/* white tile: 42×42 mobile (r4) · 58×58 desktop (r12) */}
-                  <span className="relative h-[42px] w-[42px] shrink-0 rounded-[4px] bg-white lg:h-[58px] lg:w-[58px] lg:rounded-xl">
-                    <span className="absolute inset-1 overflow-hidden rounded-[5.799px] lg:inset-1.5 lg:rounded-[8.008px]">
-                      <Image
-                        src={vehicleImages?.[v.id] || v.fallbackImage}
-                        alt={v.name}
-                        fill
-                        sizes="(min-width: 1024px) 58px, 42px"
-                        className="object-contain scale-[1.15]"
-                      />
-                    </span>
+                  <span className="relative h-[42px] w-[42px] shrink-0 overflow-hidden rounded-[4px] bg-white lg:h-[58px] lg:w-[58px] lg:rounded-xl">
+                    <Image
+                      src={vehicleImages?.[v.id] || v.fallbackImage}
+                      alt={v.name}
+                      fill
+                      sizes="(min-width: 1024px) 58px, 42px"
+                      className="object-contain scale-[1.55]"
+                    />
                   </span>
                   <span className="flex flex-col gap-[4px] leading-[1.15] lg:gap-[6px]">
                     <span className="whitespace-nowrap text-[14px] font-bold tracking-[-0.28px] text-white lg:text-[16px] lg:tracking-[-0.32px]">

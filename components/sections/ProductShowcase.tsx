@@ -81,7 +81,7 @@ const VEHICLES: VehicleData[] = [
 const VEHICLE_SCENE_STYLES: Record<string, string> = {
   "hiload-ev": "w-[68%] h-[62%] top-[19%]",
   "storm-ev-t1500": "w-[66%] h-[60%] top-[20%]",
-  "storm-ev-lr-200": "w-[66%] h-[60%] top-[20%]",
+  "storm-ev-lr-200": "w-[66%] h-[60%] top-[24%]",
   "turbo-ev-1000": "w-[66%] h-[60%] top-[20%]",
 };
 
@@ -229,36 +229,13 @@ export default function ProductShowcase({
                     }`}
                 >
                   <span className="relative flex h-[52px] w-[54.986px] items-center justify-center overflow-hidden rounded-[9.621px] bg-transparent transition-transform group-hover:scale-105 sm:h-[64px] sm:w-[72px] lg:h-[94.642px] lg:w-[100.075px] lg:rounded-[14.491px]">
-                    {vehicle.crop ? (
-                      <span
-                        className="absolute"
-                        style={{
-                          left: `${vehicle.crop[0]}%`,
-                          top: `${vehicle.crop[1]}%`,
-                          width: `${vehicle.crop[2]}%`,
-                          height: `${vehicle.crop[3]}%`,
-                        }}
-                      >
-                        <Image
-                          src="/assets/products/product.png"
-                          alt=""
-                          fill
-                          /* crop windows are 322–416px wide inside the 100px
-                             card (mobile 228 / sm 299) — sizes="120px" made the
-                             optimizer serve a 119px sprite for ~4x upscale */
-                          sizes="(min-width: 1024px) 420px, (min-width: 640px) 300px, 230px"
-                          className={`object-cover ${isActive ? "drop-shadow-[0_5px_6px_rgba(14,47,109,0.35)]" : ""}`}
-                          quality={100}
-                        />
-                      </span>
-                    ) : (
-                      <Image
-                        src={vehicle.image}
-                        alt={vehicle.tabLabel}
-                        fill
-                        className="object-contain"
-                      />
-                    )}
+                    <Image
+                      src={vehicle.image}
+                      alt={vehicle.tabLabel}
+                      fill
+                      sizes="(min-width: 1024px) 120px, 80px"
+                      className={`object-contain scale-[1.45] ${isActive ? "drop-shadow-[0_5px_6px_rgba(14,47,109,0.35)]" : ""}`}
+                    />
                   </span>
                   <span className="whitespace-nowrap text-center text-[12px] font-bold leading-[1.15] tracking-[-0.24px] text-ink lg:text-[16px] lg:tracking-[-0.32px]">
                     {vehicle.tabLabel}

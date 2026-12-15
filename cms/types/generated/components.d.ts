@@ -1280,6 +1280,71 @@ export interface InsightsListingSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LeadChargingEnquiry extends Struct.ComponentSchema {
+  collectionName: 'components_lead_charging_enquiries';
+  info: {
+    description: 'Fields specific to Charging Enquiry form submissions';
+    displayName: 'Charging Enquiry';
+    icon: 'lightning';
+  };
+  attributes: {
+    whatYouHave: Schema.Attribute.String;
+  };
+}
+
+export interface LeadDealerEnquiry extends Struct.ComponentSchema {
+  collectionName: 'components_lead_dealer_enquiries';
+  info: {
+    description: 'Fields specific to Dealer Enquiry form submissions';
+    displayName: 'Dealer Enquiry';
+    icon: 'pinMap';
+  };
+  attributes: {
+    customLabel: Schema.Attribute.String;
+    customValue: Schema.Attribute.String;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    vehicle: Schema.Attribute.String;
+  };
+}
+
+export interface LeadGeneralEnquiry extends Struct.ComponentSchema {
+  collectionName: 'components_lead_general_enquiries';
+  info: {
+    description: 'Fields specific to General Enquiry form submissions';
+    displayName: 'General Enquiry';
+    icon: 'envelope';
+  };
+  attributes: {
+    customLabel: Schema.Attribute.String;
+    customValue: Schema.Attribute.String;
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    vehicle: Schema.Attribute.String;
+  };
+}
+
+export interface LeadNeoTestDrive extends Struct.ComponentSchema {
+  collectionName: 'components_lead_neo_test_drives';
+  info: {
+    description: 'Fields specific to Neo Test Drive form submissions';
+    displayName: 'Neo Test Drive';
+    icon: 'car';
+  };
+  attributes: {
+    enquiryTab: Schema.Attribute.Enumeration<
+      ['test-drive', 'price-enquiry', 'fleet-solutions']
+    > &
+      Schema.Attribute.DefaultTo<'test-drive'>;
+    kilometresPerDay: Schema.Attribute.String;
+    vehicle: Schema.Attribute.String;
+  };
+}
+
 export interface LegalCallout extends Struct.ComponentSchema {
   collectionName: 'components_legal_callouts';
   info: {
@@ -2359,6 +2424,10 @@ declare module '@strapi/strapi' {
       'insights.featured-section': InsightsFeaturedSection;
       'insights.hero': InsightsHero;
       'insights.listing-section': InsightsListingSection;
+      'lead.charging-enquiry': LeadChargingEnquiry;
+      'lead.dealer-enquiry': LeadDealerEnquiry;
+      'lead.general-enquiry': LeadGeneralEnquiry;
+      'lead.neo-test-drive': LeadNeoTestDrive;
       'legal.callout': LegalCallout;
       'legal.hero': LegalHero;
       'legal.intro': LegalIntro;
