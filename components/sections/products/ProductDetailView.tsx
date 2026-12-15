@@ -394,23 +394,24 @@ function mapOtherVehicles(
 function mapReviews(
   reviews: import("@/types/strapi").ReviewItem[] | undefined
 ): ReviewsReviewItem[] | undefined {
-  if (!reviews || reviews.length === 0) return undefined;
+  if (!reviews) return undefined;
 
   return reviews.map((r) => ({
     id: r.id,
     documentId: r.documentId,
+    youtubeUrl: r.youtubeUrl || r.videoUrl || undefined,
     customerName: r.customerName,
     roleOrCompany: r.roleOrCompany,
     location: r.location,
     quote: r.quote,
-    rating: r.rating ?? 4.9,
-    savingsMonthly: r.savingsMonthly ?? "₹41,000 saved a month",
-    videoDuration: r.videoDuration ?? "02:32",
-    storyImage: r.storyImage ? mediaUrl(r.storyImage as never) : "/assets/reviews/story-a.webp",
+    rating: r.rating,
+    savingsMonthly: r.savingsMonthly,
+    videoDuration: r.videoDuration,
+    storyImage: r.storyImage ? mediaUrl(r.storyImage as never) : undefined,
     overlayImage: r.overlayImage ? mediaUrl(r.overlayImage as never) : undefined,
-    avatarImage: r.avatarImage ? mediaUrl(r.avatarImage as never) : "/assets/reviews/avatar.png",
+    avatarImage: r.avatarImage ? mediaUrl(r.avatarImage as never) : undefined,
     video: r.video ? mediaUrl(r.video as never) : undefined,
-    videoUrl: r.videoUrl || undefined,
+    videoUrl: r.videoUrl || r.youtubeUrl || undefined,
   }));
 }
 

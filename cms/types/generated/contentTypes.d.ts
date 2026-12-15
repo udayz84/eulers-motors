@@ -1659,32 +1659,20 @@ export interface ApiReviewReview extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    avatarImage: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    customerName: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::review.review'
     > &
       Schema.Attribute.Private;
-    location: Schema.Attribute.String;
-    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
-    overlayImage: Schema.Attribute.Media<'images'>;
     publishedAt: Schema.Attribute.DateTime;
-    quote: Schema.Attribute.Text;
-    rating: Schema.Attribute.Decimal;
-    roleOrCompany: Schema.Attribute.String;
-    savingsMonthly: Schema.Attribute.String;
-    storyImage: Schema.Attribute.Media<'images'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    video: Schema.Attribute.Media<'videos' | 'files'>;
-    videoDuration: Schema.Attribute.String;
-    videoUrl: Schema.Attribute.String;
+    youtubeUrl: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 

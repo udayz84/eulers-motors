@@ -346,7 +346,8 @@ export interface StrapiProductDetail extends ProductItem {
 export interface ReviewItem {
   id?: number;
   documentId?: string;
-  customerName: string;
+  youtubeUrl?: string | null;
+  customerName?: string;
   roleOrCompany?: string;
   location?: string;
   quote?: string;

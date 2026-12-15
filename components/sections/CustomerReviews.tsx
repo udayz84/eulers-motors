@@ -2,6 +2,7 @@
 
 import { VERIFY_CMS } from "@/lib/strapi/client";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import CarouselArrows from "../ui/CarouselArrows";
@@ -10,7 +11,8 @@ import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 export interface ReviewItem {
   id?: number;
   documentId?: string;
-  customerName: string;
+  youtubeUrl?: string | null;
+  customerName?: string;
   roleOrCompany?: string;
   location?: string;
   quote?: string;
@@ -21,7 +23,7 @@ export interface ReviewItem {
   overlayImage?: { url: string } | string | null;
   avatarImage?: { url: string } | string;
   video?: { url: string } | string;
-  videoUrl?: string;
+  videoUrl?: string | null;
   order?: number;
 }
 
@@ -97,6 +99,58 @@ function getMediaUrl(img?: any): string | null {
   return url || null;
 }
 
+function extractYouTubeId(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+function formatYouTubeDisplayLink(url: string, videoId: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.hostname.replace(/^www\./, "")}${u.pathname}${u.search}`;
+  } catch {
+    return `youtube.com/watch?v=${videoId}`;
+  }
+}
+
+function YouTubeIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none">
+      <path
+        d="M23.498 6.186a2.994 2.994 0 0 0-2.108-2.12C19.53 3.56 12 3.56 12 3.56s-7.53 0-9.39.506A2.994 2.994 0 0 0 .502 6.186C0 8.057 0 12 0 12s0 3.943.502 5.814a2.994 2.994 0 0 0 2.108 2.12C4.47 20.44 12 20.44 12 20.44s7.53 0 9.39-.506a2.994 2.994 0 0 0 2.108-2.12C24 15.943 24 12 24 12s0-3.943-.502-5.814Z"
+        fill="#FF0000"
+      />
+      <path d="M9.6 15.568V8.432L15.818 12 9.6 15.568Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function YouTubeThumbnail({ videoId, alt }: { videoId: string; alt: string }) {
+  const [src, setSrc] = useState(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+
+  useEffect(() => {
+    setSrc(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+  }, [videoId]);
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => {
+        if (!src.endsWith("/mqdefault.jpg")) {
+          setSrc(`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`);
+        }
+      }}
+      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  );
+}
+
 /**
  * Customer reviews (desktop 1:1669 · mobile 1:4828).
  * Instagram-story shaped testimonial cards (300/400 aspect) with play buttons.
@@ -124,6 +178,12 @@ export default function CustomerReviews({
   const displayList = Array.from({ length: repeats }).flatMap(() => currentReviews);
 
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [ytMeta, setYtMeta] = useState<Record<string, { title: string; authorName?: string }>>({});
+  const [activeVideo, setActiveVideo] = useState<{
+    videoId: string;
+    title: string;
+    youtubeUrl: string;
+  } | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -254,6 +314,70 @@ export default function CustomerReviews({
     };
   }, [updateProgress]);
 
+  // Fetch YouTube oEmbed title/author automatically for YouTube-backed reviews
+  useEffect(() => {
+    const entries = currentReviews
+      .map((r) => {
+        const rawUrl = r.youtubeUrl || r.videoUrl;
+        const videoId = extractYouTubeId(rawUrl);
+        return rawUrl && videoId ? { rawUrl, videoId } : null;
+      })
+      .filter((x): x is { rawUrl: string; videoId: string } => Boolean(x));
+
+    const unique = Array.from(new Map(entries.map((e) => [e.videoId, e])).values());
+    if (unique.length === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      unique.map(async ({ rawUrl, videoId }) => {
+        try {
+          const res = await fetch(
+            `https://www.youtube.com/oembed?url=${encodeURIComponent(rawUrl)}&format=json`
+          );
+          if (!res.ok) return null;
+          const data = await res.json();
+          return {
+            videoId,
+            title: typeof data.title === "string" ? data.title : "",
+            authorName: typeof data.author_name === "string" ? data.author_name : undefined,
+          };
+        } catch {
+          return null;
+        }
+      })
+    ).then((results) => {
+      if (cancelled) return;
+      const next: Record<string, { title: string; authorName?: string }> = {};
+      for (const item of results) {
+        if (item && item.title) {
+          next[item.videoId] = { title: item.title, authorName: item.authorName };
+        }
+      }
+      if (Object.keys(next).length > 0) {
+        setYtMeta((prev) => ({ ...prev, ...next }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentReviews]);
+
+  // Close YouTube modal on Escape and lock background scroll while open
+  useEffect(() => {
+    if (!activeVideo) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeVideo]);
+
   return (
     <section ref={sectionRef} className="bg-white overflow-hidden" aria-label="Customer reviews">
       {/* Figma 1:1669 root — width 1440 · padding 62px 60px · flex-col ·
@@ -297,10 +421,78 @@ export default function CustomerReviews({
             />
 
             {displayList.map((item, i) => {
-              const baseImage = getMediaUrl(item.storyImage) || "/assets/reviews/story-a.webp";
+              const rawYoutubeUrl = item.youtubeUrl || item.videoUrl || "";
+              const ytId = extractYouTubeId(rawYoutubeUrl);
+              const meta = ytId ? ytMeta[ytId] : undefined;
+              const baseImage =
+                getMediaUrl(item.storyImage) ||
+                (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "/assets/reviews/story-a.webp");
               const overlayImage = getMediaUrl(item.overlayImage);
               const avatarUrl = getMediaUrl(item.avatarImage) || "/assets/reviews/avatar.png";
               const cleanQuote = item.quote ? item.quote.replace(/^["“”']|["“”']$/g, "") : "";
+              const displayTitle =
+                cleanQuote || meta?.title || item.customerName || "Euler Customer Story";
+              const displaySubtitle = item.roleOrCompany || meta?.authorName || "";
+              const displayLink = ytId ? formatYouTubeDisplayLink(rawYoutubeUrl, ytId) : "";
+              const openVideo = () => {
+                if (!ytId) return;
+                pauseAutoScroll(1200);
+                setActiveVideo({
+                  videoId: ytId,
+                  title: displayTitle,
+                  youtubeUrl: rawYoutubeUrl,
+                });
+              };
+
+              if (ytId) {
+                return (
+                  <article
+                    key={`review-${i}-${ytId}`}
+                    className="flex w-[310px] shrink-0 snap-center flex-col overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_6px_24px_rgba(14,47,109,0.08)] sm:w-[360px] lg:w-[440px] lg:rounded-[18px]"
+                  >
+                    <button
+                      type="button"
+                      onClick={openVideo}
+                      aria-label={`Play ${displayTitle}`}
+                      className="group relative aspect-video w-full cursor-pointer overflow-hidden bg-black focus:outline-none"
+                    >
+                      <YouTubeThumbnail videoId={ytId} alt={displayTitle} />
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/25"
+                      />
+                      <span className="absolute left-1/2 top-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-95 lg:size-[60px]">
+                        <YouTubeIcon className="size-7 lg:size-8" />
+                      </span>
+                    </button>
+
+                    <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                      <div className="flex flex-col gap-1">
+                        <p className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-ink lg:text-[16px]">
+                          {displayTitle}
+                        </p>
+                        {displaySubtitle && (
+                          <span className="text-[12px] font-medium text-ink/60">
+                            {displaySubtitle}
+                          </span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={openVideo}
+                        aria-label={`Open YouTube video: ${displayTitle}`}
+                        className="flex w-full cursor-pointer items-center gap-2 rounded-[10px] border border-black/10 bg-[#f6f7f9] px-3 py-2 text-left text-ink transition-colors hover:border-black/25 hover:bg-[#eef1f5]"
+                      >
+                        <YouTubeIcon className="size-5 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink/85 lg:text-[13px]">
+                          {displayLink}
+                        </span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              }
 
               return (
                 <article
@@ -309,7 +501,7 @@ export default function CustomerReviews({
                 >
                   <Image
                     src={baseImage}
-                    alt={item.customerName ? `${item.customerName} story` : "Customer story"}
+                    alt={displayTitle}
                     fill
                     sizes="400px"
                     priority={i < 4}
@@ -326,14 +518,18 @@ export default function CustomerReviews({
                     />
                   )}
 
-                  {/* graded frost — Figma 1:1680 */}
+                  {/* Dark + graded frost overlay so thumbnails and links remain crisp */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-white/20 backdrop-blur-[20.442px] [mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.88)_17%,rgba(0,0,0,0.61)_33%,rgba(0,0,0,0.32)_50%,rgba(0,0,0,0.14)_67%,transparent_83%)]"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-white/10 backdrop-blur-[14px] [mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.85)_25%,rgba(0,0,0,0.45)_55%,transparent_90%)]"
                   />
 
-                  {/* quote + author — Figma 1:1679 */}
-                  <div className="absolute inset-x-4 bottom-4 flex flex-col gap-[16.6px] lg:inset-x-4 lg:bottom-4">
+                  {/* quote / YouTube title + link + author */}
+                  <div className="absolute inset-x-4 bottom-4 flex flex-col gap-[12px] lg:inset-x-4 lg:bottom-4">
                     {/* savings chip */}
                     {item.savingsMonthly && (
                       <div className="flex h-[25.5px] w-fit items-center gap-[6.5px] rounded-[20.442px] border border-chip-green bg-chip-green/25 py-[7.7px] pl-[6.5px] pr-[15.3px] backdrop-blur-[12.8px] lg:h-[25.553px]">
@@ -351,48 +547,74 @@ export default function CustomerReviews({
                       </div>
                     )}
 
-                    {cleanQuote && (
-                      <p className="text-[15.2px] font-bold leading-normal tracking-[-0.3577px] text-white lg:text-[17.887px]">
-                        &quot;{cleanQuote}&quot;
-                      </p>
-                    )}
+                    {ytId ? (
+                      <>
+                        <p className="line-clamp-2 text-[15.2px] font-bold leading-snug tracking-[-0.3px] text-white lg:text-[17.5px]">
+                          {displayTitle}
+                        </p>
+                        {displaySubtitle && (
+                          <span className="text-[12px] font-medium text-white/75 lg:text-[13px]">
+                            {displaySubtitle}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={openVideo}
+                          aria-label={`Open YouTube video: ${displayTitle}`}
+                          className="flex w-full cursor-pointer items-center gap-2 rounded-[10px] border border-white/25 bg-black/55 px-3 py-2 text-left text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-black/75"
+                        >
+                          <YouTubeIcon className="size-5 shrink-0" />
+                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-white/95 lg:text-[13px]">
+                            {displayLink}
+                          </span>
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        {cleanQuote && (
+                          <p className="text-[15.2px] font-bold leading-normal tracking-[-0.3577px] text-white lg:text-[17.887px]">
+                            &quot;{cleanQuote}&quot;
+                          </p>
+                        )}
 
-                    {(item.customerName || item.roleOrCompany) && (
-                      <div className="flex items-center gap-3">
-                        <Image
-                          src={avatarUrl}
-                          alt=""
-                          width={31}
-                          height={31}
-                          className="h-[30.663px] w-[30.663px] rounded-full object-cover lg:h-[30.663px] lg:w-[30.663px]"
-                        />
-                        <div className="flex flex-col gap-[5px]">
-                          <div className="flex items-center gap-[9px]">
-                            {item.customerName && (
-                              <span className="text-[13px] font-bold text-white lg:text-[16px]">{item.customerName}</span>
-                            )}
-                            {item.customerName && item.roleOrCompany && (
-                              <span aria-hidden className="size-[6px] rounded-full bg-ink/20" />
-                            )}
-                            {item.roleOrCompany && (
-                              <span className="text-[13px] font-medium text-white/50 lg:text-[12px]">{item.roleOrCompany}</span>
-                            )}
-                          </div>
-                          {typeof item.rating === "number" && (
-                            <div className="flex items-center gap-[5px]">
-                              <span className="flex items-center gap-1">
-                                {[0, 1, 2, 3].map((s) => (
-                                  <Image key={s} src="/assets/reviews/star.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
-                                ))}
-                                <Image src="/assets/reviews/star-half.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
-                              </span>
-                              <span className="font-inter text-[13px] font-medium leading-none tracking-[-0.5px] text-white lg:text-[10px]">
-                                {item.rating.toFixed(1)}
-                              </span>
+                        {(item.customerName || item.roleOrCompany) && (
+                          <div className="flex items-center gap-3">
+                            <Image
+                              src={avatarUrl}
+                              alt=""
+                              width={31}
+                              height={31}
+                              className="h-[30.663px] w-[30.663px] rounded-full object-cover lg:h-[30.663px] lg:w-[30.663px]"
+                            />
+                            <div className="flex flex-col gap-[5px]">
+                              <div className="flex items-center gap-[9px]">
+                                {item.customerName && (
+                                  <span className="text-[13px] font-bold text-white lg:text-[16px]">{item.customerName}</span>
+                                )}
+                                {item.customerName && item.roleOrCompany && (
+                                  <span aria-hidden className="size-[6px] rounded-full bg-ink/20" />
+                                )}
+                                {item.roleOrCompany && (
+                                  <span className="text-[13px] font-medium text-white/50 lg:text-[12px]">{item.roleOrCompany}</span>
+                                )}
+                              </div>
+                              {typeof item.rating === "number" && (
+                                <div className="flex items-center gap-[5px]">
+                                  <span className="flex items-center gap-1">
+                                    {[0, 1, 2, 3].map((s) => (
+                                      <Image key={s} src="/assets/reviews/star.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                                    ))}
+                                    <Image src="/assets/reviews/star-half.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                                  </span>
+                                  <span className="font-inter text-[13px] font-medium leading-none tracking-[-0.5px] text-white lg:text-[10px]">
+                                    {item.rating.toFixed(1)}
+                                  </span>
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                      </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
 
@@ -408,16 +630,23 @@ export default function CustomerReviews({
                   {/* play button */}
                   <button
                     type="button"
-                    aria-label={item.customerName ? `Play ${item.customerName} story` : "Play customer story"}
+                    onClick={openVideo}
+                    aria-label={displayTitle ? `Play ${displayTitle}` : "Play customer story"}
                     className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-110 active:scale-95"
                   >
-                    <Image
-                      src="/assets/reviews/play-figma.png"
-                      alt=""
-                      width={52}
-                      height={52}
-                      className="size-[37px] lg:size-[52px]"
-                    />
+                    {ytId ? (
+                      <span className="flex size-[54px] items-center justify-center rounded-full bg-black/60 shadow-lg ring-1 ring-white/30 backdrop-blur-sm lg:size-[64px]">
+                        <YouTubeIcon className="size-8 lg:size-9" />
+                      </span>
+                    ) : (
+                      <Image
+                        src="/assets/reviews/play-figma.png"
+                        alt=""
+                        width={52}
+                        height={52}
+                        className="size-[37px] lg:size-[52px]"
+                      />
+                    )}
                   </button>
                 </article>
               );
@@ -466,6 +695,64 @@ export default function CustomerReviews({
           </div>
         </div>
       </div>
+
+      {/* Centered responsive YouTube modal popup */}
+      {activeVideo &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            onClick={() => setActiveVideo(null)}
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6 lg:p-8"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-[#111] shadow-2xl ring-1 ring-white/15"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <YouTubeIcon className="size-5 shrink-0" />
+                  <p className="truncate text-[14px] font-semibold text-white sm:text-[15px]">
+                    {activeVideo.title}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={activeVideo.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden rounded-md border border-white/20 px-2.5 py-1 text-[12px] font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white sm:inline-block"
+                  >
+                    Open on YouTube
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(null)}
+                    aria-label="Close video"
+                    className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                  >
+                    <svg viewBox="0 0 24 24" className="size-4" stroke="currentColor" strokeWidth={2.2} fill="none">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="relative aspect-video w-full bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1&playsinline=1&rel=0`}
+                  title={activeVideo.title}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

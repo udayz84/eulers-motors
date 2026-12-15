@@ -136,18 +136,19 @@ export default async function Home() {
   const reviews: ReviewItem[] | undefined = data.reviewsSection?.reviews?.map((r) => ({
     id: r.id,
     documentId: r.documentId,
+    youtubeUrl: r.youtubeUrl || r.videoUrl || undefined,
     customerName: r.customerName,
     roleOrCompany: r.roleOrCompany,
     location: r.location,
     quote: r.quote,
-    rating: r.rating ?? 4.9,
-    savingsMonthly: r.savingsMonthly ?? "₹41,000 saved a month",
-    videoDuration: r.videoDuration ?? "02:32",
-    storyImage: r.storyImage ? mediaUrl(r.storyImage as any) : "/assets/reviews/story-a.webp",
+    rating: r.rating,
+    savingsMonthly: r.savingsMonthly,
+    videoDuration: r.videoDuration,
+    storyImage: r.storyImage ? mediaUrl(r.storyImage as any) : undefined,
     overlayImage: r.overlayImage ? mediaUrl(r.overlayImage as any) : undefined,
-    avatarImage: r.avatarImage ? mediaUrl(r.avatarImage as any) : "/assets/reviews/avatar.png",
+    avatarImage: r.avatarImage ? mediaUrl(r.avatarImage as any) : undefined,
     video: r.video ? mediaUrl(r.video as any) : undefined,
-    videoUrl: r.videoUrl || undefined,
+    videoUrl: r.videoUrl || r.youtubeUrl || undefined,
   }));
 
   // 5. Insights Articles
