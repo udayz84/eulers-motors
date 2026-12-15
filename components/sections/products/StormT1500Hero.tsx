@@ -392,6 +392,14 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
         className="absolute bottom-0 left-1/2 hidden aspect-[1440/874] w-full max-w-[1440px] -translate-x-1/2 pointer-events-none lg:block"
       >
         <div className="absolute left-1/2 -translate-x-1/2 w-[68%] h-[62%] top-[25%]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[74%] h-[34px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px] xl:h-[42px]"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
+            }}
+          />
           <Image
             src={heroVehicleImg}
             alt="Euler Storm EV T1500"
@@ -424,6 +432,14 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
 
         {/* In-flow vehicle cutout between header and thumbnails so neither can overlap */}
         <div className="pointer-events-none relative mx-auto my-1 w-full max-w-[400px] sm:max-w-[460px] aspect-[1672/941] shrink-0">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[81%] h-[22px] w-[60%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[4px]"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
+            }}
+          />
           <Image
             src={heroVehicleImg}
             alt="Euler Storm EV T1500"

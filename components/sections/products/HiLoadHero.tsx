@@ -429,6 +429,14 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
               : "w-[62%] h-[57.5%] top-[25%]"
           }`}
         >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[74.5%] h-[34px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px] xl:h-[42px]"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
+            }}
+          />
           <Image
             src={heroVehicleImg}
             alt="Euler HiLoad EV"
@@ -465,6 +473,14 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
             data?.mainImage ? "my-1 w-[360px] sm:w-[460px]" : "my-3 w-[320px] sm:w-[410px]"
           }`}
         >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[84%] h-[22px] w-[56%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[4px]"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
+            }}
+          />
           <Image
             src={heroVehicleImg}
             alt="Euler HiLoad EV"
