@@ -21,6 +21,7 @@ const STATS = [
   { value: "3.5", unit: "Hrs", label: "0 to full charge" },
   { value: "5", unit: "Yrs", label: "Vehicle warranty" },
   { value: "D+3", unit: "", label: "Seating" },
+  { value: "13%", unit: "more", label: "Thick Metal Body" },
 ] as const;
 
 const VEHICLES = {
@@ -89,7 +90,7 @@ function StatBlock({
             </span>
           )}
         </p>
-        <p className="font-sans font-medium leading-[normal] relative shrink-0 text-[18px] text-[rgba(255,255,255,0.8)]">
+        <p className="font-sans font-medium leading-[normal] relative shrink-0 text-[18px] text-[#ffffffcc]">
           {label}
         </p>
       </div>
@@ -301,7 +302,7 @@ export default function NeoMainImage() {
           <div className="relative mx-auto flex flex-col items-center gap-[36px] w-full max-w-[1400px] px-[20px]">
             {/* glass stats bar */}
             <div
-              className="flex items-center justify-between overflow-clip px-[28px] min-[1400px]:px-[40px] py-[16px] min-[1400px]:py-[20px] relative shrink-0 w-full rounded-[12px] border border-white/10"
+              className="flex items-center justify-between overflow-clip px-[28px] min-[1400px]:px-[40px] py-[20px] relative shrink-0 w-full rounded-[12px] border border-white/10"
               style={{ background: "rgba(0, 0, 0, 0.42)", backdropFilter: "blur(38.85px)" }}
               data-node-id="4064:13658"
             >
@@ -341,6 +342,8 @@ export default function NeoMainImage() {
               <StatBlock {...STATS[2]} />
               <VLine src={`${A}stats-vline.svg`} />
               <StatBlock {...STATS[3]} />
+              <VLine src={`${A}stats-vline.svg`} />
+              <StatBlock {...STATS[4]} />
             </div>
 
             {/* Vehicle showcase card (full-width 1400 × 760) */}
@@ -443,22 +446,32 @@ export default function NeoMainImage() {
                 <button
                   type="button"
                   onClick={() => setModelDropdownOpen((prev) => !prev)}
-                  className="bg-white content-stretch flex items-center justify-between pl-[6px] pr-[16px] py-[6px] rounded-[12px] w-[223px] shadow-lg cursor-pointer transition-transform active:scale-95"
+                  className="bg-[#ffffff99] backdrop-blur-md content-stretch flex items-center justify-between pl-[6px] pr-[16px] py-[6px] rounded-[12px] w-[223px] shadow-lg cursor-pointer transition-transform active:scale-95"
                 >
                   <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="4705:9499">
                     <div className="bg-[#f3f4f5] relative rounded-[6.146px] shrink-0 size-[42px] overflow-hidden flex items-center justify-center" data-node-id="4705:9500">
-                      <img
-                        alt=""
-                        className="h-[32px] w-[32px] object-contain"
-                        src={vehicle === "HiRANGE" ? `${A}pill-thumb-hirange.png` : `${A}pill-thumb-hicity.png`}
-                      />
+                      <div className="relative size-[32px] rounded-[5.799px] overflow-hidden" data-node-id="4705:9501">
+                        {vehicle === "HiRANGE" ? (
+                          <img
+                            alt=""
+                            className="absolute h-[82.28%] left-[-55.62%] max-w-none top-[8.86%] w-[164.56%]"
+                            src={`${A}pill-thumb-hirange-v2.png`}
+                          />
+                        ) : (
+                          <img
+                            alt=""
+                            className="h-[32px] w-[32px] object-contain"
+                            src={`${A}pill-thumb-hicity.png`}
+                          />
+                        )}
+                      </div>
                     </div>
                     <p className="font-display font-semibold leading-[1.15] not-italic relative shrink-0 text-[#121212] text-[14px] text-center tracking-[-0.28px] whitespace-nowrap" data-node-id="4736:15737">
                       {vehicle === "HiRANGE" ? "Neo HiRANGE" : "Neo HiCITY"}
                     </p>
                   </div>
-                  <div className="flex items-center justify-center relative shrink-0">
-                    <div className={`flex-none transition-transform duration-200 ${modelDropdownOpen ? "rotate-180" : ""}`}>
+                  <div className="flex items-center justify-center relative shrink-0" data-node-id="4705:9509">
+                    <div className={`flex-none transition-transform duration-200 ${modelDropdownOpen ? "" : "-scale-y-100"}`}>
                       <div className="h-[6px] relative w-[14px]">
                         <img alt="" className="block max-w-none size-full" src={`${A}chevron.svg`} />
                       </div>

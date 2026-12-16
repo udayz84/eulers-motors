@@ -108,15 +108,6 @@ function extractYouTubeId(url?: string | null): string | null {
   return match ? match[1] : null;
 }
 
-function formatYouTubeDisplayLink(url: string, videoId: string): string {
-  try {
-    const u = new URL(url);
-    return `${u.hostname.replace(/^www\./, "")}${u.pathname}${u.search}`;
-  } catch {
-    return `youtube.com/watch?v=${videoId}`;
-  }
-}
-
 function YouTubeIcon({ className = "size-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none">
@@ -146,7 +137,7 @@ function YouTubeThumbnail({ videoId, alt }: { videoId: string; alt: string }) {
           setSrc(`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`);
         }
       }}
-      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      className="absolute inset-0 block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
     />
   );
 }
@@ -190,7 +181,21 @@ export default function CustomerReviews({
   const isVisibleRef = useRef(true); // Default true so it does not delay starting
   const isDraggingRef = useRef(false);
   const isInteractingRef = useRef(false);
+  const isModalOpenRef = useRef(false);
   const interactionTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    isModalOpenRef.current = Boolean(activeVideo);
+  }, [activeVideo]);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   const updateProgress = useCallback(() => {
     const el = scrollRef.current;
@@ -288,7 +293,8 @@ export default function CustomerReviews({
         !reducedMotion &&
         isVisibleRef.current &&
         !isDraggingRef.current &&
-        !isInteractingRef.current
+        !isInteractingRef.current &&
+        !isModalOpenRef.current
       ) {
         accumulator += speed * dt;
         if (accumulator >= 1) {
@@ -433,7 +439,6 @@ export default function CustomerReviews({
               const displayTitle =
                 cleanQuote || meta?.title || item.customerName || "Euler Customer Story";
               const displaySubtitle = item.roleOrCompany || meta?.authorName || "";
-              const displayLink = ytId ? formatYouTubeDisplayLink(rawYoutubeUrl, ytId) : "";
               const openVideo = () => {
                 if (!ytId) return;
                 pauseAutoScroll(1200);
@@ -448,47 +453,46 @@ export default function CustomerReviews({
                 return (
                   <article
                     key={`review-${i}-${ytId}`}
-                    className="flex w-[310px] shrink-0 snap-center flex-col overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_6px_24px_rgba(14,47,109,0.08)] sm:w-[360px] lg:w-[440px] lg:rounded-[18px]"
+                    onClick={openVideo}
+                    className="group relative flex w-[310px] shrink-0 cursor-pointer snap-center flex-col overflow-clip rounded-[14.614px] bg-[#0B1220] shadow-[0_10px_30px_rgba(14,47,109,0.16)] sm:w-[360px] lg:w-[440px] lg:rounded-[20.442px]"
                   >
-                    <button
-                      type="button"
-                      onClick={openVideo}
-                      aria-label={`Play ${displayTitle}`}
-                      className="group relative aspect-video w-full cursor-pointer overflow-hidden bg-black focus:outline-none"
-                    >
+                    <div className="relative aspect-video w-full overflow-hidden bg-black">
                       <YouTubeThumbnail videoId={ytId} alt={displayTitle} />
                       <div
                         aria-hidden
-                        className="pointer-events-none absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/25"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1220] via-black/15 to-transparent"
                       />
-                      <span className="absolute left-1/2 top-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-95 lg:size-[60px]">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openVideo();
+                        }}
+                        aria-label={`Play ${displayTitle}`}
+                        className="absolute left-1/2 top-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-95 lg:size-[60px]"
+                      >
                         <YouTubeIcon className="size-7 lg:size-8" />
-                      </span>
-                    </button>
+                      </button>
+                    </div>
 
-                    <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                    <div className="relative flex flex-1 flex-col justify-between gap-3 bg-gradient-to-b from-[#0B1220] to-[#060A14] px-4 pb-4 pt-3 lg:px-5 lg:pb-5">
                       <div className="flex flex-col gap-1">
-                        <p className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-ink lg:text-[16px]">
+                        <p className="line-clamp-2 font-display text-[15px] font-bold leading-snug tracking-[-0.3px] text-white lg:text-[17px]">
                           {displayTitle}
                         </p>
                         {displaySubtitle && (
-                          <span className="text-[12px] font-medium text-ink/60">
+                          <span className="text-[12px] font-medium text-white/65 lg:text-[13px]">
                             {displaySubtitle}
                           </span>
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={openVideo}
-                        aria-label={`Open YouTube video: ${displayTitle}`}
-                        className="flex w-full cursor-pointer items-center gap-2 rounded-[10px] border border-black/10 bg-[#f6f7f9] px-3 py-2 text-left text-ink transition-colors hover:border-black/25 hover:bg-[#eef1f5]"
-                      >
-                        <YouTubeIcon className="size-5 shrink-0" />
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink/85 lg:text-[13px]">
-                          {displayLink}
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-white/95 backdrop-blur-md transition-colors group-hover:border-white/30 group-hover:bg-white/15">
+                          <YouTubeIcon className="size-4 shrink-0" />
+                          <span>Watch customer story</span>
                         </span>
-                      </button>
+                      </div>
                     </div>
                   </article>
                 );
@@ -547,74 +551,48 @@ export default function CustomerReviews({
                       </div>
                     )}
 
-                    {ytId ? (
-                      <>
-                        <p className="line-clamp-2 text-[15.2px] font-bold leading-snug tracking-[-0.3px] text-white lg:text-[17.5px]">
-                          {displayTitle}
-                        </p>
-                        {displaySubtitle && (
-                          <span className="text-[12px] font-medium text-white/75 lg:text-[13px]">
-                            {displaySubtitle}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          onClick={openVideo}
-                          aria-label={`Open YouTube video: ${displayTitle}`}
-                          className="flex w-full cursor-pointer items-center gap-2 rounded-[10px] border border-white/25 bg-black/55 px-3 py-2 text-left text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-black/75"
-                        >
-                          <YouTubeIcon className="size-5 shrink-0" />
-                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-white/95 lg:text-[13px]">
-                            {displayLink}
-                          </span>
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        {cleanQuote && (
-                          <p className="text-[15.2px] font-bold leading-normal tracking-[-0.3577px] text-white lg:text-[17.887px]">
-                            &quot;{cleanQuote}&quot;
-                          </p>
-                        )}
+                    {cleanQuote && (
+                      <p className="text-[15.2px] font-bold leading-normal tracking-[-0.3577px] text-white lg:text-[17.887px]">
+                        &quot;{cleanQuote}&quot;
+                      </p>
+                    )}
 
-                        {(item.customerName || item.roleOrCompany) && (
-                          <div className="flex items-center gap-3">
-                            <Image
-                              src={avatarUrl}
-                              alt=""
-                              width={31}
-                              height={31}
-                              className="h-[30.663px] w-[30.663px] rounded-full object-cover lg:h-[30.663px] lg:w-[30.663px]"
-                            />
-                            <div className="flex flex-col gap-[5px]">
-                              <div className="flex items-center gap-[9px]">
-                                {item.customerName && (
-                                  <span className="text-[13px] font-bold text-white lg:text-[16px]">{item.customerName}</span>
-                                )}
-                                {item.customerName && item.roleOrCompany && (
-                                  <span aria-hidden className="size-[6px] rounded-full bg-ink/20" />
-                                )}
-                                {item.roleOrCompany && (
-                                  <span className="text-[13px] font-medium text-white/50 lg:text-[12px]">{item.roleOrCompany}</span>
-                                )}
-                              </div>
-                              {typeof item.rating === "number" && (
-                                <div className="flex items-center gap-[5px]">
-                                  <span className="flex items-center gap-1">
-                                    {[0, 1, 2, 3].map((s) => (
-                                      <Image key={s} src="/assets/reviews/star.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
-                                    ))}
-                                    <Image src="/assets/reviews/star-half.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
-                                  </span>
-                                  <span className="font-inter text-[13px] font-medium leading-none tracking-[-0.5px] text-white lg:text-[10px]">
-                                    {item.rating.toFixed(1)}
-                                  </span>
-                                </div>
-                              )}
-                            </div>
+                    {(item.customerName || item.roleOrCompany) && (
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={avatarUrl}
+                          alt=""
+                          width={31}
+                          height={31}
+                          className="h-[30.663px] w-[30.663px] rounded-full object-cover lg:h-[30.663px] lg:w-[30.663px]"
+                        />
+                        <div className="flex flex-col gap-[5px]">
+                          <div className="flex items-center gap-[9px]">
+                            {item.customerName && (
+                              <span className="text-[13px] font-bold text-white lg:text-[16px]">{item.customerName}</span>
+                            )}
+                            {item.customerName && item.roleOrCompany && (
+                              <span aria-hidden className="size-[6px] rounded-full bg-ink/20" />
+                            )}
+                            {item.roleOrCompany && (
+                              <span className="text-[13px] font-medium text-white/50 lg:text-[12px]">{item.roleOrCompany}</span>
+                            )}
                           </div>
-                        )}
-                      </>
+                          {typeof item.rating === "number" && (
+                            <div className="flex items-center gap-[5px]">
+                              <span className="flex items-center gap-1">
+                                {[0, 1, 2, 3].map((s) => (
+                                  <Image key={s} src="/assets/reviews/star.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                                ))}
+                                <Image src="/assets/reviews/star-half.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                              </span>
+                              <span className="font-inter text-[13px] font-medium leading-none tracking-[-0.5px] text-white lg:text-[10px]">
+                                {item.rating.toFixed(1)}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     )}
                   </div>
 

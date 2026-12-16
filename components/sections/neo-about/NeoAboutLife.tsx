@@ -40,19 +40,19 @@ export default function NeoAboutLife() {
             </div>
 
             {/* Right Button */}
-            <div className="flex flex-col items-start justify-end shrink-0 h-[42px]">
+            <div className="flex flex-col items-start justify-end shrink-0">
               <Link
                 href="/careers"
-                className="flex gap-[20px] h-[42px] items-center justify-center pl-[24px] pr-[2px] rounded-[4px] shrink-0 transition-opacity hover:opacity-90"
+                className="flex gap-[28px] h-[54px] min-w-[268px] items-center justify-between pl-[32px] pr-[3px] rounded-[6px] shrink-0 transition-all hover:opacity-90 hover:scale-[1.01]"
                 style={{
                   backgroundImage:
                     "linear-gradient(112.2deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
                 }}
               >
-                <span className="font-display font-semibold text-[16px] text-white leading-none whitespace-nowrap">
+                <span className="font-display font-semibold text-[18px] text-white leading-none whitespace-nowrap">
                   View Job Openings
                 </span>
-                <div className="bg-[#121212] flex flex-col items-center justify-center rounded-[2px] shrink-0 size-[38px]">
+                <div className="bg-[#121212] flex flex-col items-center justify-center rounded-[4px] shrink-0 size-[48px]">
                   <div className="h-[14px] relative shrink-0 w-[22px]">
                     <div
                       className="absolute"
@@ -182,7 +182,7 @@ export default function NeoAboutLife() {
           {/* CTA Button */}
           <Link
             href="/careers"
-            className="flex gap-[8px] items-center justify-center pl-[12px] pr-[2px] py-[2px] relative rounded-[4px] shrink-0 h-[36px] transition-opacity hover:opacity-90"
+            className="flex gap-[14px] items-center justify-between pl-[18px] pr-[3px] py-[3px] relative rounded-[5px] shrink-0 h-[44px] transition-opacity hover:opacity-90"
             data-node-id="4738:16256"
             style={{
               backgroundImage:
@@ -191,13 +191,13 @@ export default function NeoAboutLife() {
             data-name="Right Button Container"
           >
             <span
-              className="font-display font-semibold text-[12px] leading-none text-white whitespace-nowrap"
+              className="font-display font-semibold text-[14px] leading-none text-white whitespace-nowrap"
               data-node-id="4738:16257"
             >
               View Job Openings
             </span>
             <div
-              className="bg-[#121212] flex flex-col items-center justify-center relative rounded-[1.684px] shrink-0 size-[32px]"
+              className="bg-[#121212] flex flex-col items-center justify-center relative rounded-[3px] shrink-0 size-[38px]"
               data-node-id="4738:16258"
             >
               <div className="h-[11.789px] relative shrink-0 w-[18.526px]" data-node-id="4738:16259" data-name="Arrow Container">

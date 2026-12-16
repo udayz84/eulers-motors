@@ -16,7 +16,7 @@ const A = "/assets/neo/savings-calculator/desktop/";
 const SAVINGS_PER_KM = 4.100875;
 const CO2_PER_KM = 0.20548;
 
-type Vehicle = "HiRANGE" | "HiCITY";
+type Vehicle = "HiRANGE" | "HiCITY" | "HiLoad";
 
 function money(n: number) {
   return `₹${n.toLocaleString("en-IN")}`;
@@ -254,45 +254,67 @@ export default function NeoSavingsCalculator() {
             <p className="w-full font-sans text-[20px] font-medium leading-[1.15] tracking-[-0.4px] text-white">
               Select Vehicle
             </p>
-            <div className="flex w-full items-start gap-[18px]">
+            <div className="flex w-full items-start gap-[18px]" data-node-id="4064:14018">
               <button
                 type="button"
                 onClick={() => setVehicle("HiRANGE")}
                 aria-pressed={vehicle === "HiRANGE"}
-                className={`flex h-[70px] min-w-px flex-1 items-center gap-[15px] rounded-[16px] border border-solid p-[6px] ${
+                className={`flex h-[70px] min-w-px flex-1 cursor-pointer items-center gap-[15px] rounded-[16px] border border-solid p-[6px] transition-all ${
                   vehicle === "HiRANGE"
-                    ? "border-[rgba(29,111,255,0.5)] bg-white"
-                    : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] opacity-60"
+                    ? "border-[#1d6fff80] bg-white"
+                    : "border-[#00ff87] bg-[#ffffff0a] opacity-60 hover:opacity-85"
                 }`}
                 data-node-id="4064:14019"
               >
-                <div className="relative size-[58px] shrink-0 rounded-[12px]" style={{ backgroundImage: "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }}>
-                  <div className="absolute inset-[1.5px_1px] rounded-[8.008px]">
-                    <img alt="" className="absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hirange.png`} />
+                <div className="relative size-[58px] shrink-0 rounded-[12px]" data-node-id="4064:14020" style={{ backgroundImage: "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) -28.559%, rgb(29, 111, 255) 124.97%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }}>
+                  <div className="absolute inset-[1.5px_1px] rounded-[8.008px]" data-node-id="4064:14021">
+                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hirange.png`} />
                   </div>
                 </div>
-                <div className="flex flex-col items-start justify-center gap-[6px] text-center leading-[1.15] text-[#121212] whitespace-nowrap">
-                  <p className={`font-sans text-[16px] font-bold tracking-[-0.32px] ${vehicle === "HiRANGE" ? "text-[#121212]" : "text-white"}`}>HiRANGE</p>
-                  <p className={`font-sans text-[12px] font-medium tracking-[-0.24px] ${vehicle === "HiRANGE" ? "text-[#121212]" : "text-white/70"}`}>1,200 kg</p>
+                <div className="flex flex-col items-start justify-center gap-[6px] text-center leading-[1.15] whitespace-nowrap" data-node-id="4064:14022">
+                  <p className={`font-sans text-[16px] font-bold tracking-[-0.32px] ${vehicle === "HiRANGE" ? "text-[#121212]" : "text-white"}`} data-node-id="4064:14023">HiRANGE</p>
+                  <p className={`font-sans text-[12px] font-medium tracking-[-0.24px] ${vehicle === "HiRANGE" ? "text-[#121212]" : "text-white/70"}`} data-node-id="4064:14024">1,200 kg</p>
                 </div>
               </button>
               <button
                 type="button"
                 onClick={() => setVehicle("HiCITY")}
                 aria-pressed={vehicle === "HiCITY"}
-                className={`flex h-[70px] min-w-px flex-1 items-center gap-[15px] rounded-[16px] border border-solid p-[6px] ${
+                className={`flex h-[70px] min-w-px flex-1 cursor-pointer items-center gap-[15px] rounded-[16px] border border-solid p-[6px] transition-all ${
                   vehicle === "HiCITY"
-                    ? "border-[#00ff87] bg-[rgba(255,255,255,0.04)] opacity-100"
-                    : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] opacity-60"
+                    ? "border-[#1d6fff80] bg-white"
+                    : "border-[#00ff87] bg-[#ffffff0a] opacity-60 hover:opacity-85"
                 }`}
                 data-node-id="4064:14025"
               >
-                <div className="relative size-[58px] shrink-0 rounded-[12px] bg-white">
-                  <div className="absolute inset-[-4px] rounded-[8.008px]">
-                    <img alt="" className="absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
+                <div className="relative size-[58px] shrink-0 rounded-[12px] bg-white" data-node-id="4064:14026">
+                  <div className="absolute inset-[-4px] rounded-[8.008px]" data-node-id="4064:14027">
+                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
                   </div>
                 </div>
-                <p className="font-sans text-[16px] font-bold tracking-[-0.32px] text-white whitespace-nowrap">HiCITY</p>
+                <div className="flex flex-col items-start justify-center gap-[6px]" data-node-id="4064:14028">
+                  <p className={`font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px] whitespace-nowrap ${vehicle === "HiCITY" ? "text-[#121212]" : "text-white"}`} data-node-id="4064:14029">HiCITY</p>
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setVehicle("HiLoad")}
+                aria-pressed={vehicle === "HiLoad"}
+                className={`flex h-[70px] min-w-px flex-1 cursor-pointer items-center gap-[15px] rounded-[16px] border border-solid p-[6px] transition-all ${
+                  vehicle === "HiLoad"
+                    ? "border-[#1d6fff80] bg-white"
+                    : "border-[#00ff87] bg-[#ffffff0a] opacity-60 hover:opacity-85"
+                }`}
+                data-node-id="4992:17145"
+              >
+                <div className="relative size-[58px] shrink-0 rounded-[12px] bg-white" data-node-id="4992:17146">
+                  <div className="absolute inset-[-4px] rounded-[8.008px]" data-node-id="4992:17147">
+                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
+                  </div>
+                </div>
+                <div className="flex flex-col items-start justify-center gap-[6px]" data-node-id="4992:17148">
+                  <p className={`font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px] whitespace-nowrap ${vehicle === "HiLoad" ? "text-[#121212]" : "text-white"}`} data-node-id="4992:17149">HiLoad</p>
+                </div>
               </button>
             </div>
           </div>

@@ -27,7 +27,7 @@ const TIMELINE_DATA: JourneyItem[] = [
     description: "Testing durability and performance under real everyday commercial duty.",
     metric: "Fleet trials across 3 cities",
     image: "/assets/neo/about/journey-card-2.png",
-    imgClass: "absolute h-[226.41%] left-[-0.95%] max-w-none top-[-12.61%] w-[180.81%] object-cover",
+    imgClass: "absolute h-[226.41%] left-[-0.95%] max-w-none top-[-12.61%] w-[206%] object-cover",
   },
   {
     year: "2022",
@@ -51,7 +51,7 @@ const TIMELINE_DATA: JourneyItem[] = [
     description: "Empowering owner-drivers with smarter, lower-cost daily transportation.",
     metric: "50+ city expansion",
     image: "/assets/neo/about/journey-card-2.png",
-    imgClass: "absolute h-[226.41%] left-[-0.95%] max-w-none top-[-12.61%] w-[180.81%] object-cover",
+    imgClass: "absolute h-[226.41%] left-[-0.95%] max-w-none top-[-12.61%] w-[206%] object-cover",
   },
   {
     year: "2026",
@@ -72,7 +72,20 @@ export default function NeoAboutJourney() {
   const [selectedYear, setSelectedYear] = useState("2018");
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const isVisibleRef = useRef(true);
+  const isDraggingRef = useRef(false);
+  const isInteractingRef = useRef(false);
+  const interactionTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const pauseAutoScroll = useCallback((duration = 1200) => {
+    isInteractingRef.current = true;
+    if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    interactionTimerRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
+    }, duration);
+  }, []);
 
   // Active index (defaulting to 2018 = index 0)
   const activeIndex = YEARS.indexOf(selectedYear);
@@ -97,8 +110,85 @@ export default function NeoAboutJourney() {
   }, []);
 
   useDraggableScroll(carouselRef, {
-    onDragEnd: updateProgress,
+    onDragStart: () => {
+      isDraggingRef.current = true;
+      pauseAutoScroll(1200);
+    },
+    onDragEnd: () => {
+      isDraggingRef.current = false;
+      pauseAutoScroll(800);
+      updateProgress();
+    },
   });
+
+  // Track section visibility for auto-scroll
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      isVisibleRef.current = true;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Global desktop auto-scroll loop (pauses on hover, drag, arrow/year clicks)
+  useEffect(() => {
+    const container = carouselRef.current;
+    if (!container) return;
+
+    let rafId: number;
+    let lastTime: number | null = null;
+    let accumulator = 0;
+    const speed = 45;
+
+    const step = (now: number) => {
+      if (lastTime === null) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1024;
+      const reducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (
+        isDesktop &&
+        !reducedMotion &&
+        isVisibleRef.current &&
+        !isDraggingRef.current &&
+        !isInteractingRef.current
+      ) {
+        accumulator += speed * dt;
+        if (accumulator >= 1) {
+          const px = Math.floor(accumulator);
+          const maxScroll = container.scrollWidth - container.clientWidth;
+          if (container.scrollLeft < maxScroll - 1) {
+            container.scrollLeft = Math.min(maxScroll, container.scrollLeft + px);
+            accumulator -= px;
+            updateProgress();
+          } else {
+            accumulator = 0;
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+    };
+  }, [updateProgress]);
 
   // Scroll/resize progress tracking starting on the first card (2018)
   useEffect(() => {
@@ -117,6 +207,7 @@ export default function NeoAboutJourney() {
   }, [updateProgress]);
 
   const scrollToIndex = (index: number) => {
+    pauseAutoScroll(1800);
     const validIndex = Math.max(0, Math.min(YEARS.length - 1, index));
     setSelectedYear(YEARS[validIndex]);
     if (carouselRef.current) {
@@ -131,6 +222,7 @@ export default function NeoAboutJourney() {
   };
 
   const handlePrev = () => {
+    pauseAutoScroll(1800);
     const row = carouselRef.current;
     if (!row) return;
     if (row.scrollLeft <= 12) {
@@ -144,6 +236,7 @@ export default function NeoAboutJourney() {
   };
 
   const handleNext = () => {
+    pauseAutoScroll(1800);
     const row = carouselRef.current;
     if (!row) return;
     const maxScroll = row.scrollWidth - row.clientWidth;
@@ -161,6 +254,7 @@ export default function NeoAboutJourney() {
     <>
       {/* ================= DESKTOP LAYOUT ================= */}
       <section
+        ref={sectionRef}
         className="relative hidden min-h-[774px] w-full flex-col items-center gap-[52px] overflow-hidden bg-white py-[60px] lg:flex"
         data-node-id="4619:16245"
         data-name="Journey"

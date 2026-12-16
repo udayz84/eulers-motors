@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 
-type VehicleType = "HiRANGE" | "HiCITY";
+type VehicleType = "HiRANGE" | "HiCITY" | "HiLoad";
 
 const VEHICLE_PRICES: Record<VehicleType, number> = {
   HiRANGE: 1149000,
   HiCITY: 999000,
+  HiLoad: 392000,
 };
 
 const ANNUAL_RATE = 10.5;
@@ -167,7 +168,7 @@ export default function NeoProductLoan() {
                 <p className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-white">
                   Select Vehicle
                 </p>
-                <div className="grid w-full grid-cols-2 gap-[18px]">
+                <div className="grid w-full grid-cols-1 gap-[10px] sm:grid-cols-3 sm:gap-[12px]">
                   <button
                     type="button"
                     onClick={() => setVehicle("HiRANGE")}
@@ -231,6 +232,38 @@ export default function NeoProductLoan() {
                     <div className="flex flex-col items-start justify-center gap-[6px] whitespace-nowrap">
                       <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
                         HiCITY
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setVehicle("HiLoad")}
+                    className={`flex items-center gap-[15px] rounded-[4px] border p-[4px] text-left transition-all ${
+                      vehicle === "HiLoad"
+                        ? "border-[rgba(29,111,255,0.5)] bg-white text-[#121212]"
+                        : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] text-white opacity-60"
+                    }`}
+                  >
+                    <div
+                      className="relative flex size-[48px] shrink-0 items-center justify-center overflow-hidden rounded-[4px]"
+                      style={{
+                        backgroundImage:
+                          vehicle === "HiLoad"
+                            ? "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)"
+                            : undefined,
+                        backgroundColor: vehicle === "HiLoad" ? undefined : "#ffffff",
+                      }}
+                    >
+                      <img
+                        alt="HiLoad"
+                        src="/assets/neo/savings-calculator/desktop/vehicle-hicity.png"
+                        className="size-[46px] rounded-[4px] object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col items-start justify-center gap-[6px] whitespace-nowrap">
+                      <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
+                        HiLoad
                       </span>
                     </div>
                   </button>
@@ -494,7 +527,7 @@ export default function NeoProductLoan() {
                 Select Vehicle
               </p>
 
-              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-[18px]">
+              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-[18px]">
                 {/* HiRANGE */}
                 <button
                   type="button"
@@ -560,6 +593,39 @@ export default function NeoProductLoan() {
                   <div className="flex flex-col items-start justify-center gap-[6px]">
                     <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
                       HiCITY
+                    </span>
+                  </div>
+                </button>
+
+                {/* HiLoad */}
+                <button
+                  type="button"
+                  onClick={() => setVehicle("HiLoad")}
+                  className={`flex h-[70px] w-full cursor-pointer items-center gap-[15px] rounded-[16px] border p-[6px] text-left transition-all ${
+                    vehicle === "HiLoad"
+                      ? "border-[rgba(29,111,255,0.5)] bg-white text-[#121212]"
+                      : "border-[#00ff87] bg-[rgba(255,255,255,0.04)] text-white opacity-60 hover:opacity-85"
+                  }`}
+                >
+                  <div
+                    className="relative flex size-[58px] shrink-0 items-center justify-center rounded-[12px]"
+                    style={{
+                      backgroundImage:
+                        vehicle === "HiLoad"
+                          ? "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)"
+                          : undefined,
+                      backgroundColor: vehicle === "HiLoad" ? undefined : "#ffffff",
+                    }}
+                  >
+                    <img
+                      alt="HiLoad"
+                      src="/assets/neo/savings-calculator/desktop/vehicle-hicity.png"
+                      className="size-[56px] rounded-[8px] object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start justify-center gap-[6px]">
+                    <span className="font-sans text-[16px] font-bold leading-[1.15] tracking-[-0.32px]">
+                      HiLoad
                     </span>
                   </div>
                 </button>

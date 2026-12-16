@@ -15,11 +15,12 @@ export default function NeoAboutHero() {
           <img
             src="/assets/neo/about/hero-bg.png"
             alt=""
-            className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] max-w-none select-none object-cover"
+            className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] max-w-none translate-x-[6%] scale-[1.06] origin-right select-none object-cover"
           />
         </div>
-        {/* Gradient Overlay from 64.25% transparent to 80% black */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0)] from-[64.25%] to-[rgba(0,0,0,0.8)]" />
+        {/* Left & Bottom Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0)] from-[64.25%] to-[rgba(0,0,0,0.85)]" />
       </div>
 
       {/* MOBILE BACKGROUND */}
@@ -47,17 +48,17 @@ export default function NeoAboutHero() {
 
       {/* DESKTOP CONTENT AREA */}
       <div
-        className="absolute left-1/2 top-[572px] z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between md:flex"
+        className="absolute bottom-0 left-1/2 z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between gap-8 md:flex"
         data-node-id="4249:19548"
       >
-        {/* Left Column: Eyebrow + Headline */}
+        {/* Left Column: Eyebrow + Headline + Explore Vehicles CTA */}
         <div
-          className="flex w-[679.678px] max-w-full shrink-0 flex-col gap-[14px] items-start"
+          className="flex max-w-[460px] shrink-0 flex-col items-start gap-[16px] pb-[44px]"
           data-node-id="4249:19544"
         >
           {/* Tag: Icon + About Neo */}
           <div
-            className="flex items-center gap-[12px]"
+            className="flex items-center gap-[10px]"
             data-node-id="4249:19511"
           >
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8832">
@@ -68,7 +69,7 @@ export default function NeoAboutHero() {
               />
             </div>
             <p
-              className="font-sans text-[16px] font-normal uppercase leading-[normal] text-white"
+              className="font-sans text-[14px] font-normal uppercase leading-[normal] tracking-[0.04em] text-white/90"
               data-node-id="4249:19514"
             >
               About Neo
@@ -77,46 +78,58 @@ export default function NeoAboutHero() {
 
           {/* Heading */}
           <h1
-            className="font-display text-[52px] font-semibold leading-[1.15] tracking-[-1.04px] text-white"
+            className="font-display text-[52px] font-semibold leading-[1.08] tracking-[-1.04px] text-white"
             data-node-id="4249:19517"
           >
-            <span className="block">Built around the people</span>
-            <span className="block">who keep India moving.</span>
+            Built around the people who keep India moving.
           </h1>
-        </div>
 
-        {/* Right Column: Paragraph + CTA Button */}
-        <div
-          className="flex shrink-0 flex-col gap-[16px] items-start"
-          data-node-id="4249:19518"
-        >
-          <p
-            className="w-[360.74px] max-w-full font-sans text-[18px] font-normal leading-[25px] text-white"
-            data-node-id="4249:19519"
-          >
-            We build electric vehicles around the needs
-            <br className="hidden sm:inline" /> of the people who drive them
-            every day.
-          </p>
-
-          <div
-            className="flex items-start"
-            data-node-id="4249:19520"
-          >
+          {/* Gradient CTA Button */}
+          <div className="pt-[4px]" data-node-id="4249:19520">
             <Link
-              href="/products"
-              className="flex h-[42px] w-[174px] items-center justify-center rounded-[4px] border border-white/50 bg-white/[0.08] px-[24px] text-white no-underline backdrop-blur-sm transition-all duration-200 hover:border-white/80 hover:bg-white/20"
+              href="/neo/product"
+              className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] text-white no-underline transition-transform hover:scale-[1.02]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(107.75deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
+              }}
               data-node-id="4249:19521"
-              data-name="Right Button Container"
             >
               <span
-                className="whitespace-nowrap font-display text-[16px] font-semibold leading-none text-white"
+                className="whitespace-nowrap font-display text-[15px] font-semibold leading-none text-white"
                 data-node-id="4249:19522"
               >
                 Explore Vehicles
               </span>
+              <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
+                <svg viewBox="0 0 24 24" className="size-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </Link>
           </div>
+        </div>
+
+        {/* Bottom-Right Stats Bar */}
+        <div className="flex w-[740px] max-w-[60%] shrink-0 items-center justify-between gap-[24px] rounded-tl-[12px] rounded-tr-[12px] border border-b-0 border-white/15 bg-black/55 px-[36px] py-[26px] backdrop-blur-[20px]">
+          {[
+            { value: "6,200+", label: "Vehicles On The Road" },
+            { value: "11 Cr+", label: "Kilometres Driven" },
+            { value: "1.5 Cr+", label: "Kg CO₂ Saved" },
+            { value: "31", label: "Touchpoints Across India" },
+          ].map((stat, idx) => (
+            <div key={stat.label} className="flex items-center gap-[24px]">
+              {idx > 0 && <div className="h-[42px] w-px shrink-0 bg-white/20" />}
+              <div className="flex flex-col items-start gap-[6px]">
+                <span className="whitespace-nowrap font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.64px] text-white">
+                  {stat.value}
+                </span>
+                <span className="whitespace-nowrap font-sans text-[13px] font-normal leading-[1.3] text-white/80">
+                  {stat.label}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

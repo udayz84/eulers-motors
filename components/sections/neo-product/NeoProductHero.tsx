@@ -248,8 +248,8 @@ export default function NeoProductHero() {
           <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[4px]" data-node-id="4088:8833">
             <img
               alt="NEO HiRANGE front view"
-              src="/assets/neo/product/hero-bg-1.png"
-              className="absolute left-[-56.71%] top-[-8.18%] h-[116.13%] w-[213.43%] max-w-none"
+              src="/assets/neo/product/hero-bg.png"
+              className="h-full w-full object-cover"
             />
           </div>
           <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[4px]" data-node-id="4088:8834">
@@ -388,28 +388,28 @@ export default function NeoProductHero() {
 
         {/* Bottom-Right Frosted Stats Bar (4100:10512) */}
         <div
-          className="absolute bottom-[-1px] left-[calc(50%+280px)] z-10 flex w-[720px] -translate-x-1/2 items-center gap-[12px] rounded-tl-[8px] rounded-tr-[8px] bg-[rgba(255,255,255,0.5)] px-[20px] py-[14px] backdrop-blur-[12px]"
+          className="absolute bottom-[-1px] left-[calc(50%+280px)] z-10 flex w-[760px] -translate-x-1/2 items-center gap-[14px] rounded-tl-[8px] rounded-tr-[8px] bg-[rgba(255,255,255,0.22)] px-[22px] py-[14px] backdrop-blur-[14px]"
           data-node-id="4100:10512"
         >
           {model.stats.map((stat, idx) => (
             <Fragment key={stat.label}>
               {idx > 0 && <div className="h-[21.143px] w-px shrink-0 bg-black/15" />}
-              <div className="relative flex min-w-px flex-[1_0_0] flex-col items-start gap-[4.8px] overflow-clip pr-[38px]">
-                <p className="font-display font-semibold leading-[1.15] text-[#121212] whitespace-nowrap">
-                  <span className="text-[20px] tracking-[-0.4px]">{stat.value} </span>
-                  <span className="font-sans text-[14px] font-medium">{stat.unit}</span>
-                </p>
-                <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
-                  {stat.label}
-                </p>
-                <div
-                  className={`pointer-events-none absolute right-0 top-[calc(50%-0.1px)] h-[40px] -translate-y-1/2 mix-blend-darken ${stat.iconBoxClass}`}
-                >
+              <div className="relative flex min-w-0 flex-1 items-center justify-between gap-[8px]">
+                <div className="flex min-w-0 flex-col items-start gap-[4.8px]">
+                  <p className="font-display font-semibold leading-[1.15] text-[#121212] whitespace-nowrap">
+                    <span className="text-[20px] tracking-[-0.4px]">{stat.value} </span>
+                    <span className="font-sans text-[14px] font-medium">{stat.unit}</span>
+                  </p>
+                  <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212] whitespace-nowrap">
+                    {stat.label}
+                  </p>
+                </div>
+                <div className={`pointer-events-none relative h-[40px] shrink-0 ${stat.iconBoxClass}`}>
                   <div className="relative size-full overflow-hidden">
                     <img
                       alt=""
                       aria-hidden
-                      src="/assets/neo/product/stats-icons.png"
+                      src="/assets/neo/product/stats-icons.png?v=2"
                       className={`absolute max-w-none ${stat.spriteClass}`}
                     />
                   </div>
@@ -585,7 +585,7 @@ export default function NeoProductHero() {
 
           {/* 2x2 Frosted Stats Card (4859:15546) */}
           <div
-            className="flex w-full flex-col items-center gap-[12px] rounded-[8px] bg-[rgba(255,255,255,0.6)] p-[14px] backdrop-blur-[12px]"
+            className="flex w-full flex-col items-center gap-[12px] rounded-[8px] bg-[rgba(255,255,255,0.28)] p-[14px] backdrop-blur-[14px]"
             data-node-id="4859:15546"
           >
             {/* Row 1 */}
@@ -608,7 +608,7 @@ export default function NeoProductHero() {
                         <img
                           alt=""
                           aria-hidden
-                          src="/assets/neo/product/stats-icons.png"
+                          src="/assets/neo/product/stats-icons.png?v=2"
                           className={`absolute max-w-none ${stat.spriteClass}`}
                         />
                       </div>
@@ -640,7 +640,7 @@ export default function NeoProductHero() {
                         <img
                           alt=""
                           aria-hidden
-                          src="/assets/neo/product/stats-icons.png"
+                          src="/assets/neo/product/stats-icons.png?v=2"
                           className={`absolute max-w-none ${stat.spriteClass}`}
                         />
                       </div>
