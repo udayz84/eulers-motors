@@ -6,16 +6,17 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Arrow from "@/components/ui/Arrow";
 
 type VehicleOption = {
+  slug: string;
   name: string;
   price: number;
   thumb: string;
 };
 
 const VEHICLES: VehicleOption[] = [
-  { name: "Storm EV LongRange 200", price: 1149000, thumb: "/assets/products/vehicle-storm-lr200.png" },
-  { name: "Storm EV T1500", price: 1280000, thumb: "/assets/products/vehicle-storm-t1500.png" },
-  { name: "Turbo EV 1000", price: 599000, thumb: "/assets/products/vehicle-turbo-1000.png" },
-  { name: "HiLoad EV", price: 392000, thumb: "/assets/products/vehicle-hiload-ev.png" },
+  { slug: "storm-ev-lr200", name: "Storm EV LongRange 200", price: 1149000, thumb: "/assets/products/vehicle-storm-lr200.png" },
+  { slug: "storm-ev-t1500", name: "Storm EV T1500", price: 1280000, thumb: "/assets/products/vehicle-storm-t1500.png" },
+  { slug: "turbo-ev-1000", name: "Turbo EV 1000", price: 599000, thumb: "/assets/products/vehicle-turbo-1000.png" },
+  { slug: "hiload-ev", name: "HiLoad EV", price: 392000, thumb: "/assets/products/vehicle-hiload-ev.png" },
 ];
 
 /**
@@ -105,6 +106,7 @@ export default function ProductLoanCalculator({
   defaultInterestRate = 10.5,
   ctaLabel = "Check Eligibility",
   ctaHref = "#book-test-drive",
+  vehicleImages,
 }: {
   defaultVehicleIndex?: number;
   eyebrow?: string;
@@ -115,6 +117,7 @@ export default function ProductLoanCalculator({
   defaultInterestRate?: number;
   ctaLabel?: string;
   ctaHref?: string;
+  vehicleImages?: Record<string, string>;
 } = {}) {
   const [selectedVehicle, setSelectedVehicle] = useState(defaultVehicleIndex);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -276,11 +279,12 @@ export default function ProductLoanCalculator({
                 <div className="flex items-center gap-3">
                   <div className="relative flex size-[36px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white p-0.5 sm:size-[42px]">
                     <Image
-                      src={vehicle.thumb}
+                      src={vehicleImages?.[vehicle.slug] || vehicle.thumb}
                       alt={vehicle.name}
-                      width={34}
-                      height={34}
-                      className="object-contain"
+                      width={120}
+                      height={120}
+                      quality={95}
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <span className="font-sans text-[14px] font-semibold tracking-[-0.2px] text-white sm:text-[16px]">
@@ -324,8 +328,15 @@ export default function ProductLoanCalculator({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="relative flex size-7 shrink-0 items-center justify-center rounded bg-white p-0.5">
-                          <Image src={v.thumb} alt={v.name} width={24} height={24} className="object-contain" />
+                        <div className="relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded bg-white p-0.5">
+                          <Image
+                            src={vehicleImages?.[v.slug] || v.thumb}
+                            alt={v.name}
+                            width={100}
+                            height={100}
+                            quality={95}
+                            className="h-full w-full object-contain"
+                          />
                         </div>
                         <span className="font-sans text-[13px] font-semibold text-white">{v.name}</span>
                       </div>

@@ -589,6 +589,7 @@ export interface HomePageData {
     dealerSecondaryCta?: StrapiCTA;
     dealerSecondaryCtaLabel?: string;
     dealerSecondaryCtaHref?: string;
+    dealerImage?: StrapiMedia | string;
   };
   socialWall?: {
     eyebrow?: string;

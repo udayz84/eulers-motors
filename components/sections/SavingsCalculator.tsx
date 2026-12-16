@@ -379,7 +379,8 @@ export default function SavingsCalculator({
                       src={vehicleImages?.[v.id] || v.fallbackImage}
                       alt={v.name}
                       fill
-                      sizes="(min-width: 1024px) 58px, 42px"
+                      sizes="(min-width: 1024px) 180px, 140px"
+                      quality={95}
                       className="object-contain scale-[1.55]"
                     />
                   </span>

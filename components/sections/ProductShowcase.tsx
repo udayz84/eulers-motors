@@ -79,10 +79,10 @@ const VEHICLES: VehicleData[] = [
 ];
 
 const VEHICLE_SCENE_STYLES: Record<string, string> = {
-  "hiload-ev": "w-[66%] h-[60%] top-[20%]",
-  "storm-ev-t1500": "w-[66%] h-[60%] top-[20.5%]",
-  "storm-ev-lr-200": "w-[66%] h-[60%] top-[24%]",
-  "turbo-ev-1000": "w-[66%] h-[60%] top-[21%]",
+  "hiload-ev": "w-[82%] h-[75%] top-[10.5%]",
+  "storm-ev-t1500": "w-[82%] h-[75%] top-[11%]",
+  "storm-ev-lr-200": "w-[82%] h-[75%] top-[14.5%]",
+  "turbo-ev-1000": "w-[82%] h-[75%] top-[11.5%]",
 };
 
 const VEHICLE_SHADOW_TOP: Record<string, string> = {
@@ -90,6 +90,13 @@ const VEHICLE_SHADOW_TOP: Record<string, string> = {
   "storm-ev-t1500": "top-[74%] -rotate-[2.5deg]",
   "storm-ev-lr-200": "top-[68.5%] -rotate-[2.5deg]",
   "turbo-ev-1000": "top-[74%] -rotate-[2.5deg]",
+};
+
+const MOBILE_SHADOW_TOP: Record<string, string> = {
+  "hiload-ev": "top-[79.5%] -rotate-[2.5deg]",
+  "storm-ev-t1500": "top-[79%] -rotate-[2.5deg]",
+  "storm-ev-lr-200": "top-[73.5%] -rotate-[2.5deg]",
+  "turbo-ev-1000": "top-[79%] -rotate-[2.5deg]",
 };
 
 export interface ProductShowcaseProps {
@@ -169,14 +176,14 @@ export default function ProductShowcase({
         <div
           key={current.id}
           className={`animate-fadeIn absolute left-1/2 -translate-x-1/2 ${
-            VEHICLE_SCENE_STYLES[current.id] || "w-[66%] h-[60%] top-[25%]"
+            VEHICLE_SCENE_STYLES[current.id] || "w-[82%] h-[75%] top-[12.5%]"
           }`}
         >
           <div
             aria-hidden
             className={`pointer-events-none absolute left-1/2 ${
-              VEHICLE_SHADOW_TOP[current.id] || "top-[75%]"
-            } h-[34px] w-[58%] -translate-x-1/2 rounded-full blur-[6px] xl:h-[42px]`}
+              VEHICLE_SHADOW_TOP[current.id] || "top-[74%]"
+            } h-[38px] w-[58%] -translate-x-1/2 rounded-full blur-[7px] xl:h-[46px]`}
             style={{
               background:
                 "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
@@ -277,8 +284,8 @@ export default function ProductShowcase({
               <div
                 aria-hidden
                 className={`pointer-events-none absolute left-1/2 ${
-                  VEHICLE_SHADOW_TOP[current.id] || "top-[75%]"
-                } h-[22px] w-[60%] -translate-x-1/2 rounded-full blur-[4px]`}
+                  MOBILE_SHADOW_TOP[current.id] || "top-[79%]"
+                } h-[26px] w-[70%] -translate-x-1/2 rounded-full blur-[5px]`}
                 style={{
                   background:
                     "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
@@ -289,7 +296,7 @@ export default function ProductShowcase({
                 alt={current.title}
                 fill
                 sizes="(max-width: 640px) 390px, 440px"
-                className="relative z-10 object-contain scale-[1.12] drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)]"
+                className="relative z-10 object-contain scale-[1.28] drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)]"
                 quality={100}
                 priority
               />

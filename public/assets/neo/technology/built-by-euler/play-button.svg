@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Play Button Background">
+<rect width="80" height="80" rx="40" fill="url(#paint0_linear_0_9)" fill-opacity="0.9"/>
+<path id="Vector" d="M30.2209 50.4106C30.2808 53.1128 32.9713 54.7491 35.3287 53.4626L54.2852 42.3969C55.3176 41.7933 56.0181 40.6876 56.0181 39.3918C56.0181 38.096 55.3176 36.9902 54.2852 36.3867L35.3287 25.3367C32.9713 24.0503 30.2807 25.6709 30.2209 28.3732V50.4106Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9" x1="40" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1D6FFF"/>
+<stop offset="1" stop-color="#06DDA2"/>
+</linearGradient>
+</defs>
+</svg>

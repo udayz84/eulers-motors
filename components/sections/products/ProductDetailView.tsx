@@ -451,8 +451,9 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const variants = VERIFY_CMS
     ? mapVariants(product?.variantsCompare) ?? []
     : mapVariants(product?.variantsCompare) ?? config.variantsFallback;
-  const truckImg = product?.image
-    ? mediaUrl(product.image, config.truckImgFallback)
+  const heroPrimaryImage = product?.hero?.mainImage || product?.image;
+  const truckImg = heroPrimaryImage
+    ? mediaUrl(heroPrimaryImage, config.truckImgFallback)
     : mapTruckImage(product?.variantsCompare, config.truckImgFallback);
   const isLr200 = slug === "storm-ev-lr200";
   const isT1500 = slug === "storm-ev-t1500";
@@ -535,13 +536,13 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   );
 
   const compareVariants =
-    isLr200 || isT1500
+    (isLr200 || isT1500) && Array.isArray(variants)
       ? variants.map((v) => {
           const lower = v.name.toLowerCase();
           const img = lower.includes("1500")
-            ? showcaseImagesBySlug["storm-ev-t1500"] || (isT1500 ? truckImg : undefined)
+            ? (isT1500 ? truckImg : showcaseImagesBySlug["storm-ev-t1500"])
             : lower.includes("lr") || lower.includes("200") || lower.includes("long")
-              ? showcaseImagesBySlug["storm-ev-lr200"] || (isLr200 ? truckImg : undefined)
+              ? (isLr200 ? truckImg : showcaseImagesBySlug["storm-ev-lr200"])
               : undefined;
           return img ? { ...v, image: img } : v;
         })
@@ -614,6 +615,14 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         <ProductVariantsCompare
           variants={compareVariants}
           truckImg={truckImg}
+          stormImages={
+            isLr200 || isT1500
+              ? {
+                  lr200: isLr200 ? truckImg : showcaseImagesBySlug["storm-ev-lr200"],
+                  t1500: isT1500 ? truckImg : showcaseImagesBySlug["storm-ev-t1500"],
+                }
+              : undefined
+          }
           eyebrow={product?.variantsCompare?.eyebrow || undefined}
           heading={
             product?.variantsCompare?.title ||
@@ -626,6 +635,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         />
         <ProductLoanCalculator
           defaultVehicleIndex={config.loanDefaultVehicleIndex}
+          vehicleImages={showcaseImagesBySlug}
           eyebrow={product?.loanCalculator?.eyebrow || undefined}
           title={
             product?.loanCalculator?.title ||

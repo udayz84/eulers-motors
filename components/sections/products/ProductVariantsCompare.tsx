@@ -166,14 +166,27 @@ export const STORM_T1500_VARIANTS: VariantData[] = STORM_LR200_VARIANTS;
 export default function ProductVariantsCompare({
   variants = VARIANTS,
   truckImg = TRUCK_IMG,
+  stormImages,
   eyebrow = "VARIANTS",
   heading,
 }: {
   variants?: VariantData[];
   truckImg?: string;
+  stormImages?: { lr200?: string; t1500?: string };
   eyebrow?: string;
   heading?: string;
 } = {}) {
+  const resolveVariantImg = (variant: VariantData) => {
+    if (variant.image) return variant.image;
+    if (stormImages) {
+      const lower = variant.name.toLowerCase();
+      if (lower.includes("1500") && stormImages.t1500) return stormImages.t1500;
+      if ((lower.includes("lr") || lower.includes("200") || lower.includes("long")) && stormImages.lr200) {
+        return stormImages.lr200;
+      }
+    }
+    return truckImg;
+  };
   const [selectedIndex, setSelectedIndex] = useState(0);
   const safeSelectedIndex = Math.min(selectedIndex, Math.max(variants.length - 1, 0));
   const mobileTotalWidth = MOBILE_INITIAL_LEFT + variants.length * MOBILE_STEP + 20;
@@ -240,7 +253,7 @@ export default function ProductVariantsCompare({
                     style={{ left: `${MOBILE_TRUCK_INITIAL_LEFT + i * MOBILE_STEP}px` }}
                   >
                     <Image
-                      src={variant.image || truckImg}
+                      src={resolveVariantImg(variant)}
                       alt={`${variant.name} Truck`}
                       fill
                       sizes="74px"
@@ -415,7 +428,7 @@ export default function ProductVariantsCompare({
                       style={{ left: `${truckLeft}px` }}
                     >
                       <Image
-                        src={variant.image || truckImg}
+                        src={resolveVariantImg(variant)}
                         alt={`${variant.name} Truck`}
                         fill
                         sizes="185px"

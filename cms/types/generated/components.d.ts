@@ -983,6 +983,7 @@ export interface HomeEnterpriseDealer extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'Your area, with clear numbers.\nWe manage showroom setup and training.'>;
     dealerEyebrow: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'38 cities open'>;
+    dealerImage: Schema.Attribute.Media<'images'>;
     dealerPrimaryCta: Schema.Attribute.Component<'shared.cta-button', false>;
     dealerSecondaryCta: Schema.Attribute.Component<'shared.cta-button', false>;
     dealerTitle: Schema.Attribute.String &

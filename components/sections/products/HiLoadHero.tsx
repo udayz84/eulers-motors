@@ -425,13 +425,13 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
         <div
           className={`absolute left-1/2 -translate-x-1/2 ${
             data?.mainImage
-              ? "w-[74%] h-[68%] top-[24%]"
-              : "w-[62%] h-[57.5%] top-[25%]"
+              ? "w-[82%] h-[75%] top-[17%]"
+              : "w-[74%] h-[68%] top-[17%]"
           }`}
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[74.5%] h-[34px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px] xl:h-[42px]"
+            className="pointer-events-none absolute left-1/2 top-[74.5%] h-[38px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[7px] xl:h-[46px]"
             style={{
               background:
                 "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
@@ -475,7 +475,7 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[84%] h-[22px] w-[56%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[4px]"
+            className="pointer-events-none absolute left-1/2 top-[86%] h-[26px] w-[64%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px]"
             style={{
               background:
                 "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
@@ -487,7 +487,7 @@ export default function HiLoadHero({ data }: { data?: StrapiProductHero }) {
             fill
             priority
             sizes="460px"
-            className={`relative z-10 object-contain drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)] ${data?.mainImage ? "scale-[1.28] translate-y-[4%]" : "scale-[1.1]"}`}
+            className={`relative z-10 object-contain drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)] ${data?.mainImage ? "scale-[1.34] translate-y-[4%]" : "scale-[1.1]"}`}
           />
         </div>
 

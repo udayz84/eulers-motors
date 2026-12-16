@@ -24,6 +24,7 @@ export interface EnterpriseDealerProps {
   dealerSecondaryCtaHref?: string;
   dealerPrimaryCtaLabel?: string;
   dealerPrimaryCtaHref?: string;
+  dealerImage?: string;
 }
 
 /**
@@ -44,7 +45,9 @@ export default function EnterpriseDealer({
   dealerSecondaryCtaHref = "/products",
   dealerPrimaryCtaLabel = "Apply now",
   dealerPrimaryCtaHref = "/products",
+  dealerImage,
 }: EnterpriseDealerProps = {}) {
+  const dealerPhotoSrc = dealerImage || "/assets/enterprise/dealer-photo.png";
   const currentBullets =
     typeof enterpriseBullets === "string"
       ? enterpriseBullets.split("\n").map((s) => s.trim()).filter(Boolean)
@@ -194,27 +197,44 @@ export default function EnterpriseDealer({
 
         {/* Dealer card — desktop 460×510 (Figma 1:1951) · mobile 353×430 (Figma 1:5005) */}
         <div className="relative h-[430px] w-full overflow-clip rounded-[8px] bg-[linear-gradient(175.22deg,rgba(194,211,241,0.8)_21.28%,rgba(91,148,214,0.8)_151.97%)] lg:h-[510px] lg:w-auto lg:max-w-[460px] lg:flex-[460] lg:rounded-[24px] lg:bg-[linear-gradient(175.65deg,rgba(194,211,241,0.8)_21.28%,rgba(91,148,214,0.8)_151.97%)]">
-          {/* mobile photo — window 312×249 at (50, 221.67), img h 125.24% (Figma 1:5006) */}
-          <div className="absolute left-[50px] top-[221.67px] h-[249px] w-[312px] overflow-hidden lg:hidden">
-            <Image
-              src="/assets/enterprise/dealer-photo.png"
-              alt="Euler dealership"
-              width={467}
-              height={467}
-              className="absolute left-0 top-0 h-[125.24%] w-full object-cover"
-            />
-          </div>
-          {/* desktop photo — Figma 1:1952 window 467×373 at (19.5, 200.27) of the
-              460px card, as % (4.24% / 101.52%) so it scales with the wider card */}
-          <div aria-hidden className="absolute left-[4.24%] top-[200.27px] hidden h-[373px] w-[101.52%] overflow-hidden lg:block">
-            <Image
-              src="/assets/enterprise/dealer-photo.png"
-              alt="Euler dealership"
-              width={467}
-              height={467}
-              className="absolute left-0 top-0 h-[125.24%] w-full object-cover"
-            />
-          </div>
+          {dealerImage ? (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[240px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_28%)] lg:h-[290px]"
+            >
+              <Image
+                src={dealerPhotoSrc}
+                alt="Euler dealership"
+                fill
+                sizes="(max-width: 1024px) 100vw, 460px"
+                className="object-cover object-bottom"
+              />
+            </div>
+          ) : (
+            <>
+              {/* mobile photo — window 312×249 at (50, 221.67), img h 125.24% (Figma 1:5006) */}
+              <div className="absolute left-[50px] top-[221.67px] h-[249px] w-[312px] overflow-hidden lg:hidden">
+                <Image
+                  src={dealerPhotoSrc}
+                  alt="Euler dealership"
+                  width={467}
+                  height={467}
+                  className="absolute left-0 top-0 h-[125.24%] w-full object-cover"
+                />
+              </div>
+              {/* desktop photo — Figma 1:1952 window 467×373 at (19.5, 200.27) of the
+                  460px card, as % (4.24% / 101.52%) so it scales with the wider card */}
+              <div aria-hidden className="absolute left-[4.24%] top-[200.27px] hidden h-[373px] w-[101.52%] overflow-hidden lg:block">
+                <Image
+                  src={dealerPhotoSrc}
+                  alt="Euler dealership"
+                  width={467}
+                  height={467}
+                  className="absolute left-0 top-0 h-[125.24%] w-full object-cover"
+                />
+              </div>
+            </>
+          )}
 
           {/* content — mobile (20, 19.67) w-313, gaps 12/16/12 (Figma 1:5007) ·
               desktop (24, 40.27) capped at the 412px Figma width (1:1953) and

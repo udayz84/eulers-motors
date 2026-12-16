@@ -362,6 +362,11 @@ export default async function Home() {
             data.enterpriseDealer?.dealerSecondaryCta?.href ||
             data.enterpriseDealer?.dealerSecondaryCtaHref
           }
+          dealerImage={
+            data.enterpriseDealer?.dealerImage
+              ? mediaUrl(data.enterpriseDealer.dealerImage as any)
+              : undefined
+          }
         />
 
         <ContactSection

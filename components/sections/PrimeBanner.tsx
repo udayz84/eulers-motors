@@ -51,10 +51,12 @@ export default function PrimeBanner({
   return (
     <section
       id="prime-banner"
-      className="relative min-h-[760px] md:h-[600px] overflow-clip bg-[#030a18] md:bg-white"
+      className={`relative min-h-[760px] overflow-clip bg-[#030a18] ${
+        backgroundImage ? "md:min-h-[520px]" : "md:h-[600px]"
+      }`}
       aria-label="Euler Prime"
     >
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
+      <div aria-hidden className={`${backgroundImage ? "md:relative" : "absolute inset-0"} pointer-events-none`}>
         {/* mobile background (<768px) */}
         <div className="absolute inset-0 overflow-hidden md:hidden">
           {mobileBackgroundImage ? (
@@ -97,16 +99,22 @@ export default function PrimeBanner({
         </div>
 
         {/* desktop & tablet background stack (>=768px) */}
-        <div className="absolute inset-0 hidden md:block">
+        <div className={`hidden bg-[#030a18] md:block ${backgroundImage ? "relative w-full" : "absolute inset-0"}`}>
           {backgroundImage ? (
-            <Image
-              src={backgroundImage}
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-center"
-            />
+            <div className="relative w-full">
+              <img
+                src={backgroundImage}
+                alt=""
+                className="block h-auto w-full min-h-[520px] select-none object-cover object-right"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #030a18 0%, rgba(3,10,24,0.85) 36%, rgba(3,10,24,0) 58%)",
+                }}
+              />
+            </div>
           ) : isServicePage ? (
             <Image
               src="/assets/prime/service-prime-desktop.webp"
@@ -170,7 +178,11 @@ export default function PrimeBanner({
       </div>
 
       {/* Content column: left-anchored on tablet & desktop, keeps all text & cards clear of truck */}
-      <div className="relative z-10 flex min-h-[760px] md:min-h-0 md:h-full flex-col items-start justify-start gap-[14px] px-[20px] pt-[36px] pb-8 md:justify-center md:gap-[18px] min-[1440px]:gap-[25px] md:pt-0 md:pb-0 md:px-0 md:pl-[max(32px,calc(50vw-640px))] lg:pl-[max(80px,calc(50vw-640px))] md:w-[calc(max(32px,calc(50vw-640px))+min(520px,46vw))] lg:w-[calc(max(80px,calc(50vw-640px))+min(560px,39vw))] min-[1440px]:w-[calc(max(80px,calc(50vw-640px))+636px)]">
+      <div
+        className={`z-10 flex min-h-[760px] flex-col items-start justify-start gap-[14px] px-[20px] pt-[36px] pb-8 md:min-h-0 md:justify-center md:gap-[18px] min-[1440px]:gap-[25px] md:pt-0 md:pb-0 md:px-0 md:pl-[max(32px,calc(50vw-640px))] lg:pl-[max(80px,calc(50vw-640px))] md:w-[calc(max(32px,calc(50vw-640px))+min(520px,46vw))] lg:w-[calc(max(80px,calc(50vw-640px))+min(560px,39vw))] min-[1440px]:w-[calc(max(80px,calc(50vw-640px))+636px)] ${
+          backgroundImage ? "relative md:absolute md:inset-y-0 md:left-0" : "relative md:h-full"
+        }`}
+      >
         {eyebrow && <Eyebrow label={eyebrow} dark />}
         <h2 className="w-full max-w-[311px] font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white md:max-w-none md:text-[34px] lg:text-[38px] lg:tracking-[-0.76px] min-[1440px]:text-[52px] min-[1440px]:tracking-[-1.04px]">
           {title}

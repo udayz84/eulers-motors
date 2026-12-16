@@ -435,10 +435,10 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         aria-hidden
         className="absolute bottom-0 left-1/2 hidden aspect-[1440/874] w-full max-w-[1440px] -translate-x-1/2 pointer-events-none lg:block"
       >
-        <div className="absolute left-1/2 -translate-x-1/2 w-[68%] h-[62%] top-[25%]">
+        <div className="absolute left-1/2 -translate-x-1/2 w-[82%] h-[75%] top-[12%]">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[74%] h-[34px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px] xl:h-[42px]"
+            className="pointer-events-none absolute left-1/2 top-[74%] h-[38px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[7px] xl:h-[46px]"
             style={{
               background:
                 "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
@@ -478,7 +478,7 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         <div className="pointer-events-none relative mx-auto my-1 w-full max-w-[400px] sm:max-w-[460px] aspect-[1672/941] shrink-0">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[81%] h-[22px] w-[60%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[4px]"
+            className="pointer-events-none absolute left-1/2 top-[84%] h-[26px] w-[68%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px]"
             style={{
               background:
                 "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 45%, transparent 75%)",
@@ -490,7 +490,7 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
             fill
             priority
             sizes="460px"
-            className={`relative z-10 object-contain drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)] ${data?.mainImage ? "scale-[1.22]" : "scale-[1.1]"}`}
+            className={`relative z-10 object-contain drop-shadow-[0_10px_10px_rgba(4,18,49,0.2)] ${data?.mainImage ? "scale-[1.3]" : "scale-[1.1]"}`}
           />
         </div>
 
