@@ -17,16 +17,14 @@ function PartnerLogos({
   duplicate?: boolean;
 }) {
   return (
-    <div className="flex shrink-0 items-center gap-[62px] pr-[62px]" aria-hidden={duplicate}>
+    <div className="flex shrink-0 items-center gap-[88px] pr-[88px]" aria-hidden={duplicate}>
       {partners.map((partner, index) => (
         <img
           key={`${duplicate ? "loop-" : ""}${partner.alt}-${index}`}
           src={partner.src}
           alt={duplicate ? "" : partner.alt}
-          width={partner.desktopWidth}
-          height={100}
-          className="h-[100px] shrink-0 object-contain"
-          style={{ width: `${partner.desktopWidth}px` }}
+          height={64}
+          className="h-[64px] w-auto max-w-[200px] shrink-0 object-contain"
         />
       ))}
     </div>
@@ -74,6 +72,9 @@ export default function PartnersInvestors({
           };
         })
       : DEFAULT_PARTNERS;
+
+  const desktopDurationSec = Math.max(40, partnersList.length * 6);
+  const mobileDurationSec = Math.max(30, partnersList.length * 4);
 
   return (
     <section
@@ -141,7 +142,8 @@ export default function PartnersInvestors({
 
       <div
         aria-label="Our partners and investors"
-        className="partners-logo-loop absolute left-[-548px] top-[217px] hidden w-max lg:flex"
+        className="partners-logo-loop absolute left-[-548px] top-[227px] hidden w-max items-center lg:flex"
+        style={{ animationDuration: `${desktopDurationSec}s` }}
       >
         <PartnerLogos partners={partnersList} />
         <PartnerLogos partners={partnersList} duplicate />
@@ -174,16 +176,17 @@ export default function PartnersInvestors({
         </p>
       </div>
 
-      <div className="lg:hidden absolute content-stretch flex gap-[24px] items-center left-[-276px] top-[138.15px] animate-logo-scroll-right w-max">
+      <div
+        className="lg:hidden absolute content-stretch flex gap-[48px] pr-[48px] items-center left-0 top-[138.15px] animate-logo-scroll-right w-max"
+        style={{ animationDuration: `${mobileDurationSec}s` }}
+      >
         {partnersList.map((partner, i) => (
           <img
             key={`${partner.alt}-${i}`}
             src={partner.src}
             alt={partner.alt}
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -191,10 +194,8 @@ export default function PartnersInvestors({
             key={`${partner.alt}-duplicate-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -202,10 +203,8 @@ export default function PartnersInvestors({
             key={`${partner.alt}-triplicate-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -213,24 +212,23 @@ export default function PartnersInvestors({
             key={`${partner.alt}-quad-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
       </div>
 
-      <div className="lg:hidden absolute content-stretch flex gap-[24px] items-center left-[-116px] top-[198.15px] animate-logo-scroll-left w-max">
+      <div
+        className="lg:hidden absolute content-stretch flex gap-[48px] pr-[48px] items-center left-0 top-[198.15px] animate-logo-scroll-left w-max"
+        style={{ animationDuration: `${mobileDurationSec}s` }}
+      >
         {partnersList.map((partner, i) => (
           <img
             key={`${partner.alt}-row2-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -238,10 +236,8 @@ export default function PartnersInvestors({
             key={`${partner.alt}-row2-duplicate-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -249,10 +245,8 @@ export default function PartnersInvestors({
             key={`${partner.alt}-row2-triplicate-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
         {partnersList.map((partner, i) => (
@@ -260,10 +254,8 @@ export default function PartnersInvestors({
             key={`${partner.alt}-row2-quad-${i}`}
             src={partner.src}
             alt=""
-            width={partner.width}
-            height={35.704}
-            className="h-[35.704px] relative shrink-0 object-contain"
-            style={{ width: `${partner.width}px` }}
+            height={38}
+            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
       </div>
