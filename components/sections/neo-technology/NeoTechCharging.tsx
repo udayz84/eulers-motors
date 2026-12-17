@@ -30,7 +30,7 @@ const CHARGING_CARDS: ChargingCard[] = [
   {
     eyebrow: "Public",
     title: "Charge when you’re out.",
-    description: "Find a public charging point when your route takes you away from home.",
+    description: "Find a public charging point along your route.",
     image: "/assets/neo/technology/charging/public.png",
     imageClassName:
       "absolute h-[104.29%] left-[-15.91%] max-w-none top-[-6.91%] w-[154.74%] md:h-[101.48%] md:left-[-12.19%] md:top-[-0.75%] md:w-[150.11%]",
@@ -67,7 +67,7 @@ export default function NeoTechCharging() {
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-[24px] lg:gap-[32px]">
         {/* Header */}
         <div
-          className="flex max-w-[353px] flex-col items-center justify-center gap-[14px] px-5 text-center sm:max-w-[520px] lg:max-w-none lg:px-0"
+          className="flex max-w-[353px] flex-col items-center justify-center gap-[16px] px-5 text-center sm:max-w-[520px] lg:max-w-none lg:px-0"
           data-node-id="4257:12218"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12219">
@@ -87,14 +87,14 @@ export default function NeoTechCharging() {
           </div>
 
           <h2
-            className="max-w-[260px] font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:max-w-none sm:text-[36px] lg:text-[42px] lg:tracking-[-0.84px]"
+            className="max-w-[290px] font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.64px] text-[#121212] sm:max-w-none sm:text-[36px] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
             data-node-id="4257:12223"
           >
             Three ways to keep moving.
           </h2>
 
           <p
-            className="font-sans text-[12px] font-normal leading-normal text-[#121212] sm:text-[14px] lg:text-[18px]"
+            className="font-sans text-[13px] font-normal leading-normal text-[#121212] sm:text-[14px] lg:text-[18px]"
             data-node-id="4260:13031"
           >
             Charge where it works best for your day.

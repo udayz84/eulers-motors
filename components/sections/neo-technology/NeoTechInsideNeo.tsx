@@ -78,37 +78,36 @@ export default function NeoTechInsideNeo() {
       {/* Mobile background stage (Figma 4889:14612) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 lg:hidden">
         <img
-          src="/assets/neo/technology/inside-neo/mobile-bg-1.png"
+          src="/assets/neo/technology/inside-neo/mob.png"
           alt=""
-          className="h-full w-full select-none object-cover object-bottom"
+          className="h-full w-full select-none object-cover object-center"
         />
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0.56) 20.43%, rgba(0, 0, 0, 0.14) 32.11%, rgba(0, 0, 0, 0.14) 63.95%, rgba(0, 0, 0, 0.7) 75.13%)",
+              "linear-gradient(180deg, rgba(0, 0, 0, 0.56) 20.43%, rgba(0, 0, 0, 0.14) 32.11%, rgba(0, 0, 0, 0.14) 63.95%, rgba(0, 0, 0, 0.72) 78%)",
           }}
-        />
-        <img
-          src="/assets/neo/technology/inside-neo/mobile-bg-2.png"
-          alt=""
-          className="absolute left-1/2 top-[calc(50%-20.5px)] h-[709px] w-[349px] max-w-none -translate-x-1/2 -translate-y-1/2 select-none object-contain object-bottom"
         />
       </div>
 
       {/* Desktop background stage (Figma 4257:12177) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-        <img
-          src="/assets/neo/technology/inside-neo/bg-1.png"
-          alt=""
-          className="h-full w-full select-none object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/20" />
-        <img
-          src="/assets/neo/technology/inside-neo/bg-2.png"
-          alt=""
-          className="absolute inset-0 h-full w-full select-none object-cover object-center"
-        />
+        <div className="relative mx-auto h-full w-full max-w-[1440px]">
+          <img
+            src="/assets/neo/technology/inside-neo/bg-1.png"
+            alt=""
+            className="h-full w-full select-none object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/20" />
+          <img
+            src="/assets/neo/technology/inside-neo/bg-2.png"
+            alt=""
+            className="absolute inset-0 h-full w-full select-none object-cover object-center"
+          />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[100px] bg-gradient-to-r from-[#08111c] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[100px] bg-gradient-to-l from-[#08111c] to-transparent" />
+        </div>
       </div>
 
       {/* Desktop + Mobile Content Wrapper */}
@@ -117,7 +116,7 @@ export default function NeoTechInsideNeo() {
         <div className="flex w-full flex-col items-center gap-4 lg:contents">
           {/* Header */}
           <div
-            className="flex max-w-[300px] flex-col items-center gap-[14px] text-center sm:max-w-[440px] lg:absolute lg:left-[80px] lg:top-[80px] lg:max-w-[456px] lg:items-start lg:text-left"
+            className="flex max-w-[300px] flex-col items-center gap-[14px] text-center sm:max-w-[440px] lg:absolute lg:left-10 lg:top-[72px] lg:max-w-[340px] lg:items-start lg:text-left min-[1440px]:left-[80px] min-[1440px]:top-[80px] min-[1440px]:max-w-[456px]"
             data-node-id="4257:12179"
           >
             <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12180">
@@ -144,7 +143,7 @@ export default function NeoTechInsideNeo() {
             </h2>
 
             <p
-              className="max-w-[376px] font-sans text-[12px] font-normal leading-[1.4] text-white/95 sm:text-[14px] lg:text-[16px] lg:leading-normal"
+              className="max-w-[376px] font-sans text-[12px] font-normal leading-[1.4] text-white/95 sm:text-[14px] lg:max-w-[305px] lg:text-[15px] lg:leading-normal min-[1440px]:max-w-[376px] min-[1440px]:text-[16px]"
               data-node-id="4372:9451"
             >
               Explore the technology that helps Neo handle the road and the working day.
@@ -155,7 +154,7 @@ export default function NeoTechInsideNeo() {
           <div
             role="tablist"
             aria-label="Neo subsystems"
-            className="no-scrollbar flex h-[42px] max-w-full items-center gap-1.5 overflow-x-auto rounded-[12px] bg-black/40 px-1.5 py-[5px] backdrop-blur-[15px] lg:absolute lg:right-[80px] lg:top-[124px] lg:h-auto lg:gap-0 lg:overflow-visible lg:py-[6px]"
+            className="no-scrollbar flex h-[42px] max-w-full items-center gap-1.5 overflow-x-auto rounded-[12px] border border-white/15 bg-black/35 px-1.5 py-[5px] backdrop-blur-[15px] lg:absolute lg:right-10 lg:top-[76px] lg:h-auto lg:gap-0 lg:overflow-visible lg:border-0 lg:bg-black/40 lg:py-[6px] min-[1440px]:right-[80px] min-[1440px]:top-[124px]"
             data-node-id="4372:9435"
           >
             {SUBSYSTEMS.map((item, idx) => {
@@ -167,7 +166,7 @@ export default function NeoTechInsideNeo() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveIndex(idx)}
-                  className={`flex h-[32px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap px-[14px] font-sans text-[12px] font-semibold leading-none text-white transition-all lg:h-[42px] lg:px-4 lg:text-[16px] ${
+                  className={`flex h-[32px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap px-[14px] font-sans text-[12px] font-semibold leading-none text-white transition-all lg:h-[38px] lg:px-3 lg:text-[14px] min-[1440px]:h-[42px] min-[1440px]:px-4 min-[1440px]:text-[16px] ${
                     isActive
                       ? "rounded-[10px]"
                       : "rounded-[24px] opacity-85 hover:opacity-100 lg:rounded-[500px]"
@@ -189,13 +188,13 @@ export default function NeoTechInsideNeo() {
         </div>
 
         {/* Mobile spacer for central vehicle visual */}
-        <div className="h-[290px] sm:h-[320px] lg:hidden" aria-hidden />
+        <div className="h-[310px] sm:h-[340px] lg:hidden" aria-hidden />
 
         {/* Bottom block on mobile (Info card + Progress pill) */}
         <div className="flex w-full flex-col items-center gap-[18px] lg:contents">
           {/* Active subsystem glass info card */}
           <div
-            className="flex w-full max-w-[353px] flex-col items-start gap-[8px] rounded-[8px] border border-white/15 bg-white/15 p-[12px] text-left backdrop-blur-[24px] sm:max-w-[440px] lg:absolute lg:right-[80px] lg:top-[calc(50%+40px)] lg:w-[332px] lg:max-w-none lg:-translate-y-1/2 lg:items-end lg:gap-[12px] lg:bg-black/25 lg:p-4 lg:text-right"
+            className="flex w-full max-w-[353px] flex-col items-start gap-[8px] rounded-[8px] border border-white/15 bg-black/35 p-[14px] text-left backdrop-blur-[24px] sm:max-w-[440px] lg:absolute lg:right-10 lg:top-[calc(50%+40px)] lg:w-[276px] lg:max-w-none lg:-translate-y-1/2 lg:items-end lg:gap-[12px] lg:bg-black/25 lg:p-4 lg:text-right min-[1440px]:right-[80px] min-[1440px]:w-[332px]"
             data-node-id="4372:9427"
           >
             <p className="font-sans text-[12px] font-extrabold uppercase leading-[1.15] tracking-[1.2px] text-white/80 lg:text-[16px] lg:tracking-[1.6px]">
@@ -207,7 +206,7 @@ export default function NeoTechInsideNeo() {
               <span className="block">{active.titleLine2}</span>
             </h3>
 
-            <p className="font-sans text-[12px] font-normal leading-normal text-white/75 lg:w-[300px] lg:text-[16px] lg:text-white/95">
+            <p className="font-sans text-[12px] font-normal leading-normal text-white/75 lg:w-full lg:text-[14px] lg:text-white/95 min-[1440px]:w-[300px] min-[1440px]:text-[16px]">
               {active.description}
             </p>
 

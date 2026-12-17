@@ -12,21 +12,16 @@ export default function NeoTechChargingNetwork() {
       {/* Mobile background layers (Figma 4889:14719) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 lg:hidden">
         <img
-          src="/assets/neo/technology/charging-network/mobile-bg-1.png"
+          src="/assets/neo/technology/charging-network/mobile.png"
           alt=""
-          className="h-full w-full select-none object-cover object-bottom"
+          className="h-full w-full select-none object-cover object-[78%_bottom]"
         />
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0.45) 34.13%, rgba(0, 0, 0, 0) 48%)",
+              "linear-gradient(180deg, rgba(0, 0, 0, 0.42) 34.13%, rgba(0, 0, 0, 0) 52%)",
           }}
-        />
-        <img
-          src="/assets/neo/technology/charging-network/mobile-bg-2.png"
-          alt=""
-          className="absolute inset-x-0 bottom-0 h-full w-full select-none object-cover object-bottom"
         />
       </div>
 
@@ -39,23 +34,27 @@ export default function NeoTechChargingNetwork() {
 
       {/* Desktop background photo (Figma 4257:12271) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-        <img
-          src="/assets/neo/technology/charging-network/bg.png"
-          alt=""
-          className="h-full w-full select-none object-cover object-bottom"
-        />
+        <div className="relative mx-auto h-full w-full max-w-[1440px]">
+          <img
+            src="/assets/neo/technology/charging-network/bg.png"
+            alt=""
+            className="h-full w-full select-none object-cover object-bottom"
+          />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[100px] bg-gradient-to-r from-[#101820] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[100px] bg-gradient-to-l from-[#101820] to-transparent" />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/15 to-transparent" />
       </div>
 
       {/* Desktop left feathered readability blur (no hard box edges) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-full max-w-[760px] bg-black/45 backdrop-blur-[18px] [mask-image:radial-gradient(ellipse_85%_75%_at_22%_50%,black_25%,rgba(0,0,0,0.55)_55%,transparent_80%)] lg:block"
+        className="pointer-events-none absolute inset-y-0 left-[max(0px,calc((100vw-1440px)/2))] hidden w-full max-w-[760px] bg-black/45 backdrop-blur-[18px] [mask-image:radial-gradient(ellipse_85%_75%_at_22%_50%,black_25%,rgba(0,0,0,0.55)_55%,transparent_80%)] lg:block"
         data-node-id="4708:15861"
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] items-start px-5 pt-[36px] sm:px-8 lg:items-center lg:px-[80px] lg:pt-0">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] items-start px-5 pt-[36px] sm:px-8 lg:items-center lg:px-12 lg:pt-0 min-[1440px]:px-[80px]">
         <div
           className="flex max-w-[353px] flex-col items-start gap-[14px] sm:max-w-[440px]"
           data-node-id="4257:12273"
@@ -118,17 +117,6 @@ export default function NeoTechChargingNetwork() {
               />
             </span>
           </Link>
-        </div>
-
-        {/* Bottom-right indicator dots (desktop) */}
-        <div
-          aria-hidden
-          className="hidden items-center gap-[12px] rounded-[24px] bg-white/[0.12] p-[12px] backdrop-blur-sm lg:absolute lg:bottom-8 lg:right-[80px] lg:flex"
-          data-node-id="4257:12312"
-        >
-          <span className="h-[8px] w-[20px] rounded-full bg-white" />
-          <span className="size-[8px] rounded-full bg-white/50" />
-          <span className="size-[8px] rounded-full bg-white/50" />
         </div>
       </div>
     </section>

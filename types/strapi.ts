@@ -1385,6 +1385,8 @@ export interface StrapiTechnologyChargingSection {
   dos?: StrapiTechnologyChargingRule[];
   dontsTitle?: string;
   donts?: StrapiTechnologyChargingRule[];
+  publicDos?: StrapiTechnologyChargingRule[];
+  publicDonts?: StrapiTechnologyChargingRule[];
 }
 
 export interface StrapiTechnologyFaqItem {

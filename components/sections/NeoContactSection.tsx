@@ -50,8 +50,8 @@ function ContactCard({
       href={contact.href}
       className={`flex min-w-0 items-center bg-[#121212] text-white no-underline ${
         mobile
-          ? "w-full gap-6 rounded-[8px] p-2"
-          : "w-full gap-6 rounded-[16px] p-5"
+          ? "w-full gap-3 rounded-[8px] p-2"
+          : "w-full gap-3.5 rounded-[16px] p-4 min-[1440px]:gap-6 min-[1440px]:p-5"
       }`}
     >
       <span
@@ -62,11 +62,11 @@ function ContactCard({
       >
         <Image src={`${A}${contact.icon}`} alt="" width={24} height={24} />
       </span>
-      <span className="flex min-w-0 flex-col gap-[6px] leading-[1.15]">
-        <strong className="whitespace-nowrap font-sans text-[16px] font-bold tracking-[-0.32px]">
+      <span className="flex min-w-0 flex-1 flex-col gap-[6px] leading-[1.2]">
+        <strong className="break-words font-sans text-[15px] font-bold tracking-[-0.32px] min-[1440px]:text-[16px]">
           {contact.title}
         </strong>
-        <span className="whitespace-nowrap font-sans text-[12px] font-medium tracking-[-0.24px]">
+        <span className="font-sans text-[12px] font-medium tracking-[-0.24px] text-white/85">
           {contact.detail}
         </span>
       </span>
@@ -253,7 +253,7 @@ export default function NeoContactSection({
     <div className="w-full bg-white text-[#121212]">
       <section
         id="contact"
-        className="relative isolate mx-auto grid min-h-[789px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_minmax(0,517px)] items-stretch gap-[60px] overflow-hidden bg-white px-[80px] pb-[42px] pt-[64px] text-[#121212] max-[767px]:min-h-0 max-[767px]:grid-cols-1 max-[767px]:gap-6 max-[767px]:px-6 max-[767px]:py-8"
+        className="relative isolate mx-auto grid min-h-[789px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_minmax(0,470px)] items-stretch gap-10 overflow-hidden bg-white px-12 pb-[42px] pt-[64px] text-[#121212] min-[1440px]:grid-cols-[minmax(0,1fr)_minmax(0,517px)] min-[1440px]:gap-[60px] min-[1440px]:px-[80px] max-[767px]:min-h-0 max-[767px]:grid-cols-1 max-[767px]:gap-6 max-[767px]:px-6 max-[767px]:py-8"
       >
       <div aria-hidden className="pointer-events-none absolute left-[-8px] top-[192px] -z-10 h-[441px] w-[630.733px] max-w-[60%] max-[767px]:left-0 max-[767px]:top-[110px] max-[767px]:w-[80%]">
         <Image src="/assets/faq/next-step-dashboard.png" alt="" fill sizes="(max-width: 1100px) 80vw, 631px" className="object-cover blur-none opacity-100" />

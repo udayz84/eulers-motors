@@ -1258,6 +1258,8 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
         actionTiles: { populate: "*" },
         dos: { populate: "*" },
         donts: { populate: "*" },
+        publicDos: { populate: "*" },
+        publicDonts: { populate: "*" },
       },
     },
     faqSection: {

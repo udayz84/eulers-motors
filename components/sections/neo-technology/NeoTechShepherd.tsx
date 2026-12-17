@@ -189,24 +189,16 @@ export default function NeoTechShepherd() {
       className="relative w-full overflow-hidden bg-[#121212] py-[44px] text-white lg:py-[60px]"
       data-node-id="4257:12388"
     >
-      {/* Bottom ambient cyan/blue glow */}
+      {/* Bottom ambient emerald-green to electric-blue glow (no hard box edges) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[436px] w-[1560px] -translate-x-1/2"
+        className="pointer-events-none absolute inset-x-0 bottom-[-60px] h-[480px]"
         data-node-id="4707:15503"
-      >
-        <div className="absolute inset-[-34.41%_-9.62%]">
-          <img
-            src="/assets/neo/technology/shepherd/bottom-glow.svg"
-            alt=""
-            className="block size-full max-w-none"
-          />
-        </div>
-      </div>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[480px] w-[1700px] -translate-x-1/2 bg-[#121212]/50 blur-[66px] backdrop-blur-[21px]"
-        data-node-id="4707:15583"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 65% at 20% 95%, rgba(0, 255, 135, 0.52) 0%, rgba(0, 200, 120, 0.18) 45%, transparent 75%), radial-gradient(ellipse 55% 65% at 85% 95%, rgba(29, 111, 255, 0.58) 0%, rgba(29, 111, 255, 0.2) 45%, transparent 75%)",
+          filter: "blur(48px)",
+        }}
       />
 
       {/* Header row */}
@@ -306,7 +298,7 @@ export default function NeoTechShepherd() {
           {displayCards.map((card, index) => (
             <article
               key={`${card.title}-${index}`}
-              className="flex w-[335px] shrink-0 snap-center flex-col items-start gap-[14px] overflow-clip rounded-[12px] border border-[#cccccc]/15 bg-black/20 px-[12px] pb-[20px] pt-[12px] backdrop-blur-[38px] sm:w-[353px]"
+              className="flex w-[335px] shrink-0 snap-center flex-col items-start gap-[14px] overflow-clip rounded-[12px] border border-white/10 bg-white/[0.03] px-[12px] pb-[20px] pt-[12px] backdrop-blur-[24px] sm:w-[353px]"
             >
               <div className="relative h-[230px] w-full overflow-hidden rounded-[12px]">
                 <img alt={card.title} src={card.image} className={card.imageClassName} />

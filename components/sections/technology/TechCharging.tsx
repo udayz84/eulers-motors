@@ -47,8 +47,12 @@ export default function TechCharging({ data }: TechChargingProps) {
   const actionTiles: StrapiTechnologyChargingTile[] = data?.actionTiles || [];
   const dosTitle = data?.dosTitle || "";
   const dontsTitle = data?.dontsTitle || "";
-  const dos = (data?.dos || []).map((item) => item.text).filter(Boolean);
-  const donts = (data?.donts || []).map((item) => item.text).filter(Boolean);
+  const homeDos = (data?.dos || []).map((item) => item.text).filter(Boolean);
+  const homeDonts = (data?.donts || []).map((item) => item.text).filter(Boolean);
+  const publicDos = (data?.publicDos || []).map((item) => item.text).filter(Boolean);
+  const publicDonts = (data?.publicDonts || []).map((item) => item.text).filter(Boolean);
+  const dos = chargingMode === "home" ? homeDos : (publicDos.length ? publicDos : homeDos);
+  const donts = chargingMode === "home" ? homeDonts : (publicDonts.length ? publicDonts : homeDonts);
 
   return (
     <section className="flex flex-col bg-white py-10 lg:py-0" aria-label={eyebrow || "Charging"}>

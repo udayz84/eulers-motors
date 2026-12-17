@@ -60,6 +60,16 @@
       "type": "component",
       "repeatable": true,
       "component": "technology.charging-rule"
+    },
+    "publicDos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "technology.charging-rule"
+    },
+    "publicDonts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "technology.charging-rule"
     }
   }
 }

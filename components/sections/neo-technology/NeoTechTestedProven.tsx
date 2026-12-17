@@ -49,7 +49,7 @@ export default function NeoTechTestedProven() {
   return (
     <section
       aria-label="Tested, Certified, Proven"
-      className="w-full bg-[#f3f4f5] px-5 py-[32px] sm:px-8 lg:px-[80px] lg:py-[62px]"
+      className="w-full bg-[#f3f4f5] px-5 py-[32px] sm:px-8 lg:px-12 lg:py-[54px] min-[1440px]:px-[80px] min-[1440px]:py-[62px]"
       data-node-id="4257:12317"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-[32px] lg:gap-[50px]">
@@ -97,7 +97,7 @@ export default function NeoTechTestedProven() {
         >
           {/* Desktop Left photo */}
           <div
-            className="relative hidden overflow-hidden rounded-[20px] border border-black/[0.03] lg:block lg:min-h-[340px] lg:w-[586px] lg:shrink-0"
+            className="relative hidden overflow-hidden rounded-[20px] border border-black/[0.03] lg:block lg:min-h-[340px] lg:w-[460px] lg:shrink-0 min-[1440px]:w-[586px]"
             data-node-id="4257:12379"
           >
             <img

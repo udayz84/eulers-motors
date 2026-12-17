@@ -1998,6 +1998,8 @@ export interface TechnologyChargingSection extends Struct.ComponentSchema {
     eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Charging'>;
     homeImage: Schema.Attribute.Media<'images'>;
     homeTabLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Home'>;
+    publicDonts: Schema.Attribute.Component<'technology.charging-rule', true>;
+    publicDos: Schema.Attribute.Component<'technology.charging-rule', true>;
     publicImage: Schema.Attribute.Media<'images'>;
     publicTabLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Public'>;

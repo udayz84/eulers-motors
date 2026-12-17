@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function NeoTechHero() {
   return (
     <section
-      className="relative h-[670px] w-full overflow-hidden bg-black text-white md:h-[800px]"
+      className="relative h-[670px] w-full overflow-hidden bg-[#040a10] text-white md:h-[800px]"
       data-node-id="4257:11882"
       data-name="Hero section"
     >
@@ -15,11 +15,13 @@ export default function NeoTechHero() {
         className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block"
         data-node-id="4257:11883"
       >
-        <img
-          src="/assets/neo/technology/hero-bg.png"
-          alt=""
-          className="absolute inset-x-0 top-[22px] h-[calc(100%-22px)] w-full select-none object-cover object-right"
-        />
+        <div className="relative mx-auto h-full w-full max-w-[1440px]">
+          <img
+            src="/assets/neo/technology/hero-bg.png"
+            alt=""
+            className="absolute right-0 top-[22px] h-[calc(100%-22px)] w-full select-none object-cover object-right lg:translate-x-[8%] min-[1440px]:translate-x-0 [mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_95%,transparent_100%)]"
+          />
+        </div>
         {/* Left-to-right readability gradient matching Figma 4257:11884 */}
         <div
           className="absolute inset-0"
@@ -52,9 +54,9 @@ export default function NeoTechHero() {
       </div>
 
       {/* DESKTOP CONTENT (Figma 4257:11892) */}
-      <div className="relative z-10 mx-auto hidden h-full w-full max-w-[1440px] flex-col px-10 pt-[140px] md:flex lg:px-20 lg:pt-[150px]">
+      <div className="relative z-10 mx-auto hidden h-full w-full max-w-[1440px] flex-col px-10 pt-[140px] md:flex lg:px-12 lg:pt-[145px] min-[1440px]:px-20 min-[1440px]:pt-[150px]">
         <div
-          className="flex max-w-[360px] flex-col items-start gap-[14px] lg:w-[426px] lg:max-w-none"
+          className="flex max-w-[360px] flex-col items-start gap-[14px] lg:w-[350px] lg:max-w-none min-[1440px]:w-[426px]"
           data-node-id="4257:11892"
         >
           <div className="flex items-center gap-[12px]" data-node-id="4257:11893">
@@ -74,7 +76,7 @@ export default function NeoTechHero() {
           </div>
 
           <h1
-            className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white"
+            className="font-display text-[36px] font-semibold leading-[1.15] tracking-[-0.84px] text-white min-[1440px]:text-[42px]"
             data-node-id="4257:11897"
           >
             Technology that works for your day.

@@ -8,7 +8,7 @@ export default function NeoTechBuiltByEuler() {
       data-node-id="4257:12201"
     >
       <div
-        className="relative mx-auto h-[620px] w-full max-w-[1400px] overflow-hidden rounded-[12px] lg:h-[720px]"
+        className="relative mx-auto h-[620px] w-full max-w-[1400px] overflow-hidden rounded-[12px] bg-[#E2E4E7] lg:h-[720px] lg:bg-transparent"
         data-node-id="4257:12980"
       >
         {/* Mobile background (Figma 4889:14598) */}
@@ -19,13 +19,13 @@ export default function NeoTechBuiltByEuler() {
           <img
             src="/assets/neo/technology/built-by-euler/mobile-banner.png"
             alt=""
-            className="absolute h-[111.98%] left-[-85.51%] top-[19.36%] w-[259.16%] max-w-none select-none sm:left-0 sm:top-0 sm:h-full sm:w-full sm:object-cover sm:object-[65%_bottom]"
+            className="absolute h-[111.98%] left-[-85.51%] top-[19.36%] w-[264%] max-w-none select-none sm:left-0 sm:top-0 sm:h-full sm:w-full sm:object-cover sm:object-[65%_bottom]"
           />
           <div
             className="absolute inset-0 rounded-[12px]"
             style={{
               backgroundImage:
-                "linear-gradient(to top, rgba(255,255,255,0) 59.435%, #ffffff 69.194%)",
+                "linear-gradient(180deg, #E5E7E9 0%, #D9DCE0 28%, rgba(217, 220, 224, 0.88) 38%, rgba(217, 220, 224, 0) 54%)",
             }}
           />
         </div>
@@ -102,7 +102,7 @@ export default function NeoTechBuiltByEuler() {
         <button
           type="button"
           aria-label="Play Built by Euler video"
-          className="absolute left-[calc(50%+20.5px)] top-1/2 z-20 size-[50px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-105 active:scale-95 lg:left-1/2 lg:size-[80px]"
+          className="absolute left-1/2 top-[53%] z-20 size-[50px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-105 active:scale-95 lg:top-1/2 lg:size-[80px]"
           data-node-id="4265:13079"
         >
           <img

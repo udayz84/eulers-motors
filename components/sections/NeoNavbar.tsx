@@ -56,16 +56,22 @@ type NavKey = "Product" | "Company" | "Support";
 
 function NavChevron() {
   return (
-    <span className="relative block h-[4px] w-[9.333px] shrink-0">
-      <Image
-        src="/assets/neo/main-image/chevron.svg"
-        alt=""
-        aria-hidden
-        width={10.8334}
-        height={5.11952}
-        className="absolute inset-[-9.24%_-8.04%_-18.75%_-8.04%] max-w-none"
+    <svg
+      viewBox="0 0 11 6"
+      width={11}
+      height={6}
+      fill="none"
+      aria-hidden="true"
+      className="block h-[6px] w-[11px] shrink-0 text-white"
+    >
+      <path
+        d="M1 1L4.79 4.25C5.2 4.6 5.8 4.6 6.21 4.25L10 1"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-    </span>
+    </svg>
   );
 }
 
@@ -152,23 +158,21 @@ function NavTrigger({
         onClick={onToggle}
         className="flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap font-sans text-[14px] font-semibold leading-[normal] text-white"
       >
-        {support && (
-          <span className="relative block h-[23.28px] w-[23.086px] shrink-0">
-            <span className="absolute left-[3.01px] top-[3.44px] h-[17.315px] w-[17.459px]">
-              <span className="absolute left-[2.17px] top-[2.17px] size-[13.027px]">
-                <Image
-                  src="/assets/neo/contact/phone.svg"
-                  alt=""
-                  aria-hidden
-                  width={22.001}
-                  height={22.001}
-                  className="absolute inset-[-5.76%] max-w-none"
-                />
-              </span>
+        <span className="flex items-center gap-[5px]">
+          {support && (
+            <span className="relative flex size-[15px] shrink-0 items-center justify-center">
+              <Image
+                src="/assets/neo/contact/phone.svg"
+                alt=""
+                aria-hidden
+                width={15}
+                height={15}
+                className="size-[14px] object-contain"
+              />
             </span>
-          </span>
-        )}
-        {label}
+          )}
+          <span>{label}</span>
+        </span>
         <span className={`transition-transform duration-200 ${active ? "rotate-180" : ""}`}>
           <NavChevron />
         </span>
@@ -427,9 +431,11 @@ export function NeoNavbarDesktop({
             type="button"
             aria-label="Close announcement"
             onClick={() => setAnnouncementVisible(false)}
-            className="absolute right-[max(calc((100vw_-_1440px)/2+49px),49px)] top-[6.5px] grid size-[7px] cursor-pointer place-items-center border-0 bg-transparent p-0"
+            className="absolute right-[max(calc((100vw_-_1440px)/2+44px),44px)] top-[2px] grid size-[18px] cursor-pointer place-items-center border-0 bg-transparent p-0 text-white transition-opacity hover:opacity-80"
           >
-            <img src="/assets/neo/main-image/close-icon.svg" alt="" className="block size-full" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true" className="block size-[9px]">
+              <path d="M0.75 0.75L7.75 7.75M7.75 0.75L0.75 7.75" strokeWidth="1.6" strokeLinecap="round" stroke="currentColor" />
+            </svg>
           </button>
         </aside>
       )}
