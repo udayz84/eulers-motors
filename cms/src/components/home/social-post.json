@@ -3,35 +3,13 @@
   "info": {
     "displayName": "Social Post",
     "icon": "play",
-    "description": "Individual community social post video card"
+    "description": "Individual YouTube video card for the homepage Social Wall"
   },
   "options": {},
   "attributes": {
-    "mediaImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": ["images"]
-    },
-    "duration": {
-      "type": "string"
-    },
-    "authorHandle": {
+    "youtubeUrl": {
       "type": "string",
       "required": true
-    },
-    "isOfficial": {
-      "type": "boolean",
-      "default": true
-    },
-    "likes": {
-      "type": "string"
-    },
-    "timeAgo": {
-      "type": "string"
-    },
-    "videoUrl": {
-      "type": "string"
     }
   }
 }

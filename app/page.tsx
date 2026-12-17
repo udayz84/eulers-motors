@@ -175,6 +175,7 @@ export default async function Home() {
   // 6. Social Wall Posts
   const socialPosts = data.socialWall?.posts?.map((p: any, idx: number) => ({
     id: `post-${p.id || idx + 1}`,
+    youtubeUrl: p.youtubeUrl || p.videoUrl || "",
     img: p.mediaImage
       ? mediaUrl(p.mediaImage)
       : `/assets/social/post-${["c", "d", "e", "a", "b"][idx % 5]}.png`,

@@ -164,9 +164,7 @@ export default function CustomerReviews({
   // Clean unmount if empty collection intentionally provided by CMS
   if (currentReviews.length === 0) return null;
 
-  // Repeat collection to provide comfortable desktop scroll runway
-  const repeats = Math.max(2, Math.ceil(12 / currentReviews.length));
-  const displayList = Array.from({ length: repeats }).flatMap(() => currentReviews);
+  const displayList = currentReviews;
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [ytMeta, setYtMeta] = useState<Record<string, { title: string; authorName?: string }>>({});

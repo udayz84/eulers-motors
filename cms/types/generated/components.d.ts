@@ -1120,18 +1120,12 @@ export interface HomeReviewsSection extends Struct.ComponentSchema {
 export interface HomeSocialPost extends Struct.ComponentSchema {
   collectionName: 'components_home_social_posts';
   info: {
-    description: 'Individual community social post video card';
+    description: 'Individual YouTube video card for the homepage Social Wall';
     displayName: 'Social Post';
     icon: 'play';
   };
   attributes: {
-    authorHandle: Schema.Attribute.String & Schema.Attribute.Required;
-    duration: Schema.Attribute.String;
-    isOfficial: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
-    likes: Schema.Attribute.String;
-    mediaImage: Schema.Attribute.Media<'images'>;
-    timeAgo: Schema.Attribute.String;
-    videoUrl: Schema.Attribute.String;
+    youtubeUrl: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 

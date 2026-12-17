@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import CarouselArrows from "../ui/CarouselArrows";
@@ -8,7 +9,8 @@ import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 export interface SocialPostItem {
   id?: string;
-  img: string;
+  youtubeUrl?: string | null;
+  img?: string;
   duration?: string;
   author?: {
     name?: string;
@@ -19,6 +21,49 @@ export interface SocialPostItem {
   likes?: string;
   timeAgo?: string;
   linkTheme?: "dark" | "frosted";
+}
+
+function extractYouTubeId(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+function YouTubeIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none">
+      <path
+        d="M23.498 6.186a2.994 2.994 0 0 0-2.108-2.12C19.53 3.56 12 3.56 12 3.56s-7.53 0-9.39.506A2.994 2.994 0 0 0 .502 6.186C0 8.057 0 12 0 12s0 3.943.502 5.814a2.994 2.994 0 0 0 2.108 2.12C4.47 20.44 12 20.44 12 20.44s7.53 0 9.39-.506a2.994 2.994 0 0 0 2.108-2.12C24 15.943 24 12 24 12s0-3.943-.502-5.814Z"
+        fill="#FF0000"
+      />
+      <path d="M9.6 15.568V8.432L15.818 12 9.6 15.568Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function YouTubeThumbnail({ videoId, alt }: { videoId: string; alt: string }) {
+  const [src, setSrc] = useState(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+
+  useEffect(() => {
+    setSrc(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+  }, [videoId]);
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => {
+        if (!src.endsWith("/mqdefault.jpg")) {
+          setSrc(`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`);
+        }
+      }}
+      className="absolute inset-0 block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  );
 }
 
 const DEFAULT_POSTS: readonly SocialPostItem[] = [
@@ -108,17 +153,85 @@ export default function SocialWall({
   // Clean unmount if empty collection intentionally provided by CMS
   if (currentPosts.length === 0) return null;
 
-  const repeats = Math.max(2, Math.ceil(12 / currentPosts.length));
-  const displayList = Array.from({ length: repeats }).flatMap(() => currentPosts);
+  const displayList = currentPosts;
 
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [ytMeta, setYtMeta] = useState<Record<string, { title: string; authorName?: string }>>({});
+  const [activeVideo, setActiveVideo] = useState<{
+    videoId: string;
+    title: string;
+    youtubeUrl: string;
+  } | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const isVisibleRef = useRef(true);
   const isDraggingRef = useRef(false);
   const isInteractingRef = useRef(false);
+  const isModalOpenRef = useRef(false);
   const interactionTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    isModalOpenRef.current = Boolean(activeVideo);
+  }, [activeVideo]);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeVideo]);
+
+  useEffect(() => {
+    const entries = currentPosts
+      .map((p) => {
+        const url = p.youtubeUrl || "";
+        const id = extractYouTubeId(url);
+        return id ? { id, url } : null;
+      })
+      .filter((x): x is { id: string; url: string } => Boolean(x));
+
+    const unique = Array.from(new Map(entries.map((e) => [e.id, e])).values());
+    if (unique.length === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      unique.map(async ({ id, url }) => {
+        try {
+          const res = await fetch(
+            `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`
+          );
+          if (!res.ok) return null;
+          const json = (await res.json()) as { title?: string; author_name?: string };
+          return { videoId: id, title: json.title || "", authorName: json.author_name };
+        } catch {
+          return null;
+        }
+      })
+    ).then((results) => {
+      if (cancelled) return;
+      const next: Record<string, { title: string; authorName?: string }> = {};
+      for (const item of results) {
+        if (item && item.title) {
+          next[item.videoId] = { title: item.title, authorName: item.authorName };
+        }
+      }
+      if (Object.keys(next).length > 0) {
+        setYtMeta((prev) => ({ ...prev, ...next }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentPosts]);
 
   const updateProgress = useCallback(() => {
     const el = scrollRef.current;
@@ -215,7 +328,8 @@ export default function SocialWall({
         !reducedMotion &&
         isVisibleRef.current &&
         !isDraggingRef.current &&
-        !isInteractingRef.current
+        !isInteractingRef.current &&
+        !isModalOpenRef.current
       ) {
         accumulator += speed * dt;
         if (accumulator >= 1) {
@@ -292,6 +406,69 @@ export default function SocialWall({
 
             {displayList.map((post, i) => {
               const originalIndex = i % currentPosts.length;
+              const rawYoutubeUrl = post.youtubeUrl || "";
+              const ytId = extractYouTubeId(rawYoutubeUrl);
+              const meta = ytId ? ytMeta[ytId] : undefined;
+              const ytTitle = meta?.title || "Euler Customer Story";
+              const ytAuthor = meta?.authorName || "Euler Motors";
+
+              if (ytId) {
+                const openVideo = () => {
+                  pauseAutoScroll(1200);
+                  setActiveVideo({
+                    videoId: ytId,
+                    title: ytTitle,
+                    youtubeUrl: rawYoutubeUrl,
+                  });
+                };
+
+                return (
+                  <article
+                    key={`social-${i}-${ytId}`}
+                    data-social-index={originalIndex}
+                    onClick={openVideo}
+                    className="group relative flex w-[310px] shrink-0 cursor-pointer snap-center flex-col overflow-clip rounded-[14.614px] bg-[#0B1220] shadow-[0_10px_30px_rgba(14,47,109,0.16)] sm:w-[360px] lg:w-[440px] lg:rounded-[20.442px]"
+                  >
+                    <div className="relative aspect-video w-full overflow-hidden bg-black">
+                      <YouTubeThumbnail videoId={ytId} alt={ytTitle} />
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1220] via-black/15 to-transparent"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openVideo();
+                        }}
+                        aria-label={`Play ${ytTitle}`}
+                        className="absolute left-1/2 top-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-95 lg:size-[60px]"
+                      >
+                        <YouTubeIcon className="size-7 lg:size-8" />
+                      </button>
+                    </div>
+
+                    <div className="relative flex flex-1 flex-col justify-between gap-3 bg-gradient-to-b from-[#0B1220] to-[#060A14] px-4 pb-4 pt-3 lg:px-5 lg:pb-5">
+                      <div className="flex flex-col gap-1">
+                        <p className="line-clamp-2 font-display text-[15px] font-bold leading-snug tracking-[-0.3px] text-white lg:text-[17px]">
+                          {ytTitle}
+                        </p>
+                        <span className="text-[12px] font-medium text-white/65 lg:text-[13px]">
+                          {ytAuthor}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-white/95 backdrop-blur-md transition-colors group-hover:border-white/30 group-hover:bg-white/15">
+                          <YouTubeIcon className="size-4 shrink-0" />
+                          <span>Watch customer story</span>
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              }
+
               const duration = post.duration || "02:00";
               const author = post.author || { handle: "@eulermotors", isOfficial: true };
               const likes = post.likes || "4,820 likes";
@@ -305,7 +482,7 @@ export default function SocialWall({
                   className="relative h-[400px] w-[300px] shrink-0 snap-center overflow-clip rounded-2xl lg:h-[519.574px] lg:w-[390px] lg:rounded-[20.442px]"
                 >
                   <Image
-                    src={post.img}
+                    src={post.img || "/assets/social/post-c.png"}
                     alt="Euler trucks in action"
                     fill
                     sizes="400px"
@@ -473,6 +650,64 @@ export default function SocialWall({
           </div>
         </div>
       </div>
+
+      {/* Centered responsive YouTube modal popup */}
+      {activeVideo &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            onClick={() => setActiveVideo(null)}
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6 lg:p-8"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-[#111] shadow-2xl ring-1 ring-white/15"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <YouTubeIcon className="size-5 shrink-0" />
+                  <p className="truncate text-[14px] font-semibold text-white sm:text-[15px]">
+                    {activeVideo.title}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={activeVideo.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden rounded-md border border-white/20 px-2.5 py-1 text-[12px] font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white sm:inline-block"
+                  >
+                    Open on YouTube
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(null)}
+                    aria-label="Close video"
+                    className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                  >
+                    <svg viewBox="0 0 24 24" className="size-4" stroke="currentColor" strokeWidth={2.2} fill="none">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="relative aspect-video w-full bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1&playsinline=1&rel=0`}
+                  title={activeVideo.title}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
