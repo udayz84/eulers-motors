@@ -32,13 +32,15 @@ const PARTNER_LOGOS = [
 
 function PartnerLogoGroup({
   scale = 1,
-  height = 100,
-  gapClass = "gap-[62px] pr-[62px]",
+  cardHeight = 88,
+  cardWidth = 192,
+  gapClass = "gap-[32px] pr-[32px]",
   rowKey = "desktop",
   duplicate = false,
 }: {
   scale?: number;
-  height?: number;
+  cardHeight?: number;
+  cardWidth?: number;
   gapClass?: string;
   rowKey?: string;
   duplicate?: boolean;
@@ -51,15 +53,16 @@ function PartnerLogoGroup({
       {PARTNER_LOGOS.map((logo, index) => (
         <div
           key={`${rowKey}-${duplicate ? "dup-" : ""}${logo.name}-${index}`}
-          className="relative flex shrink-0 items-center justify-center"
+          className="relative flex shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-[#1B1E22]/85 backdrop-blur-sm"
           style={{
-            height: `${height}px`,
-            width: `${(logo.width * scale).toFixed(3)}px`,
+            height: `${cardHeight}px`,
+            width: `${cardWidth}px`,
+            padding: `${Math.round(16 * scale)}px ${Math.round(26 * scale)}px`,
           }}
         >
           <img
             alt={duplicate ? "" : logo.name}
-            className="pointer-events-none size-full max-w-none object-contain"
+            className="pointer-events-none max-h-full max-w-full object-contain"
             src={logo.src}
           />
         </div>
@@ -72,7 +75,7 @@ export default function NeoAboutPartners() {
   return (
     <>
       <section
-        className="relative hidden h-[386px] w-full flex-col items-center justify-between overflow-hidden bg-black py-[51px] lg:flex"
+        className="relative hidden h-[340px] w-full flex-col items-center justify-center gap-[42px] overflow-hidden bg-black py-[52px] lg:flex"
         data-node-id="4621:16667"
         data-name="Partners"
       >
@@ -98,16 +101,16 @@ export default function NeoAboutPartners() {
 
         {/* Header */}
         <div className="relative z-10 flex w-full max-w-[1440px] flex-col items-center px-5">
-          <div className="flex h-[160px] w-[437px] max-w-full shrink-0 flex-col items-center gap-[14px] text-center text-white">
-            <h2 className="h-[96px] w-[405px] max-w-full font-display text-[42px] font-semibold leading-[48px] tracking-[-0.84px] text-white">
-              Built with the right people.
-            </h2>
-            <div className="h-[50px] w-[437px] max-w-full font-sans text-[18px] font-normal leading-[25px] text-white">
-              <p className="m-0 leading-[25px]">
-                Partners across technology, finance, service and
-              </p>
-              <p className="m-0 leading-[25px]">mobility help us keep moving.</p>
+          <div className="flex max-w-full shrink-0 flex-col items-center gap-[12px] text-center text-white">
+            <div className="flex items-center gap-[10px]">
+              <img src="/assets/neo/about/logo.svg" alt="" className="size-[14px] shrink-0" />
+              <span className="font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-white/90">
+                Partners and Investors
+              </span>
             </div>
+            <h2 className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-white">
+              Trusted by investors.
+            </h2>
           </div>
         </div>
 
@@ -159,21 +162,23 @@ export default function NeoAboutPartners() {
 
         {/* Header */}
         <div className="relative z-10 flex w-full flex-col items-center px-[20px] min-[640px]:max-[1023px]:px-8">
-          <div className="flex w-[353px] max-w-full flex-col items-center gap-[14px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
+          <div className="flex w-[353px] max-w-full flex-col items-center gap-[10px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
+            <div className="flex items-center gap-[8px]">
+              <img src="/assets/neo/about/logo.svg" alt="" className="size-[12px] shrink-0" />
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.06em] text-white/90">
+                Partners and Investors
+              </span>
+            </div>
             <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:text-[36px] min-[640px]:max-[1023px]:leading-[1.15]">
-              Built with the right people.
+              Trusted by investors.
             </h2>
-            <p className="m-0 max-w-[319px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[460px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]">
-              Partners across technology, finance, service and mobility help us
-              keep moving.
-            </p>
           </div>
         </div>
 
         {/* Dual-Row Seamless Infinite Logos Marquee */}
         <div
           aria-label="Our partners"
-          className="relative z-10 mt-[34.15px] flex w-full flex-col gap-[30.3px] overflow-hidden"
+          className="relative z-10 mt-[28px] flex w-full flex-col gap-[16px] overflow-hidden"
           style={{
             maskImage:
               "linear-gradient(to right, transparent 0px, black 49px, black calc(100% - 49px), transparent 100%)",
@@ -190,9 +195,10 @@ export default function NeoAboutPartners() {
                 {[0, 1, 2, 3].map((copy) => (
                   <PartnerLogoGroup
                     key={`${row.id}-${copy}`}
-                    scale={MOBILE_LOGO_SCALE}
-                    height={35.704}
-                    gapClass="gap-[24px] pr-[24px]"
+                    scale={0.55}
+                    cardHeight={52}
+                    cardWidth={116}
+                    gapClass="gap-[14px] pr-[14px]"
                     rowKey={`${row.id}-${copy}`}
                     duplicate={copy > 0}
                   />
