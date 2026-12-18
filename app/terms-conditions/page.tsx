@@ -6,7 +6,7 @@ import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import PolicyAccordion from "@/components/sections/legal/PolicyAccordion";
 import { getTermsConditionsPageData, mediaUrl } from "@/lib/strapi/client";
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getTermsConditionsPageData();

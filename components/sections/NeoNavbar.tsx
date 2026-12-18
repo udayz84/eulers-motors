@@ -421,12 +421,22 @@ export function NeoNavbarDesktop({
     >
       {announcementVisible && (
         <aside
-          className="relative z-40 h-[22px] w-full bg-black text-white"
+          className="relative z-40 flex h-[22px] w-full items-center justify-center bg-black text-white"
           data-node-id="4064:13675"
         >
-          <p className="absolute left-1/2 top-0 h-[19px] w-[290px] -translate-x-1/2 whitespace-nowrap font-sans text-[14px] font-[700] leading-[19px]">
-            Euler - Explore our electric 4 wheeler range
-          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 whitespace-nowrap font-sans text-[14px] font-[700] leading-[19px] text-white no-underline hover:underline"
+          >
+            <Image
+              src="/assets/nav/logo-white.svg"
+              alt="Euler"
+              width={66}
+              height={14}
+              className="h-[13px] w-auto shrink-0"
+            />
+            <span>Euler - Explore our electric 4 wheeler range</span>
+          </Link>
           <button
             type="button"
             aria-label="Close announcement"

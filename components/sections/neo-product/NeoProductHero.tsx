@@ -342,10 +342,6 @@ export default function NeoProductHero() {
                   <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d] whitespace-nowrap">
                     {selectedVariant.range}
                   </span>
-                  <span className="size-[4px] rounded-full bg-[rgba(14,47,109,0.3)]" />
-                  <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d] whitespace-nowrap">
-                    {selectedVariant.price}
-                  </span>
                 </span>
               </span>
             </span>
@@ -378,7 +374,7 @@ export default function NeoProductHero() {
                 >
                   <span className="font-sans text-[13px] font-bold text-[#0e2f6d]">{v.name}</span>
                   <span className="font-sans text-[12px] font-medium text-[#0e2f6d]">
-                    {v.range} · {v.price}
+                    {v.range}
                   </span>
                 </button>
               ))}
@@ -566,10 +562,6 @@ export default function NeoProductHero() {
                   <span className="flex items-center gap-[4px]">
                     <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d]">
                       {selectedVariant.range}
-                    </span>
-                    <span className="size-[4px] rounded-full bg-[rgba(204,204,204,0.5)]" />
-                    <span className="font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0e2f6d]">
-                      {selectedVariant.price}
                     </span>
                   </span>
                 </span>

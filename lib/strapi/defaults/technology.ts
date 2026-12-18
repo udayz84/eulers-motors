@@ -262,10 +262,34 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
     title: "Charge Right. Drive with Confidence.",
     subtitle:
       "Flexible home and public fast-charging options built to keep your fleet moving.",
-    homeTabLabel: "Home",
-    publicTabLabel: "Public",
-    homeImage: "/uploads/tech_charging_showcase_fddc0bd107.webp",
-    publicImage: "/uploads/tech_charging_showcase_fddc0bd107.webp",
+    home: {
+      label: "Home",
+      image: "/uploads/tech_charging_showcase_fddc0bd107.webp",
+      dos: [
+        { text: "Use the onboard charging option specified for your Euler vehicle." },
+        { text: "Check your vehicle's charging specifications before connecting." },
+        { text: "Follow the recommended charging method for your model." },
+      ],
+      donts: [
+        { text: "Don't use a charging setup incompatible with your vehicle." },
+        { text: "Don't assume every Euler model has the same charging configuration." },
+        { text: "Don't use a connector that isn't supported by your vehicle." },
+      ],
+    },
+    public: {
+      label: "Public",
+      image: "/uploads/tech_charging_showcase_fddc0bd107.webp",
+      dos: [
+        { text: "Use CCS2 or GB/T, depending on your vehicle model." },
+        { text: "Check connector compatibility before choosing a charging point." },
+        { text: "Locate compatible charging points before planning your journey." },
+      ],
+      donts: [
+        { text: "Don't use connectors unsupported by your vehicle." },
+        { text: "Don't force an incompatible connector into the charging port." },
+        { text: "Don't assume all public charging points support your vehicle." },
+      ],
+    },
     actionTiles: [
       {
         title: "Find a Charging Station",
@@ -281,19 +305,7 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
       },
     ],
     dosTitle: "Do's",
-    dos: [
-      { text: "Locate nearby charging stations through the Shepherd App." },
-      { text: "Check connector compatibility before starting a charge." },
-      {
-        text: "Check station availability and plan your route accordingly.",
-      },
-    ],
     dontsTitle: "Don'ts",
-    donts: [
-      { text: "Don’t use incompatible charging connectors." },
-      { text: "Don’t leave your vehicle connected after charging is complete." },
-      { text: "Don’t begin a long journey without planning charging stops." },
-    ],
   },
   faqSection: {
     eyebrow: "FAQ",

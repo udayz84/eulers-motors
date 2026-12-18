@@ -104,86 +104,6 @@ const LR200_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSec
   ],
 };
 
-const LR200_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
-  {
-    id: "turbo-ev-1000-city",
-    name: "Turbo EV 1000 City",
-    image: "/assets/other-vehicles/turbo-ev-1000.png",
-    ground: "#4B423F",
-    href: "/products/turbo-ev-1000",
-    stats: [
-      { label: "On one charge", value: "135", unit: "km" },
-      { label: "Load capacity", value: "1,000", unit: "kg" },
-      { label: "Max speed", value: "65", unit: "kmph" },
-      { label: "Charging time", value: "4–4.5", unit: "hrs" },
-    ],
-  },
-  {
-    id: "turbo-ev-1000-range-maxx",
-    name: "Turbo EV 1000 Range Maxx",
-    image: "/assets/other-vehicles/turbo-ev-1000.png",
-    ground: "#4B423F",
-    href: "/products/turbo-ev-1000",
-    stats: [
-      { label: "On one charge", value: "180 ± 10", unit: "km" },
-      { label: "Load capacity", value: "1,000", unit: "kg" },
-      { label: "Max speed", value: "70", unit: "kmph" },
-      { label: "Charging time", value: "5–6", unit: "hrs" },
-    ],
-  },
-  {
-    id: "turbo-ev-1000-fast-charge",
-    name: "Turbo EV 1000 Fast Charge",
-    image: "/assets/other-vehicles/turbo-ev-1000.png",
-    ground: "#4B423F",
-    href: "/products/turbo-ev-1000",
-    stats: [
-      { label: "On one charge", value: "140 ± 10", unit: "km" },
-      { label: "Load capacity", value: "1,000", unit: "kg" },
-      { label: "Max speed", value: "70", unit: "kmph" },
-      { label: "Charging time", value: "4.5–5", unit: "hrs" },
-    ],
-  },
-  {
-    id: "hiload-sr",
-    name: "HiLoad SR",
-    image: "/assets/other-vehicles/hiload-ev.png",
-    ground: "#524F56",
-    href: "/products/hiload-ev",
-    stats: [
-      { label: "On one charge", value: "120", unit: "km" },
-      { label: "Max speed", value: "52", unit: "kmph" },
-      { label: "Charging time", value: "4 hrs 36 min", unit: "" },
-    ],
-  },
-  {
-    id: "hiload-xr",
-    name: "HiLoad XR",
-    image: "/assets/other-vehicles/hiload-ev.png",
-    ground: "#524F56",
-    href: "/products/hiload-ev",
-    stats: [
-      { label: "On one charge", value: "155", unit: "km" },
-      { label: "Load capacity", value: "702", unit: "kg (FB)" },
-      { label: "Max speed", value: "52", unit: "kmph" },
-      { label: "Charging time", value: "4 hrs 19 min", unit: "" },
-    ],
-  },
-  {
-    id: "storm-ev-t1500",
-    name: "Storm EV T1500",
-    image: "/assets/other-vehicles/storm-ev-t1500.png",
-    ground: "#4B423F",
-    href: "/products/storm-ev-t1500",
-    stats: [
-      { label: "On one charge", value: "140+", unit: "km" },
-      { label: "Load capacity", value: "1,500", unit: "kg" },
-      { label: "Max speed", value: "70", unit: "kmph" },
-      { label: "Charging time", value: "6 hrs", unit: "(3.3 kW AC)" },
-    ],
-  },
-];
-
 const T1500_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
   title: "The Strength Behind Every Delivery",
   cards: [
@@ -213,23 +133,6 @@ const T1500_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSec
     },
   ],
 };
-
-const T1500_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
-  ...LR200_OTHER_VEHICLES_FALLBACK.slice(0, 5),
-  {
-    id: "storm-ev-lr200",
-    name: "Storm EV LongRange 200",
-    image: "/assets/other-vehicles/storm-ev-lr200.webp",
-    ground: "#4B423F",
-    href: "/products/lr200",
-    stats: [
-      { label: "On one charge", value: "200+", unit: "km" },
-      { label: "Load capacity", value: "1,500", unit: "kg" },
-      { label: "Max speed", value: "70", unit: "kmph" },
-      { label: "Charging time", value: "5 hrs", unit: "(6.6 kW AC)" },
-    ],
-  },
-];
 
 const TURBO_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
   title: "The Strength Behind Every Delivery",
@@ -261,13 +164,6 @@ const TURBO_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSec
   ],
 };
 
-const TURBO_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
-  LR200_OTHER_VEHICLES_FALLBACK[3], // HiLoad SR
-  LR200_OTHER_VEHICLES_FALLBACK[4], // HiLoad XR
-  LR200_OTHER_VEHICLES_FALLBACK[5], // Storm EV T1500
-  T1500_OTHER_VEHICLES_FALLBACK[5], // Storm EV LongRange 200
-];
-
 const HILOAD_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
   title: "The Strength Behind Every Delivery.",
   cards: [
@@ -297,14 +193,6 @@ const HILOAD_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSe
     },
   ],
 };
-
-const HILOAD_OTHER_VEHICLES_FALLBACK: VehicleCard[] = [
-  LR200_OTHER_VEHICLES_FALLBACK[0], // Turbo EV 1000 City
-  LR200_OTHER_VEHICLES_FALLBACK[1], // Turbo EV 1000 Range Maxx
-  LR200_OTHER_VEHICLES_FALLBACK[2], // Turbo EV 1000 Fast Charge
-  LR200_OTHER_VEHICLES_FALLBACK[5], // Storm EV T1500
-  T1500_OTHER_VEHICLES_FALLBACK[5], // Storm EV LongRange 200
-];
 
 /** Hardcoded other-vehicle cards kept as fallback stats/colors per canonical slug. */
 const OTHER_VEHICLE_FALLBACKS: Record<string, VehicleCard> = {
@@ -440,10 +328,22 @@ export const PRODUCT_ALIASES: Record<string, ProductKey> = {
  */
 export default async function ProductDetailView({ slug }: { slug: ProductKey }) {
   const config = PRODUCT_CONFIG[slug];
-  const [product, homeData] = await Promise.all([
+  const otherSlugs = (["storm-ev-lr200", "turbo-ev-1000", "hiload-ev", "storm-ev-t1500"] as const).filter(
+    (s) => s !== slug
+  );
+  const [product, homeData, ...otherProducts] = await Promise.all([
     getProductDetail(slug),
     getHomePageData(),
+    ...otherSlugs.map((s) => getProductDetail(s)),
   ]);
+  const heroImagesBySlug: Record<string, string> = {};
+  otherSlugs.forEach((s, i) => {
+    const other = otherProducts[i];
+    const img = other?.hero?.mainImage || other?.image;
+    heroImagesBySlug[s] = img
+      ? mediaUrl(img, PRODUCT_CONFIG[s].truckImgFallback)
+      : PRODUCT_CONFIG[s].truckImgFallback;
+  });
 
   const specContent = VERIFY_CMS
     ? mapSpecContent(product?.specs) ?? {}
@@ -461,16 +361,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const isHiLoad = slug === "hiload-ev";
   const otherVehicles = VERIFY_CMS
     ? mapOtherVehicles(product?.otherVehicles?.items) ?? []
-    : mapOtherVehicles(product?.otherVehicles?.items) ??
-      (isLr200
-        ? LR200_OTHER_VEHICLES_FALLBACK
-        : isT1500
-          ? T1500_OTHER_VEHICLES_FALLBACK
-          : isTurbo
-            ? TURBO_OTHER_VEHICLES_FALLBACK
-            : isHiLoad
-              ? HILOAD_OTHER_VEHICLES_FALLBACK
-              : undefined);
+    : mapOtherVehicles(product?.otherVehicles?.items);
   const overviewData =
     product?.overview ??
     (isLr200
@@ -671,7 +562,11 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           data={overviewData}
           variantOverviewCards={Object.keys(variantOverviewCards).length ? variantOverviewCards : undefined}
         />
-        <ProductOtherVehicles currentVehicleId={slug} vehicles={otherVehicles} />
+        <ProductOtherVehicles
+          currentVehicleId={slug}
+          vehicles={otherVehicles}
+          heroImagesBySlug={heroImagesBySlug}
+        />
         <ContactSection
           eyebrow={homeData.contactSection?.eyebrow}
           title={homeData.contactSection?.title}

@@ -133,9 +133,11 @@ const ALL_OTHER_VEHICLES: VehicleCard[] = [
 export default function ProductOtherVehicles({
   currentVehicleId,
   vehicles,
+  heroImagesBySlug,
 }: {
   currentVehicleId?: string;
   vehicles?: VehicleCard[];
+  heroImagesBySlug?: Record<string, string>;
 } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -218,15 +220,51 @@ export default function ProductOtherVehicles({
               key={vehicle.id}
               className="relative h-[353px] w-[320px] shrink-0 snap-start overflow-hidden rounded-[8px] bg-surface sm:h-[485px] sm:w-[720px]"
             >
-              {/* Vehicle photo render — per-vehicle framing tweaks (art compositions differ) */}
-              <Image
-                src={vehicle.image}
-                alt={vehicle.name}
-                fill
-                sizes="(min-width: 640px) 720px, 320px"
-                className={`object-cover pointer-events-none ${VEHICLE_IMAGE_STYLES[vehicle.id] ?? "object-center"}`}
-                priority={index < 3}
-              />
+              {/* Hero warehouse tunnel background behind transparent hero vehicle render */}
+              {heroImagesBySlug?.[vehicle.id] && (
+                <Image
+                  src="/images/vehicel images.png"
+                  alt=""
+                  fill
+                  sizes="(min-width: 640px) 720px, 320px"
+                  className="object-cover object-bottom pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
+
+              {/* Vehicle photo render — uses product hero image + ground shadow when wired */}
+              {heroImagesBySlug?.[vehicle.id] ? (
+                <div className="pointer-events-none absolute inset-x-0 top-[40px] bottom-[84px] sm:top-[52px] sm:bottom-[96px]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-[79%] h-[22px] w-[58%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[6px] sm:h-[30px]"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
+                    }}
+                  />
+                  <Image
+                    src={heroImagesBySlug[vehicle.id]}
+                    alt={vehicle.name}
+                    fill
+                    sizes="(min-width: 640px) 720px, 320px"
+                    quality={100}
+                    className={`relative z-10 object-contain drop-shadow-[0_14px_12px_rgba(4,18,49,0.22)] scale-[1.12] sm:scale-[1.18] ${
+                      vehicle.id === "storm-ev-lr200" ? "translate-y-3 sm:translate-y-5" : ""
+                    }`}
+                    priority={index < 3}
+                  />
+                </div>
+              ) : (
+                <Image
+                  src={vehicle.image}
+                  alt={vehicle.name}
+                  fill
+                  sizes="(min-width: 640px) 720px, 320px"
+                  className={`object-cover pointer-events-none ${VEHICLE_IMAGE_STYLES[vehicle.id] ?? "object-center"}`}
+                  priority={index < 3}
+                />
+              )}
 
               {/* Vehicle Title & Explore Link */}
               <div className="absolute left-4 right-4 top-[14px] z-10 flex items-center justify-between sm:left-6 sm:right-6 sm:top-[23px]">
@@ -322,6 +360,7 @@ export default function ProductOtherVehicles({
           rowId="other-vehicles-snap-row"
           label="other vehicles"
           variant="blue"
+          rightArrowClassName="right-[84px] lg:right-[92px] xl:right-[max(92px,calc((100vw-1440px)/2+50px))]"
           onStep={() => updateProgress()}
         />
       </div>

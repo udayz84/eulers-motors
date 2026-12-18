@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -43,7 +44,16 @@ export default function NeoHeaderMobile({
     >
       {announcementVisible && (
         <div className="flex h-6 shrink-0 items-center justify-between self-stretch bg-[#121212] px-5 py-1 font-sans text-[10px] font-[700] not-italic leading-normal text-white min-[640px]:max-[1023px]:h-[30px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:text-[12px]">
-          <span>Euler - Explore our electric 4 wheeler range</span>
+          <Link href="/" className="inline-flex items-center gap-1.5 text-white no-underline hover:underline">
+            <Image
+              src="/assets/nav/logo-white.svg"
+              alt="Euler"
+              width={48}
+              height={10}
+              className="h-[10px] w-auto shrink-0 min-[640px]:max-[1023px]:h-[12px]"
+            />
+            <span>Euler - Explore our electric 4 wheeler range</span>
+          </Link>
           <button
             type="button"
             aria-label="Close announcement"

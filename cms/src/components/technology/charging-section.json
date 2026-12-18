@@ -18,25 +18,15 @@
     "subtitle": {
       "type": "text"
     },
-    "homeTabLabel": {
-      "type": "string",
-      "default": "Home"
+    "home": {
+      "type": "component",
+      "repeatable": false,
+      "component": "technology.charging-tab"
     },
-    "publicTabLabel": {
-      "type": "string",
-      "default": "Public"
-    },
-    "homeImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": ["images"]
-    },
-    "publicImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": ["images"]
+    "public": {
+      "type": "component",
+      "repeatable": false,
+      "component": "technology.charging-tab"
     },
     "actionTiles": {
       "type": "component",
@@ -47,29 +37,9 @@
       "type": "string",
       "default": "Do's"
     },
-    "dos": {
-      "type": "component",
-      "repeatable": true,
-      "component": "technology.charging-rule"
-    },
     "dontsTitle": {
       "type": "string",
       "default": "Don'ts"
-    },
-    "donts": {
-      "type": "component",
-      "repeatable": true,
-      "component": "technology.charging-rule"
-    },
-    "publicDos": {
-      "type": "component",
-      "repeatable": true,
-      "component": "technology.charging-rule"
-    },
-    "publicDonts": {
-      "type": "component",
-      "repeatable": true,
-      "component": "technology.charging-rule"
     }
   }
 }

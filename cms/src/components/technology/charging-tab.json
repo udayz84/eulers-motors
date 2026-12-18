@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_technology_charging_tabs",
+  "info": {
+    "displayName": "Charging Tab",
+    "icon": "bulletList",
+    "description": "Grouped charging tab settings (label, image, Do's and Don'ts)"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "dos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "technology.charging-rule"
+    },
+    "donts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "technology.charging-rule"
+    }
+  }
+}

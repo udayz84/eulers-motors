@@ -228,11 +228,11 @@ export default function ContactSection({
 
   return (
     <section id="book-test-drive" className="relative overflow-clip bg-white" aria-label="Contact">
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-6 pt-6 lg:flex-row lg:items-stretch lg:justify-between lg:gap-10 lg:px-[80px] lg:pb-[42px] lg:pt-[64px]">
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-6 pt-6 lg:flex-row lg:items-stretch lg:justify-between lg:gap-6 lg:pl-10 lg:pr-20 lg:pb-[42px] lg:pt-[64px] min-[1360px]:gap-10 min-[1360px]:px-[80px]">
         {/* left column — heading top · contacts bottom */}
-        <div className="relative flex flex-col gap-6 lg:justify-between lg:gap-0">
+        <div className="relative flex min-w-0 flex-1 flex-col gap-6 lg:justify-between lg:gap-0 min-[1360px]:flex-none">
           <div
-            className="pointer-events-none absolute left-[-8px] top-[139.55px] hidden h-[441px] w-[631px] overflow-hidden rounded-[8px] lg:block"
+            className="pointer-events-none absolute left-[-8px] top-[139.55px] hidden h-[441px] w-full max-w-[631px] overflow-hidden rounded-[8px] lg:block min-[1360px]:w-[631px]"
             aria-hidden="true"
           >
             <Image
@@ -345,7 +345,7 @@ export default function ContactSection({
         {/* form card — desktop variant */}
         <form
           onSubmit={handleSubmit}
-          className="hidden w-[517px] shrink-0 flex-col gap-8 rounded-2xl bg-surface p-8 lg:flex"
+          className="hidden w-[470px] shrink-0 flex-col gap-8 rounded-2xl bg-surface p-7 lg:flex min-[1360px]:w-[517px] min-[1360px]:p-8"
         >
           <div className="flex flex-col gap-3">
             <h3 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-ink">
@@ -471,13 +471,13 @@ export default function ContactSection({
 
 function ContactCard({ icon, title, sub }: { icon: string; title: string; sub: string }) {
   return (
-    <div className="flex w-full items-center gap-2.5 rounded-[8px] bg-surface p-2 lg:w-auto lg:gap-6 lg:rounded-2xl lg:p-5">
-      <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[6px] bg-deep-card lg:size-[58px] lg:rounded-[8.12px] lg:bg-white">
+    <div className="flex w-full items-center gap-2.5 rounded-[8px] bg-surface p-2 lg:w-auto lg:gap-4 lg:rounded-2xl lg:p-4 min-[1360px]:gap-6 min-[1360px]:p-5">
+      <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[6px] bg-deep-card lg:size-[50px] lg:rounded-[8.12px] lg:bg-white min-[1360px]:size-[58px]">
         <Image src={icon} alt="" width={16} height={16} aria-hidden className="size-4 brightness-0 invert lg:hidden" />
-        <Image src={icon} alt="" width={24} height={24} aria-hidden className="hidden size-6 lg:block" />
+        <Image src={icon} alt="" width={24} height={24} aria-hidden className="hidden size-5 lg:block min-[1360px]:size-6" />
       </span>
       <span className="flex flex-col gap-[6px] leading-[1.15]">
-        <span className="whitespace-nowrap text-[14px] font-bold tracking-[-0.32px] text-ink lg:text-[16px]">{title}</span>
+        <span className="whitespace-nowrap text-[14px] font-bold tracking-[-0.32px] text-ink lg:text-[15px] min-[1360px]:text-[16px]">{title}</span>
         <span className="whitespace-nowrap text-[12px] font-medium tracking-[-0.24px] text-ink">{sub}</span>
       </span>
     </div>

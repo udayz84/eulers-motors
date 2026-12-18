@@ -340,9 +340,6 @@ export default function ProductLoanCalculator({
                         </div>
                         <span className="font-sans text-[13px] font-semibold text-white">{v.name}</span>
                       </div>
-                      <span className="font-sans text-[11px] text-white/50">
-                        ₹{(v.price / 100000).toFixed(2)} Lakh
-                      </span>
                     </button>
                   ))}
                 </div>

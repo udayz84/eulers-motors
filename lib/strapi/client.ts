@@ -1253,13 +1253,21 @@ export async function getTechnologyPageData(): Promise<StrapiTechnologyPageData>
     },
     chargingSection: {
       populate: {
-        homeImage: { populate: "*" },
-        publicImage: { populate: "*" },
+        home: {
+          populate: {
+            image: { populate: "*" },
+            dos: { populate: "*" },
+            donts: { populate: "*" },
+          },
+        },
+        public: {
+          populate: {
+            image: { populate: "*" },
+            dos: { populate: "*" },
+            donts: { populate: "*" },
+          },
+        },
         actionTiles: { populate: "*" },
-        dos: { populate: "*" },
-        donts: { populate: "*" },
-        publicDos: { populate: "*" },
-        publicDonts: { populate: "*" },
       },
     },
     faqSection: {

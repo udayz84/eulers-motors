@@ -59,17 +59,17 @@ const NAV_LINKS: readonly { label: string; href: string }[] = [
 
 /** Mobile Products menu cards — payloads from the Figma mega-menu data */
 const PRODUCT_MOBILE: readonly { label: string; desc?: string; href?: string }[] = [
-  { label: "Storm EV LongRange 200", desc: "1,500 kg", href: "/products/lr200" },
-  { label: "Storm EV T1500", desc: "1,500 kg", href: "/products/storm-ev-t1500" },
-  { label: "HiLoad EV", desc: "688 kg", href: "/products/hiload-ev" },
   { label: "Turbo EV 1000", desc: "1,000 kg", href: "/products/turbo-ev-1000" },
+  { label: "Storm EV T1500", desc: "1,500 kg", href: "/products/storm-ev-t1500" },
+  { label: "Storm EV LongRange 200", desc: "1,500 kg", href: "/products/lr200" },
+  { label: "HiLoad EV", desc: "688 kg", href: "/products/hiload-ev" },
 ];
 
 /** Product mega-menu data (Figma "Property 1=Component 4" variant of Component 20) */
 const MEGA_4W = [
-  { name: "Storm EV LR 200", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png", href: "/products/lr200" },
-  { name: "Storm EV T1500", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_T1500_1440_862px_8617cc8191.png", href: "/products/storm-ev-t1500" },
   { name: "Turbo EV 1000", payload: "1,000 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_3_421fc1a1c6.png", href: "/products/turbo-ev-1000" },
+  { name: "Storm EV T1500", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_T1500_1440_862px_8617cc8191.png", href: "/products/storm-ev-t1500" },
+  { name: "Storm EV LR 200", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png", href: "/products/lr200" },
 ];
 const MEGA_3W = [{ name: "HiLoad EV", payload: "688 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_2_0f412a5115.png", href: "/products/hiload-ev" }];
 
@@ -428,10 +428,17 @@ export default function Navbar({
           }}
         >
           <Link
-            href="/products"
-            className="font-bold text-white text-[10px] leading-none tracking-[0.1px] hover:underline lg:text-[14px]"
+            href="/neo"
+            className="inline-flex items-center gap-1.5 font-bold text-white text-[10px] leading-none tracking-[0.1px] hover:underline lg:gap-2 lg:text-[14px]"
           >
-            Neo by Euler - Explore our electric 3 wheeler range
+            <Image
+              src="/assets/neo/main-image/logo.svg"
+              alt="NEO"
+              width={14}
+              height={14}
+              className="size-[11px] shrink-0 brightness-0 invert lg:size-[13px]"
+            />
+            <span>Neo by Euler - Explore our electric 3 wheeler range</span>
           </Link>
           <button
             type="button"

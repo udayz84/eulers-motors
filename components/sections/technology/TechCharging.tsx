@@ -37,20 +37,28 @@ export default function TechCharging({ data }: TechChargingProps) {
   const eyebrow = data?.eyebrow || "";
   const title = data?.title || "";
   const subtitle = data?.subtitle || "";
-  const homeTabLabel = data?.homeTabLabel || "";
-  const publicTabLabel = data?.publicTabLabel || "";
+  const homeTabLabel = data?.home?.label || "";
+  const publicTabLabel = data?.public?.label || "";
 
-  const homeImgUrl = mediaUrl(data?.homeImage);
-  const publicImgUrl = mediaUrl(data?.publicImage);
+  const homeImgUrl = mediaUrl(data?.home?.image);
+  const publicImgUrl = mediaUrl(data?.public?.image);
   const activeImgUrl = (chargingMode === "home" ? homeImgUrl : publicImgUrl) || publicImgUrl || homeImgUrl;
 
   const actionTiles: StrapiTechnologyChargingTile[] = data?.actionTiles || [];
   const dosTitle = data?.dosTitle || "";
   const dontsTitle = data?.dontsTitle || "";
-  const homeDos = (data?.dos || []).map((item) => item.text).filter(Boolean);
-  const homeDonts = (data?.donts || []).map((item) => item.text).filter(Boolean);
-  const publicDos = (data?.publicDos || []).map((item) => item.text).filter(Boolean);
-  const publicDonts = (data?.publicDonts || []).map((item) => item.text).filter(Boolean);
+  const homeDos = (data?.home?.dos || [])
+    .map((item) => item.text)
+    .filter(Boolean);
+  const homeDonts = (data?.home?.donts || [])
+    .map((item) => item.text)
+    .filter(Boolean);
+  const publicDos = (data?.public?.dos || [])
+    .map((item) => item.text)
+    .filter(Boolean);
+  const publicDonts = (data?.public?.donts || [])
+    .map((item) => item.text)
+    .filter(Boolean);
   const dos = chargingMode === "home" ? homeDos : (publicDos.length ? publicDos : homeDos);
   const donts = chargingMode === "home" ? homeDonts : (publicDonts.length ? publicDonts : homeDonts);
 

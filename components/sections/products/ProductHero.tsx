@@ -56,7 +56,7 @@ function VariantOptions({ selectedIndex, onSelect, variants }: Pick<VariantSelec
           </span>
           <span className="min-w-0">
             <span className="block truncate font-sans text-[13px] font-bold leading-tight text-[#0E2F6D]">{variant.name}</span>
-            <span className="block truncate font-sans text-[11px] font-medium leading-tight text-[#0E2F6D]">{variant.range} · {variant.price}</span>
+            <span className="block truncate font-sans text-[11px] font-medium leading-tight text-[#0E2F6D]">{variant.range}</span>
           </span>
         </button>
       ))}
@@ -169,8 +169,6 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
               </span>
               <div className="flex items-center gap-1 font-sans text-[12px] font-medium leading-[115%] tracking-[-0.24px] text-[#0E2F6D] whitespace-nowrap">
                 <span>{selected.range}</span>
-                <span className="size-[3px] shrink-0 rounded-full bg-[#0E2F6D]/40" />
-                <span>{selected.price}</span>
               </div>
             </div>
           </div>
@@ -300,10 +298,6 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
             <div className="flex items-center gap-1">
               <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
                 {selected.range}
-              </p>
-              <span className="size-[4px] shrink-0 rounded-full bg-[#0E2F6D]/20" />
-              <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
-                {selected.price}
               </p>
             </div>
           </div>

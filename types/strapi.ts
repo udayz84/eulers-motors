@@ -1371,22 +1371,24 @@ export interface StrapiTechnologyChargingRule {
   text: string;
 }
 
+export interface StrapiTechnologyChargingTab {
+  id?: number;
+  label?: string;
+  image?: StrapiMedia | string;
+  dos?: StrapiTechnologyChargingRule[];
+  donts?: StrapiTechnologyChargingRule[];
+}
+
 export interface StrapiTechnologyChargingSection {
   id?: number;
   eyebrow?: string;
   title?: string;
   subtitle?: string;
-  homeTabLabel?: string;
-  publicTabLabel?: string;
-  homeImage?: StrapiMedia | string;
-  publicImage?: StrapiMedia | string;
+  home?: StrapiTechnologyChargingTab;
+  public?: StrapiTechnologyChargingTab;
   actionTiles?: StrapiTechnologyChargingTile[];
   dosTitle?: string;
-  dos?: StrapiTechnologyChargingRule[];
   dontsTitle?: string;
-  donts?: StrapiTechnologyChargingRule[];
-  publicDos?: StrapiTechnologyChargingRule[];
-  publicDonts?: StrapiTechnologyChargingRule[];
 }
 
 export interface StrapiTechnologyFaqItem {

@@ -1991,21 +1991,29 @@ export interface TechnologyChargingSection extends Struct.ComponentSchema {
   };
   attributes: {
     actionTiles: Schema.Attribute.Component<'technology.charging-tile', true>;
-    donts: Schema.Attribute.Component<'technology.charging-rule', true>;
     dontsTitle: Schema.Attribute.String & Schema.Attribute.DefaultTo<"Don'ts">;
-    dos: Schema.Attribute.Component<'technology.charging-rule', true>;
     dosTitle: Schema.Attribute.String & Schema.Attribute.DefaultTo<"Do's">;
     eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Charging'>;
-    homeImage: Schema.Attribute.Media<'images'>;
-    homeTabLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Home'>;
-    publicDonts: Schema.Attribute.Component<'technology.charging-rule', true>;
-    publicDos: Schema.Attribute.Component<'technology.charging-rule', true>;
-    publicImage: Schema.Attribute.Media<'images'>;
-    publicTabLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Public'>;
+    home: Schema.Attribute.Component<'technology.charging-tab', false>;
+    public: Schema.Attribute.Component<'technology.charging-tab', false>;
     subtitle: Schema.Attribute.Text;
     title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Where Will I Charge?'>;
+  };
+}
+
+export interface TechnologyChargingTab extends Struct.ComponentSchema {
+  collectionName: 'components_technology_charging_tabs';
+  info: {
+    description: "Grouped charging tab settings (label, image, Do's and Don'ts)";
+    displayName: 'Charging Tab';
+    icon: 'bulletList';
+  };
+  attributes: {
+    donts: Schema.Attribute.Component<'technology.charging-rule', true>;
+    dos: Schema.Attribute.Component<'technology.charging-rule', true>;
+    image: Schema.Attribute.Media<'images'>;
+    label: Schema.Attribute.String;
   };
 }
 
@@ -2399,6 +2407,7 @@ declare module '@strapi/strapi' {
       'shared.stat-item': SharedStatItem;
       'technology.charging-rule': TechnologyChargingRule;
       'technology.charging-section': TechnologyChargingSection;
+      'technology.charging-tab': TechnologyChargingTab;
       'technology.charging-tile': TechnologyChargingTile;
       'technology.faq-item': TechnologyFaqItem;
       'technology.faq-section': TechnologyFaqSection;

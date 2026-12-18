@@ -142,8 +142,6 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
               </span>
               <div className="flex items-center gap-1 font-sans text-[12px] font-medium leading-[115%] tracking-[-0.24px] text-[#0E2F6D]">
                 <span>{selected.range}</span>
-                <span className="size-[3px] rounded-full bg-[#0E2F6D]/40" />
-                <span>{selected.price}</span>
               </div>
             </div>
           </div>
@@ -188,7 +186,6 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
                   </div>
                   <span className="text-[13px]">{v.name}</span>
                 </div>
-                <span className="text-[12px] text-[#0E2F6D] font-semibold">{v.price}</span>
               </button>
             ))}
           </div>
@@ -227,10 +224,6 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
               <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
                 {selected.range}
               </p>
-              <span className="size-[4px] shrink-0 rounded-full bg-[#0E2F6D]/20" />
-              <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
-                {selected.price}
-              </p>
             </div>
           </div>
         </div>
@@ -265,7 +258,6 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
                 </div>
                 <span className="text-[13px]">{v.name}</span>
               </div>
-              <span className="text-[12px] font-semibold text-[#0E2F6D]">{v.price}</span>
             </button>
           ))}
         </div>

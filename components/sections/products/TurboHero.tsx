@@ -47,12 +47,12 @@ const TURBO_VARIANTS: HeroVariant[] = [
   },
   {
     name: "Turbo EV 1000 Range Maxx",
-    range: "180 ± 10 km Real Range",
+    range: "180 km+ Range",
     price: "₹6.99 L",
     image: "vehicle-turbo-1000-clean.png",
-    tagline: "Go further with extended range. Delivers up to 180 ± 10 km on a single charge.",
+    tagline: "Go further with extended range. Delivers 180 km+ Range on a single charge.",
     stats: [
-      { value: "180 ± 10", unit: "km", label: "Real Range" },
+      { value: "180", unit: "km+", label: "Range" },
       { value: "1,000", unit: "kg", label: "Payload" },
       { value: "70", unit: "kmph", label: "Maximum Speed" },
       { value: "5–6", unit: "hours", label: "Charging Time (10%-80%)" },
@@ -60,12 +60,12 @@ const TURBO_VARIANTS: HeroVariant[] = [
   },
   {
     name: "Turbo EV 1000 Fast Charge",
-    range: "140 ± 10 km Real Range",
+    range: "140 km+ Range",
     price: "₹6.49 L",
     image: "vehicle-turbo-1000-clean.png",
     tagline: "Designed for demanding cargo operations with CCS2 fast charging support.",
     stats: [
-      { value: "140 ± 10", unit: "km", label: "Real Range" },
+      { value: "140", unit: "km+", label: "Range" },
       { value: "1,000", unit: "kg", label: "Payload" },
       { value: "70", unit: "kmph", label: "Maximum Speed" },
       { value: "3.3", unit: "kW", label: "On-board Charger" },
@@ -155,8 +155,6 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
               </span>
               <div className="flex items-center gap-1 font-sans text-[12px] font-medium leading-[115%] tracking-[-0.24px] text-[#0E2F6D]">
                 <span>{selected.range}</span>
-                <span className="size-[3px] rounded-full bg-[#0E2F6D]/40" />
-                <span>{selected.price}</span>
               </div>
             </div>
           </div>
@@ -201,7 +199,6 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
                   </div>
                   <span className="text-[13px]">{v.name}</span>
                 </div>
-                <span className="text-[12px] text-[#0E2F6D] font-semibold">{v.price}</span>
               </button>
             ))}
           </div>
@@ -240,10 +237,6 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
               <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
                 {selected.range}
               </p>
-              <span className="size-[4px] shrink-0 rounded-full bg-[#0E2F6D]/20" />
-              <p className="whitespace-nowrap font-sans text-[12px] font-medium leading-[1.15] tracking-[-0.24px] text-[#0E2F6D]">
-                {selected.price}
-              </p>
             </div>
           </div>
         </div>
@@ -278,7 +271,6 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
                 </div>
                 <span className="text-[13px]">{v.name}</span>
               </div>
-              <span className="text-[12px] font-semibold text-[#0E2F6D]">{v.price}</span>
             </button>
           ))}
         </div>

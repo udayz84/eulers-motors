@@ -17,6 +17,7 @@ export default function CarouselArrows({
   variant = "default",
   alwaysShow = false,
   onStep,
+  rightArrowClassName,
 }: {
   /** id of the .snap-row the arrows scroll */
   rowId: string;
@@ -30,6 +31,8 @@ export default function CarouselArrows({
   alwaysShow?: boolean;
   /** optional callback fired when a navigation arrow is clicked */
   onStep?: (dir: 1 | -1) => void;
+  /** optional override for the right arrow positioning classes */
+  rightArrowClassName?: string;
 }) {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -130,7 +133,9 @@ export default function CarouselArrows({
           onClick={() => step(1)}
           tabIndex={showRight ? 0 : -1}
           aria-hidden={!showRight}
-          className={`${blueButton} right-4 lg:right-8 xl:right-[max(24px,calc((100vw-1440px)/2+50px))] ${
+          className={`${blueButton} ${
+            rightArrowClassName ?? "right-4 lg:right-8 xl:right-[max(24px,calc((100vw-1440px)/2+50px))]"
+          } ${
             showRight ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
         >
