@@ -25,12 +25,12 @@ const MOBILE_STEP = 4;
 
 function CareerCard({
   opening,
-  onApply,
+  onOpenJd,
   mobileHidden = false,
   desktopHidden = false,
 }: {
   opening: ExtendedCareerOpening;
-  onApply: (opening: ExtendedCareerOpening) => void;
+  onOpenJd: (opening: ExtendedCareerOpening) => void;
   mobileHidden?: boolean;
   desktopHidden?: boolean;
 }) {
@@ -56,12 +56,8 @@ function CareerCard({
     }
   };
 
-  const handleApplyClick = () => {
-    if (opening.applyUrl) {
-      window.open(opening.applyUrl, "_blank", "noopener,noreferrer");
-    } else {
-      onApply(opening);
-    }
+  const handleCardOpen = () => {
+    onOpenJd(opening);
   };
 
   const displayClass =
@@ -75,7 +71,8 @@ function CareerCard({
 
   return (
     <article
-      className={`${displayClass} min-w-0 flex-col items-start justify-between self-stretch rounded-[12px] bg-[#f3f4f5] p-4 lg:min-h-[204px] lg:h-full lg:w-full lg:gap-[12px]`}
+      onClick={handleCardOpen}
+      className={`${displayClass} min-w-0 cursor-pointer flex-col items-start justify-between self-stretch rounded-[12px] bg-[#f3f4f5] p-4 transition-colors hover:bg-[#eaecf0] lg:min-h-[204px] lg:h-full lg:w-full lg:gap-[12px]`}
     >
       <div className="flex w-full flex-col items-start gap-2.5 lg:gap-[12px]">
         <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 xl:gap-[10px]">
@@ -98,16 +95,22 @@ function CareerCard({
       <div className="flex w-full items-center gap-[10px] pt-1 lg:pt-0">
         <button
           type="button"
-          className="flex h-[44px] min-w-0 flex-[1_0_0] items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-5 font-display text-xs font-bold text-white transition-colors duration-[160ms] hover:bg-navy"
-          onClick={handleApplyClick}
+          className="flex h-[44px] min-w-0 flex-[1_0_0] cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-5 font-display text-xs font-bold text-white transition-colors duration-[160ms] hover:bg-navy"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleCardOpen();
+          }}
         >
           Apply now
           <span aria-hidden="true">↗</span>
         </button>
         <button
           type="button"
-          className="flex size-[44px] aspect-square shrink-0 items-center justify-center rounded-[4px] border border-black/50 bg-white text-ink hover:bg-mist"
-          onClick={shareOpening}
+          className="flex size-[44px] aspect-square shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-black/50 bg-white text-ink hover:bg-mist"
+          onClick={(e) => {
+            e.stopPropagation();
+            shareOpening();
+          }}
           aria-label={`Share ${opening.title}`}
           title="Share this opening"
         >
@@ -136,6 +139,7 @@ export default function CareerOpenPositions({
   positions,
   sectionData,
 }: CareerOpenPositionsProps) {
+  const [selectedOpening, setSelectedOpening] = useState<ExtendedCareerOpening | null>(null);
   const [applicationRole, setApplicationRole] = useState<ExtendedCareerOpening | null>(null);
   const [desktopVisibleCount, setDesktopVisibleCount] = useState(DESKTOP_STEP);
   const [mobileVisibleCount, setMobileVisibleCount] = useState(MOBILE_STEP);
@@ -376,7 +380,7 @@ export default function CareerOpenPositions({
               <CareerCard
                 key={opening.id}
                 opening={opening}
-                onApply={setApplicationRole}
+                onOpenJd={setSelectedOpening}
                 mobileHidden={index >= mobileVisibleCount}
                 desktopHidden={index >= desktopVisibleCount}
               />
@@ -486,6 +490,65 @@ export default function CareerOpenPositions({
           </div>
         )}
       </div>
+
+      {selectedOpening && (
+        <div
+          className="fixed inset-0 z-[100] grid place-items-center bg-black/[0.56] p-4 sm:p-6"
+          onMouseDown={() => setSelectedOpening(null)}
+        >
+          <section
+            aria-labelledby="jd-dialog-title"
+            aria-modal="true"
+            className="flex max-h-[85vh] w-full max-w-[640px] flex-col rounded-xl bg-white p-6 shadow-[0_20px_60px_rgb(0_0_0_/_20%)] sm:p-7"
+            onMouseDown={(event) => event.stopPropagation()}
+            role="dialog"
+          >
+            <div className="flex flex-wrap items-center gap-1.5 pb-3">
+              {[selectedOpening.department, selectedOpening.location, selectedOpening.employmentType, selectedOpening.experience]
+                .filter(Boolean)
+                .map((tag) => (
+                  <span
+                    className="flex h-[24px] items-center rounded-[50px] bg-[#d4dbec] px-[10px] text-xs font-bold leading-4 text-black"
+                    key={tag}
+                  >
+                    {tag}
+                  </span>
+                ))}
+            </div>
+            <h2 id="jd-dialog-title" className="m-0 pb-4 font-display text-2xl font-semibold leading-[1.2] text-ink">
+              {selectedOpening.title}
+            </h2>
+            <div className="min-h-0 flex-1 overflow-y-auto border-y border-[#e4e7ec] py-4 font-sans text-sm leading-[1.65] text-ink/85 whitespace-pre-line">
+              {selectedOpening.description}
+            </div>
+            <div className="flex items-center gap-3 pt-5">
+              <button
+                type="button"
+                className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded bg-[#121212] px-5 font-display text-sm font-bold text-white transition-colors hover:bg-navy"
+                onClick={() => {
+                  const opening = selectedOpening;
+                  setSelectedOpening(null);
+                  if (opening.applyUrl) {
+                    window.open(opening.applyUrl, "_blank", "noopener,noreferrer");
+                  } else {
+                    setApplicationRole(opening);
+                  }
+                }}
+              >
+                Apply now
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button
+                type="button"
+                className="min-h-[42px] cursor-pointer rounded border border-black/20 bg-white px-5 font-sans text-sm font-bold text-ink hover:bg-mist"
+                onClick={() => setSelectedOpening(null)}
+              >
+                Close
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {applicationRole && (
         <div
