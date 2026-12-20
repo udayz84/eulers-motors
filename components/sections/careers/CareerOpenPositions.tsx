@@ -20,16 +20,19 @@ type CareerOpenPositionsProps = {
   sectionData?: StrapiCareerPositionsSection;
 };
 
-const PAGE_SIZE = 3;
+const DESKTOP_STEP = 6;
+const MOBILE_STEP = 4;
 
 function CareerCard({
   opening,
   onApply,
   mobileHidden = false,
+  desktopHidden = false,
 }: {
   opening: ExtendedCareerOpening;
   onApply: (opening: ExtendedCareerOpening) => void;
   mobileHidden?: boolean;
+  desktopHidden?: boolean;
 }) {
   const [shareMessage, setShareMessage] = useState("");
 
@@ -61,11 +64,18 @@ function CareerCard({
     }
   };
 
+  const displayClass =
+    mobileHidden && desktopHidden
+      ? "hidden"
+      : mobileHidden
+        ? "hidden lg:flex"
+        : desktopHidden
+          ? "flex lg:hidden"
+          : "flex";
+
   return (
     <article
-      className={`${
-        mobileHidden ? "hidden lg:flex" : "flex"
-      } min-w-0 flex-col items-start justify-between self-stretch rounded-[12px] bg-[#f3f4f5] p-4 lg:min-h-[204px] lg:h-full lg:w-full lg:gap-[12px]`}
+      className={`${displayClass} min-w-0 flex-col items-start justify-between self-stretch rounded-[12px] bg-[#f3f4f5] p-4 lg:min-h-[204px] lg:h-full lg:w-full lg:gap-[12px]`}
     >
       <div className="flex w-full flex-col items-start gap-2.5 lg:gap-[12px]">
         <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 xl:gap-[10px]">
@@ -127,7 +137,8 @@ export default function CareerOpenPositions({
   sectionData,
 }: CareerOpenPositionsProps) {
   const [applicationRole, setApplicationRole] = useState<ExtendedCareerOpening | null>(null);
-  const [page, setPage] = useState(1);
+  const [desktopVisibleCount, setDesktopVisibleCount] = useState(DESKTOP_STEP);
+  const [mobileVisibleCount, setMobileVisibleCount] = useState(MOBILE_STEP);
 
   const eyebrow = sectionData?.eyebrow || "";
   const title = sectionData?.title || "";
@@ -169,12 +180,14 @@ export default function CareerOpenPositions({
   }, [filters, openingsList]);
 
   useEffect(() => {
-    setPage(1);
+    setDesktopVisibleCount(DESKTOP_STEP);
+    setMobileVisibleCount(MOBILE_STEP);
   }, [filters]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredOpenings.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const maxVisibleCount = Math.max(desktopVisibleCount, mobileVisibleCount);
+  const visibleOpenings = filteredOpenings.slice(0, maxVisibleCount);
+  const hasMoreDesktop = desktopVisibleCount < filteredOpenings.length;
+  const hasMoreMobile = mobileVisibleCount < filteredOpenings.length;
 
   return (
     <section
@@ -359,12 +372,13 @@ export default function CareerOpenPositions({
 
         {filteredOpenings.length ? (
           <div className="flex flex-col items-start justify-center gap-3 self-stretch lg:grid lg:w-full lg:grid-cols-3 lg:items-stretch lg:gap-5">
-            {filteredOpenings.map((opening, index) => (
+            {visibleOpenings.map((opening, index) => (
               <CareerCard
                 key={opening.id}
                 opening={opening}
                 onApply={setApplicationRole}
-                mobileHidden={index < pageStart || index >= pageStart + PAGE_SIZE}
+                mobileHidden={index >= mobileVisibleCount}
+                desktopHidden={index >= desktopVisibleCount}
               />
             ))}
           </div>
@@ -449,61 +463,27 @@ export default function CareerOpenPositions({
           </div>
         )}
 
-        {totalPages > 1 && (
-          <nav
-            className="flex self-stretch items-center justify-center gap-[8px] lg:hidden"
-            aria-label="Open positions pagination"
-          >
-            <button
-              type="button"
-              className={`flex size-[32px] shrink-0 items-center justify-center rounded-[8px] text-white transition-all ${
-                currentPage === 1
-                  ? "bg-[#A6A6A6] cursor-not-allowed"
-                  : "bg-[#212121] hover:bg-black active:scale-95 cursor-pointer"
-              }`}
-              onClick={() => setPage(Math.max(1, currentPage - 1))}
-              disabled={currentPage === 1}
-              aria-label="Previous page"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 5 9"
-                className="h-[9px] w-[5px] -scale-x-100 fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round"
+        {(hasMoreMobile || hasMoreDesktop) && (
+          <div className="flex w-full items-center justify-center pt-2 lg:pt-4">
+            {hasMoreMobile && (
+              <button
+                type="button"
+                onClick={() => setMobileVisibleCount((c) => c + MOBILE_STEP)}
+                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-6 font-display text-sm font-semibold text-white transition-colors hover:bg-black active:scale-[0.98] lg:hidden"
               >
-                <path d="m1 1 3 3.5-3 3.5" />
-              </svg>
-            </button>
-            <span
-              className="flex w-[42px] items-baseline justify-center font-display text-[#121212] tracking-[-0.54px]"
-              aria-live="polite"
-            >
-              <span className="text-[16px] font-bold leading-none">
-                {String(currentPage).padStart(2, "0")}
-              </span>
-              <span className="text-[12px] font-normal leading-none">
-                /{String(totalPages).padStart(2, "0")}
-              </span>
-            </span>
-            <button
-              type="button"
-              className={`flex size-[32px] shrink-0 items-center justify-center rounded-[8px] text-white transition-all ${
-                currentPage === totalPages
-                  ? "bg-[#A6A6A6] cursor-not-allowed"
-                  : "bg-[#212121] hover:bg-black active:scale-95 cursor-pointer"
-              }`}
-              onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
-              disabled={currentPage === totalPages}
-              aria-label="Next page"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 5 9"
-                className="h-[9px] w-[5px] fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round"
+                Load more
+              </button>
+            )}
+            {hasMoreDesktop && (
+              <button
+                type="button"
+                onClick={() => setDesktopVisibleCount((c) => c + DESKTOP_STEP)}
+                className="hidden h-12 cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-8 font-display text-base font-semibold text-white transition-colors hover:bg-black active:scale-[0.98] lg:inline-flex"
               >
-                <path d="m1 1 3 3.5-3 3.5" />
-              </svg>
-            </button>
-          </nav>
+                Load more
+              </button>
+            )}
+          </div>
         )}
       </div>
 
