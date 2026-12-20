@@ -65,6 +65,15 @@ const ALL_ROUTES = Array.from(
   new Set([...discoverStaticRoutes(APP_DIR), ...DYNAMIC_ROUTES])
 ).sort();
 
+async function fetchRouteWithRetry(url, retries = 2) {
+  let result = await fetchText(url);
+  for (let attempt = 0; attempt < retries && result.status >= 502 && result.status <= 504; attempt++) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    result = await fetchText(url);
+  }
+  return result;
+}
+
 let nextUp = false;
 
 before(async () => {
@@ -84,7 +93,7 @@ for (const route of ALL_ROUTES) {
   test(`route "${route}" exists and renders cleanly`, async (t) => {
     if (!nextUp) return t.skip(`Next.js not running at ${TARGET_URL}`);
 
-    const { status, body } = await fetchText(`${TARGET_URL}${route}`);
+    const { status, body } = await fetchRouteWithRetry(`${TARGET_URL}${route}`);
 
     assert.equal(status, 200, `${route} returned HTTP ${status}`);
     assert.ok(body.trim().length > 0, `${route} returned an empty response`);
