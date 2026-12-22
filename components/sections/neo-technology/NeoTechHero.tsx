@@ -20,7 +20,7 @@ export default function NeoTechHero({ data }: { data?: StrapiNeoTechHero } = {})
     : "/assets/neo/technology/mobile-hero-bg.png";
   return (
     <section
-      className="relative h-[670px] w-full overflow-hidden bg-[#040a10] text-white md:h-[800px]"
+      className="relative h-[670px] w-full overflow-hidden bg-[#040a10] text-white md:h-[clamp(520px,55.56vw,800px)]"
       data-node-id="4257:11882"
       data-name="Hero section"
     >
@@ -30,12 +30,10 @@ export default function NeoTechHero({ data }: { data?: StrapiNeoTechHero } = {})
         className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block"
         data-node-id="4257:11883"
       >
-        <div className="relative mx-auto h-full w-full max-w-[1440px]">
-          <div
-            className="absolute right-0 top-[22px] h-[calc(100%-22px)] w-full select-none bg-cover bg-right bg-no-repeat lg:translate-x-[8%] min-[1440px]:translate-x-0 [mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_95%,transparent_100%)]"
-            style={{ backgroundImage: `url("${desktopBg}")` }}
-          />
-        </div>
+        <div
+          className="absolute inset-0 h-full w-full select-none bg-cover bg-right bg-no-repeat"
+          style={{ backgroundImage: `url("${desktopBg}")` }}
+        />
         {/* Left-to-right readability gradient matching Figma 4257:11884 */}
         <div
           className="absolute inset-0"
@@ -67,7 +65,7 @@ export default function NeoTechHero({ data }: { data?: StrapiNeoTechHero } = {})
       </div>
 
       {/* RESPONSIVE CONTENT (ONE H1 ACROSS MOBILE & DESKTOP) */}
-      <div className="max-md:absolute max-md:inset-x-5 max-md:bottom-8 max-md:z-10 max-md:mx-auto max-md:max-w-[353px] sm:max-md:inset-x-8 sm:max-md:max-w-[540px] md:relative md:z-10 md:mx-auto md:flex md:h-full md:w-full md:max-w-[1440px] md:flex-col md:px-10 md:pt-[140px] lg:px-12 lg:pt-[145px] min-[1440px]:px-20 min-[1440px]:pt-[150px]">
+      <div className="max-md:absolute max-md:inset-x-5 max-md:bottom-8 max-md:z-10 max-md:mx-auto max-md:max-w-[353px] sm:max-md:inset-x-8 sm:max-md:max-w-[540px] md:relative md:z-10 md:mx-auto md:flex md:h-full md:w-full md:max-w-[1440px] md:flex-col md:px-10 md:pt-[120px] lg:px-12 lg:pt-[145px] min-[1440px]:px-20 min-[1440px]:pt-[150px]">
         <div
           className="flex flex-col items-start gap-[12px] md:max-w-[360px] md:gap-[14px] lg:w-[350px] lg:max-w-none min-[1440px]:w-[426px]"
           data-node-id="4257:11892"

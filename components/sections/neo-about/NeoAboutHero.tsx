@@ -27,14 +27,20 @@ export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {
       {/* DESKTOP BACKGROUND */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
         <div className="absolute inset-0 overflow-hidden">
-          <div
-            className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] translate-x-[6%] scale-[1.06] origin-right select-none bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url("${desktopBg}")` }}
+          <img
+            alt=""
+            src={desktopBg}
+            className="absolute left-[0.01%] top-[-35.45%] h-[325.95%] w-[113.89%] max-w-none select-none object-cover"
           />
         </div>
-        {/* Left & Bottom Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0)] from-[64.25%] to-[rgba(0,0,0,0.85)]" />
+        {/* Bottom Gradient Overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(185.18deg, rgba(0, 0, 0, 0) 52.58%, rgba(0, 0, 0, 0.8) 81.83%)",
+          }}
+        />
       </div>
 
       {/* MOBILE BACKGROUND */}
@@ -65,12 +71,12 @@ export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {
       >
         {/* Left Column: Eyebrow + Headline + Explore Vehicles CTA */}
         <div
-          className="flex flex-col items-start md:max-w-[460px] md:shrink-0 md:gap-[16px] md:pb-[44px]"
+          className="flex flex-col items-start md:w-[455.246px] md:shrink-0 md:gap-[14px] md:pb-[52px]"
           data-node-id="4249:19544"
         >
           {/* Tag: Icon + About Neo */}
           <div
-            className="flex h-[16px] items-center gap-[6px] md:h-auto md:gap-[10px]"
+            className="flex h-[16px] items-center gap-[6px] md:h-auto md:gap-[12px]"
             data-node-id="4249:19511"
           >
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8832">
@@ -81,7 +87,7 @@ export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {
               />
             </div>
             <p
-              className="font-sans text-[12px] font-normal uppercase leading-none text-white md:text-[14px] md:leading-[normal] md:tracking-[0.04em] md:text-white/90"
+              className="font-sans text-[12px] font-normal uppercase leading-none text-white md:text-[16px] md:leading-[normal]"
               data-node-id="4249:19514"
             >
               {eyebrow}
@@ -93,33 +99,36 @@ export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {
 
           {/* Heading */}
           <h1
-            className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white md:mt-0 md:text-[52px] md:leading-[1.08] md:tracking-[-1.04px]"
+            className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white md:mt-0 md:w-[596px] md:max-w-[min(596px,44vw)] md:text-[52px] md:leading-[1.15] md:tracking-[-0.02em]"
             data-node-id="4249:19517"
           >
             {title}
           </h1>
 
           {/* Desktop Gradient CTA Button */}
-          <div className="hidden pt-[4px] md:block" data-node-id="4249:19520">
+          <div className="hidden md:flex md:items-start" data-node-id="4992:17169">
             <Link
               href={ctaHref}
-              className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] text-white no-underline transition-transform hover:scale-[1.02]"
+              className="flex h-[42px] items-center justify-center gap-[20px] rounded-[4px] pl-[24px] pr-[2px] text-white no-underline transition-transform hover:scale-[1.02]"
               style={{
                 backgroundImage:
-                  "linear-gradient(107.75deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
+                  "linear-gradient(110.57deg, rgb(0, 255, 135) -28.56%, rgb(29, 111, 255) 124.97%)",
               }}
-              data-node-id="4249:19521"
+              data-node-id="4992:17170"
             >
               <span
-                className="whitespace-nowrap font-display text-[15px] font-semibold leading-none text-white"
-                data-node-id="4249:19522"
+                className="whitespace-nowrap font-display text-[16px] font-semibold leading-none text-white"
+                data-node-id="4992:17171"
               >
                 {ctaLabel}
               </span>
               <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
-                <svg viewBox="0 0 24 24" className="size-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
+                <img
+                  src="/assets/neo/about/arrow-container.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-[14px] w-[22px]"
+                />
               </span>
             </Link>
           </div>
@@ -144,20 +153,26 @@ export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {
         </div>
 
         {/* Bottom-Right Stats Bar (Desktop) */}
-        <div className="hidden w-[740px] max-w-[60%] shrink-0 items-center justify-between gap-[24px] rounded-tl-[12px] rounded-tr-[12px] border border-b-0 border-white/15 bg-black/55 px-[36px] py-[26px] backdrop-blur-[20px] md:flex">
+        <div
+          className="hidden w-[812px] max-w-[63.5%] shrink-0 items-center gap-[14px] rounded-tl-[9.023px] rounded-tr-[9.023px] bg-[#00000033] px-[22px] py-[16px] md:flex"
+          data-node-id="4884:13771"
+        >
           {[
-            { value: "6,200+", label: "Vehicles On The Road" },
-            { value: "11 Cr+", label: "Kilometres Driven" },
-            { value: "1.5 Cr+", label: "Kg CO₂ Saved" },
-            { value: "31", label: "Touchpoints Across India" },
+            { value: "6,200+", label: "Vehicles on the road" },
+            { value: "11 Cr+", label: "Kilometres driven" },
+            { value: "1.5 Cr+", label: "Kg CO₂ saved" },
+            { value: "31", label: "Touchpoints across India", shrink: true },
           ].map((stat, idx) => (
-            <div key={stat.label} className="flex items-center gap-[24px]">
-              {idx > 0 && <div className="h-[42px] w-px shrink-0 bg-white/20" />}
-              <div className="flex flex-col items-start gap-[6px]">
-                <span className="whitespace-nowrap font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.64px] text-white">
+            <div
+              key={stat.label}
+              className={`flex items-center gap-[14px] ${stat.shrink ? "shrink-0" : "min-w-0 flex-1"}`}
+            >
+              {idx > 0 && <div className="h-[23.845px] w-px shrink-0 bg-white/40" />}
+              <div className="flex min-w-0 flex-col items-start gap-[6px]">
+                <span className="whitespace-nowrap font-display text-[27px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
                   {stat.value}
                 </span>
-                <span className="whitespace-nowrap font-sans text-[13px] font-normal leading-[1.3] text-white/80">
+                <span className="whitespace-nowrap font-sans text-[14px] font-medium capitalize leading-[normal] text-[#c7c7c7]">
                   {stat.label}
                 </span>
               </div>

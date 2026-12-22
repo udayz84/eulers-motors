@@ -79,6 +79,8 @@ export default function NeoAboutJourney() {
   const isDraggingRef = useRef(false);
   const isInteractingRef = useRef(false);
   const interactionTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const pauseAutoScroll = useCallback((duration = 1200) => {
     isInteractingRef.current = true;
@@ -100,7 +102,18 @@ export default function NeoAboutJourney() {
       const progress = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
       setScrollProgress(progress);
 
-      const approxIdx = Math.round(el.scrollLeft / CARD_STEP);
+      if (programmaticTargetRef.current !== null) {
+        if (Math.abs(el.scrollLeft - programmaticTargetRef.current) <= 2) {
+          programmaticTargetRef.current = null;
+          if (programmaticTimerRef.current) {
+            clearTimeout(programmaticTimerRef.current);
+            programmaticTimerRef.current = null;
+          }
+        }
+        return;
+      }
+
+      const approxIdx = Math.round(progress * (YEARS.length - 1));
       const clampedIdx = Math.max(0, Math.min(YEARS.length - 1, approxIdx));
       setSelectedYear((prev) =>
         prev === YEARS[clampedIdx] ? prev : YEARS[clampedIdx]
@@ -113,6 +126,11 @@ export default function NeoAboutJourney() {
   useDraggableScroll(carouselRef, {
     onDragStart: () => {
       isDraggingRef.current = true;
+      programmaticTargetRef.current = null;
+      if (programmaticTimerRef.current) {
+        clearTimeout(programmaticTimerRef.current);
+        programmaticTimerRef.current = null;
+      }
       pauseAutoScroll(1200);
     },
     onDragEnd: () => {
@@ -188,6 +206,7 @@ export default function NeoAboutJourney() {
     return () => {
       cancelAnimationFrame(rafId);
       if (interactionTimerRef.current) clearTimeout(interactionTimerRef.current);
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
     };
   }, [updateProgress]);
 
@@ -214,7 +233,16 @@ export default function NeoAboutJourney() {
     if (carouselRef.current) {
       const maxScroll =
         carouselRef.current.scrollWidth - carouselRef.current.clientWidth;
-      const targetLeft = Math.min(maxScroll, validIndex * CARD_STEP);
+      const targetLeft =
+        validIndex === YEARS.length - 1
+          ? maxScroll
+          : Math.min(maxScroll, validIndex * CARD_STEP);
+      programmaticTargetRef.current = targetLeft;
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
+      programmaticTimerRef.current = setTimeout(() => {
+        programmaticTargetRef.current = null;
+        programmaticTimerRef.current = null;
+      }, 900);
       carouselRef.current.scrollTo({
         left: targetLeft,
         behavior: "smooth",
@@ -227,10 +255,7 @@ export default function NeoAboutJourney() {
     const row = carouselRef.current;
     if (!row) return;
     if (row.scrollLeft <= 12) {
-      row.scrollTo({
-        left: row.scrollWidth - row.clientWidth,
-        behavior: "smooth",
-      });
+      scrollToIndex(YEARS.length - 1);
     } else {
       scrollToIndex(activeIndex - 1);
     }
@@ -242,10 +267,7 @@ export default function NeoAboutJourney() {
     if (!row) return;
     const maxScroll = row.scrollWidth - row.clientWidth;
     if (row.scrollLeft >= maxScroll - 12) {
-      row.scrollTo({
-        left: 0,
-        behavior: "smooth",
-      });
+      scrollToIndex(0);
     } else {
       scrollToIndex(activeIndex + 1);
     }
@@ -322,12 +344,17 @@ export default function NeoAboutJourney() {
                       key={yr}
                       type="button"
                       onClick={() => scrollToIndex(idx)}
-                      className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[16px] font-semibold leading-none transition-all duration-200 ${isActive
-                        ? "rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] px-[16px] text-white"
-                        : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
-                        }`}
+                      className={`relative flex h-[32px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-transparent px-[16px] font-sans text-[16px] font-semibold leading-none tabular-nums transition-colors duration-200 ${
+                        isActive ? "text-white" : "text-white/90 hover:text-white"
+                      }`}
                     >
-                      {yr}
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 rounded-[10px] bg-[linear-gradient(99.11deg,#00ff87_28.56%,#1d6fff_124.97%)] transition-opacity duration-200 ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                      <span className="relative z-10">{yr}</span>
                     </button>
                   );
                 })}
@@ -589,20 +616,21 @@ export default function NeoAboutJourney() {
                   key={yr}
                   type="button"
                   onClick={() => setSelectedYear(yr)}
-                  className={`flex h-[32px] cursor-pointer items-center justify-center border-0 font-sans text-[12px] font-semibold leading-none transition-all duration-200 shrink-0 ${isActive
-                    ? "rounded-[10px] px-[16px] text-white shadow-sm"
-                    : "rounded-[24.38px] bg-transparent px-[14px] text-white hover:text-white/80"
-                    }`}
-                  style={
-                    isActive
-                      ? {
-                        backgroundImage:
-                          "linear-gradient(97.85deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
-                      }
-                      : undefined
-                  }
+                  className={`relative flex h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-transparent px-[16px] font-sans text-[12px] font-semibold leading-none tabular-nums transition-colors duration-200 ${
+                    isActive ? "text-white shadow-sm" : "text-white/90 hover:text-white"
+                  }`}
                 >
-                  {yr}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 rounded-[10px] transition-opacity duration-200 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(97.85deg, rgb(0, 255, 135) 28.56%, rgb(29, 111, 255) 124.97%)",
+                    }}
+                  />
+                  <span className="relative z-10">{yr}</span>
                 </button>
               );
             })}

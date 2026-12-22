@@ -3,7 +3,7 @@ import NeoNavbar from "@/components/sections/NeoNavbar";
 import NeoAboutHero from "@/components/sections/neo-about/NeoAboutHero";
 import NeoAboutNumbers from "@/components/sections/neo-about/NeoAboutNumbers";
 import NeoAboutDrivesUs from "@/components/sections/neo-about/NeoAboutDrivesUs";
-import NeoAboutBelief from "@/components/sections/neo-about/NeoAboutBelief";
+// import NeoAboutBelief from "@/components/sections/neo-about/NeoAboutBelief";
 import NeoAboutJourney from "@/components/sections/neo-about/NeoAboutJourney";
 import NeoAboutPeople from "@/components/sections/neo-about/NeoAboutPeople";
 import NeoAboutLife from "@/components/sections/neo-about/NeoAboutLife";
@@ -43,8 +43,8 @@ export default async function NeoAboutPage() {
       <NeoAboutHero data={data?.hero} />
       <NeoAboutNumbers />
       <NeoAboutDrivesUs />
-      <NeoAboutBelief />
       <NeoAboutJourney />
+      {/* <NeoAboutBelief /> */}
       <NeoAboutPeople />
       <NeoAboutLife />
       <NeoAboutPartners />
