@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CarouselArrows from "@/components/ui/CarouselArrows";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import {
   submitLead,
@@ -121,7 +122,7 @@ function ArticleImage({ src, alt, className = "", imageClassName = "", mobileSrc
   return (
     <div className={`relative overflow-hidden rounded-[10px] bg-[#e8ebef] ${className}`}>
       {mobileSrc && <Image src={mobileSrc} alt={alt} fill sizes="(max-width: 767px) 90vw, 560px" className={`object-cover lg:hidden ${imageClassName}`} />}
-      <Image src={src} alt={mobileSrc ? "" : alt} fill sizes="(max-width: 767px) 90vw, 560px" className={`object-cover ${mobileSrc ? "hidden lg:block" : ""} ${imageClassName}`} />
+      <Image src={src} alt={alt} fill sizes="(max-width: 767px) 90vw, 560px" className={`object-cover ${mobileSrc ? "hidden lg:block" : ""} ${imageClassName}`} />
     </div>
   );
 }
@@ -147,12 +148,9 @@ function ShareActions({ title }: { title: string }) {
           aria-label={`Share on ${share.name}`}
           className="flex size-[38px] items-center justify-center rounded-[6.653px] bg-[#f3f4f5] transition-colors hover:bg-[#e9edf3]"
         >
-          <Image
+          <DecorativeIcon
             src={share.icon}
-            alt=""
-            width={18}
-            height={18}
-            className={share.name === "Instagram" || share.name === "LinkedIn" ? "-scale-y-100" : ""}
+            className={`size-[18px] ${share.name === "Instagram" || share.name === "LinkedIn" ? "-scale-y-100" : ""}`}
           />
         </a>
       ))}
@@ -204,8 +202,8 @@ function BookTestDriveCard() {
     <aside id="book-test-drive" className="scroll-mt-24 -mx-3 flex w-[calc(100%+24px)] min-w-0 flex-col gap-3 overflow-hidden rounded-[10px] bg-[#f3f4f5] p-4 lg:mx-0 lg:h-full lg:w-full lg:gap-8 lg:rounded-[16px] lg:p-8">
       <div className="flex flex-col gap-[6px] lg:hidden">
         <div className="relative flex h-4 items-center gap-1">
-          <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" width={117} height={16} className="absolute left-[3.43px] top-0 h-4 w-[116.978px]" />
-          <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" width={15} height={16} className="relative h-4 w-[14.794px]" />
+          <DecorativeIcon src="/assets/insights/figma-eyebrow-reading.svg" className="absolute left-[3.43px] top-0 h-4 w-[116.978px]" />
+          <DecorativeIcon src="/assets/insights/figma-eyebrow-reading-dot.svg" className="relative h-4 w-[14.794px]" />
           <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#0e2f6d]">Free, 40 minutes</span>
         </div>
         <p className="font-sans text-[24px] font-bold leading-[1.15] tracking-[-0.48px] text-[#121212]">Book a test drive</p>
@@ -240,7 +238,7 @@ function BookTestDriveCard() {
               <option value="" disabled>Not sure, please suggest one</option>
               <option>Storm EV</option><option>HiLoad EV</option><option>Turbo EV</option><option>Not sure yet</option>
             </select>
-            <Image src="/assets/insights/figma-chevron.svg" alt="" width={14} height={7} aria-hidden="true" className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 -scale-y-100" />
+            <DecorativeIcon src="/assets/insights/figma-chevron.svg" className="pointer-events-none absolute right-6 top-1/2 h-[7px] w-[14px] -translate-y-1/2 -scale-y-100" />
           </span>
         </label>
         <div className="grid w-full grid-cols-2 gap-3">
@@ -258,7 +256,7 @@ function BookTestDriveCard() {
         <div className="flex w-full flex-col gap-3">
           <button type="submit" disabled={submitting} className="inline-flex h-[50.477px] w-fit items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white transition-colors hover:bg-[#0c2c66] disabled:opacity-60 disabled:hover:bg-[#121212]">
             {tab === "Test drive" ? "Confirm test drive" : tab === "Fleet" ? "Talk to our fleet team" : "Get price list"}
-            <Image src="/assets/insights/figma-fleet-arrow.svg" alt="" width={22} height={14} aria-hidden="true" />
+            <DecorativeIcon src="/assets/insights/figma-fleet-arrow.svg" className="h-[14px] w-[22px]" />
           </button>
           <p className="w-full text-center text-[12px] font-medium leading-normal text-[#121212]">We never share your number with anyone else. No spam calls.</p>
           {submitError && (
@@ -471,8 +469,8 @@ function RelatedArticles({ related }: { related: MappedInsightArticle[] }) {
     <section ref={sectionRef} className="relative overflow-hidden bg-white py-8 sm:py-12 lg:pb-[62px] lg:pt-16" aria-labelledby="related-heading">
       <div className="relative flex flex-col items-center gap-4 px-5 py-8 lg:hidden">
         <div className="relative flex h-[20.355px] w-full items-center gap-[6px]">
-          <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" aria-hidden width={147} height={21} className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]" />
-          <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" aria-hidden width={19} height={21} className="relative h-[20.355px] w-[18.821px]" />
+          <DecorativeIcon src="/assets/insights/figma-eyebrow-reading.svg" className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]" />
+          <DecorativeIcon src="/assets/insights/figma-eyebrow-reading-dot.svg" className="relative h-[20.355px] w-[18.821px]" />
           <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#0e2f6d]">Keep reading</span>
         </div>
         <h2 id="related-heading-mobile" className="w-full font-sans text-[24px] font-bold leading-[1.15] tracking-[-0.48px] text-[#121212]">Related articles</h2>
@@ -480,10 +478,10 @@ function RelatedArticles({ related }: { related: MappedInsightArticle[] }) {
           {mobileCards.slice(0, mobileVisibleCount).map((article) => (
             <Link key={article.id} href={article.href} className="flex h-auto min-h-[290px] w-full shrink-0 flex-col gap-3 overflow-hidden rounded-[12px] bg-[#f3f4f5] p-2 transition-shadow hover:shadow-lg min-[550px]:p-2.5 sm:min-h-[310px] sm:p-3">
               <div className="relative h-[160px] w-full shrink-0 overflow-hidden rounded-[8px] min-[550px]:h-[170px] sm:h-[180px]">
-                <Image src={article.image} alt="" fill sizes="(max-width: 549px) 100vw, 380px" className={`rounded-[8px] object-cover ${article.id === "real-cost-electric" ? "scale-x-[1.12] object-[50%_60%]" : ""}`} />
+                <Image src={article.image} alt={article.title} fill sizes="(max-width: 549px) 100vw, 380px" className={`rounded-[8px] object-cover ${article.id === "real-cost-electric" ? "scale-x-[1.12] object-[50%_60%]" : ""}`} />
                 <span className="absolute left-[6px] top-[6px] flex h-[25px] w-[83px] items-center justify-center rounded-[39.312px] bg-white p-0 text-[12px] font-semibold leading-normal text-black">{article.category}</span>
                 <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-[4px] bg-white lg:right-[12.333px] lg:top-[11.645px] lg:size-9 lg:p-[11px_12px]">
-                  <Image src="/assets/insights/article-arrow.svg" alt="" width={20} height={20} className="size-5 shrink-0 aspect-square" />
+                  <DecorativeIcon src="/assets/insights/article-arrow.svg" className="size-5" />
                 </span>
               </div>
               <div className="flex min-h-0 flex-col gap-[6px] px-2 pb-2 pt-1 min-[550px]:px-2.5 sm:px-3 sm:pb-3">
@@ -507,8 +505,8 @@ function RelatedArticles({ related }: { related: MappedInsightArticle[] }) {
         <header className="mx-auto flex w-full max-w-[1280px] flex-col items-start px-5 sm:px-8 lg:px-0">
           <div className="flex flex-col items-start gap-3 lg:items-start lg:gap-4">
             <div className="relative flex h-[20.355px] items-center gap-[6px]">
-              <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" width={147} height={21} className="absolute left-[-2px] top-0 h-[20.355px] w-[148.821px] lg:left-[3.43px]" />
-              <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" width={19} height={21} className="relative h-[20.355px] w-[18.821px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-reading.svg" className="absolute left-[-2px] top-0 h-[20.355px] w-[148.821px] lg:left-[3.43px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-reading-dot.svg" className="relative h-[20.355px] w-[18.821px]" />
               <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#0e2f6d] lg:text-[14px] lg:tracking-[0.7px]">Keep reading</span>
             </div>
             <h2 id="related-heading" className="whitespace-nowrap font-sans text-[24px] font-bold leading-[1.15] tracking-[-0.48px] text-[#121212] lg:font-display lg:text-[52px] lg:font-semibold lg:tracking-[-1.04px]">Related articles</h2>
@@ -539,10 +537,10 @@ function RelatedArticles({ related }: { related: MappedInsightArticle[] }) {
                 className="flex h-[273px] w-[720px] shrink-0 flex-row items-start gap-6 overflow-hidden rounded-[12px] bg-[#f3f4f5] p-5 transition-shadow hover:shadow-lg lg:w-[807px]"
               >
                 <div className="relative h-[233px] w-[353px] shrink-0 overflow-hidden rounded-[8px] p-3">
-                  <Image src={article.image} alt="" fill sizes="353px" className="object-cover" />
+                  <Image src={article.image} alt={article.title} fill sizes="353px" className="object-cover" />
                   <span className="absolute left-3 top-3 rounded-full bg-white px-[10px] py-1 text-[14px] font-bold text-black">{article.category}</span>
                   <span className="absolute right-[12px] top-[11.645px] flex size-9 items-center justify-center rounded-[4px] bg-white p-[11px_12px]">
-                    <Image src="/assets/insights/article-arrow.svg" alt="" width={20} height={20} className="size-5 shrink-0 aspect-square" />
+                    <DecorativeIcon src="/assets/insights/article-arrow.svg" className="size-5" />
                   </span>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 self-stretch">
@@ -604,13 +602,13 @@ function FleetBanner() {
       <section className="bg-white px-5 pb-5 pt-2 lg:hidden">
         <div className="relative mx-auto h-[384px] w-full max-w-[353px] overflow-hidden rounded-[8px] bg-[linear-gradient(175.729deg,rgba(194,211,241,0.8)_21.28%,rgba(91,148,214,0.8)_151.97%)]">
           <div aria-hidden="true" className="absolute left-[14.164%] top-[175px] h-[249px] w-[88.385%] overflow-hidden">
-            <Image src="/assets/insights/figma-fleet-banner.png" alt="" width={520} height={415} className="absolute left-0 top-0 h-[125.24%] w-full max-w-none object-fill" />
+            <div className="absolute left-0 top-0 h-[125.24%] w-full bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-fleet-banner.png")', backgroundSize: "100% 100%" }} />
           </div>
           <div className="absolute left-1/2 top-5 flex w-[calc(100%-40px)] max-w-[313px] -translate-x-1/2 flex-col items-start gap-4">
             <div className="flex w-full flex-col items-start gap-3">
               <div className="relative flex h-4 w-full items-center gap-1">
-                <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" width={117} height={16} aria-hidden="true" className="absolute left-[3.43px] top-0 h-4 w-[116.978px]" />
-                <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" width={15} height={16} aria-hidden="true" className="relative h-4 w-[14.794px]" />
+                <DecorativeIcon src="/assets/insights/figma-eyebrow-reading.svg" className="absolute left-[3.43px] top-0 h-4 w-[116.978px]" />
+                <DecorativeIcon src="/assets/insights/figma-eyebrow-reading-dot.svg" className="relative h-4 w-[14.794px]" />
                 <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#0e2f6d]">38 cities open</span>
               </div>
               <h2 className="w-full max-w-[254px] font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212]">See how Euler fits your fleet</h2>
@@ -619,7 +617,7 @@ function FleetBanner() {
               <Link href="/dealer-locator" className="flex h-11 min-w-0 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-3 font-display text-[12px] font-bold leading-none text-[#121212]">Find a dealer</Link>
               <Link href="/products" className="flex h-11 min-w-0 items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-3 font-display text-[12px] font-bold leading-none text-white">
                 <span className="whitespace-nowrap">Explore vehicles</span>
-                <Image src="/assets/insights/figma-fleet-arrow.svg" alt="" width={19} height={12} aria-hidden="true" className="shrink-0" />
+                <DecorativeIcon src="/assets/insights/figma-fleet-arrow.svg" className="h-[12px] w-[19px]" />
               </Link>
             </div>
           </div>
@@ -630,8 +628,8 @@ function FleetBanner() {
         <div className="relative mx-auto flex min-h-[300px] w-full max-w-[1280px] items-center overflow-hidden rounded-[12px] bg-[linear-gradient(179.155deg,rgba(194,211,241,0.8)_21.28%,rgba(91,148,214,0.8)_151.97%),linear-gradient(90deg,rgba(0,0,0,0.4)_0%,rgba(0,0,0,0.4)_100%),linear-gradient(-82.341deg,#0e2f6d_63.511%,#1d6fff_87.226%)] px-5 py-8 lg:h-[275px] lg:min-h-0 lg:px-10 lg:py-8">
           <div className="relative z-10 flex w-full flex-col items-start gap-4 lg:w-[414.434px]">
             <div className="relative flex h-[20.355px] items-center gap-[6px]">
-              <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" width={149} height={21} className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]" />
-              <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" width={19} height={21} className="relative h-[20.355px] w-[18.821px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-reading.svg" className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-reading-dot.svg" className="relative h-[20.355px] w-[18.821px]" />
               <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#0e2f6d] lg:text-[14px] lg:tracking-[0.7px]">38 cities open</span>
             </div>
             <h2 className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] sm:text-[28px] lg:whitespace-nowrap lg:text-[32px] lg:leading-normal lg:tracking-[-0.64px]">See how Euler fits your fleet</h2>
@@ -639,12 +637,12 @@ function FleetBanner() {
               <Link href="/dealer-locator" className="inline-flex h-[50.477px] items-center justify-center gap-2 rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-6 font-display text-[14px] font-semibold leading-none text-[#121212] transition-colors hover:bg-white lg:text-[16px]">Find a dealer</Link>
               <Link href="/products" className="inline-flex h-[50.477px] items-center justify-center gap-2 rounded-[4px] border border-white bg-[#121212] px-6 font-display text-[14px] font-semibold leading-none text-white transition-colors hover:bg-[#0e2f6d] lg:text-[16px]">
                 Explore vehicles
-                <Image src="/assets/insights/figma-fleet-arrow.svg" alt="" width={22} height={14} />
+                <DecorativeIcon src="/assets/insights/figma-fleet-arrow.svg" className="h-[14px] w-[22px]" />
               </Link>
             </div>
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute right-[-30px] top-[84px] h-[260px] w-[326px] sm:right-0 sm:top-[50px] sm:h-[320px] sm:w-[400px] lg:right-[48.51px] lg:top-[-64.48px] lg:h-[415.255px] lg:w-[520.047px]">
-            <Image src="/assets/insights/figma-fleet-banner.png" alt="" width={520} height={415} className="absolute left-0 top-0 h-[125.24%] w-full max-w-none object-fill" />
+            <div className="absolute left-0 top-0 h-[125.24%] w-full bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-fleet-banner.png")', backgroundSize: "100% 100%" }} />
           </div>
         </div>
       </section>
@@ -667,8 +665,8 @@ function FigmaArticleBody({ title }: { title: string }) {
       <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <label className="order-2 -mx-3 flex h-[42px] w-[calc(100%+24px)] max-w-[353px] min-w-0 flex-1 items-center justify-start gap-2 rounded-[50px] border border-[rgba(0,0,0,0.06)] bg-[#f3f4f5] p-3 lg:order-none lg:mx-0 lg:h-[46px] lg:w-auto lg:max-w-none lg:flex-[1_0_0] lg:justify-between lg:gap-3 lg:border-[rgba(0,0,0,0.04)] lg:py-[3px] lg:pl-4 lg:pr-[3px] lg:shadow-[0_2px_4px_0_rgba(0,0,0,0.10)]">
           <span className="flex min-w-0 flex-1 items-center gap-2 lg:gap-3">
-            <Image src="/assets/insights/mobile-search.svg" alt="" width={14} height={14} className="size-[14px] shrink-0 lg:hidden" />
-            <Image src="/assets/insights/desktop-search.svg" alt="" width={20} height={20} className="hidden size-5 shrink-0 lg:block" />
+            <DecorativeIcon src="/assets/insights/mobile-search.svg" className="size-[14px] lg:hidden" />
+            <DecorativeIcon src="/assets/insights/desktop-search.svg" className="hidden size-5 lg:block" />
             <input type="search" placeholder="Search articles" aria-label="Search articles" className="min-w-0 flex-1 bg-transparent font-sans text-[14px] font-semibold leading-normal text-[rgba(18,18,18,0.8)] outline-none placeholder:text-[rgba(18,18,18,0.8)] lg:text-[16px]" />
           </span>
         </label>
@@ -813,15 +811,15 @@ export default function InsightsArticleView({
         <section className="relative isolate h-[594px] overflow-x-clip overflow-y-visible bg-[#101923] sm:h-[594px] lg:h-[650px] lg:overflow-visible" aria-label="Article header">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden">
             <div className="absolute inset-0 scale-[1.06]">
-              <Image src="/assets/insights/figma-mobile-hero-base.png" alt="" fill priority sizes="100vw" className="object-fill" />
-              <Image src="/assets/insights/figma-mobile-hero-layer-1.png" alt="" fill priority sizes="100vw" className="absolute left-[-2.05%] top-[-3.59%] h-[103.55%] w-[104.1%] max-w-none object-fill" />
+              <div className="absolute inset-0 size-full bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-mobile-hero-base.png")', backgroundSize: "100% 100%" }} />
+              <div className="absolute left-[-2.05%] top-[-3.59%] h-[103.55%] w-[104.1%] bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-mobile-hero-layer-1.png")', backgroundSize: "100% 100%" }} />
               <div className="absolute inset-0 bg-[linear-gradient(188.677deg,rgba(0,0,0,0)_56.444%,rgba(0,0,0,0.8)_99.952%)]" />
-              <Image src="/assets/insights/figma-mobile-hero-layer-2.png" alt="" fill priority sizes="100vw" className="absolute left-[-11.08%] top-[-1.11%] h-[104.6%] w-[122.17%] max-w-none object-fill" />
+              <div className="absolute left-[-11.08%] top-[-1.11%] h-[104.6%] w-[122.17%] bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-mobile-hero-layer-2.png")', backgroundSize: "100% 100%" }} />
             </div>
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
-            <Image src="/assets/insights/figma-hero-layer-1.png" alt="" width={1440} height={671} priority sizes="100vw" className="absolute left-[0.02%] top-[-3.21%] h-[103.16%] w-[99.98%] max-w-none object-fill" />
-            <Image src="/assets/insights/figma-hero-layer-2.png" alt="" width={1440} height={1204} priority sizes="100vw" className="absolute left-[0.02%] top-[-17.15%] h-[185.29%] w-[99.96%] max-w-none object-fill" />
+            <div className="absolute left-[0.02%] top-[-3.21%] h-[103.16%] w-[99.98%] bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-hero-layer-1.png")', backgroundSize: "100% 100%" }} />
+            <div className="absolute left-[0.02%] top-[-17.15%] h-[185.29%] w-[99.96%] bg-no-repeat" style={{ backgroundImage: 'url("/assets/insights/figma-hero-layer-2.png")', backgroundSize: "100% 100%" }} />
             <div className="absolute inset-0 bg-[linear-gradient(222.514deg,rgba(0,0,0,0)_62.956%,rgba(0,0,0,0.8)_106.14%)]" />
             <div className="absolute -left-[270px] -top-[110px] h-[245px] w-[562px] rounded-full bg-black/20 blur-[61px] backdrop-blur-[119px]" />
           </div>
@@ -838,8 +836,8 @@ export default function InsightsArticleView({
           </nav>
           <div className="absolute bottom-[24px] left-5 flex max-w-[calc(100%-40px)] -translate-x-0 flex-col items-start justify-center gap-3 lg:bottom-[62px] lg:left-[calc(50%-360.54px)] lg:max-w-none lg:-translate-x-1/2 lg:gap-5">
             <div className="relative flex h-4 items-center gap-1 lg:h-[20.355px] lg:gap-[6px]">
-              <Image src="/assets/insights/figma-eyebrow-wide.svg" alt="" width={149} height={21} className="absolute left-[3.43px] top-0 h-4 w-[116.978px] lg:h-[20.355px] lg:w-[148.821px]" />
-              <Image src="/assets/insights/figma-eyebrow-dot.svg" alt="" width={19} height={21} className="relative h-4 w-[14.794px] lg:h-[20.355px] lg:w-[18.821px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-wide.svg" className="absolute left-[3.43px] top-0 h-4 w-[116.978px] lg:h-[20.355px] lg:w-[148.821px]" />
+              <DecorativeIcon src="/assets/insights/figma-eyebrow-dot.svg" className="relative h-4 w-[14.794px] lg:h-[20.355px] lg:w-[18.821px]" />
               <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-white lg:text-[14px] lg:tracking-[0.7px]">{article.category || "Insights"}</span>
             </div>
             <h1 className="w-[353px] max-w-full font-display text-[24px] font-semibold leading-[1.15] tracking-[-2px] text-white min-[375px]:tracking-[-1.5px] min-[393px]:tracking-[-1px] lg:w-[558.925px] lg:text-[32px] lg:leading-[115%] lg:tracking-[-0.64px]">{article.title}</h1>
@@ -855,20 +853,14 @@ export default function InsightsArticleView({
             </div>
           </div>
           <Link href="/insights" aria-label="Back to insights" className="absolute bottom-[46px] right-[-8px] z-20 flex size-[42px] shrink-0 items-center justify-center overflow-hidden lg:hidden">
-            <Image src="/assets/insights/figma-floating-toggle.svg" alt="" width={42} height={42} className="size-[42px]" />
+            <DecorativeIcon src="/assets/insights/figma-floating-toggle.svg" className="size-[42px]" />
           </Link>
           <Link
             href="/insights"
             aria-label="Back to insights"
             className="absolute top-[319.5px] right-[-6px] z-50 hidden h-[75px] w-[75px] lg:block"
           >
-            <Image
-              src="/assets/insights/figma-floating-toggle.svg"
-              alt=""
-              width={75}
-              height={75}
-              className="block h-[75px] w-[75px]"
-            />
+            <DecorativeIcon src="/assets/insights/figma-floating-toggle.svg" className="size-[75px]" />
           </Link>
         </section>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Arrow from "@/components/ui/Arrow";
 
@@ -43,13 +44,9 @@ function LoanRangeSlider({
     <div className="group relative flex h-4 w-full items-center">
       {/* Tick track */}
       <div className="pointer-events-none absolute left-0 top-1/2 h-[12px] w-full -translate-y-1/2 overflow-hidden lg:h-[18px]">
-        <Image
+        <DecorativeIcon
           src="/assets/calculator/slider-line.svg"
-          alt=""
-          aria-hidden
-          width={464}
-          height={20}
-          className="h-full w-full object-fill opacity-80"
+          className="size-full opacity-80"
         />
       </div>
 

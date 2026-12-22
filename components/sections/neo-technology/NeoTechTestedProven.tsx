@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 type TestingItem = {
   id: string;
@@ -59,13 +60,7 @@ export default function NeoTechTestedProven() {
           data-node-id="4265:13070"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12319">
-            <img
-              src="/assets/neo/technology/logo.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px] shrink-0"
-            />
+            <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4257:12322"
@@ -146,19 +141,17 @@ export default function NeoTechTestedProven() {
                   >
                     <div className="pointer-events-none absolute right-[-72px] top-[-49px] flex h-[251px] w-[328px] items-center justify-center">
                       <div className="-rotate-30 flex-none">
-                        <img
+                        <DecorativeIcon
                           src="/assets/neo/technology/tested-proven/glow-1.svg"
-                          alt=""
-                          className="h-[108px] w-[316px] max-w-none"
+                          className="h-[108px] w-[316px]"
                         />
                       </div>
                     </div>
                     <div className="pointer-events-none absolute left-[calc(50%+101px)] top-[-73px] flex h-[261px] w-[336px] -translate-x-1/2 items-center justify-center">
                       <div className="rotate-[-31.12deg] flex-none">
-                        <img
+                        <DecorativeIcon
                           src="/assets/neo/technology/tested-proven/glow-2.svg"
-                          alt=""
-                          className="h-[106px] w-[329px] max-w-none"
+                          className="h-[106px] w-[329px]"
                         />
                       </div>
                     </div>
@@ -188,12 +181,10 @@ export default function NeoTechTestedProven() {
                           isActive ? "bg-white" : "bg-[#121212]"
                         }`}
                       >
-                        <img
+                        <DecorativeIcon
                           src={item.icon}
-                          alt=""
-                          width={24}
-                          height={24}
-                          className={`size-[17.45px] object-contain transition-[filter] duration-300 lg:size-[24px] ${
+                          fit="contain"
+                          className={`size-[17.45px] transition-[filter] duration-300 lg:size-[24px] ${
                             item.iconFlip ? "-scale-x-100" : ""
                           } ${invertIcon ? "invert" : ""}`}
                         />

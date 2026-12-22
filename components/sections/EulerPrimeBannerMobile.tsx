@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const features = [
   ["24 hours", "Truck back in a day"],
@@ -22,27 +22,19 @@ export default function EulerPrimeBannerMobile({ neoTablet = false }: { neoTable
   return (
     <section id="prime" className={`relative h-[583px] w-full overflow-hidden bg-black ${visibility} ${tabletHeight}`} aria-label="Euler Prime service">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Image
-          src="/assets/euler-prime/prime-mobile-layer-1.png"
-          alt=""
-          width={2180}
-          height={965}
-          className="absolute left-[-78.67%] top-[48.03%] h-[51.83%] max-w-none w-[178.63%]"
-          priority
+        <div
+          className="absolute left-[-78.67%] top-[48.03%] h-[51.83%] w-[178.63%] bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/euler-prime/prime-mobile-layer-1.png")', backgroundSize: "100% 100%" }}
         />
-        <Image
-          src="/assets/euler-prime/prime-mobile-layer-2.png"
-          alt=""
-          width={2180}
-          height={965}
-          className="absolute left-[-112.56%] top-[43.75%] h-[58.45%] max-w-none w-[216.49%]"
-          priority
+        <div
+          className="absolute left-[-112.56%] top-[43.75%] h-[58.45%] w-[216.49%] bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/euler-prime/prime-mobile-layer-2.png")', backgroundSize: "100% 100%" }}
         />
       </div>
 
       <div className={`absolute left-1/2 top-[36.33px] flex w-[min(353px,calc(100%-40px))] -translate-x-1/2 flex-col items-start justify-center gap-[14px] ${tabletCopy}`}>
         <div className="flex items-center gap-[6px]">
-          <Image src="/assets/euler-prime-logo.svg" alt="" width={14} height={14} aria-hidden />
+          <DecorativeIcon src="/assets/euler-prime-logo.svg" className="size-[14px]" />
           <p className="font-sans text-[12px] font-normal leading-normal text-white uppercase">Euler Prime</p>
         </div>
 
@@ -82,7 +74,7 @@ export default function EulerPrimeBannerMobile({ neoTablet = false }: { neoTable
         >
           <span className="font-display text-[12px] font-semibold leading-none text-white">See Euler Prime</span>
           <span className="flex size-8 shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-            <Image src="/assets/euler-prime-arrow.svg" alt="" width={19} height={12} aria-hidden />
+            <DecorativeIcon src="/assets/euler-prime-arrow.svg" className="h-3 w-[19px]" />
           </span>
         </a>
       </div>

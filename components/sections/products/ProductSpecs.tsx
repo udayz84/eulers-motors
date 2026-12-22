@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useProductVariant } from "./ProductVariantContext";
 
 const ASSET = "/assets/products/";
@@ -336,8 +337,8 @@ export default function ProductSpecs({
         <div className="flex w-full flex-col items-start gap-5 lg:items-center lg:text-center">
           <div className="flex flex-col items-start justify-center gap-[14px] self-stretch lg:items-center lg:gap-4 lg:self-auto">
             <div className="relative flex h-4 items-center gap-1 lg:h-6 lg:gap-1.5 lg:py-1">
-              <Image src={`${ASSET}spec-badge-left.svg`} alt="" aria-hidden width={149} height={20} className="absolute left-[3px] top-1/2 h-4 w-[117px] -translate-y-1/2 lg:h-5 lg:w-[149px]" />
-              <Image src={`${ASSET}spec-badge-icon.svg`} alt="" aria-hidden width={18.821} height={20.355} className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />
+              <DecorativeIcon src={`${ASSET}spec-badge-left.svg`} className="absolute left-[3px] top-1/2 h-4 w-[117px] -translate-y-1/2 lg:h-5 lg:w-[149px]" />
+              <DecorativeIcon src={`${ASSET}spec-badge-icon.svg`} className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />
               <p className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-none tracking-[0.6px] text-navy lg:text-[14px] lg:tracking-[0.7px]">{eyebrow}</p>
             </div>
             <h2 className="w-full font-display text-[28px] sm:text-[38px] font-semibold not-italic leading-[115%] tracking-[-0.56px] text-ink lg:whitespace-nowrap lg:text-[52px] lg:tracking-[-1.04px]">
@@ -409,7 +410,7 @@ export default function ProductSpecs({
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2 pr-3">
                   <span className="flex size-[26px] shrink-0 items-center justify-center rounded-[3.25px] bg-[#eff3f8] lg:size-8 lg:rounded-[4px]">
-                    <Image src={`${ASSET}${f.icon}`} alt="" aria-hidden width={20} height={20} />
+                    <DecorativeIcon src={`${ASSET}${f.icon}`} className="size-5" />
                   </span>
                   <p className="min-w-0 whitespace-normal break-words text-left font-sans text-[12px] font-bold capitalize leading-normal text-ink lg:text-[16px]">{f.label}</p>
                 </div>

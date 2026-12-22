@@ -13,12 +13,16 @@ import NeoProductReviews from "@/components/sections/neo-product/NeoProductRevie
 import NeoProductOtherVehicles from "@/components/sections/neo-product/NeoProductOtherVehicles";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoFooter from "@/components/sections/NeoFooter";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "NEO HiRANGE & HiCITY | NEO by Euler",
   description:
     "Explore NEO by Euler electric three-wheelers built for longer days, more rides, and fewer stops.",
-};
+  canonicalPath: "/neo/product",
+  siteName: "NEO by Euler",
+  fallbackImage: "/assets/neo/product/hero-bg.png",
+});
 
 export default function NeoProductPage() {
   return (

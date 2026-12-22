@@ -12,10 +12,9 @@ export default function NeoAboutHero() {
       {/* DESKTOP BACKGROUND */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
         <div className="absolute inset-0 overflow-hidden">
-          <img
-            src="/assets/neo/about/hero-bg.png"
-            alt=""
-            className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] max-w-none translate-x-[6%] scale-[1.06] origin-right select-none object-cover"
+          <div
+            className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] translate-x-[6%] scale-[1.06] origin-right select-none bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/about/hero-bg.png")' }}
           />
         </div>
         {/* Left & Bottom Gradient Overlays */}
@@ -26,15 +25,13 @@ export default function NeoAboutHero() {
       {/* MOBILE BACKGROUND */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1200px] overflow-hidden md:hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <img
-            src="/assets/neo/about/mobile-hero-bg.png"
-            alt=""
-            className="absolute left-0 -top-[21px] h-[1200px] w-full max-w-none select-none object-cover object-top min-[640px]:max-[1023px]:hidden"
+          <div
+            className="absolute left-0 -top-[21px] h-[1200px] w-full select-none bg-cover bg-top bg-no-repeat min-[640px]:max-[1023px]:hidden"
+            style={{ backgroundImage: 'url("/assets/neo/about/mobile-hero-bg.png")' }}
           />
-          <img
-            src="/assets/neo/about/hero-bg.png"
-            alt=""
-            className="hidden h-[540px] w-full max-w-none select-none object-cover object-[center_18%] min-[640px]:max-[1023px]:block"
+          <div
+            className="hidden h-[540px] w-full select-none bg-cover bg-[center_18%] bg-no-repeat min-[640px]:max-[1023px]:block"
+            style={{ backgroundImage: 'url("/assets/neo/about/hero-bg.png")' }}
           />
         </div>
         <div
@@ -46,46 +43,49 @@ export default function NeoAboutHero() {
         />
       </div>
 
-      {/* DESKTOP CONTENT AREA */}
+      {/* RESPONSIVE CONTENT AREA (ONE H1 ACROSS MOBILE & DESKTOP) */}
       <div
-        className="absolute bottom-0 left-1/2 z-10 hidden w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-end justify-between gap-8 md:flex"
+        className="max-md:absolute max-md:inset-x-[20px] max-md:top-[495.83px] max-md:z-10 max-md:mx-auto max-md:max-w-[353px] min-[640px]:max-[1023px]:max-md:inset-x-8 min-[640px]:max-[1023px]:max-md:max-w-[760px] md:absolute md:bottom-0 md:left-1/2 md:z-10 md:flex md:w-[1280px] md:max-w-[calc(100%-64px)] md:-translate-x-1/2 md:items-end md:justify-between md:gap-8"
         data-node-id="4249:19548"
       >
         {/* Left Column: Eyebrow + Headline + Explore Vehicles CTA */}
         <div
-          className="flex max-w-[460px] shrink-0 flex-col items-start gap-[16px] pb-[44px]"
+          className="flex flex-col items-start md:max-w-[460px] md:shrink-0 md:gap-[16px] md:pb-[44px]"
           data-node-id="4249:19544"
         >
           {/* Tag: Icon + About Neo */}
           <div
-            className="flex items-center gap-[10px]"
+            className="flex h-[16px] items-center gap-[6px] md:h-auto md:gap-[10px]"
             data-node-id="4249:19511"
           >
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8832">
-              <img
-                src="/assets/neo/about/logo.svg"
-                alt=""
-                className="block size-full"
+              <span
+                aria-hidden="true"
+                className="block size-full bg-contain bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/neo/about/logo.svg')" }}
               />
             </div>
             <p
-              className="font-sans text-[14px] font-normal uppercase leading-[normal] tracking-[0.04em] text-white/90"
+              className="font-sans text-[12px] font-normal uppercase leading-none text-white md:text-[14px] md:leading-[normal] md:tracking-[0.04em] md:text-white/90"
               data-node-id="4249:19514"
             >
               About Neo
             </p>
           </div>
 
+          {/* Mobile divider line */}
+          <div className="mt-[12px] h-[1px] w-full shrink-0 bg-white/50 opacity-50 md:hidden" data-node-id="4738:16096" />
+
           {/* Heading */}
           <h1
-            className="font-display text-[52px] font-semibold leading-[1.08] tracking-[-1.04px] text-white"
+            className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white md:mt-0 md:text-[52px] md:leading-[1.08] md:tracking-[-1.04px]"
             data-node-id="4249:19517"
           >
             Built around the people who keep India moving.
           </h1>
 
-          {/* Gradient CTA Button */}
-          <div className="pt-[4px]" data-node-id="4249:19520">
+          {/* Desktop Gradient CTA Button */}
+          <div className="hidden pt-[4px] md:block" data-node-id="4249:19520">
             <Link
               href="/neo/product"
               className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] text-white no-underline transition-transform hover:scale-[1.02]"
@@ -102,16 +102,34 @@ export default function NeoAboutHero() {
                 Explore Vehicles
               </span>
               <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
-                <svg viewBox="0 0 24 24" className="size-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.2}>
+                <svg viewBox="0 0 24 24" className="size-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </span>
             </Link>
           </div>
+
+          {/* Mobile Bottom row: Paragraph + CTA Button */}
+          <div className="mt-[12px] flex w-full items-start justify-between gap-[12px] md:hidden" data-node-id="4738:16098">
+            <p className="min-w-0 flex-1 max-w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[420px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]" data-node-id="4738:16099">
+              We build electric vehicles around the needs of the people who drive them every day.
+            </p>
+
+            <Link
+              href="/products"
+              className="flex h-[36px] w-[132px] shrink-0 items-center justify-center rounded-[4px] border border-white/50 bg-white/[0.08] px-[16px] py-[12px] text-white no-underline transition-all duration-200 hover:border-white/80 hover:bg-white/20"
+              data-node-id="4738:16100"
+              data-name="Right Button Container"
+            >
+              <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white" data-node-id="4738:16101">
+                Explore Vehicles
+              </span>
+            </Link>
+          </div>
         </div>
 
-        {/* Bottom-Right Stats Bar */}
-        <div className="flex w-[740px] max-w-[60%] shrink-0 items-center justify-between gap-[24px] rounded-tl-[12px] rounded-tr-[12px] border border-b-0 border-white/15 bg-black/55 px-[36px] py-[26px] backdrop-blur-[20px]">
+        {/* Bottom-Right Stats Bar (Desktop) */}
+        <div className="hidden w-[740px] max-w-[60%] shrink-0 items-center justify-between gap-[24px] rounded-tl-[12px] rounded-tr-[12px] border border-b-0 border-white/15 bg-black/55 px-[36px] py-[26px] backdrop-blur-[20px] md:flex">
           {[
             { value: "6,200+", label: "Vehicles On The Road" },
             { value: "11 Cr+", label: "Kilometres Driven" },
@@ -130,57 +148,6 @@ export default function NeoAboutHero() {
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* MOBILE CONTENT AREA */}
-      <div
-        className="absolute inset-x-[20px] top-[495.83px] z-10 mx-auto flex max-w-[353px] flex-col items-start min-[640px]:max-[1023px]:inset-x-8 min-[640px]:max-[1023px]:max-w-[760px] md:hidden"
-        data-node-id="4738:16089"
-      >
-        {/* Tag: Icon + About Neo */}
-        <div className="flex h-[16px] items-center gap-[6px]" data-node-id="4738:16091">
-          <div className="relative size-[14px] shrink-0" data-node-id="4738:16092">
-            <img
-              src="/assets/neo/about/logo.svg"
-              alt=""
-              className="block size-full"
-            />
-          </div>
-          <p className="font-sans text-[12px] font-normal uppercase leading-none text-white" data-node-id="4738:16095">
-            About Neo
-          </p>
-        </div>
-
-        {/* Divider line */}
-        <div className="mt-[12px] h-[1px] w-full bg-white/50 opacity-50 shrink-0" data-node-id="4738:16096" />
-
-        {/* Heading */}
-        <h1
-          className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white"
-          data-node-id="4738:16097"
-        >
-          <span className="block">Built around the</span>
-          <span className="block">people who keep</span>
-          <span className="block">India moving.</span>
-        </h1>
-
-        {/* Bottom row: Paragraph + CTA Button */}
-        <div className="mt-[12px] flex w-full items-start justify-between gap-[12px]" data-node-id="4738:16098">
-          <p className="min-w-0 flex-1 max-w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[420px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]" data-node-id="4738:16099">
-            We build electric vehicles around the needs of the people who drive them every day.
-          </p>
-
-          <Link
-            href="/products"
-            className="flex h-[36px] w-[132px] shrink-0 items-center justify-center rounded-[4px] border border-white/50 bg-white/[0.08] px-[16px] py-[12px] text-white no-underline transition-all duration-200 hover:border-white/80 hover:bg-white/20"
-            data-node-id="4738:16100"
-            data-name="Right Button Container"
-          >
-            <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white" data-node-id="4738:16101">
-              Explore Vehicles
-            </span>
-          </Link>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export type CompareVehicle = {
   id: string;
@@ -150,9 +151,11 @@ const COMPARISON_ROWS: MetricDef[] = [
 
 function VehicleThumb({
   crop,
+  alt,
   className = "size-[32px] sm:size-[36px] rounded-[6px] sm:rounded-[7px]",
 }: {
   crop: [number, number, number, number];
+  alt: string;
   className?: string;
 }) {
   return (
@@ -160,7 +163,7 @@ function VehicleThumb({
       <div className="relative size-full overflow-hidden rounded-[4px]">
         <Image
           src="/assets/calculator/vehicle.png"
-          alt=""
+          alt={alt}
           width={947}
           height={634}
           sizes="90px"
@@ -338,7 +341,7 @@ export default function VehicleCompareModal({
                     className="flex h-[46px] sm:h-[48px] w-full sm:w-[230px] lg:w-[260px] shrink-0 cursor-pointer items-center justify-between rounded-[12px] bg-white py-1 pl-1.5 pr-2.5 sm:pr-3.5 shadow-md border border-black/5 transition-all hover:bg-[#f8f9fa] active:scale-[0.99]"
                   >
                     <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-                      <VehicleThumb crop={vehicle1.crop} />
+                      <VehicleThumb crop={vehicle1.crop} alt={vehicle1.name} />
                       <span className="truncate font-sans text-[12px] sm:text-[14px] lg:text-[15px] font-bold tracking-[-0.28px] text-[#121212]">
                         {vehicle1.name}
                       </span>
@@ -356,7 +359,7 @@ export default function VehicleCompareModal({
                       className="flex h-[46px] sm:h-[48px] w-full sm:w-[230px] lg:w-[260px] shrink-0 cursor-pointer items-center justify-between rounded-[12px] bg-white py-1 pl-1.5 pr-2.5 sm:pr-3.5 shadow-md border border-black/5 transition-all hover:bg-[#f8f9fa] active:scale-[0.99]"
                     >
                       <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-                        <VehicleThumb crop={vehicle2.crop} />
+                        <VehicleThumb crop={vehicle2.crop} alt={vehicle2.name} />
                         <span className="truncate font-sans text-[12px] sm:text-[14px] lg:text-[15px] font-bold tracking-[-0.28px] text-[#121212]">
                           {vehicle2.name}
                         </span>
@@ -413,6 +416,7 @@ export default function VehicleCompareModal({
                             >
                               <VehicleThumb
                                 crop={v.crop}
+                                alt={v.name}
                                 className="size-[34px] sm:size-[38px] rounded-[7px] p-1 shadow-xs"
                               />
                               <div className="flex flex-col gap-[2px] leading-tight min-w-0">
@@ -448,12 +452,9 @@ export default function VehicleCompareModal({
                     }`}
                   >
                     <span>Compare 2 vehicles</span>
-                    <Image
+                    <DecorativeIcon
                       src="/assets/compare/btn-arrow.svg"
-                      alt=""
-                      width={18}
-                      height={11}
-                      className="h-[11px] w-[18px] shrink-0"
+                      className="h-[11px] w-[18px]"
                     />
                   </button>
 
@@ -547,6 +548,7 @@ export default function VehicleCompareModal({
                           <div className="flex items-center gap-2 min-w-0">
                             <VehicleThumb
                               crop={vehicle1.crop}
+                              alt={vehicle1.name}
                               className="size-[32px] sm:size-[40px] rounded-[6px] p-1"
                             />
                             <span className="truncate font-sans text-[12px] sm:text-[15px] font-bold tracking-[-0.32px] text-[#121212]">
@@ -573,7 +575,7 @@ export default function VehicleCompareModal({
                                     : "hover:bg-[#f3f4f5]"
                                 }`}
                               >
-                                <VehicleThumb crop={v.crop} className="size-[28px] sm:size-[30px] rounded-[5px] p-1" />
+                                <VehicleThumb crop={v.crop} alt={v.name} className="size-[28px] sm:size-[30px] rounded-[5px] p-1" />
                                 <span className="truncate font-sans text-[12px] sm:text-[13px] font-bold text-[#121212]">
                                   {v.name}
                                 </span>
@@ -595,6 +597,7 @@ export default function VehicleCompareModal({
                           <div className="flex items-center gap-2 min-w-0">
                             <VehicleThumb
                               crop={compVehicle2.crop}
+                              alt={compVehicle2.name}
                               className="size-[32px] sm:size-[40px] rounded-[6px] p-1"
                             />
                             <span className="truncate font-sans text-[12px] sm:text-[15px] font-bold tracking-[-0.32px] text-[#121212]">
@@ -621,7 +624,7 @@ export default function VehicleCompareModal({
                                     : "hover:bg-[#f3f4f5]"
                                 }`}
                               >
-                                <VehicleThumb crop={v.crop} className="size-[28px] sm:size-[30px] rounded-[5px] p-1" />
+                                <VehicleThumb crop={v.crop} alt={v.name} className="size-[28px] sm:size-[30px] rounded-[5px] p-1" />
                                 <span className="truncate font-sans text-[12px] sm:text-[13px] font-bold text-[#121212]">
                                   {v.name}
                                 </span>
@@ -751,12 +754,9 @@ export default function VehicleCompareModal({
                 className="flex h-[42px] sm:h-[48px] items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-4 sm:px-6 font-display text-[11px] sm:text-[12px] font-semibold text-white shadow-sm transition-all hover:bg-black cursor-pointer active:scale-[0.98]"
               >
                 <span>Download Brochure</span>
-                <Image
+                <DecorativeIcon
                   src="/assets/compare/btn-arrow.svg"
-                  alt=""
-                  width={16}
-                  height={10}
-                  className="h-[10px] w-[16px] shrink-0"
+                  className="h-[10px] w-[16px]"
                 />
               </button>
             </div>

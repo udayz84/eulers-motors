@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DecorativeIcon from "./DecorativeIcon";
 
 type EyebrowProps = {
   label: string;
@@ -21,21 +21,13 @@ export default function Eyebrow({ label, dark = false, icons, className = "" }: 
   const cap = tone === "white" ? "/assets/products/badge-cap-white.svg" : "/assets/products/badge-cap-new.svg";
   return (
     <span className={`relative inline-flex items-center gap-[4px] lg:gap-[6px] ${className}`}>
-      <Image
+      <DecorativeIcon
         src={line}
-        alt=""
-        width={117}
-        height={16}
         className="absolute left-[3.43px] top-0 h-4 w-[117px] lg:h-[20.355px] lg:w-[148.821px]"
-        aria-hidden
       />
-      <Image
+      <DecorativeIcon
         src={cap}
-        alt=""
-        width={14.8}
-        height={16}
         className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]"
-        aria-hidden
       />
       <span
         className={`relative uppercase font-bold text-[12px] leading-none tracking-[0.6px] lg:text-[14px] lg:tracking-[0.7px] ${

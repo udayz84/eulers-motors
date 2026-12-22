@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const A = "/assets/neo/main-image/";
 
@@ -11,7 +12,7 @@ function Arrow() {
     <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
       <span className="relative h-[11.789px] w-[18.526px] shrink-0">
         <span className="absolute inset-[-16.41%_-1.68%_-22.88%_-3.41%]">
-          <Image src={`${A}arrow.svg`} alt="" width={23} height={20} className="block size-full max-w-none" />
+          <DecorativeIcon src={`${A}arrow.svg`} className="size-full" />
         </span>
       </span>
     </span>

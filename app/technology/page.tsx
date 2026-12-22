@@ -13,19 +13,23 @@ import TechCharging from "@/components/sections/technology/TechCharging";
 import TechShepherd from "@/components/sections/technology/TechShepherd";
 import TechProof from "@/components/sections/technology/TechProof";
 import { getTechnologyPageData, mediaUrl } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getTechnologyPageData();
-  const seo = data?.seo;
-  return {
-    title: seo?.metaTitle || "EV Technology | Euler Motors",
+  const fallbackImage = data?.hero?.desktopImage ? mediaUrl(data.hero.desktopImage) : undefined;
+
+  return buildPageMetadata({
+    title: "EV Technology | Euler Motors",
     description:
-      seo?.metaDescription ||
       "Explore Euler Motors' EV technology, intelligent battery systems, connected features and advanced vehicle technologies.",
-    keywords: seo?.keywords || "euler motors technology, commercial ev, liquid cooled battery, shepherd app",
-  };
+    canonicalPath: "/technology",
+    seo: data?.seo,
+    keywords: "euler motors technology, commercial ev, liquid cooled battery, shepherd app",
+    fallbackImage,
+  });
 }
 
 /**

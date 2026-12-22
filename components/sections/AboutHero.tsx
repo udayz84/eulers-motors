@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { StrapiAboutHero } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -48,66 +47,28 @@ export default function AboutHero({ data }: AboutHeroProps = {}) {
           }}
         />
 
-        {/* Mobile Content */}
-        <div className="absolute bottom-[28.67px] sm:bottom-[40px] left-1/2 -translate-x-1/2 w-[353px] sm:w-[540px] flex flex-col gap-[12px] sm:gap-4 items-start justify-center lg:hidden">
-          {/* Mobile Eyebrow */}
-          <div className="content-stretch flex gap-[4px] items-center relative shrink-0">
-            <div className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/mobile-rect-1-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/mobile-rect-2-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
+        {/* Responsive Hero Content */}
+        <div className="absolute bottom-[28.67px] sm:bottom-[40px] left-1/2 -translate-x-1/2 w-[353px] sm:w-[540px] flex flex-col gap-[12px] sm:gap-4 items-start justify-center lg:w-auto lg:gap-[16px] lg:items-center">
+          {/* Eyebrow */}
+          <div className="content-stretch flex gap-[4px] lg:gap-[6px] items-center relative shrink-0">
+            <span
+              aria-hidden="true"
+              className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] lg:h-[20.355px] lg:top-0 lg:w-[148.821px] bg-cover bg-no-repeat"
+              style={{ backgroundImage: "url('/assets/about-euler/desktop-rect-1-new.svg')" }}
+            />
+            <span
+              aria-hidden="true"
+              className="h-[16px] relative shrink-0 w-[14.794px] lg:h-[20.355px] lg:w-[18.821px] bg-cover bg-no-repeat"
+              style={{ backgroundImage: "url('/assets/about-euler/desktop-rect-2-new.svg')" }}
+            />
+            <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] lg:text-[14px] text-white tracking-[0.6px] lg:tracking-[0.7px] uppercase whitespace-nowrap">
               {eyebrow}
             </p>
           </div>
-          <h1 className="w-[289px] sm:w-auto font-display text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.64px] text-white">
+          <h1 className="w-[289px] sm:w-auto font-display text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.64px] text-white lg:w-[788.543px] lg:text-[52px] lg:leading-[1.05] lg:tracking-[-1.04px] lg:text-center">
             {title}
           </h1>
-          <p className="w-[316px] sm:w-[480px] text-[12px] sm:text-[14px] font-normal leading-normal text-white">
-            {description}
-          </p>
-        </div>
-
-        {/* Desktop Content */}
-        <div className="absolute bottom-[40px] left-1/2 -translate-x-1/2 hidden lg:flex lg:flex-col lg:gap-[16px] lg:items-center">
-          {/* Desktop Eyebrow */}
-          <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
-            <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/desktop-rect-1-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/desktop-rect-2-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <p className="font-sans font-bold leading-normal relative shrink-0 text-[14px] text-white tracking-[0.7px] uppercase whitespace-nowrap">
-              {eyebrow}
-            </p>
-          </div>
-          <h1 className="w-[788.543px] font-display text-[52px] font-semibold leading-[1.05] tracking-[-1.04px] text-center text-white">
-            {title}
-          </h1>
-          <p className="w-[604.962px] text-[16px] font-normal leading-[1.45] text-center text-white">
+          <p className="w-[316px] sm:w-[480px] text-[12px] sm:text-[14px] font-normal leading-normal text-white lg:w-[604.962px] lg:text-[16px] lg:leading-[1.45] lg:text-center">
             {description}
           </p>
         </div>

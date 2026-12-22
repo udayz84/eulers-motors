@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -196,21 +196,13 @@ function MapPin({ className = "" }: { className?: string }) {
       className={`absolute flex size-[37.43px] items-center justify-center rounded-full border border-white bg-[rgba(0,0,0,0.12)] p-1 backdrop-blur-[10.4px] ${className}`}
     >
       <div className="relative flex size-[27.429px] shrink-0 flex-col items-center justify-center gap-[22.857px] rounded-full bg-black p-[9.143px]">
-        <Image
+        <DecorativeIcon
           src={`${ASSET}pin-logo-desktop.svg`}
-          alt=""
-          width={13.1806}
-          height={9.1435}
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 hidden max-w-none -translate-x-1/2 -translate-y-1/2 lg:block"
+          className="absolute left-1/2 top-1/2 hidden h-[9.1435px] w-[13.1806px] -translate-x-1/2 -translate-y-1/2 lg:block"
         />
-        <Image
+        <DecorativeIcon
           src={`${ASSET}pin-logo-mobile.svg`}
-          alt=""
-          width={13.1806}
-          height={9.1435}
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 lg:hidden"
+          className="absolute left-1/2 top-1/2 h-[9.1435px] w-[13.1806px] -translate-x-1/2 -translate-y-1/2 lg:hidden"
         />
       </div>
     </div>
@@ -274,24 +266,10 @@ function DealerCard({
           >
             {directionsButtonLabel}
             <span className="hidden size-5 shrink-0 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}directions-desktop.svg`}
-                alt=""
-                width={14.3438}
-                height={16.7851}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-desktop.svg`} className="h-[16.7851px] w-[14.3438px]" />
             </span>
             <span className="flex size-[14px] shrink-0 items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}directions-mobile.svg`}
-                alt=""
-                width={10.0938}
-                height={11.8496}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-mobile.svg`} className="h-[11.8496px] w-[10.0938px]" />
             </span>
           </a>
           <a
@@ -300,24 +278,10 @@ function DealerCard({
             className="flex size-8 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] lg:size-[42px]"
           >
             <span className="hidden size-5 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}call-desktop.svg`}
-                alt=""
-                width={18.6677}
-                height={18.6677}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-desktop.svg`} className="size-[18.6677px]" />
             </span>
             <span className="flex size-[14px] items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}call-mobile.svg`}
-                alt=""
-                width={13.1674}
-                height={13.1674}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-mobile.svg`} className="size-[13.1674px]" />
             </span>
           </a>
         </div>
@@ -382,24 +346,10 @@ function ChargingStationCard({
           >
             {directionsButtonLabel}
             <span className="hidden size-5 shrink-0 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}directions-desktop.svg`}
-                alt=""
-                width={14.3438}
-                height={16.7851}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-desktop.svg`} className="h-[16.7851px] w-[14.3438px]" />
             </span>
             <span className="flex size-[14px] shrink-0 items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}directions-mobile.svg`}
-                alt=""
-                width={10.0938}
-                height={11.8496}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-mobile.svg`} className="h-[11.8496px] w-[10.0938px]" />
             </span>
           </a>
           <a
@@ -408,24 +358,10 @@ function ChargingStationCard({
             className="flex size-8 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] lg:size-[42px]"
           >
             <span className="hidden size-5 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}call-desktop.svg`}
-                alt=""
-                width={18.6677}
-                height={18.6677}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-desktop.svg`} className="size-[18.6677px]" />
             </span>
             <span className="flex size-[14px] items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}call-mobile.svg`}
-                alt=""
-                width={13.1674}
-                height={13.1674}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-mobile.svg`} className="size-[13.1674px]" />
             </span>
           </a>
         </div>
@@ -491,24 +427,10 @@ function ServiceCenterCard({
           >
             {directionsButtonLabel}
             <span className="hidden size-5 shrink-0 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}directions-desktop.svg`}
-                alt=""
-                width={14.3438}
-                height={16.7851}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-desktop.svg`} className="h-[16.7851px] w-[14.3438px]" />
             </span>
             <span className="flex size-[14px] shrink-0 items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}directions-mobile.svg`}
-                alt=""
-                width={10.0938}
-                height={11.8496}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}directions-mobile.svg`} className="h-[11.8496px] w-[10.0938px]" />
             </span>
           </a>
           <a
@@ -517,24 +439,10 @@ function ServiceCenterCard({
             className="flex size-8 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] lg:size-[42px]"
           >
             <span className="hidden size-5 items-center justify-center lg:flex">
-              <Image
-                src={`${ASSET}call-desktop.svg`}
-                alt=""
-                width={18.6677}
-                height={18.6677}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-desktop.svg`} className="size-[18.6677px]" />
             </span>
             <span className="flex size-[14px] items-center justify-center lg:hidden">
-              <Image
-                src={`${ASSET}call-mobile.svg`}
-                alt=""
-                width={13.1674}
-                height={13.1674}
-                aria-hidden="true"
-                className="max-w-none"
-              />
+              <DecorativeIcon src={`${ASSET}call-mobile.svg`} className="size-[13.1674px]" />
             </span>
           </a>
         </div>
@@ -763,41 +671,22 @@ export default function DealerLocator({
       className="relative mx-auto h-[794px] w-[calc(100%-16px)] sm:w-[calc(100%-24px)] lg:w-[calc(100%-40px)] max-w-[1600px] overflow-hidden rounded-[12px] border border-[rgba(0,0,0,0.1)] bg-white lg:h-[815px] lg:rounded-[20px]"
     >
       <div className="absolute inset-0 size-full overflow-hidden">
-        <Image
-          src={mapSrc}
-          alt=""
-          fill
-          priority
-          sizes={MAP_SIZES}
-          quality={90}
+        <div
           aria-hidden="true"
-          className={`object-cover object-center pointer-events-none ${mobileMapShift}`}
+          className={`pointer-events-none size-full bg-cover bg-center bg-no-repeat ${mobileMapShift}`}
+          style={{ backgroundImage: `url("${mapSrc}")` }}
         />
       </div>
       <div className="absolute bottom-[-151px] left-[-593px] h-[491px] w-[1551px] rounded-full bg-[#d4dbec] blur-[81px] lg:hidden" />
       <div className="absolute bottom-[-191px] left-[-112px] hidden h-[349px] w-[1662px] rounded-full bg-[#d4dbec] blur-[81px] lg:block" />
       <div className="absolute left-[-131px] top-[-128px] hidden h-[407px] w-[1710px] lg:block">
         <div className="absolute inset-[-39.84%_-9.48%]">
-          <Image
-            src={`${ASSET}glow-desktop.svg`}
-            alt=""
-            width={2034.87}
-            height={731.505}
-            aria-hidden="true"
-            className="absolute inset-0 size-full max-w-none"
-          />
+          <DecorativeIcon src={`${ASSET}glow-desktop.svg`} className="absolute inset-0 size-full" />
         </div>
       </div>
       <div className="absolute left-[-557px] top-[-224px] h-[355px] w-[1490px] lg:hidden">
         <div className="absolute inset-[-45.74%_-10.89%]">
-          <Image
-            src={`${ASSET}glow-mobile.svg`}
-            alt=""
-            width={1814.39}
-            height={679.029}
-            aria-hidden="true"
-            className="absolute inset-0 size-full max-w-none"
-          />
+          <DecorativeIcon src={`${ASSET}glow-mobile.svg`} className="absolute inset-0 size-full" />
         </div>
       </div>
 
@@ -805,36 +694,17 @@ export default function DealerLocator({
         <div className="relative flex w-full flex-col items-center gap-1 sm:gap-[10px]">
           {/* Mobile trapezoid (<640px) */}
           <div className="absolute bottom-[-3.42px] left-1/2 h-[60px] w-full max-w-[348.409px] -translate-x-1/2 sm:hidden pointer-events-none">
-            <Image
-              src={`${ASSET}search-swoosh-mobile.svg`}
-              alt=""
-              fill
-              aria-hidden="true"
-              className="object-fill"
-            />
+            <DecorativeIcon src={`${ASSET}search-swoosh-mobile.svg`} className="size-full" />
           </div>
           {/* Desktop/tablet trapezoid (>=640px) */}
           <div className="absolute bottom-[-12.42px] left-1/2 hidden h-[69px] w-full max-w-[691.148px] -translate-x-1/2 sm:block pointer-events-none">
-            <Image
-              src={`${ASSET}search-swoosh-desktop.svg`}
-              alt=""
-              fill
-              aria-hidden="true"
-              className="object-fill"
-            />
+            <DecorativeIcon src={`${ASSET}search-swoosh-desktop.svg`} className="size-full" />
           </div>
 
           <div className="relative flex h-9 sm:h-10 lg:h-[46px] w-full items-center justify-between gap-2 rounded-full border border-[rgba(0,0,0,0.06)] bg-white py-0.5 pl-3 pr-1 sm:py-[3px] sm:pl-4 lg:pl-5 sm:pr-[4px] shadow-[0px_2px_12px_rgba(0,0,0,0.08)]">
             <label className="flex flex-1 min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3">
               <span className="flex size-3.5 shrink-0 items-center justify-center sm:size-4 lg:size-5">
-                <Image
-                  src={`${ASSET}search-icon-desktop.svg`}
-                  alt=""
-                  width={18.1667}
-                  height={18.1667}
-                  aria-hidden="true"
-                  className="max-w-none"
-                />
+                <DecorativeIcon src={`${ASSET}search-icon-desktop.svg`} className="size-[18.1667px]" />
               </span>
               <input
                 ref={searchInputRef}
@@ -850,13 +720,9 @@ export default function DealerLocator({
               onClick={handleUseCurrentLocation}
               className="flex h-[28px] sm:h-[34px] lg:h-[38px] shrink-0 items-center gap-1 sm:gap-1.5 rounded-full bg-white px-2.5 sm:px-3.5 lg:px-4 border border-[rgba(0,0,0,0.08)] shadow-sm text-center font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-semibold leading-[1.2] text-[#4a4f57] hover:bg-[#f8f9fa] transition-colors cursor-pointer"
             >
-              <Image
+              <DecorativeIcon
                 src={`${ASSET}location-icon-desktop.svg`}
-                alt=""
-                width={14}
-                height={14}
-                aria-hidden="true"
-                className="max-w-none size-3 sm:size-3.5 lg:size-[14px]"
+                className="size-3 sm:size-3.5 lg:size-[14px]"
               />
               <span className="whitespace-nowrap">{locationButtonLabel}</span>
             </button>
@@ -962,21 +828,13 @@ export default function DealerLocator({
           <MapPin className="left-[calc(66.67%+49px)] top-[165.67px] lg:hidden" />
           <MapPin className="left-[calc(66.67%+43.76px)] top-[471.67px] lg:hidden" />
           <div className="absolute left-[calc(33.33%+24.68px)] top-[331.36px] h-[65.31px] w-[88.25px] lg:left-[calc(50%-88px)] lg:top-[348.69px]">
-            <Image
+            <DecorativeIcon
               src={`${ASSET}pin-detail-desktop.svg`}
-              alt=""
-              width={88.2466}
-              height={91.194}
-              aria-hidden="true"
-              className="absolute left-0 top-[-25.89px] hidden max-w-none lg:block"
+              className="absolute left-0 top-[-25.89px] hidden h-[91.194px] w-[88.2466px] lg:block"
             />
-            <Image
+            <DecorativeIcon
               src={`${ASSET}pin-detail-mobile.svg`}
-              alt=""
-              width={88.2466}
-              height={91.194}
-              aria-hidden="true"
-              className="absolute left-0 top-[-25.89px] max-w-none lg:hidden"
+              className="absolute left-0 top-[-25.89px] h-[91.194px] w-[88.2466px] lg:hidden"
             />
           </div>
           <span className="absolute left-[calc(33.33%+69.3px)] top-[381px] size-4 rounded-full border-2 border-white bg-[#1d6fff] lg:left-[calc(50%-42px)] lg:top-[399px]" aria-hidden="true" />
@@ -986,12 +844,8 @@ export default function DealerLocator({
       {/* Map View: Horizontal cards at bottom */}
       {viewMode === "map" && (
         <>
-          <Image
+          <DecorativeIcon
             src={`${ASSET}divider-mobile.svg`}
-            alt=""
-            width={353}
-            height={1}
-            aria-hidden="true"
             className="absolute left-1/2 top-[520px] h-px w-[353px] max-w-[calc(100%-24px)] sm:w-[500px] -translate-x-1/2 lg:hidden"
           />
 

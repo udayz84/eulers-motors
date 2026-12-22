@@ -3,6 +3,7 @@
 import { Fragment, useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Arrow from "@/components/ui/Arrow";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiProductHero } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import { useProductVariant } from "./ProductVariantContext";
@@ -93,13 +94,10 @@ function Thumbs({ className = "" }: { className?: string }) {
         />
       </div>
       <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
-        <Image
-          src="/assets/products/thumb-base.png"
-          alt=""
-          aria-hidden
-          fill
-          sizes="42px"
-          className="object-cover"
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/products/thumb-base.png")' }}
         />
         <Image
           src="/assets/products/vehicle-turbo-1000-clean.png"
@@ -110,13 +108,10 @@ function Thumbs({ className = "" }: { className?: string }) {
         />
       </div>
       <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
-        <Image
-          src="/assets/products/thumb-base.png"
-          alt=""
-          aria-hidden
-          fill
-          sizes="42px"
-          className="object-cover"
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/products/thumb-base.png")' }}
         />
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
         <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-sans text-[13px] font-semibold text-white">
@@ -195,7 +190,7 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
               >
                 <div className="flex items-center gap-2">
                   <div className="relative size-7 shrink-0 overflow-hidden rounded bg-gray-100">
-                    <Image src={`${variantImg(v.image)}`} alt="" fill sizes="28px" className="object-contain p-0.5" />
+                    <Image src={`${variantImg(v.image)}`} alt={v.name} fill sizes="28px" className="object-contain p-0.5" />
                   </div>
                   <span className="text-[13px]">{v.name}</span>
                 </div>
@@ -227,9 +222,9 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
       >
         <div className="flex flex-1 items-center gap-2.5 min-w-0">
           <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[6px] bg-[#D9D9D9]">
-            <Image src={`${variantImg(selected.image)}`} alt="" fill sizes="42px" className="object-contain p-0.5" />
+            <Image src={`${variantImg(selected.image)}`} alt={selected.name} fill sizes="42px" className="object-contain p-0.5" />
           </div>
-          <div className="flex flex-col justify-center gap-1 min-w-0 flex-1">
+          <div className="flex flex-1 flex-col justify-center gap-1 min-w-0">
             <p className="truncate font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0E2F6D]">
               {selected.name}
             </p>
@@ -240,13 +235,9 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
             </div>
           </div>
         </div>
-        <Image
+        <DecorativeIcon
           src={`${ASSET}variant-chevron.svg`}
-          alt=""
-          aria-hidden
-          width={15.5}
-          height={7.12}
-          className={`h-[7.12px] w-[15.5px] shrink-0 transition-transform ${expanded ? "rotate-180" : "-scale-y-100"}`}
+          className={`h-[7.12px] w-[15.5px] transition-transform ${expanded ? "rotate-180" : "-scale-y-100"}`}
         />
       </button>
 
@@ -267,7 +258,7 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
             >
               <div className="flex items-center gap-2">
                 <div className="relative size-8 shrink-0 overflow-hidden rounded bg-gray-100">
-                  <Image src={`${variantImg(v.image)}`} alt="" fill sizes="32px" className="object-contain p-0.5" />
+                  <Image src={`${variantImg(v.image)}`} alt={v.name} fill sizes="32px" className="object-contain p-0.5" />
                 </div>
                 <span className="text-[13px]">{v.name}</span>
               </div>
@@ -448,18 +439,18 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         </div>
       </div>
 
-      {/* Mobile layout container */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[393px] sm:max-w-[560px] flex-col justify-between px-4 sm:px-6 pb-4 sm:pb-6 pt-[90px] sm:pt-[100px] lg:hidden">
-        <div className="flex w-[302.801px] sm:w-[420px] max-w-full flex-col items-start justify-center gap-[12px]">
-          <h1 className="self-stretch font-display text-[28px] sm:text-[36px] font-semibold leading-[115%] tracking-[-0.56px] text-[#121212]">
+      {/* Responsive layout container */}
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[393px] sm:max-w-[560px] flex-col justify-between px-4 sm:px-6 pb-4 sm:pb-6 pt-[90px] sm:pt-[100px] lg:block lg:max-w-[1440px] lg:p-0">
+        <div className="flex w-[302.801px] sm:w-[420px] max-w-full flex-col items-start justify-center gap-[12px] lg:absolute lg:left-20 lg:top-[130px] lg:w-[320px] lg:gap-4">
+          <h1 className="self-stretch font-display text-[28px] sm:text-[36px] font-semibold leading-[115%] tracking-[-0.56px] text-[#121212] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px] lg:text-ink">
             {selected.name}
           </h1>
-          <p className="w-[308.685px] sm:w-[420px] max-w-full font-sans text-[12px] sm:text-[14px] font-normal leading-normal text-[#121212]">
+          <p className="w-[308.685px] sm:w-[420px] max-w-full font-sans text-[12px] sm:text-[14px] font-normal leading-normal text-[#121212] lg:w-[310px] lg:text-[16px] lg:text-ink">
             {tagline}
           </p>
           <a
             href="#book-test-drive"
-            className="flex h-[44px] sm:h-[48px] items-center justify-center gap-[8px] rounded-[4px] bg-[#121212] px-[20px] sm:px-[24px] font-sans text-[14px] sm:text-[15px] font-semibold text-white transition-transform active:scale-[0.98]"
+            className="flex h-[44px] sm:h-[48px] items-center justify-center gap-[8px] rounded-[4px] bg-[#121212] px-[20px] sm:px-[24px] font-sans text-[14px] sm:text-[15px] font-semibold text-white transition-transform active:scale-[0.98] lg:h-[50.477px] lg:px-[24px] lg:font-display lg:text-[16px]"
           >
             <span>{ctaLabel}</span>
             <Arrow color="white" />
@@ -467,7 +458,7 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* In-flow vehicle cutout between header and thumbnails so neither can overlap */}
-        <div className="pointer-events-none relative mx-auto my-1 w-full max-w-[400px] sm:max-w-[460px] aspect-[1672/941] shrink-0">
+        <div className="pointer-events-none relative mx-auto my-1 w-full max-w-[400px] sm:max-w-[460px] aspect-[1672/941] shrink-0 lg:hidden">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-[84%] h-[26px] w-[68%] -translate-x-1/2 -rotate-[2.5deg] rounded-full blur-[5px]"
@@ -486,44 +477,24 @@ export default function TurboHero({ data }: { data?: StrapiProductHero }) {
           />
         </div>
 
-        <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3">
+        <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden">
           <Thumbs />
           <VariantsTab selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
           <SpecsGrid stats={stats} />
         </div>
-      </div>
 
-      {/* Desktop layout container */}
-      <div className="relative z-10 mx-auto hidden h-full max-w-[1440px] lg:block">
-        {/* Left header */}
-        <div className="absolute left-20 top-[130px] flex w-[320px] flex-col items-start gap-4">
-          <h1 className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink">
-            {selected.name}
-          </h1>
-          <p className="w-[310px] font-sans text-[16px] leading-normal text-ink">
-            {tagline}
-          </p>
-          <a
-            href="#book-test-drive"
-            className="flex h-[50.477px] items-center justify-center gap-[8px] rounded-[4px] bg-[#121212] px-[24px] font-display text-[16px] font-semibold text-white transition-transform active:scale-[0.98]"
-          >
-            <span>{ctaLabel}</span>
-            <Arrow color="white" />
-          </a>
-        </div>
-
-        {/* Right variants */}
-        <div ref={desktopPanelRef} className="absolute right-20 top-[130px]">
+        {/* Right variants (desktop) */}
+        <div ref={desktopPanelRef} className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]">
           <DesktopVariantsPanel selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
         </div>
 
-        {/* Bottom-left thumbnails */}
-        <div className="absolute bottom-8 left-20">
+        {/* Bottom-left thumbnails (desktop) */}
+        <div className="hidden lg:block lg:absolute lg:bottom-8 lg:left-20">
           <Thumbs />
         </div>
 
-        {/* Bottom-right horizontal stats */}
-        <div className="absolute bottom-8 right-20 flex w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
+        {/* Bottom-right horizontal stats (desktop) */}
+        <div className="hidden lg:flex lg:absolute lg:bottom-8 lg:right-20 w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
               {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}

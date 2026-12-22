@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import Image from "next/image";
 import CarouselArrows from "@/components/ui/CarouselArrows";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import Arrow from "@/components/ui/Arrow";
 import type {
@@ -27,11 +28,17 @@ const FALLBACK_STORY_IMAGE = "/assets/insights/article-featured-1.png";
 function SectionEyebrow({ children, light = false, className = "", readingAccent = false, mediaAccent = false }: { children: ReactNode; light?: boolean; className?: string; readingAccent?: boolean; mediaAccent?: boolean }) {
   return (
     <div className={`relative flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.6px] ${light ? "text-white" : "text-[#0e2f6d]"} ${readingAccent || mediaAccent ? "gap-[6px]" : ""} ${className}`}>
-      {(readingAccent || mediaAccent) && <Image src="/assets/insights/figma-eyebrow-reading.svg" alt="" aria-hidden width={147} height={21} className={`absolute top-0 w-[148.821px] max-w-none ${mediaAccent ? "left-[4px] h-[20.355px] origin-left scale-x-[2]" : "left-[3.43px] h-[21px]"}`} />}
-      {mediaAccent ? (
-        <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" aria-hidden width={19} height={21} className="relative h-[20.355px] w-[18.821px]" />
-      ) : readingAccent ? (
-        <Image src="/assets/insights/figma-eyebrow-reading-dot.svg" alt="" aria-hidden width={19} height={21} className="relative h-[20.355px] w-[18.821px]" />
+      {(readingAccent || mediaAccent) && (
+        <DecorativeIcon
+          src="/assets/insights/figma-eyebrow-reading.svg"
+          className={`absolute top-0 w-[148.821px] ${mediaAccent ? "left-[4px] h-[20.355px] origin-left scale-x-[2]" : "left-[3.43px] h-[21px]"}`}
+        />
+      )}
+      {mediaAccent || readingAccent ? (
+        <DecorativeIcon
+          src="/assets/insights/figma-eyebrow-reading-dot.svg"
+          className="relative h-[20.355px] w-[18.821px]"
+        />
       ) : (
         <span aria-hidden className={`h-3 w-4 -skew-x-[25deg] ${light ? "bg-white" : "bg-[#0e2f6d]"}`} />
       )}
@@ -237,9 +244,10 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
     <div className="min-h-screen bg-white">
       <main className="relative">
         {/* Mobile Hero */}
+        {/* Responsive Hero */}
         <section
-          aria-label="Newsroom Banner"
-          className="relative flex h-[324px] w-full items-center justify-center overflow-x-clip overflow-y-visible bg-[#1d6fff] px-5 sm:px-8 pt-[119.99px] pb-[59.01px] text-center text-white lg:hidden"
+          aria-label="In the News Banner"
+          className="relative z-20 flex h-[324px] w-full items-center justify-center overflow-x-clip overflow-y-visible bg-[#1d6fff] px-5 pt-[119.99px] pb-[59.01px] text-center text-white sm:px-8 lg:h-[420px] lg:items-start lg:p-0"
           style={{
             background: "linear-gradient(272deg, #0e2f6d -63.51%, #1d6fff 87.23%)",
           }}
@@ -247,94 +255,44 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
           {heroImage && (
             <div
               aria-hidden
-              className="absolute inset-0 z-0 bg-cover bg-center"
+              className="absolute inset-0 z-0 bg-cover bg-center lg:hidden"
               style={{ backgroundImage: `url('${heroMobileImage}')` }}
             />
           )}
-          <div className="relative z-10 flex flex-col items-center gap-3">
-            <div className="relative inline-flex items-center gap-1 font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] sm:text-[13px]">
-              <Image
-                src="/assets/products/badge-line-white.svg"
-                alt=""
-                width={117}
-                height={16}
-                aria-hidden
-                className="absolute left-[3.43px] top-0 h-4 w-[117px]"
-              />
-              <Image
-                src="/assets/products/badge-cap-white.svg"
-                alt=""
-                width={14.794}
-                height={16}
-                aria-hidden
-                className="relative h-4 w-[14.794px]"
-              />
-              {heroEyebrow}
-            </div>
-            <h1 id="in-press-title-mobile" className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-white sm:text-[40px] sm:tracking-[-0.8px]">
-              {heroTitle}
-            </h1>
-            <p className="max-w-[311px] font-sans text-[12px] font-normal leading-normal text-white sm:max-w-[420px] sm:text-[14px]">
-              {heroDescription}
-            </p>
-            <a href={heroCtaHref} className="flex h-[44px] w-[313px] items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-white px-5 font-display text-[12px] font-bold leading-[100%] text-[#121212] transition-colors hover:bg-[#e9edf3]">
-              {heroCtaLabel} <Arrow color="ink" />
-            </a>
-          </div>
-        </section>
-
-        {/* Desktop Hero — Figma node 3538:28910 / 3538:28911 */}
-        <section
-          aria-label="In the News Banner"
-          className="relative z-20 hidden w-full overflow-x-clip overflow-y-visible bg-[#1d6fff] text-white lg:flex lg:h-[420px]"
-          style={{
-            background: "linear-gradient(272deg, #0e2f6d -63.51%, #1d6fff 87.23%)",
-          }}
-        >
           {heroImage && (
             <div
               aria-hidden
-              className="absolute inset-0 z-0 bg-cover bg-center"
+              className="absolute inset-0 z-0 hidden bg-cover bg-center lg:block"
               style={{ backgroundImage: `url('${heroImage}')` }}
             />
           )}
-          <div className="relative z-10 mx-auto flex w-full max-w-[1440px] justify-center px-5 pt-[116.58px] pb-[56.59px]">
-            <div className="flex w-full max-w-[493.019px] flex-col items-center gap-6 text-center">
-              {/* Eyebrow badge — Figma node 3538:28912 */}
-              <div className="relative inline-flex h-[20.355px] items-center gap-[6px] font-sans text-[14px] font-bold uppercase leading-none tracking-[0.7px] text-white">
-                <Image
-                  src="/assets/products/badge-line-white.svg"
-                  alt=""
-                  width={149}
-                  height={20}
-                  aria-hidden
-                  className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]"
+          <div className="relative z-10 mx-auto flex w-full max-w-[1440px] justify-center lg:px-5 lg:pt-[116.58px] lg:pb-[56.59px]">
+            <div className="flex w-full flex-col items-center gap-3 text-center lg:max-w-[493.019px] lg:gap-6">
+              <div className="relative inline-flex items-center gap-1 font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-white sm:text-[13px] lg:h-[20.355px] lg:gap-[6px] lg:text-[14px] lg:leading-none lg:tracking-[0.7px]">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[3.43px] top-0 h-4 w-[117px] bg-no-repeat lg:h-[20.355px] lg:w-[148.821px]"
+                  style={{ backgroundImage: "url('/assets/products/badge-line-white.svg')", backgroundSize: "100% 100%" }}
                 />
-                <Image
-                  src="/assets/products/badge-cap-white.svg"
-                  alt=""
-                  width={19}
-                  height={20}
-                  aria-hidden
-                  className="relative h-[20.355px] w-[18.821px]"
+                <span
+                  aria-hidden="true"
+                  className="relative h-4 w-[14.794px] bg-no-repeat lg:h-[20.355px] lg:w-[18.821px]"
+                  style={{ backgroundImage: "url('/assets/products/badge-cap-white.svg')", backgroundSize: "100% 100%" }}
                 />
                 {heroEyebrow}
               </div>
 
-              {/* Title Heading — Figma node 3538:28916 */}
-              <h1 className="font-display text-[52px] font-semibold leading-[115%] tracking-[-1.04px] text-white whitespace-nowrap">
+              <h1 id="in-press-title" className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-white sm:text-[40px] sm:tracking-[-0.8px] lg:whitespace-nowrap lg:text-[52px] lg:leading-[115%] lg:tracking-[-1.04px]">
                 {heroTitle}
               </h1>
 
-              {/* Description — Figma node 3538:28917 */}
-              <p className="w-full max-w-[493.019px] font-sans text-[16px] font-normal leading-[1.375] text-white">
+              <p className="max-w-[311px] font-sans text-[12px] font-normal leading-normal text-white sm:max-w-[420px] sm:text-[14px] lg:w-full lg:max-w-[493.019px] lg:text-[16px] lg:leading-[1.375]">
                 {heroDescription}
               </p>
 
-              {/* Button — Figma node 3538:29576 */}
               <a
                 href={heroCtaHref}
-                className="flex h-[50.477px] w-[241px] items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border-[0.5px] border-white bg-[#f2f2f2] px-6 font-display text-[16px] font-semibold leading-[100%] text-[#121212] transition-colors hover:bg-[#e9edf3]"
+                className="flex h-[44px] w-[313px] items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-white px-5 font-display text-[12px] font-bold leading-[100%] text-[#121212] transition-colors hover:bg-[#e9edf3] lg:h-[50.477px] lg:w-[241px] lg:rounded-[4px] lg:border-[0.5px] lg:border-white lg:bg-[#f2f2f2] lg:px-6 lg:text-[16px] lg:font-semibold"
               >
                 {heroCtaLabel} <Arrow color="ink" />
               </a>

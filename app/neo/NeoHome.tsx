@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import NeoMainImage from "@/components/sections/NeoMainImage";
 import EulerPrimeBanner from "@/components/sections/EulerPrimeBanner";
 import NeoRoadStories from "@/components/sections/NeoRoadStories";
@@ -126,7 +127,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function Hero() {
   return <section className={tw.hero}>
     <div className={tw.heroBackdrop} style={{ backgroundImage: "linear-gradient(90deg,#071012 1%,#071012bd 31%,#07101212 76%),linear-gradient(0deg,#050b0d 0%,transparent 44%),url('/assets/neo/figma/neo-image-2.png')" }} />
-    <div className={tw.heroCopy}><Eyebrow>NEO BY EULER</Eyebrow><h1 className={tw.heroTitle}>More trips.<br /><em>Less kharcha.</em></h1><p className={tw.heroDescription}>200+ km on a single charge. Charge it at home on a normal 16-amp plug.</p><NButton>Explore Vehicles</NButton></div>
+    <div className={tw.heroCopy}><Eyebrow>NEO BY EULER</Eyebrow><h2 className={tw.heroTitle}>More trips.<br /><em>Less kharcha.</em></h2><p className={tw.heroDescription}>200+ km on a single charge. Charge it at home on a normal 16-amp plug.</p><NButton>Explore Vehicles</NButton></div>
     <aside className={tw.heroProof}><strong>10,000+</strong><span>auto drivers helped shape<br />the way we built NEO</span></aside>
     <div className={tw.heroBottom}><span>Designed for your everyday</span><a href="#vehicles">Scroll to explore ÃƒÂ¢Ã‚â€ Ã‚â€œ</a></div>
   </section>;
@@ -148,7 +149,7 @@ function VehicleFamily() {
 function TechnologyGlow({ src, className, flipped = false }: { src: string; className: string; flipped?: boolean }) {
   return <div aria-hidden className={`absolute ${className}`}>
     <div className={`absolute inset-[-27.07%_-25.49%] ${flipped ? "scale-y-[-1]" : ""}`}>
-      <Image src={src} alt="" fill sizes="720px" className="max-w-none" />
+      <DecorativeIcon src={src} className="size-full" />
     </div>
   </div>;
 }
@@ -216,7 +217,7 @@ function Technology() {
         data-node-id="4064:13920"
       >
         <div className="flex items-center gap-[12px] font-sans text-[16px] font-normal leading-normal text-[#121212]" data-node-id="4064:13921">
-          <Image src="/assets/neo/main-image/logo.svg" alt="" width={14} height={14} />
+          <DecorativeIcon src="/assets/neo/main-image/logo.svg" className="size-[14px]" />
           <span>TECHNOLOGY</span>
         </div>
         <h2 className="m-0 w-full max-w-[552.26px] font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] lg:text-[42px] lg:tracking-[-0.84px] text-center" data-node-id="4064:13925">
@@ -239,10 +240,10 @@ function Technology() {
           }}
         >
           <div className="absolute inset-0 overflow-hidden rounded-[8px]">
-            <Image src="/assets/technology-page/know-your-vehicle/vehicle-shepherd-desktop.png" alt="" width={3061} height={1053} sizes="(min-width: 1440px) 1024px, 80vw" className="absolute max-w-none object-cover" style={{ width: "127.66%", height: "116.09%", left: "-27.67%", top: "-7.73%" }} />
+            <Image src="/assets/technology-page/know-your-vehicle/vehicle-shepherd-desktop.png" alt="Shepherd app live tracking preview" width={3061} height={1053} sizes="(min-width: 1440px) 1024px, 80vw" className="absolute max-w-none object-cover" style={{ width: "127.66%", height: "116.09%", left: "-27.67%", top: "-7.73%" }} />
           </div>
           <div className="absolute bottom-[-56px] right-[536.5px] h-[265.945px] w-[300.904px]">
-            <div className="absolute inset-[-69.07%_-61.05%]"><Image src={ellipse33} alt="" fill sizes="668px" className="max-w-none" /></div>
+            <div className="absolute inset-[-69.07%_-61.05%]"><DecorativeIcon src={ellipse33} className="size-full" /></div>
           </div>
           <TechnologyGlow src={ellipse30} className="bottom-[37.34px] right-[447.9px] h-[678.493px] w-[720.63px]" />
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
@@ -262,10 +263,10 @@ function Technology() {
           }}
         >
           <div className="absolute bottom-[-136px] right-[-103.5px] h-[391px] w-[410.5px]">
-            <div className="absolute inset-[-46.98%_-44.75%]"><Image src="/assets/neo/figma/technology/ellipse-3432.svg" alt="" fill sizes="777px" className="max-w-none" /></div>
+            <div className="absolute inset-[-46.98%_-44.75%]"><DecorativeIcon src="/assets/neo/figma/technology/ellipse-3432.svg" className="size-full" /></div>
           </div>
           <div className="absolute bottom-[-36px] right-[-103.5px] h-[265.945px] w-[300.904px]">
-            <div className="absolute inset-[-69.07%_-61.05%]"><Image src={ellipse33} alt="" fill sizes="668px" className="max-w-none" /></div>
+            <div className="absolute inset-[-69.07%_-61.05%]"><DecorativeIcon src={ellipse33} className="size-full" /></div>
           </div>
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[330px] max-w-[calc(100%_-_48px)] flex-col items-start gap-[10px] text-white">
             <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">XAVIER™ CLUSTER</span>
@@ -287,10 +288,10 @@ function Technology() {
           }}
         >
           <div className="absolute bottom-[57.74px] right-[-80.25px] h-[197.262px] w-[223.192px]">
-            <div className="absolute inset-[-69.07%_-61.05%] scale-y-[-1]"><Image src="/assets/neo/figma/technology/ellipse-3434.svg" alt="" fill sizes="497px" className="max-w-none" /></div>
+            <div className="absolute inset-[-69.07%_-61.05%] scale-y-[-1]"><DecorativeIcon src="/assets/neo/figma/technology/ellipse-3434.svg" className="size-full" /></div>
           </div>
           <div className="absolute bottom-[-230px] right-[-104.62px] h-[385.908px] w-[409.875px]">
-            <div className="absolute inset-[-27.07%_-25.49%] scale-y-[-1]"><Image src="/assets/neo/figma/technology/ellipse-3435.svg" alt="" fill sizes="620px" className="max-w-none" /></div>
+            <div className="absolute inset-[-27.07%_-25.49%] scale-y-[-1]"><DecorativeIcon src="/assets/neo/figma/technology/ellipse-3435.svg" className="size-full" /></div>
           </div>
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
             <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">BUILT FOR OUR ROADS</span>
@@ -299,7 +300,7 @@ function Technology() {
           </div>
           <div className="absolute left-[8.23px] top-[73px] h-[288.523px] w-[601.639px] scale-x-[-1]">
             <div className="absolute inset-0 overflow-hidden">
-              <Image src="/assets/technology-page/know-your-vehicle/vehicle-body.png" alt="" width={1470} height={1070} sizes="397px" className="absolute max-w-none object-contain" style={{ left: "7.38%", top: "4.75%", width: "65.88%", height: "100%" }} />
+              <Image src="/assets/technology-page/know-your-vehicle/vehicle-body.png" alt="Neo 0.8mm sheet metal body structure" width={1470} height={1070} sizes="397px" className="absolute max-w-none object-contain" style={{ left: "7.38%", top: "4.75%", width: "65.88%", height: "100%" }} />
             </div>
           </div>
         </article>
@@ -314,11 +315,11 @@ function Technology() {
           }}
         >
           <div className="absolute inset-0 overflow-hidden rounded-[8px]">
-            <Image src="/assets/technology-page/know-your-vehicle/vehicle-charging-desktop.png" alt="" width={2249} height={1180} sizes="(min-width: 1440px) 801px, 62vw" className="absolute max-w-none object-cover" style={{ width: "99.98%", height: "138.68%", left: "0.02%", top: "-23.57%" }} />
+            <Image src="/assets/technology-page/know-your-vehicle/vehicle-charging-desktop.png" alt="Neo charging with a 16-amp socket" width={2249} height={1180} sizes="(min-width: 1440px) 801px, 62vw" className="absolute max-w-none object-cover" style={{ width: "99.98%", height: "138.68%", left: "0.02%", top: "-23.57%" }} />
             <div className="absolute inset-0 bg-[#121212]/20" />
           </div>
           <div className="absolute bottom-[-69.25px] right-[586.5px] h-[265.945px] w-[300.904px]">
-            <div className="absolute inset-[-69.07%_-61.05%]"><Image src={ellipse33} alt="" fill sizes="668px" className="max-w-none" /></div>
+            <div className="absolute inset-[-69.07%_-61.05%]"><DecorativeIcon src={ellipse33} className="size-full" /></div>
           </div>
           <TechnologyGlow src={ellipse30} className="bottom-[24.1px] right-[497.9px] h-[678.493px] w-[720.63px]" />
           <div className="absolute bottom-[24px] left-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
@@ -498,7 +499,7 @@ function HowItWorks() {
   return <section ref={sectionRef} className="relative overflow-hidden bg-[#f3f4f5] py-[80px]">
     <div className="mb-[50px] flex flex-col items-center gap-[14px] text-center">
       <div className="flex items-center gap-[8px] font-sans text-[16px] font-normal leading-[18px] text-[#111]">
-        <Image src="/assets/logo-icon.svg" alt="" width={14} height={14} />
+        <DecorativeIcon src="/assets/logo-icon.svg" className="size-[14px]" />
         <span>HOW IT WORKS</span>
       </div>
       <h2 className="m-0 text-[42px] font-semibold leading-[1.15] tracking-[-.02em] text-[#111]">A day with Neo.</h2>
@@ -506,9 +507,9 @@ function HowItWorks() {
     <div ref={rail} onScroll={updateActive} className="how-it-works-rail flex cursor-grab snap-x snap-mandatory gap-[16px] overflow-x-auto px-[max(5.55vw,32px)] lg:!pl-[80px] lg:scroll-pl-[80px] lg:snap-none pb-[32px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {steps.map((step, i) => <article key={step} className="group relative flex aspect-[1.083/1] w-[clamp(320px,29vw,418px)] shrink-0 snap-start lg:h-[386px] lg:w-[418px] flex-col justify-between overflow-hidden rounded-[12px] border-[4px] border-white bg-[#536060] px-[18px] py-[20px] text-white shadow-[0_12px_12px_rgba(33,158,182,0.2)] lg:items-start">
         <div className="absolute inset-0 overflow-hidden">
-          <Image src={stepImages[i]} alt="" fill sizes="(min-width: 1440px) 418px, 29vw" className={`max-w-none object-cover ${i === 0 ? "!h-[162.32%] !w-[216.79%] !left-[-3.66%] !top-[-5%]" : i === 1 ? "!h-full !w-[104.32%] !left-[-2.16%] !top-[-10.36%]" : i === 2 ? "!h-full !w-[119.97%] !left-[-17.16%] !top-0" : "!h-full !w-full !left-0 !top-0"}`} />
+          <Image src={stepImages[i]} alt={step} fill sizes="(min-width: 1440px) 418px, 29vw" className={`max-w-none object-cover ${i === 0 ? "!h-[162.32%] !w-[216.79%] !left-[-3.66%] !top-[-5%]" : i === 1 ? "!h-full !w-[104.32%] !left-[-2.16%] !top-[-10.36%]" : i === 2 ? "!h-full !w-[119.97%] !left-[-17.16%] !top-0" : "!h-full !w-full !left-0 !top-0"}`} />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_63.322%,rgba(0,0,0,.8)_73.947%)]" />
-          <Image src={i % 2 === 0 ? "/assets/overlay-1.svg" : "/assets/overlay-2.svg"} alt="" width={1007} height={630} className="pointer-events-none absolute -bottom-[176px] -left-[108px] h-[470px] w-[689px] max-w-none rotate-[-21.89deg] opacity-90" />
+          <DecorativeIcon src={i % 2 === 0 ? "/assets/overlay-1.svg" : "/assets/overlay-2.svg"} className="pointer-events-none absolute -bottom-[176px] -left-[108px] h-[470px] w-[689px] rotate-[-21.89deg] opacity-90" />
         </div>
         <div className="relative z-[1] flex h-[28px] items-center gap-[6px]">
           {Array.from({ length: i + 1 }, (_, n) => <i key={n} className="h-[8px] w-[8px] rounded-[2px] bg-white" />)}
@@ -520,8 +521,8 @@ function HowItWorks() {
         </div>
       </article>)}
     </div>
-    <button type="button" onClick={() => move(-1)} aria-label="Previous steps" className="absolute left-[50px] top-[384px] z-[2] hidden h-[55px] w-[55px] rotate-180 md:block"><Image src="/assets/arrow-right.svg" alt="" fill sizes="55px" /></button>
-    <button type="button" onClick={() => move(1)} aria-label="Next steps" className="absolute right-[50px] top-[384px] z-[2] hidden h-[55px] w-[55px] md:block"><Image src="/assets/arrow-right.svg" alt="" fill sizes="55px" /></button>
+    <button type="button" onClick={() => move(-1)} aria-label="Previous steps" className="absolute left-[50px] top-[384px] z-[2] hidden h-[55px] w-[55px] rotate-180 md:block"><DecorativeIcon src="/assets/arrow-right.svg" className="size-full" /></button>
+    <button type="button" onClick={() => move(1)} aria-label="Next steps" className="absolute right-[50px] top-[384px] z-[2] hidden h-[55px] w-[55px] md:block"><DecorativeIcon src="/assets/arrow-right.svg" className="size-full" /></button>
     <div className="mx-auto mt-[16px] flex h-[20px] w-[116.2px] items-center rounded-full bg-[#111] p-[4px]" role="progressbar" aria-label="How it works slide position" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(slideProgress * 100)}>
       <span className="h-[12px] w-[29.9px] rounded-full bg-gradient-to-r from-[#1d9eb6] to-[#a4e4c5] transition-transform duration-150" style={{ transform: `translateX(${slideProgress * 78.3}px)` }} />
     </div>

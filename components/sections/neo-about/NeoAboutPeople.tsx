@@ -1,4 +1,5 @@
 import React from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface TeamMember {
   name: string;
@@ -103,10 +104,9 @@ function CardBackgroundWave() {
               left: "-30.27%",
             }}
           >
-            <img
-              alt=""
-              className="block max-w-none size-full"
+            <DecorativeIcon
               src="/assets/neo/about/people-card-bg-wave.svg"
+              className="size-full"
             />
           </div>
         </div>

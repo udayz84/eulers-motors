@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import Eyebrow from "../ui/Eyebrow";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import type { StrapiAboutReportsSection, StrapiEsgReport } from "@/types/strapi";
 import { DEFAULT_ABOUT_PAGE, DEFAULT_ESG_REPORTS } from "@/lib/strapi/defaults/about";
 import { mediaUrl } from "@/lib/strapi/client";
@@ -87,7 +87,7 @@ export default function AboutReports({ sectionData, reports }: AboutReportsProps
             {/* eslint-disable-next-line @next/next/img-element */}
             <img
               src={imageSrc}
-              alt=""
+              alt={title}
               className="absolute left-[-37.34%] top-[-25.16%] h-[125.16%] w-[138.58%] max-w-none object-cover"
             />
           </div>
@@ -108,23 +108,17 @@ export default function AboutReports({ sectionData, reports }: AboutReportsProps
                   className="flex h-[83px] sm:h-[96px] items-center justify-between border-b border-[rgba(38,51,73,0.2)] bg-[#fafafa] p-4 sm:p-5 lg:h-[133.842px] lg:border-b-[1.613px] lg:p-[25.801px]"
                 >
                   <div className="flex items-center gap-4 lg:gap-[25.801px]">
-                    <Image
+                    <DecorativeIcon
                       src="/assets/about-euler/report-file-m.svg"
-                      alt=""
-                      width={28}
-                      height={32}
-                      className="h-8 w-7 shrink-0 lg:hidden"
+                      className="h-8 w-7 lg:hidden"
                     />
-                    <Image
+                    <DecorativeIcon
                       src={
                         isHighlight
                           ? "/assets/about-euler/report-file-b.svg"
                           : "/assets/about-euler/report-file-a.svg"
                       }
-                      alt=""
-                      width={45}
-                      height={52}
-                      className="hidden h-[51.602px] w-[45.152px] shrink-0 lg:block"
+                      className="hidden h-[51.602px] w-[45.152px] lg:block"
                     />
                     <div className="flex flex-col gap-1 lg:gap-[6.45px]">
                       <p className="whitespace-nowrap text-[16px] sm:text-[18px] font-semibold tracking-[-0.32px] text-ink lg:text-[26px] lg:tracking-[-0.52px]">
@@ -144,19 +138,13 @@ export default function AboutReports({ sectionData, reports }: AboutReportsProps
                     >
                       <span className="relative block size-4 overflow-clip lg:size-[25.801px]">
                         <span className="absolute inset-[18.75%_16.67%]">
-                          <Image
+                          <DecorativeIcon
                             src="/assets/about-euler/reports-download-m.svg"
-                            alt=""
-                            width={16}
-                            height={16}
-                            className="absolute inset-[-7.5%_-7.04%] size-full !max-w-none lg:hidden"
+                            className="absolute inset-[-7.5%_-7.04%] size-full lg:hidden"
                           />
-                          <Image
+                          <DecorativeIcon
                             src="/assets/about-euler/reports-download.svg"
-                            alt=""
-                            width={26}
-                            height={26}
-                            className="absolute inset-[-7.5%_-7.03%] hidden size-full !max-w-none lg:block"
+                            className="absolute inset-[-7.5%_-7.03%] hidden size-full lg:block"
                           />
                         </span>
                       </span>
@@ -168,19 +156,13 @@ export default function AboutReports({ sectionData, reports }: AboutReportsProps
                     >
                       <span className="relative block size-4 overflow-clip lg:size-[25.801px]">
                         <span className="absolute inset-[12.5%_8.33%]">
-                          <Image
+                          <DecorativeIcon
                             src="/assets/about-euler/reports-eye-m.svg"
-                            alt=""
-                            width={16}
-                            height={16}
-                            className="absolute inset-[-8.03%_-5.62%_-8.04%_-5.63%] size-full !max-w-none lg:hidden"
+                            className="absolute inset-[-8.03%_-5.62%_-8.04%_-5.63%] size-full lg:hidden"
                           />
-                          <Image
+                          <DecorativeIcon
                             src="/assets/about-euler/reports-eye.svg"
-                            alt=""
-                            width={26}
-                            height={26}
-                            className="absolute inset-[-8.04%_-5.63%_-8.04%_-5.62%] hidden size-full !max-w-none lg:block"
+                            className="absolute inset-[-8.04%_-5.63%_-8.04%_-5.62%] hidden size-full lg:block"
                           />
                         </span>
                       </span>

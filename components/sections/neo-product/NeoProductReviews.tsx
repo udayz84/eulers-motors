@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 interface DriverReview {
@@ -244,11 +245,9 @@ export default function NeoProductReviews() {
         >
           <div className="flex items-center gap-[6px]">
             <div className="relative size-[14px] shrink-0">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </div>
             <p className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap">
@@ -301,11 +300,9 @@ export default function NeoProductReviews() {
                 aria-label={`Play ${review.name} testimonial`}
                 className="absolute left-1/2 top-1/2 z-10 size-[37.174px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform active:scale-95"
               >
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/review-play.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </button>
 
@@ -313,9 +310,7 @@ export default function NeoProductReviews() {
               <div className="absolute bottom-[12px] left-[16px] right-[16px] z-10 flex flex-col items-start gap-[11.874px]">
                 {/* Green Savings Pill */}
                 <div className="flex items-center gap-[6.51px] rounded-[14.614px] border-[0.913px] border-[#6fcf97] bg-[rgba(111,207,151,0.24)] px-[6.51px] py-[4.34px] backdrop-blur-[9.134px]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/review-trend.svg"
                     className="size-[10.96px] -rotate-180 -scale-x-100"
                   />
@@ -349,10 +344,8 @@ export default function NeoProductReviews() {
                     <div className="flex items-center gap-[6.156px]">
                       <div className="flex items-center gap-[3.616px]">
                         {[0, 1, 2, 3, 4].map((starIdx) => (
-                          <img
+                          <DecorativeIcon
                             key={starIdx}
-                            alt=""
-                            aria-hidden
                             src="/assets/neo/product/review-star.svg"
                             className="size-[10.849px]"
                           />
@@ -392,11 +385,9 @@ export default function NeoProductReviews() {
               onClick={() => scrollByMobileCard(-1)}
               className="relative size-[42px] shrink-0 cursor-pointer transition-transform active:scale-95"
             >
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/review-arrow-left.svg"
-                className="block size-full max-w-none rotate-180"
+                className="size-full rotate-180"
               />
             </button>
             <button
@@ -405,11 +396,9 @@ export default function NeoProductReviews() {
               onClick={() => scrollByMobileCard(1)}
               className="relative size-[42px] shrink-0 cursor-pointer transition-transform active:scale-95"
             >
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/review-arrow-right.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </button>
           </div>
@@ -426,11 +415,9 @@ export default function NeoProductReviews() {
         >
           <div className="flex items-center gap-[12px]" data-node-id="4100:12737">
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8820">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </div>
             <p
@@ -508,11 +495,9 @@ export default function NeoProductReviews() {
                 aria-label={`Play ${review.name} testimonial`}
                 className="absolute left-1/2 top-1/2 z-10 size-[48px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-105 lg:size-[52px]"
               >
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/review-play.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </button>
 
@@ -520,9 +505,7 @@ export default function NeoProductReviews() {
               <div className="absolute bottom-[16px] left-[16px] right-[16px] z-10 flex flex-col items-start gap-[12px] lg:gap-[16.609px]">
                 {/* Green Savings Pill */}
                 <div className="flex h-[25.553px] items-center gap-[8px] rounded-[20.442px] border-[1.278px] border-[#6fcf97] bg-[rgba(111,207,151,0.24)] pl-[7.666px] pr-[15.332px] backdrop-blur-[12.776px]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/review-trend.svg"
                     className="size-[15.332px] -rotate-180 -scale-x-100"
                   />
@@ -555,10 +538,8 @@ export default function NeoProductReviews() {
                     <div className="flex items-center gap-[5px]">
                       <div className="flex items-center gap-[3px]">
                         {[0, 1, 2, 3, 4].map((starIdx) => (
-                          <img
+                          <DecorativeIcon
                             key={starIdx}
-                            alt=""
-                            aria-hidden
                             src="/assets/neo/product/review-star.svg"
                             className="size-[12px]"
                           />
@@ -598,11 +579,9 @@ export default function NeoProductReviews() {
           data-node-id="4100:12886"
           className="hidden lg:flex absolute left-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] shadow-[0_8px_20px_rgba(16,198,159,0.28)] transition-transform hover:scale-105 active:scale-95"
         >
-          <img
-            alt=""
-            aria-hidden
+          <DecorativeIcon
             src="/assets/neo/product/review-arrow-left.svg"
-            className="block size-full max-w-none rotate-180"
+            className="size-full rotate-180"
           />
         </button>
 
@@ -613,11 +592,9 @@ export default function NeoProductReviews() {
           data-node-id="4100:12888"
           className="hidden lg:flex absolute right-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] shadow-[0_8px_20px_rgba(29,111,255,0.28)] transition-transform hover:scale-105 active:scale-95"
         >
-          <img
-            alt=""
-            aria-hidden
+          <DecorativeIcon
             src="/assets/neo/product/review-arrow-right.svg"
-            className="block size-full max-w-none"
+            className="size-full"
           />
         </button>
       </div>

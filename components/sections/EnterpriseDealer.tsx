@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 
 const BULLETS = [
   "Your route is based on your data.",
@@ -77,25 +78,28 @@ export default function EnterpriseDealer({
           <div aria-hidden className="absolute left-[468.49px] top-[-395.37px] hidden h-[927.122px] w-[603.078px] items-center justify-center lg:flex">
             <div className="flex-none rotate-[61.22deg] scale-y-92 skew-x-[23.46deg]">
               <div className="relative h-[526.727px] w-[582.672px]">
-                <div className="absolute inset-[-40.25%_-36.38%]">
-                  <Image src="/assets/enterprise/ellipse.svg" alt="" fill sizes="1007px" className="pointer-events-none" />
-                </div>
+                <div
+                  className="pointer-events-none absolute inset-[-40.25%_-36.38%] bg-no-repeat"
+                  style={{ backgroundImage: "url('/assets/enterprise/ellipse.svg')", backgroundSize: "100% 100%" }}
+                />
               </div>
             </div>
           </div>
           {/* concentric rings svg — 840.105² at (524, -294.6), svg inset -2.18% (Figma 1:1911) */}
           <div aria-hidden className="absolute left-[524px] top-[-294.6px] hidden h-[840.105px] w-[840.105px] lg:block">
-            <div className="absolute inset-[-2.18%]">
-              <Image src="/assets/enterprise/glow.svg" alt="" fill sizes="877px" className="pointer-events-none" />
-            </div>
+            <div
+              className="pointer-events-none absolute inset-[-2.18%] bg-no-repeat"
+              style={{ backgroundImage: "url('/assets/enterprise/glow.svg')", backgroundSize: "100% 100%" }}
+            />
           </div>
           {/* Ellipse 3426 — container 227.546×365.607 at (649.23, -133.41) (Figma 1:1950) */}
           <div aria-hidden className="absolute left-[649.23px] top-[-133.41px] hidden h-[365.607px] w-[227.546px] items-center justify-center lg:flex">
             <div className="flex-none rotate-[61.22deg] scale-y-92 skew-x-[23.46deg]">
               <div className="relative h-[149.962px] w-[281.871px]">
-                <div className="absolute inset-[-141.37%_-75.21%]">
-                  <Image src="/assets/enterprise/ellipse2.svg" alt="" fill sizes="796px" className="pointer-events-none" />
-                </div>
+                <div
+                  className="pointer-events-none absolute inset-[-141.37%_-75.21%] bg-no-repeat"
+                  style={{ backgroundImage: "url('/assets/enterprise/ellipse2.svg')", backgroundSize: "100% 100%" }}
+                />
               </div>
             </div>
           </div>
@@ -122,18 +126,10 @@ export default function EnterpriseDealer({
             aria-hidden
             className="absolute left-[126.95px] right-[-353.05px] top-[calc(50%_-_239.07px)] h-[599.105px] -translate-y-1/2 blur-[6.525px] lg:hidden"
           >
-            <div className="absolute left-0 top-0 size-[599.105px]">
-              <Image src="/assets/enterprise/ellipse-66.svg" alt="" fill sizes="599px" className="pointer-events-none" />
-            </div>
-            <div className="absolute left-[67.92px] top-[67.92px] size-[463.273px]">
-              <Image src="/assets/enterprise/ellipse-65.svg" alt="" fill sizes="463px" className="pointer-events-none" />
-            </div>
-            <div className="absolute left-[138.7px] top-[138.7px] size-[321.717px]">
-              <Image src="/assets/enterprise/ellipse-64.svg" alt="" fill sizes="322px" className="pointer-events-none" />
-            </div>
-            <div className="absolute left-[198px] top-[198px] size-[203.104px]">
-              <Image src="/assets/enterprise/ellipse-62.svg" alt="" fill sizes="203px" className="pointer-events-none" />
-            </div>
+            <DecorativeIcon src="/assets/enterprise/ellipse-66.svg" className="pointer-events-none absolute left-0 top-0 size-[599.105px]" />
+            <DecorativeIcon src="/assets/enterprise/ellipse-65.svg" className="pointer-events-none absolute left-[67.92px] top-[67.92px] size-[463.273px]" />
+            <DecorativeIcon src="/assets/enterprise/ellipse-64.svg" className="pointer-events-none absolute left-[138.7px] top-[138.7px] size-[321.717px]" />
+            <DecorativeIcon src="/assets/enterprise/ellipse-62.svg" className="pointer-events-none absolute left-[198px] top-[198px] size-[203.104px]" />
           </div>
 
           {/* content — (36, 43.27) 727×408, justify-between (Figma 1:1916) */}
@@ -271,7 +267,7 @@ export default function EnterpriseDealer({
                     className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-ink px-5 font-display text-[12px] font-semibold leading-none text-white lg:h-[42px] lg:border-[0.5px] lg:border-solid lg:border-white lg:px-6 lg:text-[14px] hover:bg-black transition-colors"
                   >
                     {dealerPrimaryCtaLabel}
-                    <Image src="/assets/enterprise/btn-arrow2.svg" alt="" width={22} height={14} aria-hidden className="h-3 w-[18.857px] lg:h-3.5 lg:w-[22px]" />
+                    <DecorativeIcon src="/assets/enterprise/btn-arrow2.svg" className="h-3 w-[18.857px] lg:h-3.5 lg:w-[22px]" />
                   </Link>
                 )}
               </div>
@@ -286,7 +282,7 @@ export default function EnterpriseDealer({
 function Bullet({ text }: { text: string }) {
   return (
     <span className="flex items-center gap-1.5 lg:gap-2">
-      <Image src="/assets/enterprise/icon-check.svg" alt="" width={10} height={10} aria-hidden className="size-[8px] shrink-0 lg:size-[10px]" />
+      <DecorativeIcon src="/assets/enterprise/icon-check.svg" className="size-[8px] lg:size-[10px]" />
       <span className="whitespace-nowrap font-display text-[12px] font-medium leading-[1.15] tracking-[-0.32px] text-[#f3f4f5] lg:text-[16px] lg:font-bold">
         {text}
       </span>

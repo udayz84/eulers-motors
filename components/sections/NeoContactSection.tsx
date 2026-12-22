@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import {
   submitLead,
   leadDataFromForm,
@@ -60,7 +60,7 @@ function ContactCard({
         }`}
         style={{ width: size, height: size }}
       >
-        <Image src={`${A}${contact.icon}`} alt="" width={24} height={24} />
+        <DecorativeIcon src={`${A}${contact.icon}`} className="size-6" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-[6px] leading-[1.2]">
         <strong className="break-words font-sans text-[15px] font-bold tracking-[-0.32px] min-[1440px]:text-[16px]">
@@ -150,7 +150,7 @@ function ArrowButton({ kind, mobile = false, disabled }: { kind: ContactKind; mo
         {`Confirm ${kind.toLowerCase()}`}
       </span>
       <span className={`grid shrink-0 place-items-center bg-[#121212] ${mobile ? "size-8 rounded-[2px]" : "size-[38px] rounded-[2px]"}`}>
-        <Image src={`${A}arrow.svg`} alt="" width={22} height={14} />
+        <DecorativeIcon src={`${A}arrow.svg`} className="h-[14px] w-[22px]" />
       </span>
     </button>
   );
@@ -191,7 +191,7 @@ export default function NeoContactSection({
         <div className="mx-auto flex w-full max-w-[353px] flex-col gap-6 min-[640px]:max-[1023px]:max-w-[760px] min-[640px]:max-[1023px]:gap-8">
           <div className="flex flex-col items-start gap-[14px]">
             <div className="flex items-center gap-3">
-              <Image src={`${A}logo.svg`} alt="" width={14} height={14} />
+              <DecorativeIcon src={`${A}logo.svg`} className="size-[14px]" />
               <span className="font-sans text-[12px] uppercase leading-[16px]">Next step</span>
             </div>
             <h2 className="w-[291px] max-w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] min-[640px]:max-[1023px]:w-full min-[640px]:max-[1023px]:text-[36px]">
@@ -256,7 +256,7 @@ export default function NeoContactSection({
         className="relative isolate mx-auto grid min-h-[789px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_minmax(0,470px)] items-stretch gap-10 overflow-hidden bg-white px-12 pb-[42px] pt-[64px] text-[#121212] min-[1440px]:grid-cols-[minmax(0,1fr)_minmax(0,517px)] min-[1440px]:gap-[60px] min-[1440px]:px-[80px] max-[767px]:min-h-0 max-[767px]:grid-cols-1 max-[767px]:gap-6 max-[767px]:px-6 max-[767px]:py-8"
       >
       <div aria-hidden className="pointer-events-none absolute left-[-8px] top-[192px] -z-10 h-[441px] w-[630.733px] max-w-[60%] max-[767px]:left-0 max-[767px]:top-[110px] max-[767px]:w-[80%]">
-        <Image src="/assets/faq/next-step-dashboard.png" alt="" fill sizes="(max-width: 1100px) 80vw, 631px" className="object-cover blur-none opacity-100" />
+        <div className="size-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/faq/next-step-dashboard.png")' }} />
         <div
           className="absolute inset-0"
           style={{
@@ -269,7 +269,7 @@ export default function NeoContactSection({
       <div className="relative z-10 flex min-h-[683px] min-w-0 flex-col justify-between max-[767px]:min-h-0 max-[767px]:gap-10">
         <div className="flex max-w-[630px] -translate-y-2 flex-col items-start gap-[14px] max-[767px]:translate-y-0">
           <div className="flex items-center gap-3">
-            <Image src={`${A}logo.svg`} alt="" width={14} height={14} />
+            <DecorativeIcon src={`${A}logo.svg`} className="size-[14px]" />
             <span className="font-sans text-[16px] uppercase leading-none">Next step</span>
           </div>
           <h2 className="m-0 w-[492px] max-w-full font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px]">
@@ -317,7 +317,7 @@ export default function NeoContactSection({
               <option>Neo HiRANGE</option>
               <option>Neo HiCITY</option>
             </select>
-            <Image src={`${A}chevron.svg`} alt="" width={14} height={6} className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 rotate-180" />
+            <DecorativeIcon src={`${A}chevron.svg`} className="pointer-events-none absolute right-6 top-1/2 h-[6px] w-[14px] -translate-y-1/2 rotate-180" />
           </span>
         </label>
 

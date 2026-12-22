@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import Image from "next/image";
 import Eyebrow from "@/components/ui/Eyebrow";
 import CarouselArrows from "@/components/ui/CarouselArrows";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
@@ -78,19 +77,15 @@ function PreventiveCard({ tip }: { tip: Tip }) {
       className="flex min-h-[102px] w-[300px] sm:w-[353px] shrink-0 snap-center flex-row items-center gap-4 sm:gap-5 rounded-[12px] border border-white/10 bg-[rgba(255,255,255,0.08)] p-4 sm:p-5 shadow-xs backdrop-blur-sm select-none md:min-h-[250px] md:w-[412px] md:min-w-[412px] md:max-w-[412px] md:flex-col md:items-start md:justify-center md:gap-8 md:p-8"
     >
       <div className="relative h-[62px] w-[64.333px] shrink-0 aspect-[64.33/62] md:aspect-[74.71/72] md:h-[72px] md:w-[74.709px]">
-        <Image
-          src={tip.icon}
-          alt=""
-          width={tip.size[0]}
-          height={tip.size[1]}
-          aria-hidden
-          className="absolute max-w-none md:!left-0 md:!top-0 md:!h-full md:!w-full md:!object-contain"
+        <span
+          aria-hidden="true"
+          className="bg-fill-to-md-contain absolute bg-center bg-no-repeat md:!left-0 md:!top-0 md:!h-full md:!w-full"
           style={{
+            backgroundImage: `url("${tip.icon}")`,
             left: `${tip.box[0]}%`,
             top: `${tip.box[1]}%`,
             width: `${tip.box[2]}%`,
             height: `${tip.box[3]}%`,
-            objectFit: "fill",
           }}
         />
       </div>

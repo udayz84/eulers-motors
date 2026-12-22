@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { VERIFY_CMS } from "@/lib/strapi/client";
 
 const HERO_SLIDES: HeroSlideData[] = [
@@ -74,6 +75,7 @@ export default function Hero({ slides }: HeroProps = {}) {
   if (slideCount === 0) return null;
 
   const safeActive = Math.min(Math.max(0, active), slideCount - 1);
+  const primaryHeadlineIndex = currentSlides.findIndex((s) => Boolean(s.headline));
 
   const go = (dir: 1 | -1) => {
     if (slideCount <= 1) return;
@@ -287,7 +289,7 @@ export default function Hero({ slides }: HeroProps = {}) {
               {/* Backgrounds */}
               <Image
                 src={slide.mobileImage || "/images/hero_mobile_clean.webp"}
-                alt="Euler Turbo EV 1000 electric truck"
+                alt={slide.headline || "Euler Motors electric commercial vehicle"}
                 fill
                 priority
                 sizes="100vw"
@@ -296,7 +298,7 @@ export default function Hero({ slides }: HeroProps = {}) {
 
               <Image
                 src={slide.desktopImage || (VERIFY_CMS ? "" : "/images/hero_desktop_clean.webp")}
-                alt="Euler Turbo EV 1000 electric truck"
+                alt={slide.headline || "Euler Motors electric commercial vehicle"}
                 fill
                 priority
                 sizes="100vw"
@@ -326,19 +328,22 @@ export default function Hero({ slides }: HeroProps = {}) {
                     {slide.tag}
                   </span>
                 )}
-                {slide.headline && (
-                  <h1
-                    className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[1060px] xl:max-w-[1160px] font-display font-semibold text-white [text-wrap:balance] text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] ${
-                      headlineLen > 80
-                        ? "lg:text-[32px] xl:text-[36px] lg:leading-[1.15] lg:tracking-[-0.72px]"
-                        : isLongHeadline
-                        ? "lg:text-[36px] xl:text-[38px] lg:leading-[1.15] lg:tracking-[-0.76px]"
-                        : "lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
-                    } lg:text-center`}
-                  >
-                    {slide.headline}
-                  </h1>
-                )}
+                {slide.headline && (() => {
+                  const HeadingTag = i === primaryHeadlineIndex ? "h1" : "h2";
+                  return (
+                    <HeadingTag
+                      className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[1060px] xl:max-w-[1160px] font-display font-semibold text-white [text-wrap:balance] text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] ${
+                        headlineLen > 80
+                          ? "lg:text-[32px] xl:text-[36px] lg:leading-[1.15] lg:tracking-[-0.72px]"
+                          : isLongHeadline
+                          ? "lg:text-[36px] xl:text-[38px] lg:leading-[1.15] lg:tracking-[-0.76px]"
+                          : "lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
+                      } lg:text-center`}
+                    >
+                      {slide.headline}
+                    </HeadingTag>
+                  );
+                })()}
                 {slide.subheading && (
                   <p className="max-w-[340px] sm:max-w-[580px] md:max-w-[680px] text-[14px] text-white/85 lg:max-w-[788.543px] lg:text-center lg:text-[18px] lg:leading-relaxed">
                     {slide.subheading}
@@ -369,11 +374,8 @@ export default function Hero({ slides }: HeroProps = {}) {
             onClick={() => go(-1)}
             className="absolute left-24 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] transition-transform hover:scale-110 lg:block"
           >
-            <Image
+            <DecorativeIcon
               src="/assets/hero/arrow-left.svg"
-              alt=""
-              width={42}
-              height={42}
               className="h-[42px] w-[42px] -scale-x-100"
             />
           </button>
@@ -383,11 +385,8 @@ export default function Hero({ slides }: HeroProps = {}) {
             onClick={() => go(1)}
             className="absolute right-24 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-[10px] bg-white/25 backdrop-blur-[100px] backdrop-saturate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_1px_0_1px_rgba(255,255,255,0.2),inset_0_-1px_1px_rgba(255,255,255,0.1),0_0_14px_rgba(255,255,255,0.15)] transition-transform hover:scale-110 lg:block"
           >
-            <Image
+            <DecorativeIcon
               src="/assets/hero/arrow-right.svg"
-              alt=""
-              width={42}
-              height={42}
               className="h-[42px] w-[42px]"
             />
           </button>

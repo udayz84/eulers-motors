@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyChargingSection, StrapiTechnologyChargingTile } from "@/types/strapi";
@@ -85,10 +86,9 @@ export default function TechCharging({ data }: TechChargingProps) {
         {(homeTabLabel || publicTabLabel) && (
           <div className="mx-auto mt-5 flex h-[48px] w-[213px] items-center justify-center relative">
             <div className="pointer-events-none absolute -bottom-5 left-1/2 z-0 h-[60px] w-[253px] -translate-x-1/2 backdrop-blur-[26px]">
-              <img
+              <DecorativeIcon
                 src={`${A}/charge__imgRectangle42188.svg`}
-                alt=""
-                className="absolute inset-[0_2.36%] h-full w-auto rotate-180"
+                className="absolute inset-[0_2.36%] h-full w-[241.038px] rotate-180"
               />
             </div>
             <div className="relative z-20 flex h-8 w-[170px] translate-y-[7px] items-center">
@@ -298,8 +298,8 @@ export default function TechCharging({ data }: TechChargingProps) {
         <div className="flex w-full flex-col items-center gap-4 text-center">
           {eyebrow && (
             <div className="relative flex h-[21px] items-center gap-[6px]">
-              <img src={`${A}/charging-eyebrow-mark.svg`} alt="" className="relative z-10" />
-              <img src={`${A}/charging-eyebrow-line.svg`} alt="" className="absolute left-[3.43px] top-0" />
+              <DecorativeIcon src={`${A}/charging-eyebrow-mark.svg`} className="relative z-10 h-[20.3555px] w-[18.2171px]" />
+              <DecorativeIcon src={`${A}/charging-eyebrow-line.svg`} className="absolute left-[3.43px] top-0 h-[20.3555px] w-[146.405px]" />
               <span className="relative z-10 text-[14px] font-bold uppercase tracking-[0.7px] text-navy">{eyebrow}</span>
             </div>
           )}
@@ -405,16 +405,16 @@ function ChargingList({ title, kind, items }: { title: string; kind: "do" | "don
   return (
     <div className="flex w-[320px] sm:w-[323px] lg:w-auto lg:min-w-0 lg:flex-1 min-[1440px]:w-[323px] min-[1440px]:flex-none flex-col items-start gap-[11px]">
       <div className="relative flex h-[32px] w-full items-center px-5">
-        <img aria-hidden src={`${A}/charging-${kind === "do" ? "dos" : "donts"}-tab.svg`} alt="" className="absolute left-[10px] top-[-5.53px]" />
+        <DecorativeIcon src={`${A}/charging-${kind === "do" ? "dos" : "donts"}-tab.svg`} className="absolute left-[10px] top-[-5.53px] h-[48.3281px] w-[100px]" />
         <span className="relative z-10 text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-white">{title}</span>
       </div>
       <div className="flex w-full flex-1 flex-col gap-[14px] rounded-[16px] border border-[#E2E6EE] bg-white p-5 lg:p-3.5 xl:p-4 min-[1440px]:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
         {items.map((item, index) => (
           <Fragment key={`${item}-${index}`}>
-            {index > 0 && <img aria-hidden src={`${A}/charging-divider.svg`} alt="" className="block opacity-70" />}
+            {index > 0 && <DecorativeIcon src={`${A}/charging-divider.svg`} className="h-px w-[291px] max-w-full opacity-70" />}
             <div className="flex w-full items-center gap-3.5 group cursor-default">
               <span className={`flex size-[42px] shrink-0 items-center justify-center rounded-[18px] p-[6px] transition-transform group-hover:scale-105 ${kind === "do" ? "bg-[rgba(212,219,236,0.4)]" : "bg-[rgba(240,6,6,0.1)]"}`}>
-                <img aria-hidden src={`${A}/charging-${kind === "do" ? "check" : "cross"}.svg`} alt="" />
+                <DecorativeIcon src={`${A}/charging-${kind === "do" ? "check" : "cross"}.svg`} className="size-[18.167px]" />
               </span>
               <p className="min-w-0 flex-1 text-[14px] font-semibold leading-[1.4] tracking-[-0.28px] text-ink">{item}</p>
             </div>

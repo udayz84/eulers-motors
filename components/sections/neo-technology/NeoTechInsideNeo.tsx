@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 type Subsystem = {
   id: string;
@@ -77,10 +78,9 @@ export default function NeoTechInsideNeo() {
     >
       {/* Mobile background stage (Figma 4889:14612) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 lg:hidden">
-        <img
-          src="/assets/neo/technology/inside-neo/mob.png"
-          alt=""
-          className="h-full w-full select-none object-cover object-center"
+        <div
+          className="size-full select-none bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/neo/technology/inside-neo/mob.png")' }}
         />
         <div
           className="absolute inset-0"
@@ -94,16 +94,14 @@ export default function NeoTechInsideNeo() {
       {/* Desktop background stage (Figma 4257:12177) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
-          <img
-            src="/assets/neo/technology/inside-neo/bg-1.png"
-            alt=""
-            className="h-full w-full select-none object-cover object-center"
+          <div
+            className="size-full select-none bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/technology/inside-neo/bg-1.png")' }}
           />
           <div className="absolute inset-0 bg-black/20" />
-          <img
-            src="/assets/neo/technology/inside-neo/bg-2.png"
-            alt=""
-            className="absolute inset-0 h-full w-full select-none object-cover object-center"
+          <div
+            className="absolute inset-0 size-full select-none bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/technology/inside-neo/bg-2.png")' }}
           />
           <div className="pointer-events-none absolute inset-y-0 left-0 w-[100px] bg-gradient-to-r from-[#08111c] to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-[100px] bg-gradient-to-l from-[#08111c] to-transparent" />
@@ -120,13 +118,7 @@ export default function NeoTechInsideNeo() {
             data-node-id="4257:12179"
           >
             <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12180">
-              <img
-                src="/assets/neo/technology/logo.svg"
-                alt=""
-                width={14}
-                height={14}
-                className="size-[14px] shrink-0"
-              />
+              <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
               <p
                 className="font-sans text-[12px] font-normal uppercase leading-normal text-white lg:text-[16px]"
                 data-node-id="4257:12183"
@@ -210,10 +202,10 @@ export default function NeoTechInsideNeo() {
               {active.description}
             </p>
 
-            <img
+            <DecorativeIcon
               src="/assets/neo/technology/inside-neo/divider.svg"
-              alt=""
-              className="h-px w-full object-cover opacity-60"
+              fit="cover"
+              className="h-px w-full opacity-60"
             />
 
             <div className="flex w-full items-end gap-[6px] whitespace-nowrap text-white lg:justify-end lg:gap-[10px]">
@@ -259,13 +251,7 @@ export default function NeoTechInsideNeo() {
             className="size-[55px] cursor-pointer transition-transform hover:scale-105 active:scale-95"
           >
             <span className="-scale-y-100 rotate-180 block size-full">
-              <img
-                src="/assets/neo/technology/inside-neo/arrow-left.svg"
-                alt=""
-                width={55}
-                height={55}
-                className="block size-full"
-              />
+              <DecorativeIcon src="/assets/neo/technology/inside-neo/arrow-left.svg" className="size-full" />
             </span>
           </button>
           <button
@@ -274,13 +260,7 @@ export default function NeoTechInsideNeo() {
             aria-label="Next subsystem"
             className="size-[55px] cursor-pointer transition-transform hover:scale-105 active:scale-95"
           >
-            <img
-              src="/assets/neo/technology/inside-neo/arrow-right.svg"
-              alt=""
-              width={55}
-              height={55}
-              className="block size-full"
-            />
+            <DecorativeIcon src="/assets/neo/technology/inside-neo/arrow-right.svg" className="size-full" />
           </button>
         </div>
       </div>

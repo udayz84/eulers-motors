@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Arrow from "../ui/Arrow";
 import Eyebrow from "../ui/Eyebrow";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import VehicleCompareModal from "./VehicleCompareModal";
 
 export type VehicleData = {
@@ -156,16 +157,11 @@ export default function ProductShowcase({
       onWheel={handleWheel}
     >
       {/* Clean showroom background (2880×1600 environment) covering full section height */}
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <Image
-          src="/images/vehicel images.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-bottom"
-          quality={100}
-        />
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-cover bg-bottom"
+        style={{ backgroundImage: 'url("/images/vehicel images.png")' }}
+      />
       {/* Scene box (1:1319, Figma 1440×874, bottom-anchored): all vehicles
           share normalized 1672×941 canvas dimensions with unified ground
           contact and horizontal centering for consistent layout transitions */}
@@ -394,12 +390,9 @@ export default function ProductShowcase({
                   <div className="flex items-center justify-between gap-3 lg:flex-none lg:justify-start lg:gap-2.5">
                     <div className="flex items-center gap-2.5 lg:contents">
                       <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[4px] bg-white lg:size-[52px] lg:rounded-[8px]">
-                        <Image
+                        <DecorativeIcon
                           src={spec.icon}
-                          alt=""
-                          width={spec.size}
-                          height={spec.size}
-                          aria-hidden
+                          fit="contain"
                           className={spec.iconClass}
                         />
                       </span>
@@ -427,13 +420,9 @@ export default function ProductShowcase({
               onClick={() => setIsCompareOpen(true)}
               className="inline-flex h-11 flex-1 sm:flex-none min-w-0 items-center justify-center gap-1.5 sm:gap-2 rounded-[4px] border border-ink/50 bg-[#F3F4F5] px-3 sm:px-6 font-display text-[14px] sm:text-[16px] font-semibold leading-none text-ink transition-all cursor-pointer hover:bg-white lg:h-[50px]"
             >
-              <Image
+              <DecorativeIcon
                 src="/assets/products/icon-compare.svg"
-                alt=""
-                width={14}
-                height={14}
-                aria-hidden
-                className="h-[14px] w-[14px] shrink-0"
+                className="h-[14px] w-[14px]"
               />
               <span className="whitespace-nowrap font-display text-[14px] sm:text-[16px] font-semibold leading-none text-ink">
                 <span className="hidden sm:inline">Compare vehicles</span>

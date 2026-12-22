@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -63,19 +64,13 @@ const defaultQuestions: FaqItemData[] = [
 function FaqBadge({ text = "FAQ" }: { text?: string }) {
   return (
     <div className="relative flex h-[20.355px] items-center gap-[6px]">
-      <Image
+      <DecorativeIcon
         src="/assets/charging-station-faq/badge-underline.svg"
-        alt=""
-        width={146}
-        height={20}
         className="absolute left-[4.63px] top-0 h-[20.355px] w-[146.405px]"
       />
       <span className="relative h-[20.355px] w-[18.821px] shrink-0">
-        <Image
+        <DecorativeIcon
           src="/assets/charging-station-faq/badge-mark.svg"
-          alt=""
-          width={18.2171}
-          height={20.3555}
           className="absolute inset-y-0 left-[3.21%] h-[20.355px] w-[18.217px]"
         />
       </span>
@@ -382,22 +377,14 @@ export default function ChargingStationFaq({
                       {faq.question}
                     </span>
                     <span className="relative flex size-5 sm:size-6 shrink-0 items-center justify-center">
-                      <Image
+                      <DecorativeIcon
                         src="/assets/charging-station-faq/icon-plus.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                        aria-hidden
                         className={`absolute size-5 sm:size-6 select-none transition-all duration-300 ${
                           expanded ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
                         }`}
                       />
-                      <Image
+                      <DecorativeIcon
                         src="/assets/charging-station-faq/icon-minus.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                        aria-hidden
                         className={`absolute size-5 sm:size-6 select-none transition-all duration-300 ${
                           expanded ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                         }`}
@@ -446,11 +433,8 @@ export default function ChargingStationFaq({
               onClick={handleScrollUp}
               className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[#121212] transition-all hover:bg-black/5 active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
-              <Image
+              <DecorativeIcon
                 src="/assets/charging-station-faq/scroll-up.svg"
-                alt=""
-                width={14}
-                height={7}
                 className="h-[6px] w-[13px] opacity-80 hover:opacity-100"
               />
             </button>
@@ -478,11 +462,8 @@ export default function ChargingStationFaq({
               onClick={handleScrollDown}
               className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[#121212] transition-all hover:bg-black/5 active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
-              <Image
+              <DecorativeIcon
                 src="/assets/charging-station-faq/scroll-down.svg"
-                alt=""
-                width={14}
-                height={7}
                 className="h-[6px] w-[14px] opacity-80 hover:opacity-100"
               />
             </button>

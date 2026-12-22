@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 type ChargingCard = {
   eyebrow: string;
@@ -71,13 +72,7 @@ export default function NeoTechCharging() {
           data-node-id="4257:12218"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12219">
-            <img
-              src="/assets/neo/technology/logo.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px] shrink-0"
-            />
+            <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4257:12222"

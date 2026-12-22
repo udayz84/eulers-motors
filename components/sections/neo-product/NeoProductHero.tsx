@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface NeoVariant {
   id: string;
@@ -149,7 +150,7 @@ export default function NeoProductHero() {
       aria-label={`NEO ${model.title} Hero`}
       data-node-id="4088:8828"
       data-name="Hero section"
-      className="relative w-full overflow-hidden bg-white lg:h-[800px]"
+      className="relative h-[835px] w-full overflow-hidden bg-[#f3f4f5] lg:h-[800px] lg:bg-white"
     >
       {/* ================= DESKTOP FULL-BLEED BACKDROP ================= */}
       <div
@@ -163,27 +164,57 @@ export default function NeoProductHero() {
         />
       </div>
 
-      {/* ================= DESKTOP 1440×800 LAYER ================= */}
-      <div className="hidden lg:block relative mx-auto h-[800px] w-full max-w-[1440px]">
-
-        {/* Left Content Container (4088:9111) */}
+      {/* ================= MOBILE / TABLET STAGE BACKDROP (< 1024px) ================= */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[1.65px] h-[762px] w-[545.304px] -translate-x-[calc(50%+14px)] lg:hidden"
+        data-node-id="4736:14903"
+      >
+        <div className="absolute left-[0.22px] top-[0.01px] h-[859px] w-[545px]" data-node-id="4736:14904">
+          <div className="absolute inset-0 overflow-hidden opacity-60">
+            <div
+              className="absolute left-[-3.12%] top-[0.03%] h-[99.94%] w-[117.25%] bg-no-repeat"
+              style={{ backgroundImage: "url('/assets/neo/product/hero-mobile-bg.png')", backgroundSize: "100% 100%" }}
+            />
+          </div>
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(-0.391943225477533deg, rgb(243, 244, 245) 3.2179%, rgba(255, 255, 255, 0) 29.648%), linear-gradient(178.50428917120266deg, rgba(255, 255, 255, 0.95) 12.836%, rgba(255, 255, 255, 0) 32.756%)",
+            }}
+          />
+        </div>
         <div
-          className="absolute left-[80px] top-[130px] z-10 flex w-[456px] flex-col items-start gap-[14px]"
+          className="absolute left-[calc(50%+30.22px)] top-[182.52px] h-[351.418px] w-[545.304px] -translate-x-1/2"
+          data-node-id="4736:14905"
+        >
+          <img
+            alt={`NEO by Euler ${model.title}`}
+            src="/assets/neo/product/hero-bg-2.png"
+            className="absolute inset-0 size-full max-w-none object-cover"
+          />
+        </div>
+      </div>
+
+      {/* ================= RESPONSIVE CONTAINER ================= */}
+      <div className="relative mx-auto h-full w-full max-w-[1440px]">
+
+        {/* Single Responsive Header Block (Mobile & Desktop) */}
+        <div
+          className="absolute left-[20px] top-[99.89px] z-10 flex w-[308px] flex-col items-start justify-center gap-[12px] sm:left-8 lg:left-[80px] lg:top-[130px] lg:w-[456px] lg:gap-[14px]"
           data-node-id="4088:9111"
           data-name="Container"
         >
           {/* Eyebrow */}
-          <div className="flex items-center gap-[12px]" data-node-id="4088:9112">
-            <div className="relative size-[14px] shrink-0" data-node-id="4304:8769" data-name="Logo">
-              <img
-                alt=""
-                aria-hidden
-                src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
-              />
-            </div>
+          <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4088:9112">
+            <span
+              aria-hidden="true"
+              className="size-[14px] shrink-0 bg-contain bg-center bg-no-repeat"
+              style={{ backgroundImage: "url('/assets/neo/product/neo-logo-icon.svg')" }}
+            />
             <p
-              className="font-sans text-[16px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap"
+              className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
               data-node-id="4088:9115"
             >
               NEO BY EULER
@@ -192,7 +223,7 @@ export default function NeoProductHero() {
 
           {/* Model Title */}
           <h1
-            className="font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-[#121212]"
+            className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] lg:text-[42px] lg:tracking-[-0.84px]"
             data-node-id="4088:9116"
           >
             {model.title}
@@ -200,7 +231,7 @@ export default function NeoProductHero() {
 
           {/* Description */}
           <p
-            className="w-[426px] font-sans text-[16px] font-normal leading-normal text-[#121212]"
+            className="w-[308.685px] font-sans text-[12px] font-normal leading-normal text-[#121212] lg:w-[426px] lg:text-[16px]"
             data-node-id="4088:9117"
           >
             {model.description}
@@ -210,7 +241,7 @@ export default function NeoProductHero() {
           <div className="flex items-start" data-node-id="4088:9118" data-name="Cta container">
             <a
               href="#brochure"
-              className="flex h-[42px] items-center justify-center gap-[20px] rounded-[4px] pl-[24px] pr-[2px] transition-opacity hover:opacity-95"
+              className="flex h-[36px] items-center justify-center gap-[8px] rounded-[4px] py-[2px] pl-[8px] pr-[2px] transition-opacity hover:opacity-95 lg:h-[42px] lg:gap-[20px] lg:py-0 lg:pl-[24px] lg:pr-[2px]"
               data-node-id="4088:9119"
               style={{
                 backgroundImage:
@@ -218,27 +249,27 @@ export default function NeoProductHero() {
               }}
             >
               <span
-                className="font-display text-[16px] font-semibold leading-none text-white whitespace-nowrap"
+                className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap lg:text-[16px]"
                 data-node-id="4088:9120"
               >
                 Download Brochure
               </span>
               <span
-                className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]"
+                className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212] lg:size-[38px] lg:rounded-[2px]"
                 data-node-id="4088:9121"
               >
-                <span className="relative h-[14px] w-[22px]" data-node-id="4088:9122">
-                  <img
-                    alt=""
-                    aria-hidden
-                    src="/assets/neo/product/arrow-white.svg"
-                    className="absolute inset-[-16.4%_-1.68%_-22.89%_-3.41%] size-full max-w-none"
-                  />
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-[11.789px] w-[18.526px] bg-contain bg-center bg-no-repeat lg:h-[14px] lg:w-[22px]"
+                  style={{ backgroundImage: "url('/assets/neo/product/arrow-white.svg')" }}
+                />
               </span>
             </a>
           </div>
         </div>
+
+        {/* Desktop-only Controls & Bottom Bars */}
+        <div className="hidden lg:contents">
 
         {/* Bottom-Left Thumbnails (4088:8832) */}
         <div
@@ -324,11 +355,10 @@ export default function NeoProductHero() {
                 className="relative flex size-[42px] shrink-0 items-center justify-center rounded-[6.146px] bg-[#f3f4f5]"
                 data-node-id="4088:9142"
               >
-                <img
-                  alt=""
-                  aria-hidden
-                  src={selectedVariant.image}
-                  className="h-[35px] w-[36px] rounded-[5.799px] object-cover"
+                <span
+                  aria-hidden="true"
+                  className="h-[35px] w-[36px] rounded-[5.799px] bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: `url("${selectedVariant.image}")` }}
                 />
               </span>
               <span className="flex flex-col items-start justify-center gap-[4px]" data-node-id="4088:9145">
@@ -347,11 +377,9 @@ export default function NeoProductHero() {
             </span>
 
             <span className="relative flex h-[6px] w-[14px] shrink-0 items-center justify-center" data-node-id="4088:9151">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/chevron-down.svg"
-                className={`block size-full max-w-none transition-transform duration-200 ${
+                className={`size-full transition-transform duration-200 ${
                   variantsOpen ? "" : "-scale-y-100"
                 }`}
               />
@@ -402,11 +430,10 @@ export default function NeoProductHero() {
                 </div>
                 <div className={`pointer-events-none relative h-[40px] shrink-0 ${stat.iconBoxClass}`}>
                   <div className="relative size-full overflow-hidden">
-                    <img
-                      alt=""
-                      aria-hidden
-                      src="/assets/neo/product/stats-icons.png?v=2"
-                      className={`absolute max-w-none ${stat.spriteClass}`}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bg-no-repeat ${stat.spriteClass}`}
+                      style={{ backgroundImage: 'url("/assets/neo/product/stats-icons.png?v=2")', backgroundSize: "100% 100%" }}
                     />
                   </div>
                 </div>
@@ -414,90 +441,11 @@ export default function NeoProductHero() {
             </Fragment>
           ))}
         </div>
+        </div>
       </div>
 
-      {/* ================= MOBILE / TABLET LAYOUT (< 1024px) — Figma 4736:14902 ================= */}
-      <div className="relative h-[835px] w-full overflow-hidden bg-[#f3f4f5] lg:hidden">
-        {/* Background + Vehicle Stage (4736:14903) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[1.65px] h-[762px] w-[545.304px] -translate-x-[calc(50%+14px)]"
-          data-node-id="4736:14903"
-        >
-          <div className="absolute left-[0.22px] top-[0.01px] h-[859px] w-[545px]" data-node-id="4736:14904">
-            <div className="absolute inset-0 overflow-hidden opacity-60">
-              <img
-                alt=""
-                src="/assets/neo/product/hero-mobile-bg.png"
-                className="absolute left-[-3.12%] top-[0.03%] h-[99.94%] w-[117.25%] max-w-none"
-              />
-            </div>
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(-0.391943225477533deg, rgb(243, 244, 245) 3.2179%, rgba(255, 255, 255, 0) 29.648%), linear-gradient(178.50428917120266deg, rgba(255, 255, 255, 0.95) 12.836%, rgba(255, 255, 255, 0) 32.756%)",
-              }}
-            />
-          </div>
-          <div
-            className="absolute left-[calc(50%+30.22px)] top-[182.52px] h-[351.418px] w-[545.304px] -translate-x-1/2"
-            data-node-id="4736:14905"
-          >
-            <img
-              alt={`NEO by Euler ${model.title}`}
-              src="/assets/neo/product/hero-bg-2.png"
-              className="absolute inset-0 size-full max-w-none object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Top Left Content (4736:14906) */}
-        <div
-          className="absolute left-[20px] top-[99.89px] z-10 flex w-[308px] flex-col items-start justify-center gap-[12px] sm:left-8"
-          data-node-id="4736:14906"
-        >
-          <div className="flex items-center gap-[6px]" data-node-id="4736:14907">
-            <div className="relative size-[14px] shrink-0">
-              <img
-                alt=""
-                aria-hidden
-                src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
-              />
-            </div>
-            <p className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap">
-              NEO BY EULER
-            </p>
-          </div>
-          <h1 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212]">
-            {model.title}
-          </h1>
-          <p className="w-[308.685px] font-sans text-[12px] font-normal leading-normal text-[#121212]">
-            {model.description}
-          </p>
-          <a
-            href="#brochure"
-            className="flex h-[36px] items-center gap-[8px] rounded-[4px] py-[2px] pl-[8px] pr-[2px]"
-            data-node-id="4736:14914"
-            style={{
-              backgroundImage:
-                "linear-gradient(108.74871174790059deg, rgb(0, 255, 135) 28.559%, rgb(29, 111, 255) 124.97%)",
-            }}
-          >
-            <span className="font-display text-[12px] font-semibold leading-none text-white whitespace-nowrap">
-              Download Brochure
-            </span>
-            <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-              <img
-                alt=""
-                aria-hidden
-                src="/assets/neo/product/arrow-white.svg"
-                className="h-[11.789px] w-[18.526px]"
-              />
-            </span>
-          </a>
-        </div>
+      {/* ================= MOBILE / TABLET CONTROLS (< 1024px) ================= */}
+      <div className="lg:hidden">
 
         {/* Bottom Controls + Variants + 2x2 Stats Stack (4736:14924) */}
         <div
@@ -548,11 +496,10 @@ export default function NeoProductHero() {
             >
               <span className="flex items-center gap-[8px]">
                 <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[6.146px] bg-[#f3f4f5]">
-                  <img
-                    alt=""
-                    aria-hidden
-                    src={selectedVariant.image}
-                    className="h-[35px] w-[36px] rounded-[5.799px] object-cover"
+                  <span
+                    aria-hidden="true"
+                    className="h-[35px] w-[36px] rounded-[5.799px] bg-cover bg-center bg-no-repeat"
+                    style={{ backgroundImage: `url("${selectedVariant.image}")` }}
                   />
                 </span>
                 <span className="flex flex-col items-start justify-center gap-[4px]">
@@ -566,11 +513,9 @@ export default function NeoProductHero() {
                   </span>
                 </span>
               </span>
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/chevron-down.svg"
-                className="h-[6px] w-[14px] -scale-y-100 shrink-0"
+                className="h-[6px] w-[14px] -scale-y-100"
               />
             </button>
           </div>
@@ -597,11 +542,10 @@ export default function NeoProductHero() {
                       className={`pointer-events-none absolute right-0 top-[calc(50%-0.22px)] h-[40px] -translate-y-1/2 mix-blend-darken ${stat.iconBoxClass}`}
                     >
                       <div className="relative size-full overflow-hidden">
-                        <img
-                          alt=""
-                          aria-hidden
-                          src="/assets/neo/product/stats-icons.png?v=2"
-                          className={`absolute max-w-none ${stat.spriteClass}`}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute bg-no-repeat ${stat.spriteClass}`}
+                          style={{ backgroundImage: 'url("/assets/neo/product/stats-icons.png?v=2")', backgroundSize: "100% 100%" }}
                         />
                       </div>
                     </div>
@@ -629,11 +573,10 @@ export default function NeoProductHero() {
                       className={`pointer-events-none absolute right-0 top-[calc(50%-0.22px)] h-[40px] -translate-y-1/2 mix-blend-darken ${stat.iconBoxClass}`}
                     >
                       <div className="relative size-full overflow-hidden">
-                        <img
-                          alt=""
-                          aria-hidden
-                          src="/assets/neo/product/stats-icons.png?v=2"
-                          className={`absolute max-w-none ${stat.spriteClass}`}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute bg-no-repeat ${stat.spriteClass}`}
+                          style={{ backgroundImage: 'url("/assets/neo/product/stats-icons.png?v=2")', backgroundSize: "100% 100%" }}
                         />
                       </div>
                     </div>

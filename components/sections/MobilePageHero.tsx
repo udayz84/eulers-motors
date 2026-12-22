@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export default function MobilePageHero({
   label,
@@ -52,20 +52,12 @@ export default function MobilePageHero({
             photo ? "text-[#0e2f6d]" : ""
           }`}
         >
-          <Image
+          <DecorativeIcon
             src={photo ? "/assets/products/badge-line.svg" : "/assets/products/badge-line-white.svg"}
-            alt=""
-            width={117}
-            height={16}
-            aria-hidden
             className="absolute left-[3.43px] top-0 h-4 w-[117px]"
           />
-          <Image
+          <DecorativeIcon
             src={photo ? "/assets/products/badge-cap.svg" : "/assets/products/badge-cap-white.svg"}
-            alt=""
-            width={14.794}
-            height={16}
-            aria-hidden
             className="relative h-4 w-[14.794px]"
           />
           {label}

@@ -5,6 +5,7 @@ import {
   type MappedInsightArticle,
 } from "@/components/sections/insights/mapArticle";
 import { getInsightsPageData } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
@@ -34,12 +35,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const { article } = await resolveArticle(slug);
 
-  return {
+  return buildPageMetadata({
     title: article ? `${article.title} | Euler Motors` : "Insights | Euler Motors",
     description:
       article?.excerpt ||
       "Practical thinking about electric commercial mobility, from technology and operations to the business of running a fleet.",
-  };
+    canonicalPath: `/insights/${article?.slug || slug}`,
+    fallbackImage: article?.img,
+    type: "article",
+  });
 }
 
 export async function generateStaticParams() {

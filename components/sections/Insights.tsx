@@ -147,7 +147,7 @@ export default function Insights({
                 {crop ? (
                   <Image
                     src={imgSrc}
-                    alt=""
+                    alt={cardTitle || "Euler Motors insight article"}
                     width={592}
                     height={407}
                     className="absolute max-w-none object-cover"
@@ -161,7 +161,7 @@ export default function Insights({
                 ) : (
                   <Image
                     src={imgSrc}
-                    alt=""
+                    alt={cardTitle || "Euler Motors insight article"}
                     fill
                     sizes="(max-width:1024px) 324px, 427px"
                     className="object-cover object-center"

@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
 import PagerBar from "@/components/ui/PagerBar";
@@ -44,49 +45,94 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
 
   return (
     <section className="relative overflow-clip bg-[#041231]" aria-label={eyebrow || "Technology"}>
-      {/* Mobile Hero (< 640px) */}
-      <div className="relative mx-auto w-full sm:hidden">
-        {/* hero — dynamic 100svh minus navbar (52px) to fit in one fold for all mobile heights */}
-        <div className="relative flex h-[calc(100svh-52px)] min-h-[500px] max-h-[762px] w-full flex-col justify-end">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            {mobileImg && (
-              <img
-                src={mobileImg}
-                alt=""
-                className="absolute inset-0 size-full max-w-none object-cover object-center"
-              />
-            )}
+      {/* Unified Hero Banner (Mobile <640px, Tablet 640px-1023px, Desktop >=1024px) */}
+      <div className="relative mx-auto flex h-[calc(100svh-52px)] min-h-[500px] max-h-[762px] w-full flex-col justify-end sm:block sm:h-[580px] sm:min-h-0 sm:max-h-none sm:overflow-clip lg:h-[800px]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {mobileImg && (
             <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(4,18,49,0) 45%, rgb(4,18,49) 85%), linear-gradient(191.077deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 99.95%), linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%)",
-              }}
+              className="absolute inset-0 bg-cover bg-center sm:hidden"
+              style={{ backgroundImage: `url('${mobileImg}')` }}
             />
-          </div>
+          )}
+          {desktopImg && (
+            <div className="absolute inset-0 hidden overflow-hidden sm:block">
+              <div
+                className="absolute inset-0 bg-cover bg-[center_35%] lg:left-[0.05%] lg:top-[-36.82%] lg:h-[181.34%] lg:w-[99.94%] lg:bg-center"
+                style={{ backgroundImage: `url('${desktopImg}')` }}
+              />
+            </div>
+          )}
+          <div
+            className="absolute inset-0 sm:hidden"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(4,18,49,0) 45%, rgb(4,18,49) 85%), linear-gradient(191.077deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 99.95%), linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 hidden sm:block"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(4,18,49,0) 60.47%, #041231 90.8%), linear-gradient(186deg, rgba(0,0,0,0) 56.44%, rgba(0,0,0,0.8) 99.95%), linear-gradient(0deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%), linear-gradient(182deg, rgba(0,0,0,0) 56.69%, rgba(0,0,0,0.8) 93.41%)",
+            }}
+          />
+        </div>
 
-          <div className="relative z-10 mx-auto flex w-[calc(100%-40px)] max-w-[353px] flex-col items-start justify-center gap-2.5 pb-8 min-[400px]:pb-10">
+        <div className="relative z-10 mx-auto flex w-[calc(100%-40px)] max-w-[353px] flex-col items-start justify-center gap-2.5 pb-8 min-[400px]:pb-10 sm:absolute sm:inset-x-0 sm:bottom-10 sm:w-full sm:max-w-[1440px] sm:flex-row sm:items-end sm:justify-between sm:pb-0 sm:pl-6 sm:pr-12 md:pl-10 md:pr-24 lg:bottom-12 lg:px-10 lg:pr-20 xl:pl-20 min-[1440px]:!pr-20">
+          <div className="flex w-full flex-col items-start justify-center gap-2.5 text-white sm:w-auto sm:max-w-[460px] sm:gap-[20px] lg:w-[450px] lg:max-w-none lg:flex-none lg:gap-5">
             {eyebrow && <Eyebrow label={eyebrow} dark />}
             {title && (
-              <h1 className="w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white min-[380px]:text-[32px] min-[380px]:tracking-[-0.64px]">
+              <h1 className="w-full font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white min-[380px]:text-[32px] min-[380px]:tracking-[-0.64px] sm:w-auto sm:text-[36px] sm:tracking-[-0.72px] md:text-[46px] md:tracking-[-0.92px] lg:w-[450px] lg:text-[44px] lg:leading-[1.15] lg:tracking-[-0.88px] min-[1440px]:w-[788.543px] min-[1440px]:text-[52px] min-[1440px]:tracking-[-1.04px]">
                 {renderMultiline(title)}
               </h1>
             )}
             {subtitle && (
-              <p className="w-full font-sans text-[12px] font-normal leading-normal text-white/90">
+              <p className="w-full font-sans text-[12px] font-normal leading-normal text-white/90 sm:max-w-[605px] sm:text-[14px] sm:text-white md:text-[15px] lg:w-[450px] lg:max-w-none lg:text-[16px] min-[1440px]:w-[604.962px] min-[1440px]:text-[16px]">
                 {subtitle}
               </p>
             )}
             {ctaLabel && (
-              <Button variant="white" arrow="white" href={ctaHref} className="w-full">
+              <Button variant="white" arrow="white" href={ctaHref} className="w-full sm:hidden">
                 {ctaLabel}
               </Button>
             )}
           </div>
 
+          <div className="hidden w-[300px] shrink-0 flex-col items-start gap-4 sm:flex md:w-[340px] lg:w-[386px] lg:gap-5">
+            {(uptimeValue || uptimeDescription) && (
+              <div className="relative h-auto w-full overflow-clip rounded-lg bg-white/[0.04] p-4 md:p-5 lg:min-h-[96px] lg:p-6">
+                <div className="absolute bottom-0 left-0 h-1 w-full bg-white opacity-[0.12]" />
+                <div className="absolute bottom-0 left-0 h-1 w-[140px] bg-white md:w-[160px] lg:w-[178px]" />
+                <div className="flex w-full items-center gap-3 text-white md:gap-4">
+                  {uptimeValue && (
+                    <p className="shrink-0 whitespace-nowrap font-display font-semibold leading-[1.15] tracking-[-0.84px]">
+                      <span className="text-[34px] md:text-[38px] min-[1440px]:text-[42px]">{uptimeValue}</span>
+                    </p>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    {uptimeUnit && (
+                      <p className="font-display text-[14px] font-semibold leading-[1.2] text-white md:text-[15px] min-[1440px]:text-[16px]">{uptimeUnit}</p>
+                    )}
+                    {uptimeDescription && (
+                      <p className="min-w-0 font-display text-[12px] leading-[1.35] tracking-[-0.26px] text-white/85 md:text-[13px] md:leading-[1.4] min-[1440px]:text-[15px] min-[1440px]:tracking-[-0.32px]">
+                        {uptimeDescription}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+            {ctaLabel && (
+              <Button variant="white" arrow="navy" href={ctaHref} className="w-full lg:!h-[51px]">
+                {ctaLabel}
+              </Button>
+            )}
+          </div>
         </div>
+      </div>
 
-        {/* uptime ribbon — sits over the seam between hero and philosophy */}
+      {/* Mobile Uptime Ribbon + Philosophy (< 640px) */}
+      <div className="relative mx-auto w-full sm:hidden">
         {(uptimeValue || uptimeDescription) && (
           <div className="relative z-20 mx-auto -mt-[31px] w-[calc(100%-40px)] max-w-[353px] rounded-[8px] bg-gradient-to-b from-white/45 via-white/12 to-white/5 p-px">
             <div className="relative flex w-full flex-col gap-[10px] overflow-clip rounded-[7px] bg-[rgba(255,255,255,0.04)] px-[11px] pb-[13px] pt-[11px] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-[4px]">
@@ -147,8 +193,8 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
                           className="flex w-[282px] shrink-0 snap-start flex-col items-start justify-center gap-5 rounded-[12px] bg-[rgba(255,255,255,0.08)] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45),inset_1px_1px_1px_-0.5px_rgba(255,255,255,0.45),inset_-1px_-1px_1px_-0.5px_rgba(255,255,255,0.25)]"
                         >
                           {iconUrl && (
-                            <div className="relative h-[62px] w-[64.333px] shrink-0 overflow-hidden">
-                              <img src={iconUrl} alt="" className="size-full object-contain" />
+                            <div aria-hidden="true" className="relative h-[62px] w-[64.333px] shrink-0 overflow-hidden">
+                              <DecorativeIcon src={iconUrl} fit="contain" className="size-full" />
                             </div>
                           )}
                           <div className="flex w-full flex-col items-start gap-2 leading-normal text-white">
@@ -166,142 +212,6 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
             )}
           </div>
         )}
-      </div>
-
-      {/* Tablet Hero (640px – 1023px) — Dedicated tablet layout with reduced image size & full bleed */}
-      <div className="relative hidden h-[580px] w-full overflow-clip sm:block lg:hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {desktopImg && (
-            <div className="absolute inset-0 overflow-hidden">
-              <img
-                src={desktopImg}
-                alt=""
-                className="absolute inset-0 size-full object-cover object-[center_35%]"
-              />
-            </div>
-          )}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(180deg, rgba(4,18,49,0) 60.47%, #041231 90.8%), linear-gradient(186deg, rgba(0,0,0,0) 56.44%, rgba(0,0,0,0.8) 99.95%), linear-gradient(0deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%), linear-gradient(182deg, rgba(0,0,0,0) 56.69%, rgba(0,0,0,0.8) 93.41%)",
-            }}
-          />
-        </div>
-
-        <div className="absolute inset-x-0 bottom-10 mx-auto flex w-full max-w-[1440px] items-end justify-between pl-6 pr-12 md:pl-10 md:pr-24">
-          <div className="flex flex-col items-start justify-center gap-[20px] text-white">
-            {eyebrow && <Eyebrow label={eyebrow} dark />}
-            {title && (
-              <h1 className="font-display text-[36px] font-semibold leading-[1.15] tracking-[-0.72px] md:text-[46px] md:tracking-[-0.92px]">
-                {renderMultiline(title)}
-              </h1>
-            )}
-            {subtitle && (
-              <p className="max-w-[605px] font-sans text-[14px] leading-normal md:text-[15px]">
-                {subtitle}
-              </p>
-            )}
-          </div>
-
-          <div className="flex w-[300px] shrink-0 flex-col items-start gap-4 md:w-[340px]">
-            {(uptimeValue || uptimeDescription) && (
-              <div className="relative w-full overflow-clip rounded-lg bg-white/[0.04] p-4 md:p-5">
-                <div className="absolute bottom-0 left-0 h-1 w-full bg-white opacity-[0.12]" />
-                <div className="absolute bottom-0 left-0 h-1 w-[140px] bg-white md:w-[160px]" />
-                <div className="flex w-full items-center gap-3 text-white md:gap-4">
-                  {uptimeValue && (
-                    <p className="shrink-0 whitespace-nowrap font-display font-semibold leading-[1.15] tracking-[-0.84px]">
-                      <span className="text-[34px] md:text-[38px]">{uptimeValue}</span>
-                    </p>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    {uptimeUnit && (
-                      <p className="font-display text-[14px] font-semibold leading-[1.2] text-white md:text-[15px]">{uptimeUnit}</p>
-                    )}
-                    {uptimeDescription && (
-                      <p className="min-w-0 font-display text-[12px] leading-[1.35] tracking-[-0.26px] text-white/85 md:text-[13px] md:leading-[1.4]">
-                        {uptimeDescription}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-            {ctaLabel && (
-              <Button variant="white" arrow="navy" href={ctaHref} className="w-full">
-                {ctaLabel}
-              </Button>
-            )}
-          </div>
-        </div>
-
-      </div>
-
-      {/* Desktop Hero (>= 1024px) */}
-      <div className="relative hidden h-[680px] w-full overflow-clip lg:block lg:h-[800px]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {desktopImg && (
-            <div className="absolute inset-0 overflow-hidden">
-              <img src={desktopImg} alt="" className="absolute left-[0.05%] top-[-36.82%] h-[181.34%] w-[99.94%] max-w-none object-cover" />
-            </div>
-          )}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(180deg, rgba(4,18,49,0) 60.47%, #041231 90.8%), linear-gradient(186deg, rgba(0,0,0,0) 56.44%, rgba(0,0,0,0.8) 99.95%), linear-gradient(0deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%), linear-gradient(182deg, rgba(0,0,0,0) 56.69%, rgba(0,0,0,0.8) 93.41%)",
-            }}
-          />
-        </div>
-
-        <div className="absolute inset-x-0 bottom-10 mx-auto flex w-full max-w-[1440px] items-end justify-between px-6 md:px-10 lg:bottom-12 lg:px-10 lg:pr-20 xl:pl-20 min-[1440px]:!pr-20">
-          <div className="flex w-full max-w-[460px] flex-col items-start justify-center gap-3 text-white md:gap-4 lg:w-[450px] lg:flex-none lg:gap-5">
-            {eyebrow && <Eyebrow label={eyebrow} dark />}
-            {title && (
-              <h1 className="font-display text-[36px] font-semibold leading-[1.15] tracking-[-0.72px] md:text-[44px] md:tracking-[-0.88px] lg:w-[450px] lg:text-[44px] lg:leading-[1.15] lg:tracking-[-0.88px] min-[1440px]:w-[788.543px] min-[1440px]:text-[52px] min-[1440px]:tracking-[-1.04px]">
-                {renderMultiline(title)}
-              </h1>
-            )}
-            {subtitle && (
-              <p className="max-w-[540px] font-sans text-[14px] leading-normal md:text-[15px] lg:w-[450px] lg:max-w-none lg:text-[16px] min-[1440px]:w-[604.962px] min-[1440px]:text-[16px]">
-                {subtitle}
-              </p>
-            )}
-          </div>
-
-          <div className="flex w-[300px] shrink-0 flex-col items-start gap-4 md:w-[340px] lg:w-[386px] lg:gap-5">
-            {(uptimeValue || uptimeDescription) && (
-              <div className="relative h-auto w-full overflow-clip rounded-lg bg-white/[0.04] p-4 md:p-5 lg:min-h-[96px] lg:p-6">
-                <div className="absolute bottom-0 left-0 h-1 w-full bg-white opacity-[0.12]" />
-                <div className="absolute bottom-0 left-0 h-1 w-[140px] bg-white md:w-[160px] lg:w-[178px]" />
-                <div className="flex w-full items-center gap-3 text-white md:gap-4">
-                  {uptimeValue && (
-                    <p className="shrink-0 whitespace-nowrap font-display font-semibold leading-[1.15] tracking-[-0.84px]">
-                      <span className="text-[34px] md:text-[38px] min-[1440px]:text-[42px]">{uptimeValue}</span>
-                    </p>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    {uptimeUnit && (
-                      <p className="font-display text-[15px] font-semibold leading-[1.2] text-white min-[1440px]:text-[16px]">{uptimeUnit}</p>
-                    )}
-                    {uptimeDescription && (
-                      <p className="min-w-0 font-display text-[13px] leading-[1.35] tracking-[-0.26px] text-white/85 md:text-[14px] md:leading-[1.4] min-[1440px]:text-[15px] min-[1440px]:tracking-[-0.32px]">
-                        {uptimeDescription}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-            {ctaLabel && (
-              <Button variant="white" arrow="navy" href={ctaHref} className="w-full lg:!h-[51px]">
-                {ctaLabel}
-              </Button>
-            )}
-          </div>
-        </div>
-
       </div>
 
       {showPhilosophy && (
@@ -340,7 +250,7 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
                           aria-hidden="true"
                           className="relative h-[56px] w-[58px] shrink-0 overflow-hidden md:h-[64px] md:w-[66px] lg:h-[72px] lg:w-[74.709px] min-[1440px]:h-[72px] min-[1440px]:w-[74.70px]"
                         >
-                          <img src={iconUrl} alt="" className="size-full object-contain" />
+                          <DecorativeIcon src={iconUrl} fit="contain" className="size-full" />
                         </div>
                       )}
                       <div className="flex w-full flex-col items-start gap-1.5 text-white md:gap-2">

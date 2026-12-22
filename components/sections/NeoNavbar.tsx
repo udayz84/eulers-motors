@@ -5,6 +5,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import NeoHeaderMobile from "@/components/sections/NeoHeaderMobile";
 
 const NAV_MEGA_4W = [
@@ -116,12 +117,8 @@ function NavMenuCard({ label, desc, href }: { label: string; desc: string; href:
     >
       <div className="flex w-full justify-end">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(106.86deg,#00ff87_28.559%,#1d6fff_124.97%)] transition-transform duration-200 group-hover:scale-110">
-          <Image
+          <DecorativeIcon
             src="/assets/nav/arrow-right-white.svg"
-            alt=""
-            aria-hidden
-            width={12}
-            height={17}
             className="h-[17px] w-[11.5px] -rotate-90"
           />
         </span>
@@ -161,13 +158,10 @@ function NavTrigger({
         <span className="flex items-center gap-[5px]">
           {support && (
             <span className="relative flex size-[15px] shrink-0 items-center justify-center">
-              <Image
+              <DecorativeIcon
                 src="/assets/neo/contact/phone.svg"
-                alt=""
-                aria-hidden
-                width={15}
-                height={15}
-                className="size-[14px] object-contain"
+                fit="contain"
+                className="size-[14px]"
               />
             </span>
           )}
@@ -221,10 +215,9 @@ function NeoNav({
             data-node-id="4249:19371"
           >
             <div className="absolute inset-[-134.09%_-71.2%]">
-              <img
-                alt=""
-                className="block size-full max-w-none"
+              <DecorativeIcon
                 src="/assets/neo/about/ellipse-3430.svg"
+                className="size-full"
               />
             </div>
           </div>
@@ -290,13 +283,9 @@ function NeoNav({
             <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
               <span className="relative block h-[14px] w-[22px]">
                 <span className="absolute inset-[-16.4%_-1.68%_-22.89%_-3.41%]">
-                  <Image
+                  <DecorativeIcon
                     src="/assets/neo/enterprise/desktop-arrow.svg"
-                    alt=""
-                    aria-hidden
-                    width={23.1195}
-                    height={19.5}
-                    className="max-w-none"
+                    className="h-[19.5px] w-[23.1195px]"
                   />
                 </span>
               </span>
@@ -367,13 +356,9 @@ function NeoNav({
                 className="absolute inset-0 object-cover object-bottom transition-transform duration-300 group-hover:scale-105"
               />
               <div className="relative z-10 flex h-5 items-center">
-                <Image
+                <DecorativeIcon
                   src="/assets/nav/neo-mark-white.svg"
-                  alt=""
-                  width={18.22}
-                  height={20.36}
-                  aria-hidden
-                  className="h-5 w-auto"
+                  className="h-5 w-[17.9px]"
                 />
                 <span className="ml-[6px] text-[14px] font-bold leading-none text-white">
                   Neo by Euler

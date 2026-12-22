@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const ASSETS = "/assets/neo/footer/";
 
@@ -119,13 +120,10 @@ function SocialLinks({ mobile = false }: { mobile?: boolean }) {
           aria-label={social.name}
           className="flex size-[38px] items-center justify-center overflow-hidden rounded-[6.653px] bg-[rgba(51,51,51,0.5)] transition-opacity hover:opacity-80"
         >
-          <Image
+          <DecorativeIcon
             src={social.src}
-            alt=""
-            aria-hidden
-            width={social.width}
-            height={social.height}
             className={social.flip ? "[transform:rotate(180deg)_scaleX(-1)]" : ""}
+            style={{ width: social.width, height: social.height }}
           />
         </a>
       ))}
@@ -143,29 +141,17 @@ function CraftedBy({ mobile = false }: { mobile?: boolean }) {
         Carefully crafted by
       </span>
       <span className="relative block h-[12px] w-[53.2px] shrink-0" aria-label="3minds">
-        <Image
+        <DecorativeIcon
           src={`${ASSETS}crafted-mark-1.svg`}
-          alt=""
-          aria-hidden
-          width={7.91093}
-          height={11.1382}
-          className="absolute left-0 top-[0.86px]"
+          className="absolute left-0 top-[0.86px] h-[11.1382px] w-[7.91093px]"
         />
-        <Image
+        <DecorativeIcon
           src={`${ASSETS}crafted-mark-2.svg`}
-          alt=""
-          aria-hidden
-          width={43.1971}
-          height={11.9838}
-          className="absolute left-[10px] top-0"
+          className="absolute left-[10px] top-0 h-[11.9838px] w-[43.1971px]"
         />
-        <Image
+        <DecorativeIcon
           src={`${ASSETS}crafted-mark-dot.svg`}
-          alt=""
-          aria-hidden
-          width={2.37912}
-          height={2.60684}
-          className="absolute left-[24.09px] top-[0.01px]"
+          className="absolute left-[24.09px] top-[0.01px] h-[2.60684px] w-[2.37912px]"
         />
       </span>
     </div>
@@ -199,17 +185,16 @@ function FooterArt({ mobile = false }: { mobile?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[#121212]" />
-      <Image
-        src={`${ASSETS}${mobile ? "mobile-background.png" : "desktop-background.png"}`}
-        alt=""
-        aria-hidden
-        width={2270}
-        height={1461}
+      <div
         className={
           mobile
-            ? "absolute left-[-24.29%] top-[58.01%] h-[37.36%] w-[148.57%] max-w-none object-fill"
-            : "absolute left-[0.01%] top-[0.01%] h-[99.97%] w-[99.99%] max-w-none object-fill"
+            ? "absolute left-[-24.29%] top-[58.01%] h-[37.36%] w-[148.57%] bg-no-repeat"
+            : "absolute left-[0.01%] top-[0.01%] h-[99.97%] w-[99.99%] bg-no-repeat"
         }
+        style={{
+          backgroundImage: `url("${ASSETS}${mobile ? "mobile-background.png" : "desktop-background.png"}")`,
+          backgroundSize: "100% 100%",
+        }}
       />
       {mobile ? (
         <>
@@ -229,13 +214,9 @@ function FooterArt({ mobile = false }: { mobile?: boolean }) {
 function AccordionChevron({ open }: { open: boolean }) {
   return (
     <span className="relative block h-[4px] w-[9.333px] shrink-0 overflow-visible">
-      <Image
+      <DecorativeIcon
         src={`${ASSETS}accordion-${open ? "up" : "down"}.svg`}
-        alt=""
-        aria-hidden
-        width={10.8334}
-        height={5.11952}
-        className={`absolute left-[-0.75px] top-[-0.37px] ${open ? "" : "rotate-180"}`}
+        className={`absolute left-[-0.75px] top-[-0.37px] h-[5.11952px] w-[10.8334px] ${open ? "" : "rotate-180"}`}
       />
     </span>
   );
@@ -277,13 +258,9 @@ function MobileAccordion({
       </button>
       {open && (
         <>
-          <Image
+          <DecorativeIcon
             src={`${ASSETS}accordion-divider.svg`}
-            alt=""
-            aria-hidden
-            width={329}
-            height={0.7}
-            className="max-w-full"
+            className="h-[0.7px] w-[329px] max-w-full"
           />
           <ul
             id={panelId}

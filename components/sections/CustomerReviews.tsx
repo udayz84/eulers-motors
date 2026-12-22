@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import CarouselArrows from "../ui/CarouselArrows";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 export interface ReviewItem {
@@ -510,13 +511,10 @@ export default function CustomerReviews({
                     className="object-cover"
                   />
                   {overlayImage && (
-                    <Image
-                      src={overlayImage}
-                      alt=""
-                      fill
-                      sizes="400px"
-                      priority={i < 4}
-                      className="object-cover"
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-cover bg-center"
+                      style={{ backgroundImage: `url("${overlayImage}")` }}
                     />
                   )}
 
@@ -535,12 +533,8 @@ export default function CustomerReviews({
                     {/* savings chip */}
                     {item.savingsMonthly && (
                       <div className="flex h-[25.5px] w-fit items-center gap-[6.5px] rounded-[20.442px] border border-chip-green bg-chip-green/25 py-[7.7px] pl-[6.5px] pr-[15.3px] backdrop-blur-[12.8px] lg:h-[25.553px]">
-                        <Image
+                        <DecorativeIcon
                           src="/assets/reviews/icon-chat.svg"
-                          alt=""
-                          width={14}
-                          height={9}
-                          aria-hidden
                           className="h-[8.688px] w-[13.799px] -scale-y-100"
                         />
                         <span className="whitespace-nowrap text-[12.776px] font-bold leading-[1.15] tracking-[-0.2555px] text-white">
@@ -559,7 +553,7 @@ export default function CustomerReviews({
                       <div className="flex items-center gap-3">
                         <Image
                           src={avatarUrl}
-                          alt=""
+                          alt={item.customerName || "Customer"}
                           width={31}
                           height={31}
                           className="h-[30.663px] w-[30.663px] rounded-full object-cover lg:h-[30.663px] lg:w-[30.663px]"
@@ -580,9 +574,9 @@ export default function CustomerReviews({
                             <div className="flex items-center gap-[5px]">
                               <span className="flex items-center gap-1">
                                 {[0, 1, 2, 3].map((s) => (
-                                  <Image key={s} src="/assets/reviews/star.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                                  <DecorativeIcon key={s} src="/assets/reviews/star.svg" className="size-3" />
                                 ))}
-                                <Image src="/assets/reviews/star-half.svg" alt="" width={12} height={12} aria-hidden className="size-3" />
+                                <DecorativeIcon src="/assets/reviews/star-half.svg" className="size-3" />
                               </span>
                               <span className="font-inter text-[13px] font-medium leading-none tracking-[-0.5px] text-white lg:text-[10px]">
                                 {item.rating.toFixed(1)}
@@ -615,11 +609,9 @@ export default function CustomerReviews({
                         <YouTubeIcon className="size-8 lg:size-9" />
                       </span>
                     ) : (
-                      <Image
+                      <DecorativeIcon
                         src="/assets/reviews/play-figma.png"
-                        alt=""
-                        width={52}
-                        height={52}
+                        fit="contain"
                         className="size-[37px] lg:size-[52px]"
                       />
                     )}

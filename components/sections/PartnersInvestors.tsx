@@ -22,7 +22,7 @@ function PartnerLogos({
         <img
           key={`${duplicate ? "loop-" : ""}${partner.alt}-${index}`}
           src={partner.src}
-          alt={duplicate ? "" : partner.alt}
+          alt={partner.alt || "Partner logo"}
           height={64}
           className="h-[64px] w-auto max-w-[200px] shrink-0 object-contain"
         />
@@ -66,7 +66,7 @@ export default function PartnersInvestors({
             src: p.logo
               ? mediaUrl(p.logo, matchedDefault?.src || "")
               : p.logoUrl || matchedDefault?.src || "",
-            alt: p.name || matchedDefault?.alt || "",
+            alt: p.name || matchedDefault?.alt || "Partner logo",
             width: p.width || matchedDefault?.width || 60,
             desktopWidth: p.desktopWidth || matchedDefault?.desktopWidth || 164,
           };
@@ -88,14 +88,16 @@ export default function PartnersInvestors({
       {/* Decorative orbit ring + blue glow from Figma, layered above the background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute right-[-423.63px] top-[-484.38px] size-[1335.635px]">
-          <div className="absolute inset-[-1.73%]">
-            <img src="/assets/partners-investors/orbit.svg" alt="" className="block size-full max-w-none" />
-          </div>
+          <div
+            className="absolute inset-[-1.73%] bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/orbit.svg')", backgroundSize: "100% 100%" }}
+          />
         </div>
         <div className="absolute left-1/2 top-[255px] h-[482.379px] w-[2475.52px] -translate-x-1/2 opacity-75">
-          <div className="absolute inset-y-[-43.95%] inset-x-[-8.56%]">
-            <img src="/assets/partners-investors/blue-glow.svg" alt="" className="block size-full max-w-none" />
-          </div>
+          <div
+            className="absolute inset-y-[-43.95%] inset-x-[-8.56%] bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/blue-glow.svg')", backgroundSize: "100% 100%" }}
+          />
         </div>
       </div>
 
@@ -118,15 +120,15 @@ export default function PartnersInvestors({
       {/* Desktop Layout */}
       <header className="absolute left-1/2 top-[60px] hidden w-max -translate-x-1/2 flex-col items-center gap-4 lg:flex">
         <div className="relative flex h-[20.355px] items-center gap-[6px] whitespace-nowrap">
-          <img
-            src="/assets/partners-investors/underline.svg"
-            alt=""
-            className="absolute left-[3px] top-0 h-[20.355px] w-[148.8px]"
+          <span
+            aria-hidden="true"
+            className="absolute left-[3px] top-0 h-[20.355px] w-[148.8px] bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/underline.svg')", backgroundSize: "100% 100%" }}
           />
-          <img
-            src="/assets/partners-investors/badge-mark.svg"
-            alt=""
-            className="relative h-[20.355px] w-[18.8px] shrink-0"
+          <span
+            aria-hidden="true"
+            className="relative h-[20.355px] w-[18.8px] shrink-0 bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/badge-mark.svg')", backgroundSize: "100% 100%" }}
           />
           <p className="relative font-sans text-[14px] font-bold uppercase tracking-[0.7px]">
             {sectionEyebrow}
@@ -153,20 +155,16 @@ export default function PartnersInvestors({
       {/* Mobile Layout - Figma Design */}
       <div className="lg:hidden absolute flex flex-col gap-[14px] items-start left-5 sm:left-8 top-[42.33px] w-[calc(100%-40px)] sm:w-[calc(100%-64px)] max-w-[500px]">
         <div className="flex gap-[4px] items-center relative shrink-0 w-full">
-          <div className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] overflow-hidden">
-            <img
-              src="/assets/partners-investors/underline.svg"
-              alt=""
-              className="block max-w-none size-full"
-            />
-          </div>
-          <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-            <img
-              src="/assets/partners-investors/badge-mark.svg"
-              alt=""
-              className="block max-w-none size-full"
-            />
-          </div>
+          <div
+            aria-hidden="true"
+            className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] bg-cover bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/underline.svg')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="h-[16px] relative shrink-0 w-[14.794px] bg-cover bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/partners-investors/badge-mark.svg')" }}
+          />
           <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
             {sectionEyebrow}
           </p>
@@ -184,41 +182,44 @@ export default function PartnersInvestors({
           <img
             key={`${partner.alt}-${i}`}
             src={partner.src}
-            alt={partner.alt}
+            alt={partner.alt || "Partner logo"}
             height={38}
             className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
         ))}
-        {partnersList.map((partner, i) => (
-          <img
-            key={`${partner.alt}-duplicate-${i}`}
-            src={partner.src}
-            alt=""
-            height={38}
-            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
-          />
-        ))}
-        {partnersList.map((partner, i) => (
-          <img
-            key={`${partner.alt}-triplicate-${i}`}
-            src={partner.src}
-            alt=""
-            height={38}
-            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
-          />
-        ))}
-        {partnersList.map((partner, i) => (
-          <img
-            key={`${partner.alt}-quad-${i}`}
-            src={partner.src}
-            alt=""
-            height={38}
-            className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
-          />
-        ))}
+        <div className="contents" aria-hidden="true">
+          {partnersList.map((partner, i) => (
+            <img
+              key={`${partner.alt}-duplicate-${i}`}
+              src={partner.src}
+              alt={partner.alt || "Partner logo"}
+              height={38}
+              className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
+            />
+          ))}
+          {partnersList.map((partner, i) => (
+            <img
+              key={`${partner.alt}-triplicate-${i}`}
+              src={partner.src}
+              alt={partner.alt || "Partner logo"}
+              height={38}
+              className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
+            />
+          ))}
+          {partnersList.map((partner, i) => (
+            <img
+              key={`${partner.alt}-quad-${i}`}
+              src={partner.src}
+              alt={partner.alt || "Partner logo"}
+              height={38}
+              className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
+            />
+          ))}
+        </div>
       </div>
 
       <div
+        aria-hidden="true"
         className="lg:hidden absolute content-stretch flex gap-[48px] pr-[48px] items-center left-0 top-[198.15px] animate-logo-scroll-left w-max"
         style={{ animationDuration: `${mobileDurationSec}s` }}
       >
@@ -226,7 +227,7 @@ export default function PartnersInvestors({
           <img
             key={`${partner.alt}-row2-${i}`}
             src={partner.src}
-            alt=""
+            alt={partner.alt || "Partner logo"}
             height={38}
             className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
@@ -235,7 +236,7 @@ export default function PartnersInvestors({
           <img
             key={`${partner.alt}-row2-duplicate-${i}`}
             src={partner.src}
-            alt=""
+            alt={partner.alt || "Partner logo"}
             height={38}
             className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
@@ -244,7 +245,7 @@ export default function PartnersInvestors({
           <img
             key={`${partner.alt}-row2-triplicate-${i}`}
             src={partner.src}
-            alt=""
+            alt={partner.alt || "Partner logo"}
             height={38}
             className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />
@@ -253,7 +254,7 @@ export default function PartnersInvestors({
           <img
             key={`${partner.alt}-row2-quad-${i}`}
             src={partner.src}
-            alt=""
+            alt={partner.alt || "Partner logo"}
             height={38}
             className="h-[38px] w-auto max-w-[136px] relative shrink-0 object-contain"
           />

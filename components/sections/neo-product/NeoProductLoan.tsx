@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 type VehicleType = "HiRANGE" | "HiCITY" | "HiLoad";
 
@@ -68,11 +69,9 @@ export default function NeoProductLoan() {
           >
             <div className="flex items-center gap-[6px]">
               <div className="relative size-[14px] shrink-0">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/neo-logo-icon.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </div>
               <p className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap">
@@ -130,11 +129,9 @@ export default function NeoProductLoan() {
                   />
                 </div>
                 <div className="flex h-[14px] w-[6px] shrink-0 items-center justify-center">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/chevron-right-white.svg"
-                    className="h-[6px] w-[14px] -rotate-90 -scale-y-100 max-w-none"
+                    className="h-[6px] w-[14px] -rotate-90 -scale-y-100"
                   />
                 </div>
               </div>
@@ -281,11 +278,10 @@ export default function NeoProductLoan() {
                   </p>
                 </div>
                 <div className="relative h-[18px] w-full">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/slider-ticks.svg"
-                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2 object-cover"
+                    fit="cover"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2"
                   />
                   <div
                     className="pointer-events-none absolute left-0 top-1/2 h-[12px] -translate-y-1/2 overflow-hidden bg-gradient-to-r from-[#030e19] to-[#1888ea] to-[93.72%]"
@@ -328,11 +324,10 @@ export default function NeoProductLoan() {
                   </p>
                 </div>
                 <div className="relative h-[18px] w-full">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/slider-ticks.svg"
-                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2 object-cover"
+                    fit="cover"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 h-[12px] w-full -translate-y-1/2"
                   />
                   <div
                     className="pointer-events-none absolute left-0 top-1/2 h-[12px] -translate-y-1/2 overflow-hidden bg-gradient-to-r from-[#030e19] to-[#1888ea] to-[93.72%]"
@@ -374,9 +369,7 @@ export default function NeoProductLoan() {
                   Check Eligibility
                 </span>
                 <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/arrow-white.svg"
                     className="h-[11.789px] w-[18.526px]"
                   />
@@ -404,20 +397,18 @@ export default function NeoProductLoan() {
             aria-hidden
             className="pointer-events-none absolute left-[842.32px] top-[206.03px] hidden h-[265.945px] w-[300.904px] lg:block"
           >
-            <img
-              alt=""
+            <DecorativeIcon
               src="/assets/neo/product/loan-glow-1.svg"
-              className="absolute inset-[-69.07%_-61.05%] block size-full max-w-none"
+              className="absolute inset-[-69.07%_-61.05%] size-full"
             />
           </div>
           <div
             aria-hidden
             className="pointer-events-none absolute left-[1024px] top-[37px] hidden h-[318px] w-[337px] lg:block"
           >
-            <img
-              alt=""
+            <DecorativeIcon
               src="/assets/neo/product/loan-glow-2.svg"
-              className="absolute inset-[-57.77%_-54.51%] block size-full max-w-none"
+              className="absolute inset-[-57.77%_-54.51%] size-full"
             />
           </div>
 
@@ -430,11 +421,9 @@ export default function NeoProductLoan() {
               {/* Eyebrow */}
               <div className="flex items-center gap-[12px]" data-node-id="4744:18129">
                 <div className="relative size-[14px] shrink-0">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/neo-logo-icon.svg"
-                    className="block size-full max-w-none"
+                    className="size-full"
                   />
                 </div>
                 <p className="font-sans text-[14px] font-normal uppercase leading-normal text-white whitespace-nowrap lg:text-[16px]">
@@ -488,11 +477,9 @@ export default function NeoProductLoan() {
                     />
                   </div>
                   <div className="hidden h-[14px] w-[6px] shrink-0 items-center justify-center sm:flex">
-                    <img
-                      alt=""
-                      aria-hidden
+                    <DecorativeIcon
                       src="/assets/neo/product/chevron-right-white.svg"
-                      className="h-[6px] w-[14px] -rotate-90 -scale-y-100 max-w-none"
+                      className="h-[6px] w-[14px] -rotate-90 -scale-y-100"
                     />
                   </div>
                 </div>
@@ -645,11 +632,10 @@ export default function NeoProductLoan() {
 
               <div className="relative h-[22px] w-full">
                 {/* Tick marks track */}
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/slider-ticks.svg"
-                  className="pointer-events-none absolute inset-x-0 top-1/2 h-[20px] w-full -translate-y-1/2 object-cover"
+                  fit="cover"
+                  className="pointer-events-none absolute inset-x-0 top-1/2 h-[20px] w-full -translate-y-1/2"
                 />
                 {/* Filled bar */}
                 <div
@@ -693,11 +679,10 @@ export default function NeoProductLoan() {
               </div>
 
               <div className="relative h-[22px] w-full">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/slider-ticks.svg"
-                  className="pointer-events-none absolute inset-x-0 top-1/2 h-[20px] w-full -translate-y-1/2 object-cover"
+                  fit="cover"
+                  className="pointer-events-none absolute inset-x-0 top-1/2 h-[20px] w-full -translate-y-1/2"
                 />
                 <div
                   className="pointer-events-none absolute left-0 top-1/2 h-[21px] -translate-y-1/2 overflow-hidden bg-gradient-to-r from-[#030e19] to-[#1888ea] to-[93.72%]"
@@ -740,9 +725,7 @@ export default function NeoProductLoan() {
                   Check Eligibility
                 </span>
                 <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/arrow-white.svg"
                     className="h-[14px] w-[22px]"
                   />

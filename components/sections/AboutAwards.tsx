@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 /**
  * Awards/Recognition section (Figma desktop: 3536:18588, mobile: 2937:15335).
@@ -12,24 +13,18 @@ export default function AboutAwards() {
         <div className="content-stretch flex flex-col gap-[14px] items-start justify-center relative shrink-0 w-full">
           <div className="content-stretch flex gap-[4px] items-center justify-center relative shrink-0">
             <div className="h-[16px] relative shrink-0 w-[14.794px]">
-              <div className="absolute inset-[0_0_0_4.08%]">
-                <Image
-                  src="/assets/awards/mobile-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/awards/mobile-rect-1.svg"
+                fit="cover"
+                className="absolute inset-[0_0_0_4.08%]"
+              />
             </div>
             <div className="absolute h-[16px] left-0 top-0 w-[116.978px]">
-              <div className="absolute inset-[0_1.03%]">
-                <Image
-                  src="/assets/awards/mobile-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/awards/mobile-rect-2.svg"
+                fit="cover"
+                className="absolute inset-[0_1.03%]"
+              />
             </div>
             <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
               Recognition
@@ -50,14 +45,11 @@ export default function AboutAwards() {
                 Commercial EV of the year
               </div>
             </div>
-            <div className="relative shrink-0 size-[24px]">
-              <Image
-                src="/assets/awards/mobile-icon.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/awards/mobile-icon.svg"
+              fit="cover"
+              className="size-[24px]"
+            />
           </div>
           <div className="bg-[#f3f4f5] content-stretch flex gap-[10px] items-center justify-end overflow-clip px-[12px] py-[21px] relative rounded-[16px] shrink-0 w-full">
             <div className="flex-[1_0_0] min-w-px relative">
@@ -68,14 +60,11 @@ export default function AboutAwards() {
                 Design award, commercial vehicles
               </div>
             </div>
-            <div className="relative shrink-0 size-[24px]">
-              <Image
-                src="/assets/awards/mobile-icon.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/awards/mobile-icon.svg"
+              fit="cover"
+              className="size-[24px]"
+            />
           </div>
           <div className="bg-[#f3f4f5] content-stretch flex flex-col gap-[10px] items-center justify-center overflow-clip px-[12px] py-[21px] relative rounded-[16px] shrink-0 w-full">
             <div className="relative shrink-0 w-full">
@@ -88,14 +77,11 @@ export default function AboutAwards() {
                     Startup of the year, mobility
                   </div>
                 </div>
-                <div className="relative shrink-0 size-[24px]">
-                  <Image
-                    src="/assets/awards/mobile-icon-2.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/mobile-icon-2.svg"
+                  fit="cover"
+                  className="size-[24px]"
+                />
               </div>
             </div>
             <div className="relative shrink-0 w-full">
@@ -103,7 +89,7 @@ export default function AboutAwards() {
                 <div className="relative shrink-0 size-[68.185px]">
                   <Image
                     src="/assets/awards/mobile-bg.png"
-                    alt=""
+                    alt="Startup of the year mobility award"
                     fill
                     className="object-cover"
                   />
@@ -124,14 +110,11 @@ export default function AboutAwards() {
                 Innovation in battery engineering
               </div>
             </div>
-            <div className="relative shrink-0 size-[24px]">
-              <Image
-                src="/assets/awards/mobile-icon.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/awards/mobile-icon.svg"
+              fit="cover"
+              className="size-[24px]"
+            />
           </div>
           <div className="bg-[#f3f4f5] content-stretch flex gap-[10px] items-center justify-end overflow-clip px-[12px] py-[21px] relative rounded-[16px] shrink-0 w-full">
             <div className="flex-[1_0_0] min-w-px relative">
@@ -142,14 +125,11 @@ export default function AboutAwards() {
                 Best last mile vehicle
               </div>
             </div>
-            <div className="relative shrink-0 size-[24px]">
-              <Image
-                src="/assets/awards/mobile-icon.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/awards/mobile-icon.svg"
+              fit="cover"
+              className="size-[24px]"
+            />
           </div>
         </div>
       </div>
@@ -161,22 +141,16 @@ export default function AboutAwards() {
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] h-full items-start min-w-px relative">
               <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[414.434px]">
                 <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
-                  <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                    <Image
-                      src="/assets/awards/desktop-rect-1.svg"
-                      alt=""
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                    <Image
-                      src="/assets/awards/desktop-rect-2.svg"
-                      alt=""
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+                  <DecorativeIcon
+                    src="/assets/awards/desktop-rect-1.svg"
+                    fit="cover"
+                    className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px]"
+                  />
+                  <DecorativeIcon
+                    src="/assets/awards/desktop-rect-2.svg"
+                    fit="cover"
+                    className="h-[20.355px] relative w-[18.821px]"
+                  />
                   <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[14px] tracking-[0.7px] uppercase whitespace-nowrap">
                     Recognition
                   </p>
@@ -190,7 +164,7 @@ export default function AboutAwards() {
               <div className="flex-[1_0_0] min-h-px relative rounded-[20.655px] w-full">
                 <Image
                   src="/assets/awards/desktop-bg.png"
-                  alt=""
+                  alt="Euler Motors awards and recognition"
                   fill
                   className="object-cover rounded-[20.655px]"
                 />
@@ -208,14 +182,11 @@ export default function AboutAwards() {
                     Commercial EV of the year
                   </div>
                 </div>
-                <div className="relative shrink-0 size-[24px]">
-                  <Image
-                    src="/assets/awards/desktop-icon.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-icon.svg"
+                  fit="cover"
+                  className="size-[24px]"
+                />
               </div>
               <div className="bg-[#f3f4f5] content-stretch flex gap-[24px] items-center justify-end overflow-clip p-[20px] relative rounded-[16px] shrink-0 w-full">
                 <div className="flex-[1_0_0] min-w-px relative">
@@ -226,14 +197,11 @@ export default function AboutAwards() {
                     Design award, commercial vehicles
                   </div>
                 </div>
-                <div className="relative shrink-0 size-[24px]">
-                  <Image
-                    src="/assets/awards/desktop-icon.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-icon.svg"
+                  fit="cover"
+                  className="size-[24px]"
+                />
               </div>
               <div className="bg-[#f3f4f5] content-stretch flex flex-col gap-[24px] items-center justify-center overflow-clip p-[20px] relative rounded-[16px] shrink-0 w-full">
                 <div className="relative shrink-0 w-full">
@@ -246,14 +214,11 @@ export default function AboutAwards() {
                         Startup of the year, mobility
                       </div>
                     </div>
-                    <div className="relative shrink-0 size-[24px]">
-                      <Image
-                        src="/assets/awards/desktop-icon-2.svg"
-                        alt=""
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
+                    <DecorativeIcon
+                      src="/assets/awards/desktop-icon-2.svg"
+                      fit="cover"
+                      className="size-[24px]"
+                    />
                   </div>
                 </div>
                 <div className="relative shrink-0 w-full">
@@ -261,7 +226,7 @@ export default function AboutAwards() {
                     <div className="relative shrink-0 size-[96.936px]">
                       <Image
                         src="/assets/awards/desktop-bg-2.png"
-                        alt=""
+                        alt="Startup of the year mobility award"
                         fill
                         className="object-cover"
                       />
@@ -281,14 +246,11 @@ export default function AboutAwards() {
                     Innovation in battery engineering
                   </div>
                 </div>
-                <div className="relative shrink-0 size-[24px]">
-                  <Image
-                    src="/assets/awards/desktop-icon.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-icon.svg"
+                  fit="cover"
+                  className="size-[24px]"
+                />
               </div>
               <div className="bg-[#f3f4f5] content-stretch flex gap-[24px] items-center justify-end overflow-clip p-[20px] relative rounded-[16px] shrink-0 w-full">
                 <div className="flex-[1_0_0] min-w-px relative">
@@ -299,37 +261,28 @@ export default function AboutAwards() {
                     Best last mile vehicle
                   </div>
                 </div>
-                <div className="relative shrink-0 size-[24px]">
-                  <Image
-                    src="/assets/awards/desktop-icon.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-icon.svg"
+                  fit="cover"
+                  className="size-[24px]"
+                />
               </div>
             </div>
           </div>
           <div className="content-stretch flex gap-[12px] items-center relative shrink-0">
-            <button className="flex items-center justify-center relative shrink-0 cursor-pointer">
-              <div className="relative size-[55px]">
-                <Image
-                  src="/assets/awards/desktop-arrow-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+            <button type="button" aria-label="Previous award" className="flex items-center justify-center relative shrink-0 cursor-pointer">
+              <DecorativeIcon
+                src="/assets/awards/desktop-arrow-1.svg"
+                fit="cover"
+                className="size-[55px]"
+              />
             </button>
-            <button className="flex items-center justify-center relative shrink-0 cursor-pointer">
-              <div className="relative size-[55px]">
-                <Image
-                  src="/assets/awards/desktop-arrow-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+            <button type="button" aria-label="Next award" className="flex items-center justify-center relative shrink-0 cursor-pointer">
+              <DecorativeIcon
+                src="/assets/awards/desktop-arrow-2.svg"
+                fit="cover"
+                className="size-[55px]"
+              />
             </button>
           </div>
         </div>

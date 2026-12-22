@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PagerBar from "@/components/ui/PagerBar";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
@@ -152,7 +153,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                     {primaryCta.label}
                   </span>
                   <span className="flex size-5 shrink-0 items-center justify-center md:size-6">
-                    <img src={`${A}/shep__imgElements6.svg`} alt="" className="h-[15.1px] w-4 object-contain" />
+                    <DecorativeIcon src={`${A}/shep__imgElements6.svg`} fit="contain" className="h-[15.1px] w-4" />
                   </span>
                 </Link>
               )}
@@ -161,7 +162,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                   <span className="whitespace-nowrap font-display text-[14px] font-semibold leading-none text-white md:text-[16px]">
                     {secondaryCta.label}
                   </span>
-                  <img src={`${A}/shep__imgContainer.svg`} alt="" className="h-[14px] w-[22px] shrink-0 object-contain" />
+                  <DecorativeIcon src={`${A}/shep__imgContainer.svg`} fit="contain" className="h-[14px] w-[22px]" />
                 </Link>
               )}
             </div>
@@ -187,7 +188,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                 <div className="flex w-full items-center gap-2">
                   {iconUrl && (
                     <div className="flex size-[38px] shrink-0 items-center justify-center rounded-[5.25px] bg-[#eff3f8] p-[6px] md:size-[42px] md:p-[7px]">
-                      <img src={iconUrl} alt="" className="size-5 object-contain" />
+                      <DecorativeIcon src={iconUrl} fit="contain" className="size-5" />
                     </div>
                   )}
                   <h3 className="whitespace-nowrap font-sans text-[17px] font-bold capitalize leading-normal text-ink md:text-[18px] lg:text-[20px]">
@@ -253,7 +254,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                       <div className="flex w-full items-center gap-2">
                         {iconUrl && (
                           <div className="flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#eff3f8]">
-                            <img src={iconUrl} alt="" className="size-5 object-contain" />
+                            <DecorativeIcon src={iconUrl} fit="contain" className="size-5" />
                           </div>
                         )}
                         <p className="whitespace-nowrap text-center text-[16px] font-bold capitalize leading-normal text-ink">{f.title}</p>
@@ -280,7 +281,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                 <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-ink">
                   {primaryCta.label}
                 </span>
-                <img src={`${A}/shep__imgElements6.svg`} alt="" className="size-4 shrink-0 object-contain" />
+                <DecorativeIcon src={`${A}/shep__imgElements6.svg`} fit="contain" className="size-4" />
               </Link>
             )}
             {secondaryCta?.label && (
@@ -291,7 +292,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                 <span className="whitespace-nowrap font-display text-[12px] font-bold leading-none text-white">
                   {secondaryCta.label}
                 </span>
-                <img src={`${A}/shep__imgContainer.svg`} alt="" className="h-3 w-[18.857px] shrink-0 object-contain" />
+                <DecorativeIcon src={`${A}/shep__imgContainer.svg`} fit="contain" className="h-3 w-[18.857px]" />
               </Link>
             )}
           </div>

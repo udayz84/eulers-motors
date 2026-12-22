@@ -36,10 +36,9 @@ export default function TechManufacturing({ data }: TechManufacturingProps) {
         <div className="relative h-full w-full overflow-clip rounded-[16px] md:rounded-[20px]">
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px] md:rounded-[20px]">
             {mainImage && (
-              <img
-                src={mainImage}
-                alt=""
-                className="absolute inset-0 h-full w-full max-w-none object-cover object-[center_42%]"
+              <div
+                className="absolute inset-0 size-full bg-cover bg-[center_42%] bg-no-repeat"
+                style={{ backgroundImage: `url("${mainImage}")` }}
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/5 to-black" />
@@ -65,7 +64,10 @@ export default function TechManufacturing({ data }: TechManufacturingProps) {
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[#041231]" />
           {mobileImage && (
-            <img src={mobileImage} alt="" className="h-full w-full object-cover object-top" />
+            <div
+              className="size-full bg-cover bg-top bg-no-repeat"
+              style={{ backgroundImage: `url("${mobileImage}")` }}
+            />
           )}
         </div>
 

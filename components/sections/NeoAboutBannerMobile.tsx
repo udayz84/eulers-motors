@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 /**
  * About Neo Banner - Mobile version
@@ -14,13 +14,7 @@ export default function NeoAboutBannerMobile() {
         {/* Header */}
         <div className="flex gap-[6px] items-center">
           <div className="relative size-[14px] shrink-0">
-            <Image
-              src="/assets/mobile-neo-logo.svg"
-              alt=""
-              fill
-              sizes="14px"
-              className="absolute block max-w-none size-full"
-            />
+            <DecorativeIcon src="/assets/mobile-neo-logo.svg" className="absolute inset-0 size-full" />
           </div>
           <p className="font-sans text-[12px] font-normal leading-normal text-[#121212] whitespace-nowrap">
             ABOUT NEO
@@ -47,13 +41,7 @@ export default function NeoAboutBannerMobile() {
           <div className="bg-[#121212] flex items-center justify-center rounded-[1.684px] size-[32px] shrink-0">
             <div className="h-[11.789px] w-[18.526px] relative shrink-0">
               <div className="absolute inset-[-16.4%_-1.68%_-22.89%_-3.41%]">
-                <Image
-                  src="/assets/mobile-neo-arrow.svg"
-                  alt=""
-                  fill
-                  sizes="19px"
-                  className="block max-w-none size-full"
-                />
+                <DecorativeIcon src="/assets/mobile-neo-arrow.svg" className="size-full" />
               </div>
             </div>
           </div>
@@ -61,21 +49,19 @@ export default function NeoAboutBannerMobile() {
       </div>
 
       {/* Background Image */}
-      <div className="absolute bottom-[14.97px] left-1/2 -translate-x-1/2 ml-[-63.5px] h-[277.641px] w-[555.281px] overflow-hidden">
+      <div aria-hidden className="absolute bottom-[14.97px] left-1/2 -translate-x-1/2 ml-[-63.5px] h-[277.641px] w-[555.281px] overflow-hidden">
         <div className="absolute h-[67.752px] left-0 top-[209.89px] w-[555.281px]">
           <div aria-hidden className="absolute inset-0 pointer-events-none">
             <div className="absolute bg-[#d9d9d9] inset-0" />
-            <Image
-              src="/assets/mobile-neo-banner-bg-1.png"
-              alt=""
-              width={555}
-              height={277}
-              className="absolute max-w-none"
+            <div
+              className="absolute bg-no-repeat"
               style={{
                 height: "477.13%",
                 left: "0.04%",
                 top: "-365.19%",
                 width: "116%",
+                backgroundImage: 'url("/assets/mobile-neo-banner-bg-1.png")',
+                backgroundSize: "100% 100%",
               }}
             />
           </div>
@@ -84,34 +70,30 @@ export default function NeoAboutBannerMobile() {
           <div className="absolute h-[277.641px] left-0 top-0 w-[555.281px]">
             <div aria-hidden className="absolute inset-0 pointer-events-none">
               <div className="absolute bg-[#d9d9d9] inset-0" />
-              <Image
-                src="/assets/mobile-neo-banner-bg-1.png"
-                alt=""
-                width={555}
-                height={277}
-                className="absolute max-w-none"
+              <div
+                className="absolute bg-no-repeat"
                 style={{
                   height: "116.43%",
                   left: "0.04%",
                   top: "-13.52%",
                   width: "116%",
+                  backgroundImage: 'url("/assets/mobile-neo-banner-bg-1.png")',
+                  backgroundSize: "100% 100%",
                 }}
               />
             </div>
           </div>
         </div>
         <div className="absolute h-[277.641px] left-0 top-0 w-[555.281px]">
-          <Image
-            src="/assets/mobile-neo-banner-bg-2.png"
-            alt=""
-            width={555}
-            height={277}
-            className="absolute max-w-none"
+          <div
+            className="absolute bg-no-repeat"
             style={{
               height: "116.43%",
               left: "0.04%",
               top: "-13.52%",
               width: "116%",
+              backgroundImage: 'url("/assets/mobile-neo-banner-bg-2.png")',
+              backgroundSize: "100% 100%",
             }}
           />
         </div>

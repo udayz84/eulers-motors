@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const tabs = ["Environment", "People", "Governance"];
 
@@ -262,11 +263,10 @@ export default function NeoAboutESG() {
                 willChange: "transform, opacity",
               }}
             >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
-                <img
-                  alt=""
-                  className="absolute h-[407.14%] left-[-7.27%] max-w-none top-[-169.43%] w-[152.19%]"
-                  src="/assets/neo/about/esg-card-1.png"
+              <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
+                <div
+                  className="absolute h-[407.14%] left-[-7.27%] top-[-169.43%] w-[152.19%] bg-no-repeat"
+                  style={{ backgroundImage: 'url("/assets/neo/about/esg-card-1.png")', backgroundSize: "100% 100%" }}
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
@@ -298,11 +298,10 @@ export default function NeoAboutESG() {
                 willChange: "transform, opacity",
               }}
             >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
-                <img
-                  alt=""
-                  className="absolute h-[102.4%] left-[-48.42%] max-w-none top-[-1.2%] w-[164.36%]"
-                  src="/assets/neo/about/esg-card-2.png"
+              <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
+                <div
+                  className="absolute h-[102.4%] left-[-48.42%] top-[-1.2%] w-[164.36%] bg-no-repeat"
+                  style={{ backgroundImage: 'url("/assets/neo/about/esg-card-2.png")', backgroundSize: "100% 100%" }}
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
@@ -332,11 +331,10 @@ export default function NeoAboutESG() {
                 willChange: "transform, opacity",
               }}
             >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
-                <img
-                  alt=""
-                  className="absolute h-[106.96%] left-[-42.79%] max-w-none top-0 w-[171.88%]"
-                  src="/assets/neo/about/esg-card-3.png"
+              <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]">
+                <div
+                  className="absolute h-[106.96%] left-[-42.79%] top-0 w-[171.88%] bg-no-repeat"
+                  style={{ backgroundImage: 'url("/assets/neo/about/esg-card-3.png")', backgroundSize: "100% 100%" }}
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
@@ -371,10 +369,9 @@ export default function NeoAboutESG() {
           {/* Eyebrow Tag */}
           <div className="flex items-center gap-[6px]" data-node-id="4738:16303">
             <div className="relative size-[14px] shrink-0" data-node-id="4738:16304">
-              <img
-                alt=""
-                className="block size-full"
+              <DecorativeIcon
                 src="/assets/neo/about/esg-logo.svg"
+                className="size-full"
               />
             </div>
             <p
@@ -532,10 +529,10 @@ export default function NeoAboutESG() {
             className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]"
             data-node-id="4738:16336"
           >
-            <img
-              alt=""
-              className="pointer-events-none absolute left-[-5.7%] top-[-144%] h-[358.4%] w-[134%] max-w-none"
-              src="/assets/neo/about/esg-card-1.png"
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[-5.7%] top-[-144%] h-[358.4%] w-[134%] bg-no-repeat"
+              style={{ backgroundImage: 'url("/assets/neo/about/esg-card-1.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
               <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
@@ -557,10 +554,10 @@ export default function NeoAboutESG() {
             className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]"
             data-node-id="4738:16342"
           >
-            <img
-              alt=""
-              className="pointer-events-none absolute left-[-48.42%] top-[-1.2%] h-[102.4%] w-[164.36%] max-w-none"
-              src="/assets/neo/about/esg-card-2.png"
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[-48.42%] top-[-1.2%] h-[102.4%] w-[164.36%] bg-no-repeat"
+              style={{ backgroundImage: 'url("/assets/neo/about/esg-card-2.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
               <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
@@ -579,10 +576,10 @@ export default function NeoAboutESG() {
 
           {/* Mobile Card 03 */}
           <div className="relative h-[250px] w-[353px] shrink-0 snap-center overflow-hidden rounded-[8px]">
-            <img
-              alt=""
-              className="pointer-events-none absolute left-[-42.79%] top-0 h-[106.96%] w-[171.88%] max-w-none"
-              src="/assets/neo/about/esg-card-3.png"
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[-42.79%] top-0 h-[106.96%] w-[171.88%] bg-no-repeat"
+              style={{ backgroundImage: 'url("/assets/neo/about/esg-card-3.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
               <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">

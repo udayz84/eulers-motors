@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 
 type PromoCardProps = {
   eyebrow?: string;
@@ -136,24 +137,39 @@ export default function PromoCard({
             />
           ) : mobileLayers ? (
             /* stacked mobile layers with exact Figma boxes (Talk 1:4691) */
-            mobileLayers.map((m, i) => (
-              <Image
-                key={i}
-                src={m.src}
-                alt={i === mobileLayers.length - 1 ? imageAlt : ""}
-                aria-hidden={i !== mobileLayers.length - 1}
-                width={2400}
-                height={1200}
-                className="absolute max-w-none max-lg:block lg:hidden"
-                style={{
-                  left: `${m.box[0]}%`,
-                  top: `${m.box[1]}%`,
-                  width: `${m.box[2]}%`,
-                  height: `${m.box[3]}%`,
-                  objectFit: "fill",
-                }}
-              />
-            ))
+            mobileLayers.map((m, i) =>
+              i === mobileLayers.length - 1 ? (
+                <Image
+                  key={i}
+                  src={m.src}
+                  alt={imageAlt}
+                  width={2400}
+                  height={1200}
+                  className="absolute max-w-none max-lg:block lg:hidden"
+                  style={{
+                    left: `${m.box[0]}%`,
+                    top: `${m.box[1]}%`,
+                    width: `${m.box[2]}%`,
+                    height: `${m.box[3]}%`,
+                    objectFit: "fill",
+                  }}
+                />
+              ) : (
+                <div
+                  key={i}
+                  aria-hidden="true"
+                  className="absolute max-lg:block lg:hidden bg-no-repeat"
+                  style={{
+                    left: `${m.box[0]}%`,
+                    top: `${m.box[1]}%`,
+                    width: `${m.box[2]}%`,
+                    height: `${m.box[3]}%`,
+                    backgroundImage: `url("${m.src}")`,
+                    backgroundSize: "100% 100%",
+                  }}
+                />
+              )
+            )
           ) : cropMobile ? (
             /* mobile: exact Figma crop box (Neo 1:4671) */
             <Image
@@ -174,8 +190,7 @@ export default function PromoCard({
           ) : (
             <Image
               src={image}
-              alt={crop ? "" : imageAlt}
-              aria-hidden={!!crop}
+              alt={imageAlt}
               fill
               sizes="(max-width: 1024px) 393px, 1320px"
               className="object-cover lg:hidden"
@@ -191,16 +206,18 @@ export default function PromoCard({
                 svg oversized via insets -52.71%/-34.38% */}
           {!right && (
             <div aria-hidden className="absolute left-[-366.94px] top-[-119.11px] hidden h-[750.623px] w-[932.512px] lg:block">
-              <div className="absolute inset-[-33.35%_-26.84%]">
-                <Image src="/assets/neo/ellipse.svg" alt="" fill sizes="1433px" className="pointer-events-none" />
-              </div>
+              <div
+                className="pointer-events-none absolute inset-[-33.35%_-26.84%] bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/neo/ellipse.svg')", backgroundSize: "100% 100%" }}
+              />
             </div>
           )}
           {!right && (
             <div aria-hidden className="absolute left-[-104.19px] top-[-119.24px] block h-[329.738px] w-[505.519px] max-lg:block lg:hidden">
-              <div className="absolute inset-[-52.71%_-34.38%]">
-                <Image src="/assets/neo/ellipse-mobile.svg" alt="" fill sizes="853px" className="pointer-events-none" />
-              </div>
+              <div
+                className="pointer-events-none absolute inset-[-52.71%_-34.38%] bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/neo/ellipse-mobile.svg')", backgroundSize: "100% 100%" }}
+              />
             </div>
           )}
           {/* Smooth gradient blend into #E8ECF2 over photo edge (Figma 2430:1985) */}
@@ -212,9 +229,10 @@ export default function PromoCard({
           )}
           {right && (
             <div aria-hidden className="pointer-events-none absolute left-[670.5px] top-[-630.1px] hidden h-[2002.27px] w-[1116.054px] lg:block">
-              <div className="absolute inset-[-12.5%_-22.43%]">
-                <Image src="/assets/talk/ellipse.svg" alt="" fill sizes="1617px" className="pointer-events-none" />
-              </div>
+              <div
+                className="pointer-events-none absolute inset-[-12.5%_-22.43%] bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/talk/ellipse.svg')", backgroundSize: "100% 100%" }}
+              />
             </div>
           )}
           {/* Talk mobile glow — #e8ecf2 blurred rect, 573.092×219.121 at
@@ -281,11 +299,9 @@ export default function PromoCard({
                       /* desktop 1:1496: 23.8×24 container, glyph 18×17.85 ·
                          mobile 1:4702: 16×16 container, glyph 11.94 */
                       <span className="inline-flex h-4 w-4 items-center justify-center lg:h-6 lg:w-[23.8px]" aria-hidden>
-                        <Image
+                        <DecorativeIcon
                           src="/assets/nav/phone-white.svg"
-                          alt=""
-                          width={18}
-                          height={18}
+                          fit="contain"
                           className="h-3 w-3 lg:h-[17.85px] lg:w-[18px]"
                         />
                       </span>

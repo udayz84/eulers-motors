@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import FloatingWidget from "@/components/FloatingWidget";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = localFont({
@@ -11,9 +12,26 @@ const manrope = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Electric Commercial Vehicles | Euler Motors",
   description:
     "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Euler Motors",
+    title: "Electric Commercial Vehicles | Euler Motors",
+    description:
+      "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Electric Commercial Vehicles | Euler Motors",
+    description:
+      "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function RootLayout({

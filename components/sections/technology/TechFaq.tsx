@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyFaqSection } from "@/types/strapi";
@@ -163,16 +164,14 @@ export default function TechFaq({ data }: TechFaqProps) {
                     {faq.question}
                   </span>
                   <span className="relative flex size-5 shrink-0 items-center justify-center">
-                    <img
+                    <DecorativeIcon
                       src={`${A}/icon-plus.svg`}
-                      alt=""
                       className={`absolute size-5 select-none transition-all duration-300 ${
                         expanded ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
                       }`}
                     />
-                    <img
+                    <DecorativeIcon
                       src={`${A}/icon-minus.svg`}
-                      alt=""
                       className={`absolute size-5 select-none transition-all duration-300 ${
                         expanded ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                       }`}
@@ -290,16 +289,14 @@ export default function TechFaq({ data }: TechFaqProps) {
                     >
                       <span className="min-w-0 flex-1 font-sans text-[14px] sm:text-[15px] lg:text-[16px] font-semibold leading-[1.35] tracking-[-0.2px] text-ink">{faq.question}</span>
                       <span className="relative flex size-5 sm:size-6 shrink-0 items-center justify-center">
-                        <img
+                        <DecorativeIcon
                           src={`${A}/icon-plus.svg`}
-                          alt=""
                           className={`absolute size-5 sm:size-6 select-none transition-all duration-300 ${
                             expanded ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
                           }`}
                         />
-                        <img
+                        <DecorativeIcon
                           src={`${A}/icon-minus.svg`}
-                          alt=""
                           className={`absolute size-5 sm:size-6 select-none transition-all duration-300 ${
                             expanded ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                           }`}
@@ -318,13 +315,13 @@ export default function TechFaq({ data }: TechFaqProps) {
 
             <div className="flex w-4 shrink-0 flex-col items-center justify-between py-0.5">
               <button type="button" aria-label="Scroll FAQ list up" onClick={() => desktopListRef.current?.scrollBy({ top: -100, behavior: "smooth" })}>
-                <img src={`${A}/scroll-up.svg`} alt="" className="h-[6px] w-[14px]" />
+                <DecorativeIcon src={`${A}/scroll-up.svg`} className="h-[6px] w-[14px]" />
               </button>
               <div className="relative my-2 w-4 flex-1 overflow-hidden rounded-[2px] bg-[#f3f4f5]">
                 <div className="absolute left-0 top-0 h-[99px] w-4 rounded-[2px] bg-[#112750] transition-transform" style={{ transform: `translateY(${desktopThumbTop}px)` }} />
               </div>
               <button type="button" aria-label="Scroll FAQ list down" onClick={() => desktopListRef.current?.scrollBy({ top: 100, behavior: "smooth" })}>
-                <img src={`${A}/scroll-down.svg`} alt="" className="h-[6px] w-[14px]" />
+                <DecorativeIcon src={`${A}/scroll-down.svg`} className="h-[6px] w-[14px]" />
               </button>
             </div>
           </div>

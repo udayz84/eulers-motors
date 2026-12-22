@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiAboutFactorySection } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -37,22 +38,16 @@ export default function Factory({ data }: FactoryProps = {}) {
         />
         <div className="absolute bottom-[20px] sm:bottom-[36px] content-stretch flex flex-col gap-[12px] sm:gap-[16px] items-start left-[20px] sm:left-[36px] w-[calc(100%-40px)] sm:w-[calc(100%-72px)] max-w-[540px]">
           <div className="content-stretch flex gap-[4px] items-center relative shrink-0 w-full">
-            <div className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/factory/mobile-rect-1.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-              <Image
-                src="/assets/factory/mobile-rect-2.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/factory/mobile-rect-1.svg"
+              fit="cover"
+              className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px]"
+            />
+            <DecorativeIcon
+              src="/assets/factory/mobile-rect-2.svg"
+              fit="cover"
+              className="h-[16px] relative w-[14.794px]"
+            />
             <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] sm:text-[13px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
               {eyebrow}
             </p>
@@ -71,14 +66,11 @@ export default function Factory({ data }: FactoryProps = {}) {
               {ctaLabel}
             </p>
             <div className="h-[9.333px] sm:h-[11px] relative shrink-0 w-[14.667px] sm:w-[17px]">
-              <div className="absolute inset-[-16.4%_-1.68%_-22.89%_-3.41%]">
-                <Image
-                  src="/assets/factory/mobile-arrow.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/factory/mobile-arrow.svg"
+                fit="cover"
+                className="absolute inset-[-16.4%_-1.68%_-22.89%_-3.41%]"
+              />
             </div>
           </Link>
         </div>
@@ -88,37 +80,31 @@ export default function Factory({ data }: FactoryProps = {}) {
       <div className="hidden lg:block bg-white">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-[55px] px-5 py-[60px] lg:px-[80px]">
           <div className="relative h-[680px] w-full overflow-hidden rounded-[20px]">
-            <div aria-hidden className="absolute inset-0 pointer-events-none">
-              <div className="absolute inset-0 rounded-[20px] bg-[#d9d9d9]" />
+            <div className="absolute inset-0">
+              <div aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-[#d9d9d9]" />
               <Image
                 src={desktopBg}
-                alt=""
+                alt={title}
                 fill
                 className="object-cover"
               />
               <div
-                aria-hidden
-                className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/90 via-black/50 to-transparent"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/90 via-black/50 to-transparent"
               />
             </div>
             <div className="absolute bottom-[40px] left-[40px] flex w-[636px] flex-col items-start gap-[16px]">
               <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
-                <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                  <Image
-                    src="/assets/factory/desktop-rect-1.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                  <Image
-                    src="/assets/factory/desktop-rect-2.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/factory/desktop-rect-1.svg"
+                  fit="cover"
+                  className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px]"
+                />
+                <DecorativeIcon
+                  src="/assets/factory/desktop-rect-2.svg"
+                  fit="cover"
+                  className="h-[20.355px] relative w-[18.821px]"
+                />
                 <p className="font-sans font-bold leading-normal relative shrink-0 text-[14px] text-white tracking-[0.7px] uppercase whitespace-nowrap">
                   {eyebrow}
                 </p>
@@ -137,14 +123,11 @@ export default function Factory({ data }: FactoryProps = {}) {
                   {ctaLabel}
                 </p>
                 <div className="h-[14px] relative shrink-0 w-[22px]">
-                  <div className="absolute inset-[-23.05%_-3474.41%_-16.24%_-3.41%]">
-                    <Image
-                      src="/assets/factory/desktop-arrow.svg"
-                      alt=""
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+                  <DecorativeIcon
+                    src="/assets/factory/desktop-arrow.svg"
+                    fit="cover"
+                    className="absolute inset-[-23.05%_-3474.41%_-16.24%_-3.41%]"
+                  />
                 </div>
               </Link>
             </div>

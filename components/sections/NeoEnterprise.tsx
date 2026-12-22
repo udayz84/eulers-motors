@@ -1,18 +1,14 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const A = "/assets/neo/enterprise/";
 
 function Mark({ mobile = false }: { mobile?: boolean }) {
   return (
-    <Image
+    <DecorativeIcon
       src={`${A}${mobile ? "mobile-logo.svg" : "desktop-logo.svg"}`}
-      alt=""
-      aria-hidden
-      width={14}
-      height={14}
-      className="shrink-0"
+      className="size-[14px]"
     />
   );
 }
@@ -22,13 +18,9 @@ function ArrowIcon({ mobile = false }: { mobile?: boolean }) {
     <span className={`relative flex shrink-0 items-center justify-center bg-[#121212] ${mobile ? "size-[32px] rounded-[1.684px]" : "size-[38px] rounded-[2px]"}`}>
       <span className={`relative ${mobile ? "h-[11.789px] w-[18.526px]" : "h-[14px] w-[22px]"}`}>
         <span className="absolute inset-[-16.41%_-1.68%_-22.88%_-3.41%]">
-          <Image
+          <DecorativeIcon
             src={`${A}${mobile ? "mobile-arrow.svg" : "desktop-arrow.svg"}`}
-            alt=""
-            aria-hidden
-            width={23.1195}
-            height={19.5}
-            className="max-w-none"
+            className="h-[19.5px] w-[23.1195px]"
           />
         </span>
       </span>
@@ -80,13 +72,9 @@ function Benefit({ children, mobile = false }: { children: string; mobile?: bool
   return (
     <li className={`flex items-center text-center font-display font-bold leading-[1.15] text-[#f3f4f5] ${mobile ? "gap-[4px] text-[12px] tracking-[-0.24px]" : "gap-[6px] text-[16px] tracking-[-0.32px]"}`}>
       <span className="relative block size-[20px] shrink-0 overflow-hidden">
-        <Image
+        <DecorativeIcon
           src={`${A}desktop-check.svg`}
-          alt=""
-          aria-hidden
-          width={7.67}
-          height={6.84}
-          className="absolute left-[6.67px] top-[7.5px]"
+          className="absolute left-[6.67px] top-[7.5px] h-[6.84px] w-[7.67px]"
         />
       </span>
       <span className="whitespace-nowrap">{children}</span>
@@ -147,14 +135,14 @@ function DealerGlows({ mobile = false }: { mobile?: boolean }) {
       <div className={`pointer-events-none absolute flex items-center justify-center ${mobile ? "bottom-[-29.87px] right-[-58.52px] h-[284.698px] w-[293.304px]" : "bottom-[-13.32px] right-[-58.52px] h-[284.698px] w-[293.304px]"}`}>
         <div className="-scale-y-100 rotate-[31.43deg]">
           <div className="relative h-[197.262px] w-[223.192px]">
-            <Image src={`${A}desktop-glow-1.svg`} alt="" aria-hidden width={495.706} height={469.776} className="absolute inset-[-69.07%_-61.05%] max-w-none" />
+            <DecorativeIcon src={`${A}desktop-glow-1.svg`} className="absolute inset-[-69.07%_-61.05%] h-[469.776px] w-[495.706px]" />
           </div>
         </div>
       </div>
       <div className={`pointer-events-none absolute flex items-center justify-center ${mobile ? "bottom-[-288.11px] right-[-24.75px] h-[543.008px] w-[550.963px]" : "bottom-[-271.56px] right-[-27.65px] h-[543.008px] w-[550.963px]"}`}>
         <div className="-scale-y-100 rotate-[31.43deg]">
           <div className="relative h-[385.908px] w-[409.875px]">
-            <Image src={`${A}desktop-glow-2.svg`} alt="" aria-hidden width={618.842} height={594.875} className="absolute inset-[-27.07%_-25.49%] max-w-none" />
+            <DecorativeIcon src={`${A}desktop-glow-2.svg`} className="absolute inset-[-27.07%_-25.49%] h-[594.875px] w-[618.842px]" />
           </div>
         </div>
       </div>
@@ -170,12 +158,9 @@ function DealerCard({ mobile = false }: { mobile?: boolean }) {
     >
       <DealerGlows mobile={mobile} />
       <div className={`absolute overflow-hidden ${mobile ? "left-[12px] top-[116.61px] h-[373px] w-[467px]" : "left-[19.5px] top-[200.27px] h-[373px] w-[467px]"}`} aria-hidden>
-        <Image
-          src="/assets/neo/figma/stories/story-8.png"
-          alt=""
-          width={1280}
-          height={1280}
-          className="absolute left-0 top-0 h-[125.24%] w-full max-w-none"
+        <div
+          className="absolute left-0 top-0 h-[125.24%] w-full bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/neo/figma/stories/story-8.png")', backgroundSize: "100% 100%" }}
         />
       </div>
       <div className={`absolute flex flex-col items-start gap-[14px] ${mobile ? "left-[12px] top-[11.55px] w-[calc(100%-24px)]" : "left-1/2 top-[40.27px] w-[calc(100%-52px)] -translate-x-1/2"}`}>

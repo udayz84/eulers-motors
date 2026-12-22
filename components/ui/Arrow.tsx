@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DecorativeIcon from "./DecorativeIcon";
 
 export type ArrowColor = "white" | "ink" | "navy";
 
@@ -20,12 +20,8 @@ export default function Arrow({
   className?: string;
 }) {
   return (
-    <Image
+    <DecorativeIcon
       src={SRC[color]}
-      alt=""
-      width={23}
-      height={19}
-      aria-hidden
       className={`h-3 w-[18.9px] lg:h-[14px] lg:w-[22px] ${className}`}
     />
   );

@@ -10,6 +10,7 @@ import {
   getChargingStationsPageData,
   mapDealerLocatorHeroProps,
 } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -17,14 +18,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getChargingStationsPageData();
   const hero = data?.hero;
   const seo = data?.seo;
-  return {
-    title: seo?.metaTitle || hero?.chargingTabTitle || "EV Charging Stations | Euler Motors",
+  return buildPageMetadata({
+    title: hero?.chargingTabTitle || "EV Charging Stations | Euler Motors",
     description:
-      seo?.metaDescription ||
       hero?.chargingTabSubtitle ||
       "Explore Euler Motors' charging network and find electric vehicle charging stations for convenient and accessible charging.",
-    keywords: seo?.keywords || "ev charging station, euler fast charge, commercial ev charger, ccs2 charging india",
-  };
+    canonicalPath: "/charging-stations",
+    seo,
+    keywords: "ev charging station, euler fast charge, commercial ev charger, ccs2 charging india",
+  });
 }
 
 export default async function ChargingStationsPage() {

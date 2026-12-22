@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 /**
  * Saving Calculator — Figma node 4064:13961 (desktop, 1440 × 710).
@@ -72,37 +73,34 @@ function ChartColumn({
             data-node-id={nodes.mask}
             style={maskStyle}
           >
-            <img
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              height={400.778}
-              src={`${A}chart-fill.png`}
-              width={152.66}
+            <div
+              className="absolute inset-0 size-full bg-no-repeat"
+              style={{ backgroundImage: `url("${A}chart-fill.png")`, backgroundSize: "100% 100%" }}
             />
           </div>
         </div>
         <div className="absolute h-[173px] left-[0.73px] top-[2.95px] w-0" data-node-id={nodes.line1}>
           <div className="absolute inset-[-1.65%_-2.86px_-0.31%_-2.86px]">
-            <img alt="" className="block max-w-none size-full" src={`${A}vector-164.svg`} />
+            <DecorativeIcon src={`${A}vector-164.svg`} className="size-full" />
           </div>
         </div>
         <div className="absolute flex h-[164.798px] items-center justify-center left-[60.97px] top-[42.86px] w-[0.903px]" data-node-id={nodes.line2}>
           <div className="flex-none rotate-[0.23deg] skew-x-[-0.08deg]">
             <div className="h-[164.8px] relative w-0">
               <div className="absolute inset-[-0.33%_-0.54px]">
-                <img alt="" className="block max-w-none size-full" src={`${A}vector-165.svg`} />
+                <DecorativeIcon src={`${A}vector-165.svg`} className="size-full" />
               </div>
             </div>
           </div>
         </div>
         <div className="absolute h-[117.498px] left-[123.24px] top-[80.21px] w-0" data-node-id={nodes.line3}>
           <div className="absolute inset-[-0.46%_-0.54px]">
-            <img alt="" className="block max-w-none size-full" src={`${A}vector-166.svg`} />
+            <DecorativeIcon src={`${A}vector-166.svg`} className="size-full" />
           </div>
         </div>
         <div className="absolute h-[37.036px] left-[0.51px] top-[42.52px] w-[122.732px]" data-node-id={nodes.line4}>
           <div className="absolute inset-[-4.34%_-1.31%]">
-            <img alt="" className="block max-w-none size-full" src={`${A}vector-167.svg`} />
+            <DecorativeIcon src={`${A}vector-167.svg`} className="size-full" />
           </div>
         </div>
       </div>
@@ -129,7 +127,7 @@ function Slider({
     <div className="h-[12px] relative rounded-[20px] shrink-0 w-full">
       <div className="absolute inset-x-0 top-1/2 h-0 -translate-y-1/2">
         <div className="absolute inset-x-0 top-[-10px] h-[20px]">
-          <img alt="" className="block max-w-none size-full" src={`${A}line-92.svg`} />
+          <DecorativeIcon src={`${A}line-92.svg`} className="size-full" />
         </div>
       </div>
       <div
@@ -185,12 +183,12 @@ export default function NeoSavingsCalculator() {
     >
       <div aria-hidden className="absolute bottom-[118px] h-[265.945px] right-[914.59px] w-[300.904px]" data-node-id="4064:13962">
         <div className="absolute inset-[-69.07%_-61.05%]">
-          <img alt="" className="block max-w-none size-full" src={`${A}ellipse-3433.svg`} />
+          <DecorativeIcon src={`${A}ellipse-3433.svg`} className="size-full" />
         </div>
       </div>
       <div aria-hidden className="absolute bottom-[221.34px] h-[243.12px] right-[1037.19px] w-[258.219px]" data-node-id="4064:13963">
         <div className="absolute inset-[-75.56%_-71.14%]">
-          <img alt="" className="block max-w-none size-full" src={`${A}ellipse-3430.svg`} />
+          <DecorativeIcon src={`${A}ellipse-3430.svg`} className="size-full" />
         </div>
       </div>
 
@@ -198,7 +196,7 @@ export default function NeoSavingsCalculator() {
         <div className="flex flex-col items-center gap-[14px] text-center max-[767px]:items-start max-[767px]:text-left" data-node-id="4064:13965">
           <div className="flex items-center gap-[12px]" data-node-id="4064:13966">
             <div className="relative size-[14px] shrink-0">
-              <img alt="" className="absolute inset-0 block size-full max-w-none" src={`${A}logo.svg`} />
+              <DecorativeIcon src={`${A}logo.svg`} className="absolute inset-0 size-full" />
             </div>
             <p className="font-sans font-normal text-[16px] uppercase leading-[normal] text-white whitespace-nowrap" data-node-id="4064:13969">
               Running costs
@@ -242,7 +240,7 @@ export default function NeoSavingsCalculator() {
             />
             <div aria-hidden className="absolute left-1/2 top-[calc(50%+185.19px)] h-[267.273px] w-[1002.576px] -translate-x-1/2 -translate-y-1/2" data-node-id="4064:14014">
               <div className="absolute inset-[-51.37%_-13.69%]">
-                <img alt="" className="block max-w-none size-full" src={`${A}ellipse-3435.svg`} />
+                <DecorativeIcon src={`${A}ellipse-3435.svg`} className="size-full" />
               </div>
             </div>
           </div>
@@ -268,7 +266,7 @@ export default function NeoSavingsCalculator() {
               >
                 <div className="relative size-[58px] shrink-0 rounded-[12px]" data-node-id="4064:14020" style={{ backgroundImage: "linear-gradient(94.13554258205404deg, rgb(0, 255, 135) -28.559%, rgb(29, 111, 255) 124.97%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }}>
                   <div className="absolute inset-[1.5px_1px] rounded-[8.008px]" data-node-id="4064:14021">
-                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hirange.png`} />
+                    <img alt="Neo HiRANGE" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hirange.png`} />
                   </div>
                 </div>
                 <div className="flex flex-col items-start justify-center gap-[6px] text-center leading-[1.15] whitespace-nowrap" data-node-id="4064:14022">
@@ -289,7 +287,7 @@ export default function NeoSavingsCalculator() {
               >
                 <div className="relative size-[58px] shrink-0 rounded-[12px] bg-white" data-node-id="4064:14026">
                   <div className="absolute inset-[-4px] rounded-[8.008px]" data-node-id="4064:14027">
-                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
+                    <img alt="Neo HiCITY" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
                   </div>
                 </div>
                 <div className="flex flex-col items-start justify-center gap-[6px]" data-node-id="4064:14028">
@@ -309,7 +307,7 @@ export default function NeoSavingsCalculator() {
               >
                 <div className="relative size-[58px] shrink-0 rounded-[12px] bg-white" data-node-id="4992:17146">
                   <div className="absolute inset-[-4px] rounded-[8.008px]" data-node-id="4992:17147">
-                    <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
+                    <img alt="Euler HiLoad" className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[8.008px] object-cover" src={`${A}vehicle-hicity.png`} />
                   </div>
                 </div>
                 <div className="flex flex-col items-start justify-center gap-[6px]" data-node-id="4992:17148">
@@ -336,7 +334,7 @@ export default function NeoSavingsCalculator() {
               <div className="w-full rotate-180">
                 <div className="relative h-0 w-full">
                   <div className="absolute inset-[-1px_0_0_0]">
-                    <img alt="" className="block max-w-none size-full" src={`${A}line-84.svg`} />
+                    <DecorativeIcon src={`${A}line-84.svg`} className="h-px w-full" />
                   </div>
                 </div>
               </div>

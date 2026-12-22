@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 type WhyMattersCard = {
@@ -225,13 +226,7 @@ export default function NeoTechWhyMatters() {
         data-node-id="4260:13004"
       >
         <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4260:13005">
-          <img
-            src="/assets/neo/technology/logo.svg"
-            alt=""
-            width={14}
-            height={14}
-            className="size-[14px] shrink-0"
-          />
+          <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
           <p
             className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] lg:text-[16px]"
             data-node-id="4260:13008"
@@ -287,7 +282,15 @@ export default function NeoTechWhyMatters() {
               <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px]">
                 <div className="absolute inset-0 bg-white" />
                 <div className="absolute inset-0 overflow-hidden">
-                  <img alt="" src={card.image} className={card.imageClassName} />
+                  <div
+                    className={card.imageClassName.replace(" max-w-none", "").replace(" object-cover", "")}
+                    style={{
+                      backgroundImage: `url("${card.image}")`,
+                      backgroundSize: card.imageClassName.includes("object-cover") ? "cover" : "100% 100%",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                    }}
+                  />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[63%] to-black/80 to-[74%]" />
               </div>
@@ -308,7 +311,7 @@ export default function NeoTechWhyMatters() {
                 <div className={`flex-none ${card.glowInnerRotate}`}>
                   <div className={`relative ${card.glowInnerSize}`}>
                     <div className="absolute inset-[-64.71%_-39.89%_-19.95%_-16.74%]">
-                      <img alt="" src={card.glow} className="block size-full max-w-none" />
+                      <DecorativeIcon src={card.glow} className="size-full" />
                     </div>
                   </div>
                 </div>
@@ -366,13 +369,7 @@ export default function NeoTechWhyMatters() {
           data-node-id="4992:17203"
         >
           <span className="-scale-y-100 rotate-180 block size-[55px]">
-            <img
-              src="/assets/neo/technology/why-it-matters/arrow-left.svg"
-              alt=""
-              width={55}
-              height={55}
-              className="block size-full"
-            />
+            <DecorativeIcon src="/assets/neo/technology/why-it-matters/arrow-left.svg" className="size-full" />
           </span>
         </button>
 
@@ -384,13 +381,7 @@ export default function NeoTechWhyMatters() {
           className="hidden lg:flex absolute right-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center transition-transform hover:scale-105 active:scale-95"
           data-node-id="4992:17205"
         >
-          <img
-            src="/assets/neo/technology/why-it-matters/arrow-right.svg"
-            alt=""
-            width={55}
-            height={55}
-            className="block size-full"
-          />
+          <DecorativeIcon src="/assets/neo/technology/why-it-matters/arrow-right.svg" className="size-full" />
         </button>
       </div>
 

@@ -15,6 +15,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import SocialWall from "@/components/sections/SocialWall";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import { getHomePageData, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 import { ProductItem } from "@/types/strapi";
 
 export const revalidate = 60;
@@ -22,13 +23,19 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomePageData();
   const seo = data?.seo;
-  return {
-    title: seo?.metaTitle || "Electric Commercial Vehicles | Euler Motors",
+  const firstSlideImg = data?.hero?.slides?.[0]?.desktopImage
+    ? mediaUrl(data.hero.slides[0].desktopImage)
+    : undefined;
+
+  return buildPageMetadata({
+    title: "Electric Commercial Vehicles | Euler Motors",
     description:
-      seo?.metaDescription ||
       "Explore Euler Motors' electric commercial vehicles in India. Discover electric cargo vehicles built for performance, range and business needs.",
-    keywords: seo?.keywords || "electric vehicles, commercial ev, euler storm, euler turbo, cargo ev",
-  };
+    canonicalPath: "/",
+    seo,
+    keywords: "electric vehicles, commercial ev, euler storm, euler turbo, cargo ev",
+    fallbackImage: firstSlideImg || "/images/hero_desktop_clean.webp",
+  });
 }
 
 function mapStrapiVehicles(products?: ProductItem[]): VehicleData[] | undefined {

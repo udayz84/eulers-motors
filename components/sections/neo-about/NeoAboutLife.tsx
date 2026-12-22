@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export default function NeoAboutLife() {
   return (
@@ -63,10 +64,9 @@ export default function NeoAboutLife() {
                         left: "-3.41%",
                       }}
                     >
-                      <img
-                        alt=""
-                        className="block max-w-none size-full"
+                      <DecorativeIcon
                         src="/assets/neo/about/life-arrow.svg"
+                        className="size-full"
                       />
                     </div>
                   </div>
@@ -148,10 +148,9 @@ export default function NeoAboutLife() {
           {/* Eyebrow: Logo + Life at Neo */}
           <div className="flex gap-[6px] items-center relative shrink-0" data-node-id="4738:16249">
             <div className="relative shrink-0 size-[14px]" data-node-id="4738:16250" data-name="Logo">
-              <img
-                alt=""
-                className="absolute block inset-0 max-w-none size-full"
+              <DecorativeIcon
                 src="/assets/neo/about/logo.svg"
+                className="absolute inset-0 size-full"
               />
             </div>
             <p
@@ -210,10 +209,9 @@ export default function NeoAboutLife() {
                     left: "-3.41%",
                   }}
                 >
-                  <img
-                    alt=""
-                    className="block max-w-none size-full"
+                  <DecorativeIcon
                     src="/assets/neo/about/life-arrow-mobile.svg"
+                    className="size-full"
                   />
                 </div>
               </div>

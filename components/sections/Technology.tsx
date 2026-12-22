@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 
@@ -136,8 +137,16 @@ export default function Technology({
                 ) : (
                   <>
                     {/* desktop card art — both Figma CARD fills (1:1641), bottom-anchored */}
-                    <Image src="/assets/technology/card-battery.png" alt="" fill sizes="(max-width:1024px) 393px, 519px" className="object-cover object-bottom max-lg:hidden" />
-                    <Image src="/assets/technology/card-battery2.png" alt="" fill sizes="(max-width:1024px) 393px, 519px" className="object-cover object-bottom max-lg:hidden" />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-cover bg-bottom max-lg:hidden"
+                      style={{ backgroundImage: "url('/assets/technology/card-battery.png')" }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-cover bg-bottom max-lg:hidden"
+                      style={{ backgroundImage: "url('/assets/technology/card-battery2.png')" }}
+                    />
                     {/* battery pack — mobile Figma 1:4798: 309.6×229.3 at (114.13, -81.26)
                         of the 353px card · desktop Figma 1:1646: 470.947×348.682 at (164.57, -108.52) */}
                     <Image
@@ -181,22 +190,20 @@ export default function Technology({
                     {/* desktop: cabin interior · mobile: truck exterior photo (Figma node 2437:3959) */}
                     <Image
                       src="/assets/technology/card-safety.png"
-                      alt=""
+                      alt={card2.title}
                       fill
                       sizes="(max-width:1024px) 393px, 741px"
                       className="object-cover max-lg:hidden"
                     />
                     {/* mobile: the truck split from its background */}
-                    <Image
-                      src="/assets/technology/card-safety-mobile-bg.png"
-                      alt=""
-                      fill
-                      sizes="393px"
-                      className="object-fill lg:hidden"
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-no-repeat lg:hidden"
+                      style={{ backgroundImage: "url('/assets/technology/card-safety-mobile-bg.png')", backgroundSize: "100% 100%" }}
                     />
                     <Image
                       src="/assets/technology/card-safety-mobile-truck.png"
-                      alt=""
+                      alt={card2.title}
                       width={1909}
                       height={1040}
                       sizes="240px"
@@ -207,9 +214,10 @@ export default function Technology({
                     {/* desktop glow — Ellipse 3424 svg (Figma 1:1648 / 2437:3960): container 811.56×184.94
                         at (-79.29, -16.87), svg oversized via insets -85.11%/-19.39% */}
                     <div aria-hidden className="absolute left-[-79.29px] top-[-16.87px] hidden h-[184.94px] w-[811.56px] lg:block">
-                      <div className="absolute inset-[-85.11%_-19.39%]">
-                        <Image src="/assets/technology/ellipse.svg" alt="" fill sizes="1127px" className="pointer-events-none" />
-                      </div>
+                      <div
+                        className="pointer-events-none absolute inset-[-85.11%_-19.39%] bg-no-repeat"
+                        style={{ backgroundImage: "url('/assets/technology/ellipse.svg')", backgroundSize: "100% 100%" }}
+                      />
                     </div>
                   </>
                 )}
@@ -248,14 +256,16 @@ export default function Technology({
                 ) : (
                   <>
                     {/* bg — Figma 1:1655: a 671×442 image frame at top-0.36, clipped by the card */}
-                    <Image
-                      src="/assets/technology/app-photo.png"
-                      alt=""
-                      width={671}
-                      height={442}
-                      className="pointer-events-none absolute left-0 top-[0.36px] h-[442px] w-[671px] object-cover max-lg:hidden"
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-[0.36px] h-[442px] w-[671px] bg-cover bg-center max-lg:hidden"
+                      style={{ backgroundImage: "url('/assets/technology/app-photo.png')" }}
                     />
-                    <Image src="/assets/technology/card-app-mobile.png" alt="" fill sizes="393px" className="object-cover scale-[1.15] lg:hidden" />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 scale-[1.15] bg-cover bg-center lg:hidden"
+                      style={{ backgroundImage: "url('/assets/technology/card-app-mobile.png')" }}
+                    />
                     {/* mobile phone mockup — Figma 1:4799 overlay: 51.41% wide at
                         (55.15%, 6.34%), bleeding past the card bottom */}
                     <Image
@@ -295,7 +305,7 @@ export default function Technology({
                       {/* App Store badge — Figma "Component 2" (r6, border #a6a6a6). Width is
                           content-hugged: Manrope runs wider than Figma's SF Compact at 18.9px */}
                       <span className="flex h-[22.1px] w-auto shrink-0 items-center gap-[2.35px] rounded-[3.3px] border border-[#a6a6a6] bg-black px-[3.7px] lg:h-[42px] lg:gap-2 lg:rounded-md lg:px-[7.35px]">
-                        <Image src="/assets/technology/apple.svg" alt="" width={11} height={13} aria-hidden className="h-[13px] w-[11px] lg:h-[25.2px] lg:w-[21px]" />
+                        <DecorativeIcon src="/assets/technology/apple.svg" className="h-[13px] w-[11px] lg:h-[25.2px] lg:w-[21px]" />
                         <span className="flex flex-col whitespace-nowrap text-white">
                           <span className="text-[5px] leading-[1.2] lg:text-[9.45px] lg:leading-[9.45px]">Download on the</span>
                           <span className="text-[9.9px] font-medium leading-none tracking-[-0.47px] lg:text-[18.9px]">App Store</span>
@@ -304,7 +314,7 @@ export default function Technology({
                       {/* Google Play badge — Figma "Component 3". The path90 wordmark is stored
                           vertically flipped in Figma and rendered with -scale-y-100 */}
                       <span className="flex h-[22.1px] w-auto shrink-0 items-center gap-[2.35px] rounded-[3.3px] border border-[#a6a6a6] bg-black px-[3.7px] lg:h-[42px] lg:gap-2 lg:rounded-md lg:px-[7.35px]">
-                        <Image src="/assets/technology/playstore.svg" alt="" width={12} height={13} aria-hidden className="h-[13px] w-[12px] lg:h-[25.2px] lg:w-[22.05px]" />
+                        <DecorativeIcon src="/assets/technology/playstore.svg" className="h-[13px] w-[12px] lg:h-[25.2px] lg:w-[22.05px]" />
                         <span className="flex flex-col gap-[1.7px] whitespace-nowrap text-white lg:gap-[3.15px]">
                           <span className="text-[5.5px] uppercase leading-none lg:text-[10.5px]">GET IT ON</span>
                           <span className="text-[9.9px] font-medium leading-none tracking-[-0.47px] lg:text-[18.9px]">Google Play</span>
@@ -341,14 +351,14 @@ export default function Technology({
                     {/* desktop: Figma node 2437:3954 */}
                     <Image
                       src="/assets/technology/card-perf.png"
-                      alt=""
+                      alt={card4.title}
                       fill
                       sizes="(max-width:1024px) 393px, 589px"
                       className="pointer-events-none object-cover object-bottom max-lg:hidden"
                     />
                     <Image
                       src="/assets/technology/card-perf-mobile.png"
-                      alt=""
+                      alt={card4.title}
                       fill
                       sizes="393px"
                       className="object-cover scale-[1.25] -translate-y-[10%] translate-x-[10%] lg:hidden"

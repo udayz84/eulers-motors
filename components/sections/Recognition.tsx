@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiAboutRecognitionSection, StrapiAward } from "@/types/strapi";
 import { DEFAULT_AWARDS } from "@/lib/strapi/defaults/about";
 import { mediaUrl } from "@/lib/strapi/client";
@@ -93,24 +94,18 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
         <div className="content-stretch flex flex-col gap-[14px] items-start justify-center relative shrink-0 w-full">
           <div className="content-stretch flex gap-[4px] items-center justify-center relative shrink-0">
             <div className="h-[16px] relative shrink-0 w-[14.794px]">
-              <div className="absolute inset-[0_0_0_4.08%]">
-                <Image
-                  src="/assets/awards/mobile-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/awards/mobile-rect-1.svg"
+                fit="cover"
+                className="absolute inset-[0_0_0_4.08%]"
+              />
             </div>
             <div className="absolute h-[16px] left-0 top-0 w-[116.978px]">
-              <div className="absolute inset-[0_1.03%]">
-                <Image
-                  src="/assets/awards/mobile-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/awards/mobile-rect-2.svg"
+                fit="cover"
+                className="absolute inset-[0_1.03%]"
+              />
             </div>
             <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
               {eyebrow}
@@ -150,18 +145,15 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
                         {award.title}
                       </div>
                     </div>
-                    <div className="relative shrink-0 size-[24px]">
-                      <Image
-                        src={
-                          expanded
-                            ? "/assets/awards/mobile-icon-2.svg"
-                            : "/assets/awards/mobile-icon.svg"
-                        }
-                        alt=""
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
+                    <DecorativeIcon
+                      src={
+                        expanded
+                          ? "/assets/awards/mobile-icon-2.svg"
+                          : "/assets/awards/mobile-icon.svg"
+                      }
+                      fit="cover"
+                      className="size-[24px]"
+                    />
                   </div>
                 </button>
                 {expanded && (
@@ -170,7 +162,7 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
                       <div className="relative shrink-0 size-[68.185px] sm:size-[80px]">
                         <Image
                           src={mediaUrl(award.image, "/assets/awards/mobile-bg.png")}
-                          alt=""
+                          alt={award.title || "Euler Motors award"}
                           fill
                           className="object-cover"
                         />
@@ -193,22 +185,16 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
           <div className="flex flex-1 min-w-0 flex-col gap-[20px] items-start self-stretch">
             <div className="flex flex-col gap-[16px] items-start relative w-full">
               <div className="content-stretch flex gap-[6px] items-center relative shrink-0">
-                <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                  <Image
-                    src="/assets/awards/desktop-rect-1.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                  <Image
-                    src="/assets/awards/desktop-rect-2.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-rect-1.svg"
+                  fit="cover"
+                  className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px]"
+                />
+                <DecorativeIcon
+                  src="/assets/awards/desktop-rect-2.svg"
+                  fit="cover"
+                  className="h-[20.355px] relative w-[18.821px]"
+                />
                 <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[14px] tracking-[0.7px] uppercase whitespace-nowrap">
                   {eyebrow}
                 </p>
@@ -258,25 +244,22 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
                           {award.title}
                         </span>
                       </span>
-                      <span className="relative shrink-0 size-[24px]">
-                        <Image
-                          src={
-                            expanded
-                              ? "/assets/awards/desktop-icon-2.svg"
-                              : "/assets/awards/desktop-icon.svg"
-                          }
-                          alt=""
-                          fill
-                          className="object-cover"
-                        />
-                      </span>
+                      <DecorativeIcon
+                        src={
+                          expanded
+                            ? "/assets/awards/desktop-icon-2.svg"
+                            : "/assets/awards/desktop-icon.svg"
+                        }
+                        fit="cover"
+                        className="size-[24px]"
+                      />
                     </button>
                     {expanded && (
                       <div className="content-stretch flex w-full gap-[10px] items-end">
                         <span className="relative shrink-0 size-[96.936px]">
                           <Image
                             src={mediaUrl(award.image, "/assets/awards/desktop-bg-2.png")}
-                            alt=""
+                            alt={award.title || "Euler Motors award"}
                             fill
                             className="object-cover"
                           />
@@ -299,14 +282,11 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
                 onClick={() => scrollListBy(-150)}
                 className="flex shrink-0 cursor-pointer items-center justify-center p-[6px] disabled:cursor-default disabled:opacity-40"
               >
-                <span className="relative block shrink-0 w-[15.5px] h-[7.12px]">
-                  <Image
-                    src="/assets/awards/desktop-arrow-1.svg"
-                    alt=""
-                    fill
-                    className="object-contain"
-                  />
-                </span>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-arrow-1.svg"
+                  fit="contain"
+                  className="w-[15.5px] h-[7.12px]"
+                />
               </button>
               <div className="relative w-[20px] flex-1 overflow-hidden rounded-[14.4px] bg-[#f3f4f5]">
                 <div ref={trackRef} className="absolute inset-[4px] overflow-hidden rounded-[10px]">
@@ -328,14 +308,11 @@ export default function Recognition({ sectionData, awards }: RecognitionProps = 
                 onClick={() => scrollListBy(150)}
                 className="flex shrink-0 cursor-pointer items-center justify-center p-[6px] disabled:cursor-default disabled:opacity-40"
               >
-                <span className="relative block shrink-0 w-[15.5px] h-[7.12px] rotate-180">
-                  <Image
-                    src="/assets/awards/desktop-arrow-2.svg"
-                    alt=""
-                    fill
-                    className="object-contain"
-                  />
-                </span>
+                <DecorativeIcon
+                  src="/assets/awards/desktop-arrow-2.svg"
+                  fit="contain"
+                  className="w-[15.5px] h-[7.12px] rotate-180"
+                />
               </button>
             </div>
           </div>

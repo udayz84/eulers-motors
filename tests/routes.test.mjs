@@ -5,7 +5,9 @@
  * plus known dynamic routes, then verifies each one:
  *   - returns HTTP 200 (exists and does not 404/500)
  *   - renders non-empty HTML without Next.js error overlays
- *   - contains at least one <h1> heading (not a blank render)
+ *   - contains exactly one <h1> heading
+ *   - emits a canonical link and Open Graph preview tags
+ *   - renders every <img> with non-empty alt text
  *
  * Usage:
  *   NEXT_URL=http://localhost:3000 npm run test:routes
@@ -74,6 +76,67 @@ async function fetchRouteWithRetry(url, retries = 2) {
   return result;
 }
 
+function getTagAttr(tag, attrName) {
+  const match = tag.match(
+    new RegExp(`(?:^|\\s)${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i")
+  );
+  if (!match) return null;
+  return match[1] ?? match[2] ?? match[3] ?? "";
+}
+
+function findTags(html, tagName) {
+  return html.match(new RegExp(`<${tagName}\\b[^>]*>`, "gi")) || [];
+}
+
+function assertPageHygiene(route, body) {
+  const h1Tags = findTags(body, "h1");
+  assert.equal(
+    h1Tags.length,
+    1,
+    `${route}: expected exactly 1 <h1> heading, found ${h1Tags.length}`
+  );
+
+  const canonicalHref = findTags(body, "link")
+    .filter((tag) => getTagAttr(tag, "rel")?.toLowerCase() === "canonical")
+    .map((tag) => getTagAttr(tag, "href"))
+    .find(Boolean);
+  assert.ok(
+    canonicalHref && /^https?:\/\//i.test(canonicalHref),
+    `${route}: missing or non-absolute <link rel="canonical">`
+  );
+
+  const metaTags = findTags(body, "meta");
+  for (const prop of ["og:title", "og:description", "og:image", "og:url"]) {
+    const content = metaTags
+      .filter((tag) => getTagAttr(tag, "property")?.toLowerCase() === prop)
+      .map((tag) => getTagAttr(tag, "content"))
+      .find(Boolean);
+    assert.ok(
+      content && content.trim().length > 0,
+      `${route}: missing meta property="${prop}"`
+    );
+  }
+
+  const twitterCard = metaTags
+    .filter((tag) => getTagAttr(tag, "name")?.toLowerCase() === "twitter:card")
+    .map((tag) => getTagAttr(tag, "content"))
+    .find(Boolean);
+  assert.ok(
+    twitterCard && twitterCard.trim().length > 0,
+    `${route}: missing meta name="twitter:card"`
+  );
+
+  const imgsWithoutAlt = findTags(body, "img").filter((tag) => {
+    const alt = getTagAttr(tag, "alt");
+    return alt === null || alt.trim().length === 0;
+  });
+  assert.equal(
+    imgsWithoutAlt.length,
+    0,
+    `${route}: found ${imgsWithoutAlt.length} <img> tag(s) without non-empty alt text: ${imgsWithoutAlt.slice(0, 3).join(" | ")}`
+  );
+}
+
 let nextUp = false;
 
 before(async () => {
@@ -110,6 +173,6 @@ for (const route of ALL_ROUTES) {
         !body.includes("Internal Server Error"),
       `${route}: server error text found in rendered HTML`
     );
-    assert.ok(/<h1[^>]*>/.test(body), `${route}: no <h1> heading rendered`);
+    assertPageHygiene(route, body);
   });
 }

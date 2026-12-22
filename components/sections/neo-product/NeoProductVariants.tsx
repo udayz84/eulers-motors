@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface VariantColumn {
   id: string;
@@ -97,11 +98,9 @@ export default function NeoProductVariants() {
           <div className="flex flex-col items-start gap-[12px] lg:gap-[16px]" data-node-id="4100:11951">
             <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:12032">
               <div className="relative size-[14px] shrink-0" data-node-id="4304:8812">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/neo-logo-icon.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </div>
               <p
@@ -147,11 +146,9 @@ export default function NeoProductVariants() {
                 data-node-id="4100:12097"
               >
                 <span className="relative h-[14px] w-[22px]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/arrow-white.svg"
-                    className="block size-full max-w-none"
+                    className="size-full"
                   />
                 </span>
               </span>
@@ -406,9 +403,7 @@ export default function NeoProductVariants() {
                 Talk to an expert
               </span>
               <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/arrow-white.svg"
                   className="h-[11.789px] w-[18.526px]"
                 />

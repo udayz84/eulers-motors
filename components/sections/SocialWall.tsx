@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import CarouselArrows from "../ui/CarouselArrows";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 export interface SocialPostItem {
@@ -494,12 +495,8 @@ export default function SocialWall({
 
                   {/* instagram chip */}
                   <span className="absolute right-[13.5px] top-[13.5px] flex size-[30.2px] items-center justify-center rounded-[7.6px] border border-white/20 bg-white/20 backdrop-blur-[10px] lg:right-[26px] lg:top-6 lg:size-[41px] lg:rounded-[10.2px]">
-                    <Image
+                    <DecorativeIcon
                       src="/assets/social/icon-instagram2.svg"
-                      alt=""
-                      width={23}
-                      height={23}
-                      aria-hidden
                       className="size-[17px] lg:size-[23px]"
                     />
                   </span>
@@ -517,11 +514,9 @@ export default function SocialWall({
                     aria-label="Play video"
                     className="absolute left-1/2 top-[calc(50%-20px)] -translate-x-1/2 cursor-pointer transition-transform hover:scale-110 active:scale-95"
                   >
-                    <Image
+                    <DecorativeIcon
                       src="/assets/reviews/play-figma.png"
-                      alt=""
-                      width={52}
-                      height={52}
+                      fit="contain"
                       className="size-[42px] lg:size-[70.27px]"
                     />
                   </button>
@@ -533,19 +528,15 @@ export default function SocialWall({
                       <div className="flex w-[190px] items-center gap-[5.5px] lg:w-auto lg:gap-[8.9px]">
                         {author.isOfficial ? (
                           <span className="flex size-[18px] shrink-0 items-center justify-center rounded-[37px] bg-black lg:size-6 lg:rounded-full">
-                            <Image
+                            <DecorativeIcon
                               src="/assets/social/logo-small.svg"
-                              alt=""
-                              width={17}
-                              height={3}
-                              aria-hidden
                               className="h-[1.7px] w-[10.4px] lg:h-[2.8px] lg:w-[16.9px]"
                             />
                           </span>
                         ) : author.avatar ? (
                           <Image
                             src={author.avatar}
-                            alt=""
+                            alt={author.name || author.handle || "Author"}
                             width={20}
                             height={20}
                             className="size-[18px] rounded-[37px] lg:size-[20.4px] lg:rounded-full"
@@ -578,12 +569,8 @@ export default function SocialWall({
                           <span className="font-display text-[10px] font-semibold text-white lg:text-[15.3px]">
                             View on Instagram
                           </span>
-                          <Image
+                          <DecorativeIcon
                             src="/assets/social/post-arrow.svg"
-                            alt=""
-                            width={20}
-                            height={13}
-                            aria-hidden
                             className="h-[9.3px] w-[14.5px] lg:h-[12.8px] lg:w-[20px]"
                           />
                         </a>

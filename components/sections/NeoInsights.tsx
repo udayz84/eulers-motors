@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Arrow from "../ui/Arrow";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 const ARTICLES = [
@@ -38,7 +39,7 @@ function ArticleArtwork({ index }: { index: number }) {
   if (index === 1) {
     return (
       <>
-        <Image src={article.image} alt="" width={592} height={407} sizes="592px" className="absolute left-[-21.5%] top-[-0.02%] h-[100.04%] max-w-none w-[143.14%] object-cover" />
+        <Image src={article.image} alt={article.title} width={592} height={407} sizes="592px" className="absolute left-[-21.5%] top-[-0.02%] h-[100.04%] max-w-none w-[143.14%] object-cover" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" />
       </>
     );
@@ -46,17 +47,14 @@ function ArticleArtwork({ index }: { index: number }) {
 
   return (
     <>
-      <Image src={article.image} alt="" fill sizes="407px" className="object-cover" />
+      <Image src={article.image} alt={article.title} fill sizes="407px" className="object-cover" />
       {index === 2 && <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" />}
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src={storyOverlay}
-          alt=""
-          width={1049}
-          height={728}
+      <div aria-hidden className="absolute inset-0 overflow-hidden">
+        <div
           className={index === 0
-            ? "absolute left-[-2.17%] top-0 h-[193.19%] max-w-none w-[275.13%]"
-            : "absolute left-[-159.36%] top-[-111.33%] h-[211.33%] max-w-none w-[300.96%]"}
+            ? "absolute left-[-2.17%] top-0 h-[193.19%] w-[275.13%] bg-no-repeat"
+            : "absolute left-[-159.36%] top-[-111.33%] h-[211.33%] w-[300.96%] bg-no-repeat"}
+          style={{ backgroundImage: `url("${storyOverlay}")`, backgroundSize: "100% 100%" }}
         />
       </div>
     </>
@@ -91,7 +89,7 @@ function DesktopInsights() {
     <div className="mx-auto hidden h-[695px] w-full max-w-[1440px] flex-col items-center gap-8 px-20 pb-14 pt-[42px] lg:flex">
       <header className="flex shrink-0 flex-col items-center justify-center gap-[14px] text-center">
         <div className="flex items-center gap-3">
-          <Image src="/assets/insights/figma-highlight/logo.svg" alt="" width={14} height={14} aria-hidden />
+          <DecorativeIcon src="/assets/insights/figma-highlight/logo.svg" className="size-[14px]" />
           <span className="font-sans text-[16px] font-normal uppercase leading-normal text-ink">insights</span>
         </div>
         <h2 className="whitespace-nowrap font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-ink">
@@ -109,7 +107,7 @@ function DesktopInsights() {
       >
         All articles
         <span className="flex size-[38px] flex-col items-center justify-center rounded-[2px] bg-ink">
-          <Image src="/assets/insights/figma-highlight/arrow-container.svg" alt="" width={22} height={14} aria-hidden />
+          <DecorativeIcon src="/assets/insights/figma-highlight/arrow-container.svg" className="h-[14px] w-[22px]" />
         </span>
       </a>
     </div>
@@ -132,7 +130,7 @@ function MobileInsights() {
     <div className="flex w-full flex-col items-center gap-6 px-5 pb-8 pt-[42px] lg:hidden">
       <header className="flex flex-col items-center justify-center gap-[14px] text-center">
         <div className="flex items-center gap-[6px]">
-          <Image src="/assets/insights/figma-highlight/logo.svg" alt="" width={14} height={14} aria-hidden />
+          <DecorativeIcon src="/assets/insights/figma-highlight/logo.svg" className="size-[14px]" />
           <span className="font-sans text-[12px] font-normal uppercase leading-normal text-ink">insights</span>
         </div>
         <h2 className="whitespace-nowrap font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-ink min-[640px]:max-[1023px]:text-[36px]">Learn More About Neo</h2>
@@ -142,10 +140,10 @@ function MobileInsights() {
         {ARTICLES.map((article, index) => (
           <article key={article.title} className={`relative h-[320px] w-[324px] shrink-0 snap-start overflow-clip rounded-[12.58px] min-[640px]:max-[1023px]:h-[390px] min-[640px]:max-[1023px]:w-[400px] ${index === 0 ? "max-[767px]:ml-5 max-[767px]:scroll-ml-5 min-[640px]:max-[1023px]:ml-0" : ""}`}>
             <div className="pointer-events-none absolute inset-0 rounded-[inherit]">
-              {index !== 1 && <Image src={article.mobileImage} alt="" fill sizes="324px" className="rounded-[inherit] object-cover" />}
-              {index === 0 && <div className="absolute inset-0 overflow-hidden rounded-[inherit]"><Image src={mobileStoryOverlay} alt="" width={1049} height={728} className="absolute left-[-2.59%] top-[-15.36%] h-[227.4%] max-w-none w-[323.86%]" /></div>}
-              {index === 1 && <><Image src={article.mobileImage} alt="" width={592} height={407} className="absolute left-[-21.5%] top-[-0.02%] h-[100.04%] max-w-none w-[143.14%] object-cover" /><div aria-hidden className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" /></>}
-              {index === 2 && <><div aria-hidden className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" /><div className="absolute inset-0 overflow-hidden rounded-[inherit]"><Image src={mobileStoryOverlay} alt="" width={1049} height={728} className="absolute left-[-159.36%] top-[-111.33%] h-[211.33%] max-w-none w-[300.96%]" /></div></>}
+              {index !== 1 && <Image src={article.mobileImage} alt={article.title} fill sizes="324px" className="rounded-[inherit] object-cover" />}
+              {index === 0 && <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[inherit]"><div className="absolute left-[-2.59%] top-[-15.36%] h-[227.4%] w-[323.86%] bg-no-repeat" style={{ backgroundImage: `url("${mobileStoryOverlay}")`, backgroundSize: "100% 100%" }} /></div>}
+              {index === 1 && <><Image src={article.mobileImage} alt={article.title} width={592} height={407} className="absolute left-[-21.5%] top-[-0.02%] h-[100.04%] max-w-none w-[143.14%] object-cover" /><div aria-hidden className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" /></>}
+              {index === 2 && <><div aria-hidden className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-transparent from-[44.003%] to-black/50 to-[87.738%]" /><div aria-hidden className="absolute inset-0 overflow-hidden rounded-[inherit]"><div className="absolute left-[-159.36%] top-[-111.33%] h-[211.33%] w-[300.96%] bg-no-repeat" style={{ backgroundImage: `url("${mobileStoryOverlay}")`, backgroundSize: "100% 100%" }} /></div></>}
             </div>
             <div aria-hidden className="absolute -bottom-[118.5px] left-1/2 h-[247.371px] w-[472.982px] -translate-x-1/2 bg-black/20 blur-[102.15px]" />
             <div aria-hidden className="absolute -left-[383.31px] -top-[163.93px] h-[247.371px] w-[472.982px] bg-black/20 blur-[102.15px]" />

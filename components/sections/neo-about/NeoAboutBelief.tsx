@@ -1,5 +1,7 @@
 "use client";
 
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
+
 export default function NeoAboutBelief() {
   return (
     <>
@@ -10,10 +12,10 @@ export default function NeoAboutBelief() {
         data-name="Background Image"
       >
         {/* Background Image */}
-        <img
-          src="/assets/neo/about/belief-bg.png"
-          alt=""
-          className="pointer-events-none absolute inset-0 size-full max-w-none select-none object-fill"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full select-none bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/neo/about/belief-bg.png")', backgroundSize: "100% 100%" }}
         />
 
         {/* Dark Blur Overlay on Left for Contrast */}
@@ -39,11 +41,7 @@ export default function NeoAboutBelief() {
             data-node-id="4618:15418"
           >
             <div className="relative size-[14px] shrink-0" data-node-id="4618:15419">
-              <img
-                src="/assets/neo/about/belief-logo.svg"
-                alt=""
-                className="block size-full"
-              />
+              <DecorativeIcon src="/assets/neo/about/belief-logo.svg" className="size-full" />
             </div>
             <p
               className="font-sans text-[16px] font-normal uppercase leading-[normal] text-white"
@@ -98,11 +96,7 @@ export default function NeoAboutBelief() {
           {/* Eyebrow Tag: Logo + OUR BELIEF */}
           <div className="flex items-center gap-[6px]" data-node-id="4738:16179">
             <div className="relative size-[14px] shrink-0" data-node-id="4738:16180">
-              <img
-                src="/assets/neo/about/belief-logo.svg"
-                alt=""
-                className="block size-full"
-              />
+              <DecorativeIcon src="/assets/neo/about/belief-logo.svg" className="size-full" />
             </div>
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap"

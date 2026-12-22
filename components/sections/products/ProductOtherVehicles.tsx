@@ -222,13 +222,10 @@ export default function ProductOtherVehicles({
             >
               {/* Hero warehouse tunnel background behind transparent hero vehicle render */}
               {heroImagesBySlug?.[vehicle.id] && (
-                <Image
-                  src="/images/vehicel images.png"
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 720px, 320px"
-                  className="object-cover object-bottom pointer-events-none"
+                <div
                   aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 size-full bg-cover bg-bottom bg-no-repeat"
+                  style={{ backgroundImage: 'url("/images/vehicel images.png")' }}
                 />
               )}
 

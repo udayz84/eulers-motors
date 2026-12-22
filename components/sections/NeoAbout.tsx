@@ -1,20 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
-
-/**
- * About Neo — Figma 4064:14314 (desktop, 1440 × 720) and
- * 4064:16241 (mobile, 393 × 488).
- *
- * Both breakpoints share one composition: a full-bleed NEO scene photo that
- * is only revealed in two windows (the road strip along the bottom and a
- * masked "shard" on the right), the transparent vehicle cut-out layered over
- * it, and a soft white blur that fades the scene out at the bottom. Every
- * window uses the same percentages in both frames, so the layout is defined
- * once in `SceneWindow` and only the frame size changes.
- *
- * Desktop keeps the design's native 1440px canvas; the project's tablet
- * scale-to-fit script (app/layout.tsx) renders it 1:1 between 768–1279px.
- */
-
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import ResponsiveFigmaCanvas from "@/components/sections/ResponsiveFigmaCanvas";
 
 const A = "/assets/neo/";
@@ -54,10 +38,9 @@ function SceneWindow({ blur }: { blur: number }) {
         className="absolute left-[-2px] top-[75.5967%] h-[24.4033%] w-[calc(100%+4px)] overflow-hidden bg-[#d9d9d9]"
         data-node-id="4064:14333"
       >
-        <img
-          alt=""
-          className="absolute left-0 top-[-365.19%] h-[477.13%] w-[116%] max-w-none"
-          src={`${ABOUT}scene.png`}
+        <div
+          className="absolute left-0 top-[-365.19%] h-[477.13%] w-[116%] bg-no-repeat"
+          style={{ backgroundImage: `url("${ABOUT}scene.png")`, backgroundSize: "100% 100%" }}
         />
       </div>
 
@@ -68,19 +51,17 @@ function SceneWindow({ blur }: { blur: number }) {
         data-node-id="4064:14336"
         style={maskStyle}
       >
-        <img
-          alt=""
-          className="absolute left-[-253.35%] top-[-180.91%] h-[365.46%] w-[451.39%] max-w-none"
-          src={`${ABOUT}scene.png`}
+        <div
+          className="absolute left-[-253.35%] top-[-180.91%] h-[365.46%] w-[451.39%] bg-no-repeat"
+          style={{ backgroundImage: `url("${ABOUT}scene.png")`, backgroundSize: "100% 100%" }}
         />
       </div>
 
       {/* Transparent vehicle cut-out */}
-      <img
-        alt=""
+      <div
         aria-hidden
-        className="absolute left-0 top-[-13.52%] h-[116.43%] w-[116%] max-w-none"
-        src={`${ABOUT}vehicles.png`}
+        className="absolute left-0 top-[-13.52%] h-[116.43%] w-[116%] bg-no-repeat"
+        style={{ backgroundImage: `url("${ABOUT}vehicles.png")`, backgroundSize: "100% 100%" }}
       />
 
       {/* Soft white fade over the bottom of the scene */}
@@ -101,13 +82,7 @@ function AboutEyebrow({ size }: { size: "desktop" | "mobile" }) {
       data-node-id={desktop ? "4064:14316" : "4064:16243"}
     >
       <div className="relative shrink-0 size-[14px]" data-node-id={desktop ? "4304:8716" : undefined}>
-        <img
-          alt=""
-          className="block size-[14px]"
-          height={14}
-          src={LOGO}
-          width={14}
-        />
+        <DecorativeIcon src={LOGO} className="size-[14px]" />
       </div>
       <p
         className={`font-sans leading-[normal] uppercase whitespace-nowrap text-[#121212] ${
@@ -159,7 +134,7 @@ function AboutButton({ size }: { size: "desktop" | "mobile" }) {
           data-name="Arrow Container"
         >
           <span className="absolute inset-[-16.41%_-1.68%_-22.88%_-3.41%]">
-            <img alt="" className="block size-full max-w-none" src={ARROW} />
+            <DecorativeIcon src={ARROW} className="size-full" />
           </span>
         </span>
       </span>

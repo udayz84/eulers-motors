@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const STEPS = [
   {
@@ -65,13 +65,7 @@ export default function NeoDayWithNeo() {
         <div className="flex flex-col gap-[14px] items-center justify-center mb-[50px]">
           <div className="flex gap-[12px] items-center">
             <div className="relative size-[14px] shrink-0">
-              <Image
-                src="/assets/logo-icon.svg"
-                alt=""
-                fill
-                sizes="14px"
-                className="absolute block max-w-none size-full"
-              />
+              <DecorativeIcon src="/assets/logo-icon.svg" className="absolute inset-0 size-full" />
             </div>
             <p className="font-sans text-[16px] font-normal leading-normal text-[#121212] whitespace-nowrap">
               HOW IT WORKS
@@ -91,7 +85,7 @@ export default function NeoDayWithNeo() {
             onClick={() => scrollCards(-1)}
             className="absolute left-[-30px] top-[169px] z-20 size-[55px] cursor-pointer transition-transform hover:scale-110"
           >
-            <Image src="/assets/arrow-left.svg" alt="" fill sizes="55px" className="object-contain" />
+            <DecorativeIcon src="/assets/arrow-left.svg" fit="contain" className="size-full" />
           </button>
           <button
             type="button"
@@ -99,7 +93,7 @@ export default function NeoDayWithNeo() {
             onClick={() => scrollCards(1)}
             className="absolute right-[-30px] top-[169px] z-20 size-[55px] cursor-pointer transition-transform hover:scale-110"
           >
-            <Image src="/assets/arrow-right.svg" alt="" fill sizes="55px" className="object-contain" />
+            <DecorativeIcon src="/assets/arrow-right.svg" fit="contain" className="size-full" />
           </button>
 
           {/* Cards Track */}
@@ -120,13 +114,10 @@ export default function NeoDayWithNeo() {
                 <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[12px]">
                   <div className="absolute bg-white inset-0 rounded-[12px]" />
                   <div className="absolute inset-0 overflow-hidden rounded-[12px]">
-                    <Image
-                      src={step.image}
-                      alt=""
-                      width={418}
-                      height={386}
-                      className="absolute max-w-none object-cover"
+                    <div
+                      className="absolute inset-0 size-full bg-cover bg-no-repeat"
                       style={{
+                        backgroundImage: `url("${step.image}")`,
                         ...(index === 0 && {
                           height: "162.32%",
                           left: "-3.66%",
@@ -145,7 +136,7 @@ export default function NeoDayWithNeo() {
                           top: "0",
                           width: "119.97%",
                         }),
-                        ...(index === 3 && { objectPosition: "center" }),
+                        ...(index === 3 && { backgroundPosition: "center" }),
                       }}
                     />
                   </div>
@@ -166,13 +157,7 @@ export default function NeoDayWithNeo() {
                   <div className="flex-none rotate-[-21.89deg]">
                     <div className="relative w-[642.676px] h-[248.279px]">
                       <div className={`absolute ${index === 1 || index === 3 ? "inset-[-87.28%_-21.37%_-125.1%_-13.77%]" : "inset-[-86.18%_-39.89%_-67.72%_-16.74%]"}`}>
-                        <Image
-                          src={step.overlay}
-                          alt=""
-                          fill
-                          sizes="643px"
-                          className="block max-w-none size-full"
-                        />
+                        <DecorativeIcon src={step.overlay} className="size-full" />
                       </div>
                     </div>
                   </div>

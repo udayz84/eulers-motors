@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface GalleryThumb {
   id: string;
@@ -73,15 +74,13 @@ export default function NeoProductGallery() {
     >
       {/* Full-bleed studio backdrop */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <img
-          alt=""
-          src="/assets/neo/product/gallery-mobile-bg.jpg"
-          className="size-full max-w-none object-cover object-bottom lg:hidden"
+        <div
+          className="size-full bg-cover bg-bottom bg-no-repeat lg:hidden"
+          style={{ backgroundImage: 'url("/assets/neo/product/gallery-mobile-bg.jpg")' }}
         />
-        <img
-          alt=""
-          src="/assets/neo/product/gallery-bg.jpg"
-          className="hidden lg:block size-full max-w-none object-cover object-bottom"
+        <div
+          className="hidden size-full bg-cover bg-bottom bg-no-repeat lg:block"
+          style={{ backgroundImage: 'url("/assets/neo/product/gallery-bg.jpg")' }}
         />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)] lg:bg-[rgba(0,0,0,0.16)]" />
       </div>
@@ -139,11 +138,9 @@ export default function NeoProductGallery() {
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:11899">
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8800">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </div>
             <p
@@ -189,21 +186,18 @@ export default function NeoProductGallery() {
                     : "cursor-pointer hover:opacity-90"
                 }`}
               >
-                <img
-                  alt=""
-                  aria-hidden
-                  src={thumb.src}
-                  className={`absolute max-w-none pointer-events-none ${thumb.imgClass}`}
+                <span
+                  aria-hidden="true"
+                  className={`absolute pointer-events-none bg-no-repeat ${thumb.imgClass}`}
+                  style={{ backgroundImage: `url("${thumb.src}")`, backgroundSize: "100% 100%" }}
                 />
                 {thumb.is360 && (
                   <>
                     <div className="absolute inset-0 rounded-[3.226px] bg-[rgba(0,0,0,0.8)] lg:rounded-[5.161px]" />
                     <div className="absolute left-1/2 top-1/2 size-[30px] -translate-x-1/2 -translate-y-1/2 lg:size-[45px]">
-                      <img
-                        alt=""
-                        aria-hidden
+                      <DecorativeIcon
                         src="/assets/neo/product/gallery-360-icon.svg"
-                        className="block size-full max-w-none"
+                        className="size-full"
                       />
                     </div>
                   </>

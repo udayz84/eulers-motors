@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export default function NeoAboutDrivesUs() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -24,14 +25,14 @@ export default function NeoAboutDrivesUs() {
       {/* ================= DESKTOP LAYOUT ================= */}
       {/* Background Wave Graphic (Desktop) */}
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute left-[-51.04px] top-[273.16px] hidden h-[435.875px] w-[1559.973px] md:block"
         data-node-id="4259:9508"
       >
         <div className="absolute inset-[-34.41%_-9.62%]">
-          <img
+          <DecorativeIcon
             src="/assets/neo/about/drives-bg-wave.svg"
-            alt=""
-            className="block size-full max-w-none"
+            className="size-full"
           />
         </div>
       </div>
@@ -47,10 +48,9 @@ export default function NeoAboutDrivesUs() {
           data-node-id="4251:19554"
         >
           <div className="relative size-[14px] shrink-0" data-node-id="4304:8836">
-            <img
+            <DecorativeIcon
               src="/assets/neo/about/logo.svg"
-              alt=""
-              className="block size-full"
+              className="size-full"
             />
           </div>
           <p
@@ -168,13 +168,13 @@ export default function NeoAboutDrivesUs() {
       {/* ================= MOBILE LAYOUT (node-id="4738:16149") ================= */}
       {/* Mobile Wave Graphic */}
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-[-51px] h-[250px] w-[1136px] md:hidden"
         data-node-id="4738:16150"
       >
-        <img
+        <DecorativeIcon
           src="/assets/neo/about/drives-bg-wave-mobile.svg"
-          alt=""
-          className="block size-full max-w-none"
+          className="size-full"
         />
       </div>
 
@@ -187,7 +187,7 @@ export default function NeoAboutDrivesUs() {
         <div className="flex w-full items-center justify-center" data-node-id="4738:16165">
           <div className="flex items-center gap-[6px]" data-node-id="4738:16166">
             <div className="relative size-[14px] shrink-0" data-node-id="4738:16167">
-              <img src="/assets/neo/about/logo.svg" alt="" className="block size-full" />
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-full" />
             </div>
             <p className="whitespace-nowrap font-sans text-[12px] font-normal uppercase leading-none text-white" data-node-id="4738:16170">
               mission &amp; vision

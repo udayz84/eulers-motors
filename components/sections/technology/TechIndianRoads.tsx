@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PagerBar from "@/components/ui/PagerBar";
 import CarouselArrows from "@/components/ui/CarouselArrows";
@@ -55,10 +56,10 @@ function IndianRoadCard({
         </svg>
         <div className="relative flex items-center gap-2">
           {iconUrl && (
-            <img
+            <DecorativeIcon
               src={iconUrl}
-              alt=""
-              className="relative h-[25.095px] w-[26.039px] shrink-0 object-contain"
+              fit="contain"
+              className="relative h-[25.095px] w-[26.039px]"
             />
           )}
           <p className="relative whitespace-nowrap text-[18px] sm:text-[20px] font-bold leading-[1.15] tracking-[-0.4px] text-ink">
@@ -82,10 +83,9 @@ function IndianRoadCard({
         </div>
 
         <div className="relative h-0 w-full">
-          <img
+          <DecorativeIcon
             src={`${A}/indian__imgLine110.svg`}
-            alt=""
-            className="absolute inset-[-1px_0_0_0] block size-full max-w-none"
+            className="absolute inset-[-1px_0_0_0] h-px w-full"
           />
         </div>
 

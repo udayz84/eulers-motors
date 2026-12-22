@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import VehicleCompareModal from "./VehicleCompareModal";
 import { ComparePointItem, ComparePersonaPoints } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
@@ -46,13 +47,10 @@ function CompareIconView({ icon, className = "size-7" }: { icon?: string; classN
 
   if (icon.startsWith("/") || icon.startsWith("http")) {
     return (
-      <Image
+      <DecorativeIcon
         src={icon}
-        alt=""
-        width={28}
-        height={28}
-        className={`${className} object-contain`}
-        aria-hidden
+        fit="contain"
+        className={className}
       />
     );
   }
@@ -227,8 +225,7 @@ function CompareIconView({ icon, className = "size-7" }: { icon?: string; classN
       );
     default:
       return (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={icon} alt="" className={className} aria-hidden />
+        <DecorativeIcon src={icon} fit="contain" className={className} />
       );
   }
 }
@@ -450,12 +447,8 @@ export default function CompareSection({
             the divider) — scaled 1.294× about its arc center (197.74, 368.38)
             so the outer arcs span y≈122→612 like the taller divider, per
             review; box 413×573.5 at (196.14, 85.66) */}
-        <Image
+        <DecorativeIcon
           src="/assets/compare/mobile-truck.svg"
-          alt=""
-          width={413}
-          height={574}
-          aria-hidden
           className="pointer-events-none absolute left-[196.14px] top-[85.66px] h-[573.5px] w-[413px]"
         />
 
@@ -578,13 +571,9 @@ export default function CompareSection({
         </div>
 
         {/* Line Container shine (Figma 2667:8259) — native 90×509 art anchored to divider and spreading right into With Euler */}
-        <Image
+        <DecorativeIcon
           src="/assets/compare/line-shine.svg"
-          alt=""
-          width={90}
-          height={509}
-          aria-hidden
-          className="pointer-events-none absolute left-[calc(50%_+_0.11px)] top-[-7px] h-[509px] w-[90px] object-fill"
+          className="pointer-events-none absolute left-[calc(50%_+_0.11px)] top-[-7px] h-[509px] w-[90px]"
         />
 
         {/* Neo promo — (20, 459) 353×133, r8, p16, stacked centered (1:4771) */}
@@ -603,13 +592,10 @@ export default function CompareSection({
               backgroundImage: "linear-gradient(90deg, #1266F5 0%, #2365D7 100%)",
             }}
           />
-          <Image
-            src="/assets/compare/neo-promo-bg.png"
-            alt=""
-            fill
-            sizes="353px"
+          <div
             aria-hidden
-            className="object-cover opacity-20"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: "url('/assets/compare/neo-promo-bg.png')" }}
           />
           <div className="relative flex flex-col items-center gap-0.5 text-center">
             <p className="font-outfit text-[18px] font-semibold leading-[1.25] tracking-[-0.27px] text-white">
@@ -635,19 +621,13 @@ export default function CompareSection({
           ovals stay aligned with the content on screens wider than 1440. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
-          <Image
+          <DecorativeIcon
             src="/assets/compare/truck-outline.svg"
-            alt=""
-            width={544}
-            height={907}
-            className="absolute left-1/2 top-[-45px]"
+            className="absolute left-1/2 top-[-45px] h-[907px] w-[544px]"
           />
-          <Image
+          <DecorativeIcon
             src="/assets/compare/truck-big.svg"
-            alt=""
-            width={226}
-            height={938}
-            className="absolute left-1/2 top-[50px]"
+            className="absolute left-1/2 top-[50px] h-[938px] w-[226px]"
           />
         </div>
       </div>
@@ -736,12 +716,8 @@ export default function CompareSection({
             into a uniform white line. No CSS blur: Figma's Line 93 carries no
             effect, and blurring smeared the crisp 2.5px stroke into a wide
             dim halo that read brighter/softer than the design */}
-        <Image
+        <DecorativeIcon
           src="/assets/compare/divider-h.svg"
-          alt=""
-          width={599}
-          height={3}
-          aria-hidden
           className="pointer-events-none absolute left-1/2 top-[-13px] h-[2.5px] w-[598.535px] origin-top-left rotate-90"
         />
 
@@ -757,13 +733,10 @@ export default function CompareSection({
               backgroundImage: "linear-gradient(90deg, #0C5DEC 0%, #2365D7 100%)",
             }}
           />
-          <Image
-            src="/assets/compare/neo-promo-bg.png"
-            alt=""
-            fill
-            sizes="920px"
+          <div
             aria-hidden
-            className="object-cover opacity-20"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: "url('/assets/compare/neo-promo-bg.png')" }}
           />
           <div className="relative flex min-w-0 flex-1 flex-col gap-1.5">
             <p className="font-outfit text-[20px] font-semibold leading-[1.25] tracking-[-0.3px] text-white">
@@ -824,7 +797,7 @@ function DeskCardView({ c, tone, chip }: { c: DeskCard; tone: "black" | "glass";
           >
             <Image
               src={c.image}
-              alt=""
+              alt={c.text.replace(/\n/g, " ")}
               width={86}
               height={82}
               className="max-h-[82px] max-w-[85.086px] object-contain object-left-bottom"
@@ -837,7 +810,7 @@ function DeskCardView({ c, tone, chip }: { c: DeskCard; tone: "black" | "glass";
           >
             <Image
               src="/assets/compare/truck-side.png"
-              alt=""
+              alt={c.text.replace(/\n/g, " ")}
               width={170}
               height={140}
               className="absolute max-w-none"
@@ -896,7 +869,7 @@ function MobileCardView({ c, tone, chip }: { c: DeskCard; tone: "black" | "glass
           >
             <Image
               src={c.image}
-              alt=""
+              alt={c.text.replace(/\n/g, " ")}
               width={34}
               height={32}
               className="max-h-[32px] max-w-[33.204px] object-contain object-left-bottom"
@@ -907,7 +880,7 @@ function MobileCardView({ c, tone, chip }: { c: DeskCard; tone: "black" | "glass
           <span className="relative block h-[32px] w-[33.204px] shrink-0 overflow-hidden">
             <Image
               src="/assets/compare/truck-side.png"
-              alt=""
+              alt={c.text.replace(/\n/g, " ")}
               width={170}
               height={140}
               className="absolute max-w-none"

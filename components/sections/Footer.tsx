@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import type { StrapiFooterData } from "@/types/strapi";
 import { VERIFY_CMS } from "@/lib/strapi/client";
 import NeoFooter from "@/components/sections/NeoFooter";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 type FooterColumn = {
   title: string;
@@ -291,31 +292,17 @@ export default function Footer({ data }: { data?: StrapiFooterData }) {
   return (
     <footer className="relative overflow-clip lg:aspect-[1440/927] lg:bg-[#d3d3d3]">
       {/* desktop bg (1440×927 desktop footer banner) */}
-      <div className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block">
-        <Image
-          src="/assets/footer/bg-desktop.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={95}
-          aria-hidden
-          className="object-cover object-bottom"
-          priority={false}
-        />
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden bg-cover bg-bottom lg:block"
+        style={{ backgroundImage: "url('/assets/footer/bg-desktop.webp')" }}
+      />
       {/* mobile bg — zoomed out slightly and pulled down more */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden">
-        <div className="relative size-full translate-y-[20%] scale-105">
-          <Image
-            src="/assets/footer/bg-mobile.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            aria-hidden
-            className="object-cover object-[50%_0%]"
-            priority={false}
-          />
-        </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden">
+        <div
+          className="relative size-full translate-y-[20%] scale-105 bg-cover bg-[50%_0%]"
+          style={{ backgroundImage: "url('/assets/footer/bg-mobile.webp')" }}
+        />
         {/* mobile top white fade gradient (seamless transition into white page content above) */}
         <div
           aria-hidden
@@ -357,12 +344,8 @@ export default function Footer({ data }: { data?: StrapiFooterData }) {
               </audio>
               <Image src={logoSrc} alt="Euler Motors" width={145} height={24} className="h-[19.9px] w-[120.2px] lg:h-6 lg:w-[144.889px]" />
               <span className="flex items-center gap-1.5 text-[12px] font-medium leading-none text-ink">
-                <Image
+                <DecorativeIcon
                   src="/assets/footer/icon-audio.svg"
-                  alt=""
-                  width={20}
-                  height={17}
-                  aria-hidden
                   className={`h-[15px] w-[17.5px] transition-transform ${isPlaying ? "scale-125" : "group-hover:scale-110"} lg:h-[17.2px] lg:w-[20.1px]`}
                 />
                 <span
@@ -388,12 +371,9 @@ export default function Footer({ data }: { data?: StrapiFooterData }) {
                 aria-label={s.label}
                 className="flex size-[38px] items-center justify-center rounded-[6.653px] bg-surface py-[6.4px] transition-transform hover:scale-105 active:scale-95"
               >
-                <Image
+                <DecorativeIcon
                   src={s.icon}
-                  alt=""
-                  width={18}
-                  height={18}
-                  aria-hidden
+                  fit="contain"
                   className="size-[18px]"
                 />
               </a>
@@ -438,12 +418,8 @@ export default function Footer({ data }: { data?: StrapiFooterData }) {
                   >
                     <span className={`text-[14px] leading-[1.15] tracking-[-0.28px] text-ink ${isOpen ? "font-bold" : "font-medium"}`}>{col.title}</span>
                     {/* Figma 1:5162/1:5172: caret-up glyph, flipped only when closed */}
-                    <Image
+                    <DecorativeIcon
                       src="/assets/footer/caret-up.svg"
-                      alt=""
-                      width={10}
-                      height={6}
-                      aria-hidden
                       className={`h-[4px] w-[9.333px] ${isOpen ? "" : "-scale-y-100"}`}
                     />
                   </button>
@@ -496,8 +472,8 @@ function CraftedBy() {
     <div className="flex items-center gap-1">
       <span className="font-inter text-[12px] leading-[1.3] text-white">Carefully crafted by</span>
       <span className="inline-flex items-center">
-        <Image src="/assets/footer/crafted-1.svg" alt="" width={8} height={11} aria-hidden className="h-[11px] w-[8px]" />
-        <Image src="/assets/footer/crafted-2.svg" alt="" width={43} height={12} aria-hidden className="ml-2.5 h-[12px] w-[43px]" />
+        <DecorativeIcon src="/assets/footer/crafted-1.svg" className="h-[11px] w-[8px]" />
+        <DecorativeIcon src="/assets/footer/crafted-2.svg" className="ml-2.5 h-[12px] w-[43px]" />
       </span>
     </div>
   );

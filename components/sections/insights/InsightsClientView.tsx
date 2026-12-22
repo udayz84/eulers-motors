@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CarouselArrows from "@/components/ui/CarouselArrows";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 import type { StrapiInsightsPageData } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
@@ -21,8 +22,8 @@ function Eyebrow({ label, variant }: { label: string; variant: "hero" | "feature
   const hero = variant === "hero";
   return (
     <div className={`relative flex items-center gap-1 lg:gap-[6px] ${hero ? "text-[#121212]" : "text-[#0e2f6d]"}`}>
-      <Image src="/assets/insights/eyebrow-3.svg" alt="" aria-hidden width={149} height={21} className="absolute left-[3.43px] top-0 h-4 w-[117px] lg:h-[20.355px] lg:w-[148.821px]" />
-      <Image src="/assets/insights/eyebrow-4.svg" alt="" aria-hidden width={19} height={21} className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />
+      <DecorativeIcon src="/assets/insights/eyebrow-3.svg" className="absolute left-[3.43px] top-0 h-4 w-[117px] lg:h-[20.355px] lg:w-[148.821px]" />
+      <DecorativeIcon src="/assets/insights/eyebrow-4.svg" className="relative h-4 w-[14.8px] lg:h-[20.355px] lg:w-[18.821px]" />
       <span className="relative whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.6px] lg:text-[14px] lg:tracking-[0.7px]">{label}</span>
     </div>
   );
@@ -34,16 +35,16 @@ function ArticleCard({ article, mobileImg }: { article: MappedInsightArticle; mo
       <div className="relative h-[160px] shrink-0 overflow-hidden rounded-[8px] bg-[lightgray] lg:h-[233px] lg:w-full lg:self-stretch lg:p-[12px]">
         {mobileImg ? (
           <>
-            <Image src={mobileImg} alt="" fill sizes="(max-width: 767px) 90vw" className="object-cover lg:hidden" />
-            <Image src={article.img} alt="" fill sizes="(min-width: 768px) 42vw, 413px" className={`hidden object-cover lg:block ${article.id === 2 || article.id === 4 ? "lg:scale-[1.04]" : ""}`} />
+            <Image src={mobileImg} alt={article.title} fill sizes="(max-width: 767px) 90vw" className="object-cover lg:hidden" />
+            <Image src={article.img} alt={article.title} fill sizes="(min-width: 768px) 42vw, 413px" className={`hidden object-cover lg:block ${article.id === 2 || article.id === 4 ? "lg:scale-[1.04]" : ""}`} />
           </>
         ) : (
-          <Image src={article.img} alt="" fill sizes="(max-width: 767px) 90vw, (max-width: 1279px) 42vw, 413px" className={`object-cover ${article.id === 2 ? "max-lg:scale-x-[1.04] max-lg:object-[50%_60%]" : ""} ${article.id === 2 || article.id === 4 ? "lg:scale-[1.04]" : ""}`} />
+          <Image src={article.img} alt={article.title} fill sizes="(max-width: 767px) 90vw, (max-width: 1279px) 42vw, 413px" className={`object-cover ${article.id === 2 ? "max-lg:scale-x-[1.04] max-lg:object-[50%_60%]" : ""} ${article.id === 2 || article.id === 4 ? "lg:scale-[1.04]" : ""}`} />
         )}
         <span className="absolute left-2 top-2 flex flex-col items-start gap-[10px] rounded-[50px] bg-white px-[10px] py-1 text-[12px] font-bold text-black lg:left-3 lg:top-3 lg:text-[14px]">{article.category}</span>
         <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-[4px] bg-white lg:right-[12.333px] lg:top-[11.645px] lg:size-9 lg:p-[11px_12px]">
-          <Image src="/assets/insights/article-arrow.svg" alt="" width={20} height={20} className="aspect-square size-5 shrink-0 lg:hidden" />
-          <Image src="/assets/insights/arrow-icon.svg" alt="" width={20} height={20} className="hidden shrink-0 lg:block lg:-rotate-90 lg:-scale-x-100" />
+          <DecorativeIcon src="/assets/insights/article-arrow.svg" className="size-5 lg:hidden" />
+          <DecorativeIcon src="/assets/insights/arrow-icon.svg" className="hidden size-5 lg:block lg:-rotate-90 lg:-scale-x-100" />
         </span>
       </div>
       <div className="flex flex-col gap-1.5 px-3 pb-3 pt-1 lg:self-stretch lg:gap-[6px] lg:px-0 lg:pb-0 lg:pt-0">
@@ -301,12 +302,9 @@ export default function InsightsClientView({ data }: { data?: StrapiInsightsPage
                       {article.category}
                     </span>
                     <span className="absolute right-3 top-[11.645px] flex size-8 items-center justify-center rounded-[4px] bg-white p-[8px] transition-transform duration-200 group-hover:scale-105 sm:size-9 sm:p-[11px_12px]">
-                      <Image
+                      <DecorativeIcon
                         src="/assets/insights/arrow-icon.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="shrink-0 -rotate-90 -scale-x-100"
+                        className="size-5 -rotate-90 -scale-x-100"
                       />
                     </span>
                   </Link>
@@ -368,11 +366,11 @@ export default function InsightsClientView({ data }: { data?: StrapiInsightsPage
         <section className="relative bg-white px-5 pt-8 lg:mx-auto lg:flex lg:w-full lg:max-w-[1440px] lg:flex-col lg:items-center lg:justify-center lg:gap-[42px] lg:px-[60px] lg:pb-[42px] lg:pt-[62px]">
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 lg:gap-5">
             <label className="flex h-[42px] w-full items-center justify-between rounded-[500px] border border-black/[0.06] bg-[#f3f4f5] p-3 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)] lg:h-[46px] lg:w-[1320px] lg:max-w-full lg:py-[3px] lg:pl-4 lg:pr-[3px]">
-              <span className="flex min-w-0 flex-1 items-center gap-3 text-[#121212]/70"><Image src="/assets/insights/search-icon.svg" alt="" width={20} height={20} className="aspect-square size-5 shrink-0" /><input aria-label="Search articles" type="search" placeholder={searchPlaceholder} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); }} className="min-w-0 flex-1 bg-transparent font-sans text-[14px] font-semibold outline-none placeholder:text-[rgba(18,18,18,0.80)] lg:text-[16px] lg:font-semibold lg:leading-normal lg:text-[rgba(18,18,18,0.80)]" /></span>
+              <span className="flex min-w-0 flex-1 items-center gap-3 text-[#121212]/70"><DecorativeIcon src="/assets/insights/search-icon.svg" className="size-5" /><input aria-label="Search articles" type="search" placeholder={searchPlaceholder} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); }} className="min-w-0 flex-1 bg-transparent font-sans text-[14px] font-semibold outline-none placeholder:text-[rgba(18,18,18,0.80)] lg:text-[16px] lg:font-semibold lg:leading-normal lg:text-[rgba(18,18,18,0.80)]" /></span>
               {searchQuery && <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search" className="ml-2 px-2 text-xl leading-none text-[#121212]/60">×</button>}
             </label>
             <div className="relative -mx-5 lg:mx-0">
-              <Image src="/assets/insights/tabs-row-decoration.svg" alt="" aria-hidden width={752} height={76} className="pointer-events-none absolute left-1/2 top-[-20px] z-0 hidden h-[76px] w-[751.148px] max-w-none -translate-x-1/2 lg:block" />
+              <DecorativeIcon src="/assets/insights/tabs-row-decoration.svg" className="pointer-events-none absolute left-1/2 top-[-20px] z-0 hidden h-[76px] w-[751.148px] -translate-x-1/2 lg:block" />
               <div className="no-scrollbar relative z-10 flex h-8 w-full items-center justify-start gap-2 overflow-x-auto pl-5 pr-0 lg:h-[42px] lg:justify-center lg:overflow-visible lg:px-0">
                 {categories.map((category) => <button key={category.name} type="button" onClick={() => setActiveCategory(category.name)} className={`flex h-8 shrink-0 items-center gap-[6.4px] rounded-[400px] px-3 transition-opacity lg:h-auto lg:px-4 lg:py-[13px] ${activeCategory === category.name ? "border-[0.4px] border-white text-white" : "bg-black/[0.08] text-[#121212] hover:bg-black/[0.14]"}`} style={activeCategory === category.name ? { background: "linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), linear-gradient(258deg, #0E2F6D -138.16%, #1D6FFF 87.02%), #121212" } : undefined}>
                   <span className="whitespace-nowrap text-[12px] font-semibold leading-none lg:text-[16px]">{category.name}</span><span className={`aspect-square size-[3.145px] rounded-full ${activeCategory === category.name ? "bg-[rgba(255,255,255,0.50)]" : "bg-[rgba(0,0,0,0.50)]"}`} /><span className="whitespace-nowrap text-[10px] leading-none lg:text-[14px]">{category.count}</span>

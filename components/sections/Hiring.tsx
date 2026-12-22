@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiAboutHiringSection } from "@/types/strapi";
 import { DEFAULT_ABOUT_PAGE } from "@/lib/strapi/defaults/about";
 import { mediaUrl } from "@/lib/strapi/client";
@@ -38,22 +38,16 @@ export default function Hiring({ data }: HiringProps = {}) {
       >
         <div className="flex w-full max-w-[680px] flex-col items-start gap-[14px] sm:gap-4">
           <div className="relative flex w-full items-center gap-[4px]">
-            <div className="absolute left-[3.43px] top-[0.33px] h-[16px] w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/hiring/mobile-rect-1-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="relative h-[16px] w-[14.794px] shrink-0 overflow-hidden">
-              <Image
-                src="/assets/hiring/mobile-rect-2-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/hiring/mobile-rect-1-new.svg"
+              fit="cover"
+              className="absolute left-[3.43px] top-[0.33px] h-[16px] w-[116.978px]"
+            />
+            <DecorativeIcon
+              src="/assets/hiring/mobile-rect-2-new.svg"
+              fit="cover"
+              className="relative h-[16px] w-[14.794px]"
+            />
             <p className="relative shrink-0 font-sans text-[12px] sm:text-[13px] font-bold uppercase leading-normal tracking-[0.6px] text-white whitespace-nowrap">
               {eyebrow}
             </p>
@@ -72,14 +66,11 @@ export default function Hiring({ data }: HiringProps = {}) {
               {ctaLabel}
             </p>
             <div className="relative h-[9.333px] sm:h-[11px] w-[14.667px] sm:w-[17px] shrink-0">
-              <div className="absolute inset-[-16.39%_-1.68%_-22.9%_-3.41%]">
-                <Image
-                  src="/assets/hiring/mobile-arrow-new.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/hiring/mobile-arrow-new.svg"
+                fit="cover"
+                className="absolute inset-[-16.39%_-1.68%_-22.9%_-3.41%]"
+              />
             </div>
           </Link>
         </div>
@@ -97,22 +88,16 @@ export default function Hiring({ data }: HiringProps = {}) {
       >
         <div className="flex w-full flex-col items-start gap-[16px]">
           <div className="relative flex items-center gap-[6px]">
-            <div className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px] overflow-hidden">
-              <Image
-                src="/assets/hiring/desktop-rect-1-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="relative h-[20.355px] w-[18.821px] shrink-0 overflow-hidden">
-              <Image
-                src="/assets/hiring/desktop-rect-2-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
+            <DecorativeIcon
+              src="/assets/hiring/desktop-rect-1-new.svg"
+              fit="cover"
+              className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]"
+            />
+            <DecorativeIcon
+              src="/assets/hiring/desktop-rect-2-new.svg"
+              fit="cover"
+              className="relative h-[20.355px] w-[18.821px]"
+            />
             <p className="relative shrink-0 font-sans text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-white whitespace-nowrap">
               {eyebrow}
             </p>
@@ -131,14 +116,11 @@ export default function Hiring({ data }: HiringProps = {}) {
               {ctaLabel}
             </p>
             <div className="relative h-[14px] w-[22px] shrink-0">
-              <div className="absolute inset-[-23.05%_-3474.41%_-16.24%_-3.41%]">
-                <Image
-                  src="/assets/hiring/desktop-arrow-new.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <DecorativeIcon
+                src="/assets/hiring/desktop-arrow-new.svg"
+                fit="cover"
+                className="absolute inset-[-23.05%_-3474.41%_-16.24%_-3.41%]"
+              />
             </div>
           </Link>
         </div>

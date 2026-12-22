@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { mediaUrl } from "@/lib/strapi/client";
 import { StrapiTechnologyKnowVehicleSection } from "@/types/strapi";
@@ -102,7 +103,7 @@ function Chip({
         {icon && (
           <img
             src={icon}
-            alt=""
+            alt={`${label} component`}
             className="h-[46px] max-w-[84px] w-auto shrink-0 object-contain rounded-[4px]"
           />
         )}
@@ -120,12 +121,12 @@ function Chip({
     >
       <div className="pointer-events-none absolute left-[33.77px] top-[31.44px] h-[31.73px] w-[25.076px]">
         <div className="absolute inset-[-137.09%_-173.47%]">
-          <img src={`${A}/kv__imgEllipse3429.svg`} alt="" className="block size-full max-w-none" />
+          <DecorativeIcon src={`${A}/kv__imgEllipse3429.svg`} className="size-full" />
         </div>
       </div>
       {icon && (
         <div className="relative flex h-[46px] max-w-[84px] w-auto shrink-0 items-center justify-center opacity-60">
-          <img src={icon} alt="" className="size-full object-contain rounded-[4px]" />
+          <img src={icon} alt={`${label} component`} className="size-full object-contain rounded-[4px]" />
         </div>
       )}
       <p className="w-full text-center text-[12px] font-bold leading-normal text-[#ccc] opacity-50">{label}</p>
@@ -150,7 +151,7 @@ function DesktopChip({
       className="pointer-events-none absolute left-[40.52px] top-[37.73px] h-[38.076px] w-[30.091px]"
     >
       <div className="absolute inset-[-137.09%_-173.47%]">
-        <img src={`${A}/kv__imgEllipse3429.svg`} alt="" className="block size-full max-w-none" />
+        <DecorativeIcon src={`${A}/kv__imgEllipse3429.svg`} className="size-full" />
       </div>
     </div>
   );
@@ -170,7 +171,7 @@ function DesktopChip({
         {icon && (
           <img
             src={icon}
-            alt=""
+            alt={`${label} component`}
             className="h-[44px] max-w-[84px] w-auto shrink-0 object-contain rounded-[4px] min-[1440px]:h-[58px] min-[1440px]:max-w-[104px]"
           />
         )}
@@ -192,7 +193,7 @@ function DesktopChip({
       {icon && (
         <img
           src={icon}
-          alt=""
+          alt={`${label} component`}
           className="relative h-[44px] max-w-[84px] w-auto shrink-0 object-contain rounded-[4px] opacity-60 min-[1440px]:h-[58px] min-[1440px]:max-w-[104px]"
         />
       )}
@@ -255,7 +256,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
         {/* vehicle diagram + motor leader line */}
         <div className="absolute left-[66.34px] top-[158.08px] h-[187.669px] w-[306.156px] mix-blend-lighten">
           {vehicleImage && (
-            <img src={vehicleImage} alt="" className="absolute inset-0 size-full max-w-none object-cover" />
+            <img src={vehicleImage} alt={title || "Euler vehicle breakdown"} className="absolute inset-0 size-full max-w-none object-cover" />
           )}
           <div
             aria-hidden
@@ -273,7 +274,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
               {selectedPart.partName}
             </p>
             <div className="absolute left-[46.35px] top-[237.64px] h-[60.066px] w-[91.288px]">
-              <img src={`${A}/kv__imgVector174.svg`} alt="" className="absolute inset-0 size-full max-w-none" />
+              <DecorativeIcon src={`${A}/kv__imgVector174.svg`} className="absolute inset-0 size-full" />
             </div>
           </>
         )}
@@ -366,7 +367,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
                     {selectedPart.partName}
                   </p>
                   <div className="h-[90px] w-[80px] md:h-[120px] md:w-[100px] lg:h-[140px] lg:w-[120px]">
-                    <img src={`${A}/kv__imgVector174.svg`} alt="" className="size-full object-contain" />
+                    <DecorativeIcon src={`${A}/kv__imgVector174.svg`} fit="contain" className="size-full" />
                   </div>
                 </div>
               )}
@@ -466,7 +467,7 @@ export default function TechKnowVehicle({ data }: TechKnowVehicleProps) {
           {selectedPart && (
             <>
               <div className="absolute left-[109.5px] top-[344.34px] h-[175.228px] w-[153.635px]">
-                <img src={`${A}/kv__imgVector174.svg`} alt="" className="absolute inset-[-1.52%_-0.33%_-0.29%_-1.74%] size-full max-w-none" />
+                <DecorativeIcon src={`${A}/kv__imgVector174.svg`} className="absolute inset-[-1.52%_-0.33%_-0.29%_-1.74%] size-full" />
               </div>
 
               <p className="absolute left-[109px] top-[309.77px] -translate-x-1/2 whitespace-nowrap text-center font-sans text-[20px] font-bold leading-normal text-white">

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Arrow from "./ui/Arrow";
 import Button from "./ui/Button";
+import DecorativeIcon from "./ui/DecorativeIcon";
 import type { StrapiNavbarData } from "@/types/strapi";
 import { mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import NeoNavbar from "@/components/sections/NeoNavbar";
@@ -168,12 +169,8 @@ function SupportMenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate:
     >
       <div className="flex w-full justify-end">
         <span className="flex size-[48px] shrink-0 items-center justify-center rounded-full bg-ink transition-transform duration-200 group-hover:scale-110">
-          <Image
+          <DecorativeIcon
             src="/assets/nav/arrow-right-white.svg"
-            alt=""
-            width={12}
-            height={17}
-            aria-hidden
             className="h-[17px] w-[11.5px] -rotate-90"
           />
         </span>
@@ -196,12 +193,8 @@ function MenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate: () => 
     >
       <div className="flex w-full justify-end">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink transition-transform duration-200 group-hover:scale-110">
-          <Image
+          <DecorativeIcon
             src="/assets/nav/arrow-right-white.svg"
-            alt=""
-            width={12}
-            height={17}
-            aria-hidden
             className="h-[17px] w-[11.5px] -rotate-90"
           />
         </span>
@@ -407,12 +400,8 @@ export default function Navbar({
     setOpenDropdown((cur) => (cur === key ? null : key));
 
   const chevron = (open: boolean, isHomeNav: boolean) => (
-    <Image
+    <DecorativeIcon
       src="/assets/nav/chevron-down.svg"
-      alt=""
-      width={9.3}
-      height={4}
-      aria-hidden
       className={`h-[4px] w-[9.333px] transition-transform duration-200 ${open ? "" : "rotate-180"} ${isHomeNav ? "" : "brightness-0"}`}
     />
   );
@@ -446,12 +435,8 @@ export default function Navbar({
             onClick={() => setBannerOpen(false)}
             className="absolute right-[12px] top-1/2 -translate-y-1/2 lg:right-[49px]"
           >
-            <Image
+            <DecorativeIcon
               src="/assets/nav/close.svg"
-              alt=""
-              width={7}
-              height={7}
-              aria-hidden
               className="h-[7px] w-[7px]"
             />
           </button>
@@ -485,12 +470,8 @@ export default function Navbar({
                   <span className="absolute left-0 top-1/2 h-[1.64px] w-full -translate-y-1/2 -rotate-45 bg-white" />
                 </span>
               ) : (
-                <Image
+                <DecorativeIcon
                   src="/assets/nav/menu.svg"
-                  alt=""
-                  width={14}
-                  height={12}
-                  aria-hidden
                   className="h-[12.136px] w-[13.636px]"
                 />
               )}
@@ -586,12 +567,8 @@ export default function Navbar({
                     className={`flex items-center gap-2.5 text-[14px] font-semibold ${isHome ? "text-white" : "text-ink"}`}
                   >
                     {/* Iconex/Light/Call — 17.46×17.31 in a 23×23.28 box (Figma) */}
-                    <Image
+                    <DecorativeIcon
                       src="/assets/nav/phone-white.svg"
-                      alt=""
-                      width={18}
-                      height={18}
-                      aria-hidden
                       className={`h-[17.31px] w-[17.46px] ${isHome ? "" : "brightness-0"}`}
                     />
                     {link(3).label}
@@ -609,12 +586,8 @@ export default function Navbar({
               action="/"
               className={`hidden items-center gap-1 border-b pb-1.5 pr-10 lg:flex ${isHome ? "border-white/80" : "border-ink/40"}`}
             >
-              <Image
+              <DecorativeIcon
                 src="/assets/nav/search.svg"
-                alt=""
-                width={14}
-                height={14}
-                aria-hidden
                 className={`h-3.5 w-3.5 scale-x-[-1] ${isHome ? "" : "brightness-0"}`}
               />
               <label htmlFor="nav-search" className="sr-only">
@@ -714,13 +687,9 @@ export default function Navbar({
                     className="absolute inset-y-0 left-[-3px] w-[130px] bg-gradient-to-r from-white/0 to-white/20"
                   />
                   {/* white Neo mark icon — Figma "Rectangle 42110" (1:1604) */}
-                  <Image
+                  <DecorativeIcon
                     src="/assets/nav/neo-mark-white.svg"
-                    alt=""
-                    width={18.22}
-                    height={20.36}
-                    aria-hidden
-                    className="h-5 w-auto"
+                    className="h-5 w-[18px]"
                   />
                   <span className="ml-[6px] text-[14px] font-bold leading-none text-white">
                     Neo by Euler
@@ -796,13 +765,9 @@ export default function Navbar({
                     />
                     <div className="relative z-10 flex h-5 items-center">
                       {/* white Neo mark icon — Figma "Rectangle 42110" (1:1604), same as the desktop mega-menu card */}
-                      <Image
+                      <DecorativeIcon
                         src="/assets/nav/neo-mark-white.svg"
-                        alt=""
-                        width={18.22}
-                        height={20.36}
-                        aria-hidden
-                        className="h-5 w-auto"
+                        className="h-5 w-[18px]"
                       />
                       <span className="ml-[6px] text-[14px] font-bold leading-none text-white">Neo by Euler</span>
                     </div>

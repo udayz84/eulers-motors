@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiServiceNextStep } from "@/types/strapi";
 
 const ASSET = "/assets/service-page/";
@@ -9,12 +9,8 @@ const ASSET = "/assets/service-page/";
 function ArrowIcon({ variant }: { variant: "dark" | "white" }) {
   return (
     <span className="relative h-[14px] w-[22px] shrink-0">
-      <Image
+      <DecorativeIcon
         src={`${ASSET}arrow-${variant}.svg`}
-        alt=""
-        width={23.1195}
-        height={19.5}
-        aria-hidden="true"
         className="absolute left-[-3.41%] top-[-19.64%] h-[19.5px] w-[23.1195px]"
       />
     </span>
@@ -93,22 +89,14 @@ export default function ServiceNextStep({ data }: { data?: StrapiServiceNextStep
         {/* Header — Desktop style (Figma 3353:13346) */}
         <div className="flex w-full flex-col items-start gap-3 sm:gap-4 text-left">
           <div className="relative flex h-[20.355px] items-center gap-1.5">
-            <Image
+            <DecorativeIcon
               src={`${ASSET}badge-swoosh-left-desktop.svg`}
-              alt=""
-              width={146.405}
-              height={20.3555}
-              aria-hidden="true"
-              className="absolute left-[4.63px] top-0 h-[20.355px] w-[146.405px] max-w-none"
+              className="absolute left-[4.63px] top-0 h-[20.355px] w-[146.405px]"
             />
             <div className="relative h-[20.355px] w-[18.821px] shrink-0">
-              <Image
+              <DecorativeIcon
                 src={`${ASSET}badge-swoosh-right-desktop.svg`}
-                alt=""
-                width={18.2171}
-                height={20.3555}
-                aria-hidden="true"
-                className="absolute left-[0.6px] top-0 h-[20.355px] w-[18.217px] max-w-none"
+                className="absolute left-[0.6px] top-0 h-[20.355px] w-[18.217px]"
               />
             </div>
             <span className="relative whitespace-nowrap font-sans text-xs sm:text-sm font-bold uppercase leading-[19px] tracking-[0.7px] text-[#0e2f6d]">
@@ -128,13 +116,10 @@ export default function ServiceNextStep({ data }: { data?: StrapiServiceNextStep
           {/* AMC Card */}
           <div className="relative min-h-[480px] lg:min-h-[510px] w-full md:w-[50%] lg:w-[660px] shrink-0 overflow-clip rounded-[16px] flex flex-col justify-between">
             <div className="absolute inset-0 bg-[#041231]" />
-            <Image
-              src={`${ASSET}amc-desktop.png`}
-              alt=""
-              width={2519}
-              height={1926}
+            <div
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: `url("${ASSET}amc-desktop.png")` }}
             />
             <div
               className="absolute inset-0 pointer-events-none"

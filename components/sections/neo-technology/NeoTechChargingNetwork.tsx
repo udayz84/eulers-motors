@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export default function NeoTechChargingNetwork() {
   return (
@@ -11,10 +12,9 @@ export default function NeoTechChargingNetwork() {
     >
       {/* Mobile background layers (Figma 4889:14719) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 lg:hidden">
-        <img
-          src="/assets/neo/technology/charging-network/mobile.png"
-          alt=""
-          className="h-full w-full select-none object-cover object-[78%_bottom]"
+        <div
+          className="size-full select-none bg-cover bg-[78%_bottom] bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/neo/technology/charging-network/mobile.png")' }}
         />
         <div
           className="absolute inset-0"
@@ -35,10 +35,9 @@ export default function NeoTechChargingNetwork() {
       {/* Desktop background photo (Figma 4257:12271) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
-          <img
-            src="/assets/neo/technology/charging-network/bg.png"
-            alt=""
-            className="h-full w-full select-none object-cover object-bottom"
+          <div
+            className="size-full select-none bg-cover bg-bottom bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/technology/charging-network/bg.png")' }}
           />
           <div className="pointer-events-none absolute inset-y-0 left-0 w-[100px] bg-gradient-to-r from-[#101820] to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-[100px] bg-gradient-to-l from-[#101820] to-transparent" />
@@ -60,13 +59,7 @@ export default function NeoTechChargingNetwork() {
           data-node-id="4257:12273"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12275">
-            <img
-              src="/assets/neo/technology/logo.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px] shrink-0"
-            />
+            <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-white lg:text-[16px]"
               data-node-id="4257:12278"
@@ -108,11 +101,8 @@ export default function NeoTechChargingNetwork() {
               className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212] lg:size-[38px] lg:rounded-[2px]"
               data-node-id="4257:12304"
             >
-              <img
+              <DecorativeIcon
                 src="/assets/neo/technology/arrow-container.svg"
-                alt=""
-                width={22}
-                height={14}
                 className="h-[11.79px] w-[18.53px] transition-transform duration-200 group-hover:translate-x-0.5 lg:h-[14px] lg:w-[22px]"
               />
             </span>

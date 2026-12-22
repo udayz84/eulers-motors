@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export type PolicyAccordionItem = {
   id: string;
@@ -38,22 +38,14 @@ export default function PolicyAccordion({
                 {item.title}
               </span>
               <span className="relative flex size-5 shrink-0 items-center justify-center sm:size-6 md:size-6">
-                <Image
+                <DecorativeIcon
                   src="/assets/faq/icon-plus.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  aria-hidden
                   className={`absolute size-5 select-none transition-all duration-300 sm:size-6 md:size-6 ${
                     expanded ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
                   }`}
                 />
-                <Image
+                <DecorativeIcon
                   src="/assets/faq/icon-minus.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  aria-hidden
                   className={`absolute size-5 select-none transition-all duration-300 sm:size-6 md:size-6 ${
                     expanded ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                   }`}

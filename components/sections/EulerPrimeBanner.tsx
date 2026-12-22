@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 /**
  * Euler Prime Banner section
@@ -13,20 +13,14 @@ export default function EulerPrimeBanner() {
       {/* Background Layers */}
       <div aria-hidden className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-white" />
-        <Image
-          src="/assets/euler-prime-bg.png"
-          alt=""
-          width={1440}
-          height={800}
-          className="absolute max-w-none object-cover size-full"
+        <div
+          className="absolute size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/euler-prime-bg.png")' }}
         />
         <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/assets/euler-prime-overlay-1.png"
-            alt=""
-            width={1440}
-            height={800}
-            className="absolute max-w-none h-[175.86%] left-[-4.68%] top-[-37.93%] w-[119.36%] object-cover"
+          <div
+            className="absolute h-[175.86%] left-[-4.68%] top-[-37.93%] w-[119.36%] bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/euler-prime-overlay-1.png")' }}
           />
         </div>
         <div
@@ -37,12 +31,9 @@ export default function EulerPrimeBanner() {
           }}
         />
         <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/assets/euler-prime-overlay-2.png"
-            alt=""
-            width={1440}
-            height={800}
-            className="absolute max-w-none h-[117.64%] left-[-17.02%] top-[-11.93%] w-[122.39%] object-cover"
+          <div
+            className="absolute h-[117.64%] left-[-17.02%] top-[-11.93%] w-[122.39%] bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/euler-prime-overlay-2.png")' }}
           />
         </div>
       </div>
@@ -61,13 +52,7 @@ export default function EulerPrimeBanner() {
         <div className="flex flex-col gap-[14px] items-start">
           <div className="flex gap-[12px] items-center">
             <div className="relative size-[14px] shrink-0">
-              <Image
-                src="/assets/euler-prime-logo.svg"
-                alt=""
-                fill
-                sizes="14px"
-                className="absolute block max-w-none size-full"
-              />
+              <DecorativeIcon src="/assets/euler-prime-logo.svg" className="absolute inset-0 size-full" />
             </div>
             <p className="font-sans text-[16px] font-normal leading-normal text-white uppercase whitespace-nowrap">
               Euler Prime
@@ -126,13 +111,7 @@ export default function EulerPrimeBanner() {
           <div className="bg-[#121212] flex flex-col items-center justify-center rounded-[2px] size-[38px] shrink-0">
             <div className="h-[14px] w-[22px] relative shrink-0">
               <div className="absolute inset-[-16.41%_-1.68%_-22.88%_-3.41%]">
-                <Image
-                  src="/assets/euler-prime-arrow.svg"
-                  alt=""
-                  fill
-                  sizes="22px"
-                  className="block max-w-none size-full"
-                />
+                <DecorativeIcon src="/assets/euler-prime-arrow.svg" className="size-full" />
               </div>
             </div>
           </div>

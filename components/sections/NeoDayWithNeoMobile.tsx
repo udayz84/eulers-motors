@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const STEPS = [
   {
@@ -61,7 +61,7 @@ export default function NeoDayWithNeoMobile() {
     <section className="flex w-full flex-col items-center gap-8 bg-[#f3f4f5] px-5 pb-5 pt-[42px] lg:hidden" aria-label="A day with Neo">
       <div className="flex w-full max-w-[353px] flex-col items-center justify-center gap-[14px] text-center">
         <div className="flex items-center gap-[6px]">
-          <Image src="/assets/logo-icon.svg" alt="" width={14} height={14} aria-hidden />
+          <DecorativeIcon src="/assets/logo-icon.svg" className="size-[14px]" />
           <p className="whitespace-nowrap font-sans text-[12px] font-normal leading-normal text-[#121212]">
             HOW IT WORKS
           </p>
@@ -85,13 +85,9 @@ export default function NeoDayWithNeoMobile() {
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px]">
               <div className="absolute inset-0 rounded-[12px] bg-white" />
               <div className="absolute inset-0 overflow-hidden rounded-[12px]">
-                <Image
-                  src={step.image}
-                  alt=""
-                  width={418}
-                  height={386}
-                  className="absolute max-w-none object-cover"
-                  style={step.imageBox}
+                <div
+                  className="absolute bg-cover bg-center bg-no-repeat"
+                  style={{ ...step.imageBox, backgroundImage: `url("${step.image}")` }}
                 />
               </div>
               <div className="absolute inset-0 rounded-[12px] bg-gradient-to-b from-[63.322%] from-transparent to-[73.947%] to-black/80" />
@@ -105,7 +101,7 @@ export default function NeoDayWithNeoMobile() {
               <div className={`flex-none ${index === 1 || index === 3 ? "-scale-y-100 rotate-[-158.11deg]" : "rotate-[-21.89deg]"}`}>
                 <div className="relative h-[248.279px] w-[642.676px]">
                   <div className={`absolute ${step.overlayBox}`}>
-                    <Image src={step.overlay} alt="" fill sizes="643px" className="block max-w-none" />
+                    <DecorativeIcon src={step.overlay} className="size-full" />
                   </div>
                 </div>
               </div>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import PagerBar from "@/components/ui/PagerBar";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
@@ -35,7 +36,7 @@ function RoadStoryCard({
     >
       <Image
         src={`${ASSET}${image}`}
-        alt=""
+        alt="Euler Neo driver story — Saurabh Patil"
         fill
         quality={100}
         sizes={mobile ? "350px" : "364px"}
@@ -76,11 +77,9 @@ function RoadStoryCard({
               : "h-[25.553px] gap-[10.221px] pl-[7.666px] pr-[15.332px] py-[4px]"
           }`}
         >
-          <Image
+          <DecorativeIcon
             src="/assets/neo/road/savings-trend.svg"
-            alt=""
-            width={14}
-            height={9}
+            className="h-[9px] w-[14px]"
             style={{ transform: mobile ? "scale(0.8, -0.8)" : "scaleY(-1)" }}
           />
           <span
@@ -107,7 +106,7 @@ function RoadStoryCard({
         <div className={`flex items-center ${mobile ? "gap-[7.387px]" : "gap-3"}`}>
           <Image
             src="/assets/reviews/avatar.png"
-            alt=""
+            alt="Saurabh Patil"
             width={mobile ? 33 : 31}
             height={mobile ? 33 : 31}
             className="shrink-0 rounded-full"
@@ -125,20 +124,14 @@ function RoadStoryCard({
             <div className={`flex items-center ${mobile ? "gap-[6.156px]" : "gap-[5px]"}`}>
               <span className={`flex items-center ${mobile ? "gap-[3.616px]" : "gap-1"}`}>
                 {[0, 1, 2, 3].map((star) => (
-                  <Image
+                  <DecorativeIcon
                     key={star}
                     src="/assets/reviews/star.svg"
-                    alt=""
-                    width={12}
-                    height={12}
                     className={mobile ? "size-[10.849px]" : "size-3"}
                   />
                 ))}
-                <Image
+                <DecorativeIcon
                   src="/assets/reviews/star-half.svg"
-                  alt=""
-                  width={12}
-                  height={12}
                   className={mobile ? "size-[10.849px]" : "size-3"}
                 />
               </span>
@@ -171,11 +164,8 @@ function RoadStoryCard({
             <span aria-hidden className="ml-[2px] h-[13px] w-[11px] bg-white [clip-path:polygon(0_0,100%_50%,0_100%)]" />
           </div>
         ) : (
-          <Image
+          <DecorativeIcon
             src="/assets/reviews/play-figma.png"
-            alt=""
-            width={52}
-            height={52}
             className="size-[52px]"
           />
         )}
@@ -192,7 +182,7 @@ function MobileRoadStories() {
       <section aria-labelledby="neo-road-title-mobile" className="flex flex-col items-center gap-6 bg-white px-0 py-[42px] min-[640px]:max-[1023px]:gap-8 min-[640px]:max-[1023px]:py-12">
       <header className="flex w-full flex-col items-center justify-center gap-[14px]">
         <div className="flex items-center gap-[6px]">
-          <Image src="/assets/neo/main-image/logo.svg" alt="" width={14} height={14} />
+          <DecorativeIcon src="/assets/neo/main-image/logo.svg" className="size-[14px]" />
           <span className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212]">From the road</span>
         </div>
         <h2 id="neo-road-title-mobile" className="m-0 whitespace-nowrap font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] min-[640px]:max-[1023px]:text-[36px]">
@@ -356,7 +346,7 @@ function DesktopRoadStories() {
     <section ref={sectionRef} aria-labelledby="neo-road-title" className="relative flex w-full flex-col items-center gap-[42px] overflow-hidden bg-white py-[62px]">
       <header className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-center gap-[14px] px-[60px] text-center">
         <div className="flex items-center gap-3">
-          <Image src="/assets/neo/main-image/logo.svg" alt="" width={14} height={14} />
+          <DecorativeIcon src="/assets/neo/main-image/logo.svg" className="size-[14px]" />
           <span className="font-sans text-[16px] font-normal uppercase leading-normal text-[#121212]">From the road</span>
         </div>
         <h2 id="neo-road-title" className="m-0 whitespace-nowrap font-display text-[42px] font-semibold leading-[1.15] tracking-[-0.84px] text-[#121212]">
@@ -386,7 +376,7 @@ function DesktopRoadStories() {
           onClick={() => scrollCards(-1)}
           className="absolute left-[16px] top-1/2 z-20 size-[55px] -translate-y-1/2 rotate-180 cursor-pointer transition-transform hover:scale-110"
         >
-          <Image src="/assets/arrow-right.svg" alt="" fill sizes="55px" className="object-contain" />
+          <DecorativeIcon src="/assets/arrow-right.svg" fit="contain" className="size-full" />
         </button>
         <button
           type="button"
@@ -394,7 +384,7 @@ function DesktopRoadStories() {
           onClick={() => scrollCards(1)}
           className="absolute right-[16px] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer transition-transform hover:scale-110"
         >
-          <Image src="/assets/arrow-right.svg" alt="" fill sizes="55px" className="object-contain" />
+          <DecorativeIcon src="/assets/arrow-right.svg" fit="contain" className="size-full" />
         </button>
       </div>
       <PagerBar

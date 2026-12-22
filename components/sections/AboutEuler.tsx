@@ -208,43 +208,31 @@ export default function AboutEuler({ data }: AboutEulerProps = {}) {
           {/* Header */}
           <div className="content-stretch flex flex-col items-center justify-center gap-3 sm:gap-4 text-center relative shrink-0 w-full">
             <div className="content-stretch flex gap-[4px] items-center relative shrink-0 lg:hidden">
-              <div className="absolute h-[16px] left-[3.43px] top-0 w-[116.978px] overflow-hidden">
-                <Image
-                  src="/assets/about-euler/mobile-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-                <Image
-                  src="/assets/about-euler/mobile-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute h-[16px] left-[3.43px] top-0 w-[116.978px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/mobile-rect-1.svg')" }}
+              />
+              <div
+                aria-hidden="true"
+                className="h-[16px] relative shrink-0 w-[14.794px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/mobile-rect-2.svg')" }}
+              />
               <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] sm:text-[13px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
                 {eyebrow}
               </p>
             </div>
             <div className="content-stretch flex gap-[6px] items-center relative shrink-0 max-lg:hidden">
-              <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                <Image
-                  src="/assets/about-euler/desktop-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                <Image
-                  src="/assets/about-euler/desktop-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/desktop-rect-1.svg')" }}
+              />
+              <div
+                aria-hidden="true"
+                className="h-[20.355px] relative shrink-0 w-[18.821px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/desktop-rect-2.svg')" }}
+              />
               <p className="font-sans font-bold leading-normal relative shrink-0 text-[14px] text-white tracking-[0.7px] uppercase whitespace-nowrap">
                 {eyebrow}
               </p>

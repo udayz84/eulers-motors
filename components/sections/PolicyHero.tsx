@@ -1,32 +1,38 @@
-import Image from "next/image";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function PolicyHero({
   label,
   title,
+  titleId,
   description = "We protect your data and respect your privacy.",
   variant = "privacy",
   hasWidget = false,
   image,
+  mobileImage,
 }: {
   label: string;
   title: string;
+  titleId?: string;
   description?: React.ReactNode;
   variant?: "refund" | "privacy";
   hasWidget?: boolean;
   image?: string;
+  mobileImage?: string;
 }) {
-  // When a hero image is uploaded the copy switches to the "photo" treatment:
-  // left-aligned black text at the standard content margin. Without an image
-  // the original centered white-on-blue look is kept.
-  const photo = Boolean(image);
-  const textColor = photo ? "#121212" : "#FFF";
+  const effectiveMobileImage = mobileImage || image;
+  const photoMobile = Boolean(effectiveMobileImage);
+  const photoDesktop = Boolean(image);
+  void variant;
+  void hasWidget;
 
   return (
     <section
       aria-label={`${title} Banner`}
-      className={`policy-hero relative flex w-full items-center justify-center overflow-x-clip overflow-y-visible ${photo ? "bg-[#dce8f8]" : "bg-[#1d6fff]"} lg:h-[480px] lg:w-full lg:max-w-full`}
+      className={`policy-hero relative flex h-[320px] w-full overflow-x-clip overflow-y-visible px-5 pt-[119.99px] pb-[59.01px] sm:h-[370px] sm:px-8 sm:pt-[128px] sm:pb-16 lg:h-[480px] lg:w-full lg:max-w-full lg:items-center lg:justify-center lg:p-0 ${
+        photoMobile ? "items-center justify-start bg-[#dce8f8] text-left" : "items-center justify-center bg-[#1d6fff] text-center text-white"
+      } ${photoDesktop ? "lg:bg-[#dce8f8]" : "lg:bg-[#1d6fff]"}`}
       style={
-        photo
+        photoDesktop && photoMobile
           ? undefined
           : {
               backgroundImage:
@@ -34,56 +40,76 @@ export default function PolicyHero({
             }
       }
     >
+      {effectiveMobileImage && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0 bg-cover lg:hidden"
+          style={{ backgroundImage: `url('${effectiveMobileImage}')`, backgroundPosition: "center 70%" }}
+        />
+      )}
+      {photoMobile && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 z-0 h-[70%] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.45)_50%,rgba(255,255,255,0.85)_100%)] lg:hidden"
+        />
+      )}
       {image && (
         <div
-          aria-hidden
-          className="absolute inset-0 z-0 bg-cover bg-no-repeat lg:top-[64px]"
+          aria-hidden="true"
+          className="absolute inset-0 z-0 hidden bg-cover bg-no-repeat lg:top-[64px] lg:block"
           style={{ backgroundImage: `url('${image}')`, backgroundPosition: "center top" }}
         />
       )}
+
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 pt-[108px] pb-8 text-center sm:px-8 sm:pt-[124px] sm:pb-12 md:px-12 md:pt-[140px] md:pb-16 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-14 lg:pb-0 ${
-          photo ? "items-start lg:text-left text-white lg:text-[#121212]" : "items-center text-white"
+        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-3 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:gap-6 lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-14 lg:pb-0 ${
+          photoMobile ? "mt-12 items-start text-left text-[#121212]" : "items-center text-center text-white"
+        } ${
+          photoDesktop ? "lg:mt-0 lg:items-start lg:text-left lg:text-[#121212]" : "lg:mt-0 lg:items-center lg:text-center lg:text-white"
         }`}
       >
         <div
-          className="lg:inline-flex lg:flex-col lg:gap-6"
-          style={{ display: "flex", flexDirection: "column", alignItems: photo ? "flex-start" : "center", gap: "24px" }}
+          className={`flex flex-col gap-3 lg:inline-flex lg:flex-col lg:gap-6 ${
+            photoMobile ? "items-start" : "items-center"
+          } ${photoDesktop ? "lg:items-start" : "lg:items-center"}`}
         >
           {/* Eyebrow badge */}
-          <div
-            className="relative flex items-center gap-1 text-[12px] font-bold uppercase leading-normal tracking-[0.6px] sm:text-[13px] lg:gap-1.5 lg:text-[14px] lg:leading-none lg:tracking-[0.7px]"
-            style={{ color: photo ? "#0e2f6d" : "#FFF", fontFamily: "Manrope", fontSize: "14px", fontStyle: "normal", fontWeight: 700, lineHeight: "normal", letterSpacing: "0.7px", textTransform: "uppercase" }}
-          >
-            <Image
-              src={photo ? "/assets/products/badge-line.svg" : "/assets/products/badge-line-white.svg"}
-              alt=""
-              width={117}
-              height={16}
-              aria-hidden
-              className="absolute left-[3.43px] top-0 h-4 w-[117px] lg:h-[20.355px] lg:w-[148.821px]"
+          {photoMobile === photoDesktop ? (
+            <Eyebrow
+              label={label}
+              dark={!photoDesktop}
+              icons={photoDesktop ? "navy" : "white"}
             />
-            <Image
-              src={photo ? "/assets/products/badge-cap.svg" : "/assets/products/badge-cap-white.svg"}
-              alt=""
-              width={14.794}
-              height={16}
-              aria-hidden
-              className="relative h-4 w-[14.794px] lg:h-[20.355px] lg:w-[18.821px]"
-            />
-            {label}
-          </div>
+          ) : (
+            <>
+              <Eyebrow
+                label={label}
+                dark={!photoMobile}
+                icons={photoMobile ? "navy" : "white"}
+                className="lg:hidden"
+              />
+              <Eyebrow
+                label={label}
+                dark={!photoDesktop}
+                icons={photoDesktop ? "navy" : "white"}
+                className="hidden lg:inline-flex"
+              />
+            </>
+          )}
           {/* Heading */}
           <h1
-            className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] mt-3 sm:mt-4 sm:text-[40px] md:mt-5 md:text-[46px] md:tracking-[-0.88px] lg:mt-0 lg:text-[52px] lg:tracking-[-1.04px]"
-            style={{ color: textColor, textAlign: photo ? "left" : "center", fontFamily: "Archia", fontSize: "52px", fontStyle: "normal", fontWeight: 600, lineHeight: "115%", letterSpacing: "-1.04px" }}
+            id={titleId}
+            className={`font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:tracking-[-0.8px] lg:text-[52px] lg:tracking-[-1.04px] ${
+              photoMobile ? "text-[#121212]" : "text-white"
+            } ${photoDesktop ? "lg:text-left lg:text-[#121212]" : "lg:text-center lg:text-white"}`}
           >
             {title}
           </h1>
           {/* Description */}
           <p
-            className="mt-3 max-w-[311px] font-sans text-[12px] font-normal leading-normal sm:mt-4 sm:max-w-[420px] sm:text-[14px] md:max-w-[493px] md:text-[15px] md:leading-relaxed lg:mt-0 lg:text-[16px]"
-            style={{ color: textColor, textAlign: photo ? "left" : "center", fontFamily: "Manrope", fontSize: "16px", fontStyle: "normal", fontWeight: 400, lineHeight: "normal" }}
+            className={`max-w-[311px] font-sans text-[12px] font-normal leading-normal sm:max-w-[420px] sm:text-[14px] lg:max-w-none lg:text-[16px] ${
+              photoMobile ? "text-[#121212]" : "text-white"
+            } ${photoDesktop ? "lg:text-left lg:text-[#121212]" : "lg:text-center lg:text-white"}`}
           >
             {description}
           </p>

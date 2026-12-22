@@ -10,12 +10,16 @@ import NeoTechChargingNetwork from "@/components/sections/neo-technology/NeoTech
 import NeoTechShepherd from "@/components/sections/neo-technology/NeoTechShepherd";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoFooter from "@/components/sections/NeoFooter";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "NEO Technology | Technology that works for your day",
   description:
     "Every part of Neo is built to help you drive, earn and worry less.",
-};
+  canonicalPath: "/neo/technology",
+  siteName: "NEO by Euler",
+  fallbackImage: "/assets/neo/technology/hero-bg.png",
+});
 
 export default function NeoTechnologyPage() {
   return (

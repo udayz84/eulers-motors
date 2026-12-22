@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const ACTIONS = [
   { icon: "/assets/widget/icon-calculator.svg", label: "Savings Calculator", size: 18 },
@@ -100,11 +101,8 @@ export default function FloatingWidget({
             aria-label={open ? "Hide quick actions" : "Show quick actions"}
             className="group mb-[3px] lg:mb-[4px] lg:hidden"
           >
-            <Image
+            <DecorativeIcon
               src="/assets/widget/icon-chevron.svg"
-              alt=""
-              width={50}
-              height={50}
               className={`size-[36px] transition-transform duration-300 group-hover:scale-[1.04] group-focus-visible:scale-[1.04] ${open ? "rotate-180" : ""} lg:size-[50px]`}
             />
           </button>
@@ -122,12 +120,9 @@ export default function FloatingWidget({
                 aria-label={a.label}
                 className="glass-shine flex size-[36px] items-center justify-center rounded-full bg-white/[0.12] backdrop-blur-[20px] transition-transform duration-200 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[0.96] lg:size-[50px]"
               >
-                <Image
+                <DecorativeIcon
                   src={a.icon}
-                  alt=""
-                  width={a.size}
-                  height={a.size}
-                  aria-hidden
+                  fit="contain"
                   style={{ width: a.size, height: a.size }}
                   className="scale-[0.86] lg:scale-100"
                 />

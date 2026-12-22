@@ -22,57 +22,24 @@ import {
   getTimelineMilestones,
   mediaUrl,
 } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getAboutPageData();
-  const seo = data?.seo;
-  const title = seo?.metaTitle || "About Euler Motors | Our Story";
-  const description =
-    seo?.metaDescription ||
-    "Discover Euler Motors and its vision for transforming commercial mobility through electric vehicles, innovation and technology.";
-  const shareImageUrl = seo?.shareImage ? mediaUrl(seo.shareImage) : "";
+  const fallbackImage = data?.hero?.desktopImage
+    ? mediaUrl(data.hero.desktopImage, "/assets/about-euler/desktop-bg-new.png")
+    : "/assets/about-euler/desktop-bg-new.png";
 
-  return {
-    title,
-    description,
-    keywords: seo?.keywords || "",
-    openGraph: {
-      title,
-      description,
-      ...(shareImageUrl
-        ? {
-          images: [
-            {
-              url: shareImageUrl,
-              ...(seo?.shareImage?.alternativeText ? { alt: seo.shareImage.alternativeText } : {}),
-              ...(seo?.shareImage?.width ? { width: seo.shareImage.width } : {}),
-              ...(seo?.shareImage?.height ? { height: seo.shareImage.height } : {}),
-            },
-          ],
-        }
-        : {}),
-    },
-    ...(shareImageUrl
-      ? {
-        twitter: {
-          card: "summary_large_image",
-          title,
-          description,
-          images: [shareImageUrl],
-        },
-      }
-      : {}),
-    ...(seo?.preventIndexing
-      ? {
-        robots: {
-          index: false,
-          follow: false,
-        },
-      }
-      : {}),
-  };
+  return buildPageMetadata({
+    title: "About Euler Motors | Our Story",
+    description:
+      "Discover Euler Motors and its vision for transforming commercial mobility through electric vehicles, innovation and technology.",
+    canonicalPath: "/about",
+    seo: data?.seo,
+    fallbackImage,
+  });
 }
 
 export default async function AboutPage() {

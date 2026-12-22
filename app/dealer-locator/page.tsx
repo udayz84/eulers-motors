@@ -9,19 +9,20 @@ import {
   getDealers,
   mapDealerLocatorHeroProps,
 } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getDealerLocatorPageData();
-  const seo = data?.seo;
-  return {
-    title: seo?.metaTitle || "Find an Euler Motors Dealer",
+  return buildPageMetadata({
+    title: "Find an Euler Motors Dealer",
     description:
-      seo?.metaDescription ||
       "Find an Euler Motors showroom or authorised dealer near you. Explore electric vehicles and connect with our sales team.",
-    keywords: seo?.keywords || "euler dealer locator, euler service center, ev charging station, euler motors showroom",
-  };
+    canonicalPath: "/dealer-locator",
+    seo: data?.seo,
+    keywords: "euler dealer locator, euler service center, ev charging station, euler motors showroom",
+  });
 }
 
 export default async function DealerLocatorPage() {

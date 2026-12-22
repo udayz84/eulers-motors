@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const A = "/assets/neo/main-image/";
 
@@ -41,7 +42,7 @@ function Arrow() {
     <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
       <span className="relative h-[11.789px] w-[18.526px] shrink-0">
         <span className="absolute inset-[-16.41%_-1.68%_-22.88%_-3.41%]">
-          <Image src={`${A}arrow.svg`} alt="" width={23} height={20} className="block size-full max-w-none" />
+          <DecorativeIcon src={`${A}arrow.svg`} className="size-full" />
         </span>
       </span>
     </span>
@@ -77,15 +78,15 @@ export default function NeoMainImageMobile() {
     >
       {/* Figma's mobile background uses the source photo with the same crop and scrim as desktop. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Image
-          src={`${A}mobile-hero.png`}
-          alt=""
-          width={1448}
-          height={1086}
-          priority
-          sizes="259vw"
-          className="absolute max-w-none object-cover"
-          style={{ left: "-79.26%", top: "-5.71%", height: "44.8%", width: "258.52%" }}
+        <div
+          className="absolute bg-cover bg-center bg-no-repeat"
+          style={{
+            left: "-79.26%",
+            top: "-5.71%",
+            height: "44.8%",
+            width: "258.52%",
+            backgroundImage: `url("${A}mobile-hero.png")`,
+          }}
         />
         <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0) 36.212%, #000 46.277%, rgba(0,0,0,.75) 70.986%, #fff 100%)" }} />
       </div>
@@ -94,7 +95,7 @@ export default function NeoMainImageMobile() {
       <div className="absolute left-5 right-5 top-[415.83px] flex flex-col items-start gap-3 min-[640px]:max-[1023px]:left-8 min-[640px]:max-[1023px]:right-8 min-[640px]:max-[1023px]:top-[240px] min-[640px]:max-[1023px]:gap-4">
         <div className="flex w-full items-end justify-between">
           <div className="flex shrink-0 items-center gap-[6px]">
-            <Image src={`${A}logo.svg`} alt="" width={14} height={14} />
+            <DecorativeIcon src={`${A}logo.svg`} className="size-[14px]" />
             <p className="font-sans text-[12px] leading-normal">NEO BY EULER</p>
           </div>
           {proofVisible && (
@@ -115,9 +116,9 @@ export default function NeoMainImageMobile() {
         <svg xmlns="http://www.w3.org/2000/svg" width="353" height="1" viewBox="0 0 353 1" fill="none" className="h-px w-[353px] max-w-full shrink-0" aria-hidden="true">
           <path opacity="0.5" d="M0 0.5H353" stroke="white" strokeOpacity="0.5" />
         </svg>
-        <h1 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-.64px] min-[640px]:max-[1023px]:text-[44px] min-[640px]:max-[1023px]:tracking-[-.88px]">
+        <h2 className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-.64px] min-[640px]:max-[1023px]:text-[44px] min-[640px]:max-[1023px]:tracking-[-.88px]">
           More trips.<br />Less kharcha.
-        </h1>
+        </h2>
         <div className="flex w-full items-start gap-3">
           <p className="min-w-0 flex-1 font-sans text-[12px] leading-normal">
             200+ km on one charge. Charge it at home on a normal 16-amp plug full in about 3.5 hours.
@@ -145,34 +146,30 @@ export default function NeoMainImageMobile() {
       <div id="vehicles" className="absolute left-1/2 top-[926.67px] h-[774px] w-[calc(100vw_-_20px)] max-w-[373px] -translate-x-1/2 overflow-hidden rounded-[12px] min-[640px]:max-[1023px]:top-[850px] min-[640px]:max-[1023px]:h-[660px] min-[640px]:max-[1023px]:w-[calc(100vw_-_64px)] min-[640px]:max-[1023px]:max-w-[900px]">
         {vehicle === "HiCITY" ? (
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-[12px] bg-[#111]">
-            <Image
-              src={`${A}showcase-hicity-v2.png`}
-              alt=""
-              fill
-              sizes="(max-width: 639px) 373px, 900px"
-              className="object-cover object-[24%_top] min-[640px]:object-[center_top]"
-              priority
+            <div
+              className="size-full bg-cover bg-[24%_top] bg-no-repeat min-[640px]:bg-top"
+              style={{ backgroundImage: `url("${A}showcase-hicity-v2.png")` }}
             />
           </div>
         ) : (
           <>
             <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-[12px] bg-white">
-              <Image src={`${A}mobile-showcase-bg.png`} alt="" width={2036} height={2108} sizes="210vw" className="absolute max-w-none object-cover" style={{ left: "-57.48%", top: "-7.26%", width: "214.96%", height: "107.25%" }} />
+              <div className="absolute bg-cover bg-center bg-no-repeat" style={{ left: "-57.48%", top: "-7.26%", width: "214.96%", height: "107.25%", backgroundImage: `url("${A}mobile-showcase-bg.png")` }} />
               <div className="absolute inset-0 bg-black/[.12]" />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute -top-5 left-0 h-[794px] w-full overflow-hidden">
-              <Image src={`${A}mobile-showcase-layer-1.png`} alt="" width={2036} height={2150} sizes="210vw" className="absolute max-w-none object-cover" style={{ left: "-53.87%", top: "-7.42%", width: "207.74%", height: "107.38%" }} />
+              <div className="absolute bg-cover bg-center bg-no-repeat" style={{ left: "-53.87%", top: "-7.42%", width: "207.74%", height: "107.38%", backgroundImage: `url("${A}mobile-showcase-layer-1.png")` }} />
               <div className="absolute inset-0 bg-black/[.32]" />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute -top-[19.67px] left-0 h-[762px] w-full overflow-hidden">
-              <Image src={`${A}mobile-showcase-layer-2.png`} alt="" width={2036} height={2078} sizes="210vw" className="absolute max-w-none object-cover" style={{ left: "-57.48%", top: "-7.42%", width: "214.96%", height: "107.39%" }} />
+              <div className="absolute bg-cover bg-center bg-no-repeat" style={{ left: "-57.48%", top: "-7.42%", width: "214.96%", height: "107.39%", backgroundImage: `url("${A}mobile-showcase-layer-2.png")` }} />
             </div>
           </>
         )}
 
         <div className="absolute left-5 right-0 top-[20.33px] flex flex-col items-start gap-3 min-[640px]:max-[1023px]:left-8 min-[640px]:max-[1023px]:top-7">
           <div className="flex items-center gap-[6px]">
-            <Image src={`${A}logo.svg`} alt="" width={14} height={14} />
+            <DecorativeIcon src={`${A}logo.svg`} className="size-[14px]" />
             <span className="font-sans text-[12px] leading-normal">OUR VEHICLES</span>
           </div>
           <h2 className="whitespace-nowrap font-display text-[28px] font-semibold leading-[1.15] tracking-[-.56px] min-[640px]:max-[1023px]:text-[36px]">Meet the Neo family.</h2>
@@ -187,7 +184,7 @@ export default function NeoMainImageMobile() {
                 <div className="bg-[#f3f4f5] rounded-[6.146px] size-[36px] overflow-hidden flex items-center justify-center shrink-0" data-node-id="4705:9500">
                   <Image
                     src={vehicle === "HiRANGE" ? `${A}pill-thumb-hirange.png` : `${A}pill-thumb-hicity.png`}
-                    alt=""
+                    alt={vehicle === "HiRANGE" ? "Neo HiRANGE" : "Neo HiCITY"}
                     width={28}
                     height={28}
                     className="object-contain"
@@ -222,7 +219,7 @@ export default function NeoMainImageMobile() {
                     <div className="bg-[#f3f4f5] size-[28px] rounded-[5px] shrink-0 flex items-center justify-center overflow-hidden">
                       <Image
                         src={vKey === "HiRANGE" ? `${A}pill-thumb-hirange.png` : `${A}pill-thumb-hicity.png`}
-                        alt=""
+                        alt={vKey === "HiRANGE" ? "Neo HiRANGE" : "Neo HiCITY"}
                         width={22}
                         height={22}
                         className="object-contain"
@@ -280,7 +277,7 @@ export default function NeoMainImageMobile() {
               <span aria-hidden="true" className="relative size-[18px] shrink-0 overflow-clip">
                 <span className="absolute inset-[20.83%]">
                   <span className="absolute inset-[-7.14%_-7.16%]">
-                    <Image src={`${A}compare-icon.svg`} alt="" width={16} height={16} className="block size-full max-w-none" />
+                    <DecorativeIcon src={`${A}compare-icon.svg`} className="size-full" />
                   </span>
                 </span>
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface SpecRow {
   label: string;
@@ -108,11 +109,9 @@ export default function NeoProductSpecs() {
           <div className="flex flex-col items-start gap-[12px] lg:gap-[14px]" data-node-id="4099:9945">
             <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4099:10116">
               <div className="relative size-[14px] shrink-0" data-node-id="4304:8808">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/neo-logo-icon.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </div>
               <p
@@ -157,11 +156,9 @@ export default function NeoProductSpecs() {
                 data-node-id="4100:10471"
               >
                 <span className="relative h-[14px] w-[22px]">
-                  <img
-                    alt=""
-                    aria-hidden
+                  <DecorativeIcon
                     src="/assets/neo/product/arrow-white.svg"
-                    className="block size-full max-w-none"
+                    className="size-full"
                   />
                 </span>
               </span>
@@ -180,10 +177,9 @@ export default function NeoProductSpecs() {
             className="pointer-events-none absolute left-1/2 top-[12px] h-[425px] w-[1257px] -translate-x-1/2"
             data-node-id="4099:9965"
           >
-            <img
-              alt=""
+            <DecorativeIcon
               src="/assets/neo/product/specs-panel-subtract.svg"
-              className="block size-full max-w-none"
+              className="size-full"
             />
           </div>
 
@@ -233,7 +229,7 @@ export default function NeoProductSpecs() {
                 <div className="flex h-[32px] w-full shrink-0 items-center justify-between px-[2px] py-[4px]">
                   <div className="flex items-center gap-[10px]">
                     <div className="flex size-[32px] shrink-0 items-center justify-center rounded-[8px] bg-[#f2f2f2] p-[6px]">
-                      <img alt="" aria-hidden src={row.icon} className="size-[20px]" />
+                      <DecorativeIcon src={row.icon} fit="contain" className="size-[20px]" />
                     </div>
                     <p className="font-sans text-[16px] font-bold capitalize leading-normal text-white whitespace-nowrap">
                       {row.label}
@@ -331,7 +327,7 @@ export default function NeoProductSpecs() {
                   <div className="flex h-[26px] w-full items-center justify-between px-[2px]">
                     <div className="flex items-center gap-[8px]">
                       <div className="flex size-[26px] shrink-0 items-center justify-center rounded-[3.25px] bg-[#eff3f8]">
-                        <img alt="" aria-hidden src={row.icon} className="size-[16px]" />
+                        <DecorativeIcon src={row.icon} fit="contain" className="size-[16px]" />
                       </div>
                       <span className="font-sans text-[12px] font-bold capitalize leading-normal text-white whitespace-nowrap">
                         {row.label}
@@ -360,9 +356,7 @@ export default function NeoProductSpecs() {
               Download spec sheet
             </span>
             <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/arrow-white.svg"
                 className="h-[11.789px] w-[18.526px]"
               />

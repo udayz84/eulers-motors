@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import DealerLocator, { Dealer, ChargingStation, ServiceCenter } from "@/components/sections/DealerLocator";
@@ -11,13 +11,13 @@ const ASSET = "/assets/dealer-locator-hero/";
 function SupportBadge({ text = "Support" }: { text?: string }) {
   return (
     <div className="relative flex h-5 items-center gap-1 lg:h-[21px] lg:gap-[6px]">
-      <Image src={`${ASSET}desktop-support-left.svg`} alt="" width={149} height={21} aria-hidden="true" className="absolute left-[3px] top-0 hidden h-[21px] w-[149px] lg:block" />
-      <Image src={`${ASSET}desktop-support-right.svg`} alt="" width={19} height={21} aria-hidden="true" className="relative hidden h-[21px] w-[19px] lg:block" />
+      <DecorativeIcon src={`${ASSET}desktop-support-left.svg`} className="absolute left-[3px] top-0 hidden h-[21px] w-[149px] lg:block" />
+      <DecorativeIcon src={`${ASSET}desktop-support-right.svg`} className="relative hidden h-[21px] w-[19px] lg:block" />
       <span aria-hidden="true" className="absolute left-[3.43px] top-[2px] block h-4 w-[116.978px] lg:hidden">
-        <Image src={`${ASSET}mobile-support-left.svg`} alt="" width={114.561} height={16} className="absolute left-[1.03%] top-0 max-w-none" />
+        <DecorativeIcon src={`${ASSET}mobile-support-left.svg`} className="absolute left-[1.03%] top-0 h-4 w-[114.561px]" />
       </span>
       <span aria-hidden="true" className="relative flex h-4 w-[14.794px] shrink-0 lg:hidden">
-        <Image src={`${ASSET}mobile-support-right.svg`} alt="" width={14.1899} height={16} className="absolute left-[4.08%] top-0 max-w-none" />
+        <DecorativeIcon src={`${ASSET}mobile-support-right.svg`} className="absolute left-[4.08%] top-0 h-4 w-[14.19px]" />
       </span>
       <span className="relative font-sans text-xs font-bold uppercase leading-normal tracking-[0.6px] text-white lg:text-sm lg:tracking-[0.7px]">{text}</span>
     </div>
@@ -251,9 +251,11 @@ export default function DealerLocatorHero({
           backgroundRepeat: "no-repeat",
         }}
       />
-      <div className="absolute inset-0 lg:hidden" aria-hidden="true">
-        <Image src={`${ASSET}mobile-texture.webp`} alt="" fill sizes="393px" className="object-fill object-bottom" />
-      </div>
+      <div
+        className="absolute inset-0 bg-bottom bg-no-repeat lg:hidden"
+        style={{ backgroundImage: `url("${ASSET}mobile-texture.webp")`, backgroundSize: "100% 100%" }}
+        aria-hidden="true"
+      />
       <div className="absolute left-[calc(50%+6.5px)] top-[428.54px] h-[1129.558px] w-[4141.919px] -translate-x-1/2 rounded-full bg-white blur-[220.45px] lg:left-[-859.81px] lg:top-[780.1px] lg:h-[984.503px] lg:w-[3610.026px]" aria-hidden="true" />
       <div className="absolute hidden left-[calc(100%+859.81px)] top-[780.1px] h-[984.503px] w-[3610.026px] -translate-x-1/2 rounded-full bg-white blur-[220.45px] lg:block" aria-hidden="true" />
       <div
@@ -291,13 +293,7 @@ export default function DealerLocatorHero({
                 See Euler Prime
               </p>
               <div className="h-[14px] relative shrink-0 w-[22px]">
-                <Image
-                  src={`${ASSET}arrow-desktop.svg`}
-                  alt=""
-                  width={22}
-                  height={14}
-                  className="block max-w-none size-full"
-                />
+                <DecorativeIcon src={`${ASSET}arrow-desktop.svg`} className="size-full" />
               </div>
             </a>
             <div className="flex flex-col gap-[2px] items-start justify-center relative shrink-0 text-center text-white whitespace-nowrap">
@@ -320,13 +316,7 @@ export default function DealerLocatorHero({
                 Book a Service
               </p>
               <div className="h-[9.333px] relative shrink-0 w-[14.667px]">
-                <Image
-                  src={`${ASSET}arrow-mobile.svg`}
-                  alt=""
-                  width={14.667}
-                  height={9.333}
-                  className="block max-w-none size-full"
-                />
+                <DecorativeIcon src={`${ASSET}arrow-mobile.svg`} className="size-full" />
               </div>
             </a>
             <div className="flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center text-white whitespace-nowrap">

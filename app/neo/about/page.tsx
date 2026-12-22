@@ -12,12 +12,16 @@ import NeoAboutESG from "@/components/sections/neo-about/NeoAboutESG";
 import NeoAboutReports from "@/components/sections/neo-about/NeoAboutReports";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoFooter from "@/components/sections/NeoFooter";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About NEO | Built around the people who keep India moving",
   description:
     "We build electric vehicles around the needs of the people who drive them every day. Learn about NEO by Euler.",
-};
+  canonicalPath: "/neo/about",
+  siteName: "NEO by Euler",
+  fallbackImage: "/assets/neo/about/hero-bg.png",
+});
 
 export default function NeoAboutPage() {
   return (

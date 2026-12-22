@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { StrapiStat, StrapiTechnologyProofSection } from "@/types/strapi";
 
@@ -31,17 +32,17 @@ export default function TechProof({ data }: TechProofProps) {
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -right-[423.63px] -top-[484.67px] h-[1381.96px] w-[1381.96px]">
-            <img src={`${A}/proof-rings.svg`} alt="" width="1381.96" height="1381.96" className="absolute -left-[23.16px] -top-[23.16px] max-w-none" />
+            <DecorativeIcon src={`${A}/proof-rings.svg`} className="absolute -left-[23.16px] -top-[23.16px] size-[1381.96px]" />
           </div>
           <div className="absolute left-1/2 top-[254.71px] h-[906.379px] w-[2899.52px] -translate-x-1/2">
-            <img src={`${A}/proof-glow.svg`} alt="" width="2899.52" height="906.379" className="absolute left-0 top-0 max-w-none" />
+            <DecorativeIcon src={`${A}/proof-glow.svg`} className="absolute left-0 top-0 h-[906.379px] w-[2899.52px]" />
           </div>
         </div>
         <div className="absolute left-1/2 top-[40px] flex max-w-[480px] -translate-x-1/2 flex-col items-center justify-center gap-3 md:top-[44px] lg:top-[50.53px] lg:gap-4">
           {eyebrow && (
             <div className="relative flex items-center gap-[6px]">
-              <img src={`${A}/proof-mark.svg`} alt="" width="146.405" height="20.3555" className="absolute left-[3.43px] top-0 max-w-none" />
-              <img src={`${A}/proof-mark-small.svg`} alt="" width="18.2171" height="20.3555" className="relative max-w-none" />
+              <DecorativeIcon src={`${A}/proof-mark.svg`} className="absolute left-[3.43px] top-0 h-[20.3555px] w-[146.405px]" />
+              <DecorativeIcon src={`${A}/proof-mark-small.svg`} className="relative h-[20.3555px] w-[18.2171px]" />
               <span className="relative whitespace-nowrap font-sans text-[14px] font-bold uppercase tracking-[0.7px] text-white">{eyebrow}</span>
             </div>
           )}
@@ -70,7 +71,7 @@ export default function TechProof({ data }: TechProofProps) {
                   </div>
                   {i < stats.length - 1 && (
                     <span aria-hidden="true" className="flex h-[50px] w-0 shrink-0 items-center justify-center md:h-[62px]">
-                      <img src={`${A}/proof-divider.svg`} alt="" width="62" height="1" className="h-px w-[62px] max-w-none rotate-90" />
+                      <DecorativeIcon src={`${A}/proof-divider.svg`} className="h-px w-[62px] rotate-90" />
                     </span>
                   )}
                 </Fragment>
@@ -83,7 +84,7 @@ export default function TechProof({ data }: TechProofProps) {
       {/* Mobile view */}
       <div className="relative mx-auto min-h-[396px] w-full max-w-[480px] overflow-clip md:hidden">
         <div className="absolute right-[-384.58px] top-[46.58px] size-[723.542px]">
-          <img src={`${A}/proof__imgFrame1618873618.svg`} alt="" className="absolute inset-[-1.73%] size-full max-w-none" />
+          <DecorativeIcon src={`${A}/proof__imgFrame1618873618.svg`} className="absolute inset-[-1.73%] size-full" />
         </div>
 
         <div className="relative flex flex-col items-start gap-[10px] px-[33px] py-6">

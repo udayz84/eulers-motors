@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { DealerContactSectionData, StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 import {
@@ -48,22 +48,8 @@ function ContactCard({
       className={`flex min-h-[58px] items-center gap-[10px] rounded-[8px] bg-[#f3f4f5] p-2 lg:min-h-[98px] lg:gap-6 lg:rounded-2xl lg:p-5 ${mobileOrder}`}
     >
       <div className="flex size-[42px] shrink-0 items-center justify-center rounded-[5.88px] bg-[#0c2c66] lg:size-[58px] lg:rounded-[8.12px] lg:bg-white">
-        <Image
-          src={mobileSrc}
-          alt=""
-          width={16}
-          height={16}
-          aria-hidden="true"
-          className="lg:hidden"
-        />
-        <Image
-          src={desktopSrc}
-          alt=""
-          width={24}
-          height={24}
-          aria-hidden="true"
-          className="hidden lg:block"
-        />
+        <DecorativeIcon src={mobileSrc} className="size-4 lg:hidden" />
+        <DecorativeIcon src={desktopSrc} className="hidden size-6 lg:block" />
       </div>
       <div className="min-w-0 text-[#121212]">
         <p className="font-sans text-sm font-bold leading-[1.15] tracking-[-0.28px] lg:text-base lg:tracking-[-0.32px]">
@@ -167,13 +153,9 @@ function SelectField({
             </option>
           ))}
         </select>
-        <Image
+        <DecorativeIcon
           src={`${ASSET}chevron.svg`}
-          alt=""
-          width={12}
-          height={7}
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+          className="pointer-events-none absolute right-4 top-1/2 h-[7px] w-3 -translate-y-1/2"
         />
       </span>
     </label>
@@ -430,32 +412,19 @@ export default function DealerContactSection({
     <section id="contact" className="relative isolate mx-auto flex min-h-[678px] w-full overflow-hidden bg-white px-5 py-6 sm:px-8 lg:min-h-[789.477px] lg:w-[1440px] lg:max-w-full lg:items-center lg:justify-between lg:px-20 lg:pt-16 lg:pb-[42px]">
       {mobileBgSrc && (
         <div
-          className="pointer-events-none absolute inset-0 -z-10 block lg:hidden"
+          className="pointer-events-none absolute inset-0 -z-10 block bg-cover bg-center bg-no-repeat opacity-20 lg:hidden"
+          style={{ backgroundImage: `url("${mobileBgSrc}")` }}
           aria-hidden="true"
-        >
-          <Image
-            src={mobileBgSrc}
-            alt=""
-            fill
-            sizes="100vw"
-            className="size-full object-cover opacity-20"
-          />
-        </div>
+        />
       )}
       <div
         className="pointer-events-none absolute left-[72px] top-[203.55px] -z-10 hidden h-[441px] w-[631px] max-w-[55vw] lg:block"
         aria-hidden="true"
       >
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src={bgImageSrc}
-            alt=""
-            width={631}
-            height={441}
-            sizes="631px"
-            className="size-full object-cover"
-          />
-        </div>
+        <div
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${bgImageSrc}")` }}
+        />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_65.285%,white_100%),linear-gradient(270deg,transparent_71.138%,white_100%),linear-gradient(0deg,transparent_69.07%,white_100%),linear-gradient(180deg,transparent_51.97%,white_99.827%)]" />
       </div>
 
@@ -464,39 +433,11 @@ export default function DealerContactSection({
           <div className="order-1 mb-6 flex flex-col gap-[14px] lg:order-none lg:mb-0 lg:gap-4">
             <div className="relative flex h-4 items-center gap-1 pl-1 lg:h-[21px] lg:gap-1.5 w-fit">
               <div className="absolute inset-0 -left-1 -right-2">
-                <Image
-                  src={`${ASSET}decor-left-mobile.svg`}
-                  alt=""
-                  fill
-                  sizes="250px"
-                  aria-hidden="true"
-                  className="object-fill lg:hidden"
-                />
-                <Image
-                  src={`${ASSET}decor-left.svg`}
-                  alt=""
-                  fill
-                  sizes="350px"
-                  aria-hidden="true"
-                  className="hidden object-fill lg:block"
-                />
+                <DecorativeIcon src={`${ASSET}decor-left-mobile.svg`} className="size-full lg:hidden" />
+                <DecorativeIcon src={`${ASSET}decor-left.svg`} className="hidden size-full lg:block" />
               </div>
-              <Image
-                src={`${ASSET}decor-right-mobile.svg`}
-                alt=""
-                width={15}
-                height={16}
-                aria-hidden="true"
-                className="relative h-4 w-[15px] shrink-0 lg:hidden"
-              />
-              <Image
-                src={`${ASSET}decor-right.svg`}
-                alt=""
-                width={19}
-                height={21}
-                aria-hidden="true"
-                className="relative hidden h-[21px] w-[19px] shrink-0 lg:block"
-              />
+              <DecorativeIcon src={`${ASSET}decor-right-mobile.svg`} className="relative h-4 w-[15px] lg:hidden" />
+              <DecorativeIcon src={`${ASSET}decor-right.svg`} className="relative hidden h-[21px] w-[19px] lg:block" />
               <span className="relative font-sans text-xs font-bold uppercase tracking-[0.6px] text-[#0e2f6d] lg:text-sm lg:tracking-[0.7px] pr-2 whitespace-nowrap">
                 {eyebrow}
               </span>
@@ -652,22 +593,8 @@ export default function DealerContactSection({
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-5 font-display text-xs font-bold text-white lg:h-[50.477px] lg:w-full lg:px-6 lg:text-base lg:font-semibold hover:bg-black transition-colors cursor-pointer disabled:opacity-60 disabled:hover:bg-[#121212]"
               >
                 <span>{currentTab.cta}</span>
-                <Image
-                  src={`${ASSET}arrow-mobile.svg`}
-                  alt=""
-                  width={19}
-                  height={13}
-                  aria-hidden="true"
-                  className="lg:hidden"
-                />
-                <Image
-                  src={`${ASSET}arrow.svg`}
-                  alt=""
-                  width={22}
-                  height={14}
-                  aria-hidden="true"
-                  className="hidden lg:block"
-                />
+                <DecorativeIcon src={`${ASSET}arrow-mobile.svg`} className="h-[13px] w-[19px] lg:hidden" />
+                <DecorativeIcon src={`${ASSET}arrow.svg`} className="hidden h-[14px] w-[22px] lg:block" />
               </button>
               {submitted ? (
                 <p className="w-full text-center font-sans text-xs font-medium leading-normal text-[#0c2c66]">

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { ChargingContactSectionData } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
 import { submitLead, currentPagePath } from "@/lib/leads";
@@ -50,7 +50,7 @@ function ContactCard({
   return (
     <div className="flex shrink-0 items-center gap-6 rounded-2xl bg-[#f3f4f5] p-5">
       <span className="flex size-[58px] shrink-0 items-center justify-center rounded-[8.12px] bg-white">
-        <Image src={`${asset}${iconFile}`} alt="" width={24} height={24} aria-hidden="true" />
+        <DecorativeIcon src={`${asset}${iconFile}`} className="size-6" />
       </span>
       <div className="flex flex-col gap-[6px] whitespace-nowrap leading-[1.15] text-[#121212]">
         <p className="font-sans text-[16px] font-bold tracking-[-0.32px]">{title}</p>
@@ -259,19 +259,13 @@ function InputField({
 function NextStepBadge({ text = "Next step" }: { text?: string }) {
   return (
     <div className="relative flex h-[20.355px] items-center gap-[6px]">
-      <Image
+      <DecorativeIcon
         src={`${asset}badge-left.svg`}
-        alt=""
-        width={149}
-        height={21}
         className="absolute left-[3.43px] top-0 h-[20.355px] w-[148.821px]"
       />
       <span className="relative h-[20.355px] w-[18.821px] shrink-0">
-        <Image
+        <DecorativeIcon
           src={`${asset}badge-right.svg`}
-          alt=""
-          width={18.2171}
-          height={20.3555}
           className="absolute inset-y-0 left-[3.21%] h-[20.355px] w-[18.217px]"
         />
       </span>
@@ -418,15 +412,10 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
   return (
     <section className="relative isolate mx-auto flex h-auto w-full max-w-[1440px] flex-col items-stretch overflow-hidden bg-white p-0 lg:h-[611px] lg:flex-row lg:items-end lg:justify-between lg:px-20 lg:pt-16 lg:pb-[42px]">
       <div className="pointer-events-none absolute left-[72px] top-[189.55px] -z-10 hidden h-[441px] w-[631px] lg:block" aria-hidden="true">
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src={bgImageSrc}
-            alt=""
-            fill
-            sizes="631px"
-            className="scale-[1.002] object-cover"
-          />
-        </div>
+        <div
+          className="absolute inset-0 scale-[1.002] bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${bgImageSrc}")` }}
+        />
         <div
           className="absolute inset-0"
           style={{
@@ -533,7 +522,7 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
             className="flex h-[50.477px] w-fit cursor-pointer items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-6 font-display text-[16px] font-semibold leading-none text-white hover:bg-black transition-colors disabled:opacity-60 disabled:hover:bg-[#121212]"
           >
             {ctaLabel}
-            <Image src={`${asset}arrow.svg`} alt="" width={22} height={14} aria-hidden="true" />
+            <DecorativeIcon src={`${asset}arrow.svg`} className="h-[14px] w-[22px]" />
           </button>
           {submitState === "submitted" && (
             <p className="font-sans text-[14px] font-medium leading-normal text-[#0e2f6d]">{THANK_YOU_MESSAGE}</p>
@@ -549,20 +538,10 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
         <div className="flex flex-col gap-[14px] items-start relative shrink-0 w-full">
           <div className="flex gap-[4px] items-center relative shrink-0 w-full">
             <div className="absolute h-[16px] left-[3.43px] top-0 w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/next-step-rect-1.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
+              <DecorativeIcon src="/assets/about-euler/next-step-rect-1.svg" fit="cover" className="size-full" />
             </div>
             <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/next-step-rect-2.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
+              <DecorativeIcon src="/assets/about-euler/next-step-rect-2.svg" fit="cover" className="size-full" />
             </div>
             <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
               Next step
@@ -662,12 +641,7 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
                   {ctaLabel}
                 </span>
                 <div className="h-[12px] relative shrink-0 w-[18px]">
-                  <Image
-                    src="/assets/about-euler/next-step-arrow.svg"
-                    alt=""
-                    fill
-                    className="object-contain"
-                  />
+                  <DecorativeIcon src="/assets/about-euler/next-step-arrow.svg" fit="contain" className="size-full" />
                 </div>
               </button>
               {submitState === "submitted" ? (
@@ -699,12 +673,7 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
                 <div className="flex w-full items-center gap-3 rounded-[8px] sm:rounded-xl bg-[#f3f4f5] p-2.5 sm:p-3 hover:bg-[#e9ebed] transition-colors">
                   <div className="bg-[#0c2c66] relative rounded-[6px] sm:rounded-lg shrink-0 size-[42px] sm:size-[46px] flex items-center justify-center">
                     <div className="relative size-[18px]">
-                      <Image
-                        src={iconAsset}
-                        alt=""
-                        fill
-                        className="object-contain"
-                      />
+                      <DecorativeIcon src={iconAsset} fit="contain" className="size-full" />
                     </div>
                   </div>
                   <div className="flex flex-col gap-0.5 items-start justify-center leading-[1.2] text-[#121212]">

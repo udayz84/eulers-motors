@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export interface DealerOpportunityBannerProps {
   eyebrow?: string;
@@ -113,12 +114,8 @@ export default function DealerOpportunityBanner({
                     className="group flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] bg-[#121212] px-6 font-display text-xs font-semibold leading-none text-white shadow-md transition-all hover:bg-black hover:shadow-lg sm:h-12 sm:flex-initial sm:px-7 sm:text-sm"
                   >
                     {primaryCtaLabel}
-                    <Image
+                    <DecorativeIcon
                       src="/assets/enterprise/btn-arrow2.svg"
-                      alt=""
-                      width={22}
-                      height={14}
-                      aria-hidden="true"
                       className="h-3 w-[18px] transition-transform group-hover:translate-x-0.5 sm:h-3.5 sm:w-[22px]"
                     />
                   </Link>

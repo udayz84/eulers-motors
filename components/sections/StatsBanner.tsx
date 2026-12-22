@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 export type Stat = {
   value: string;
@@ -75,12 +75,10 @@ export default function StatsBanner({ stats }: { stats?: Stat[] } = {}) {
       {/* desktop bg card — the exported 1440×251 "Banner image" fill: gradient +
           concentric rings + ellipse glows all baked in, so it replaces the flat
           #041231 (kept as fallback) and the separately-positioned SVG layers */}
-      <Image
-        src="/assets/products/banner-image.png"
-        alt=""
-        fill
-        sizes="1440px"
-        className="pointer-events-none hidden object-cover lg:block"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden bg-cover bg-center lg:block"
+        style={{ backgroundImage: "url('/assets/products/banner-image.png')" }}
       />
 
       {/* Mobile-only blue ombre glow */}
@@ -129,15 +127,10 @@ export default function StatsBanner({ stats }: { stats?: Stat[] } = {}) {
       {/* mobile rings (Figma 1:4599) — 723.542² at right -384.58 / top 46.58,
           painted above the content like the Figma layer order; clipped at the right edge */}
       <div aria-hidden className="absolute -right-[384.58px] top-[46.58px] size-[723.542px] lg:hidden">
-        <div className="absolute inset-[-1.73%]">
-          <Image
-            src="/assets/mobile/stats-concentric.svg"
-            alt=""
-            fill
-            sizes="749px"
-            className="pointer-events-none"
-          />
-        </div>
+        <div
+          className="pointer-events-none absolute inset-[-1.73%] bg-contain bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/assets/mobile/stats-concentric.svg')" }}
+        />
       </div>
     </section>
   );
@@ -165,12 +158,9 @@ function MobileCard({ stat, className }: { stat: Stat; className?: string }) {
 function DesktopDivider() {
   return (
     <span aria-hidden className="flex h-[62px] w-0 shrink-0 items-center justify-center">
-      <Image
+      <DecorativeIcon
         src="/assets/products/divider.svg"
-        alt=""
-        width={62}
-        height={1}
-        className="h-px w-[62px] max-w-none rotate-90"
+        className="h-px w-[62px] rotate-90"
       />
     </span>
   );
@@ -180,12 +170,9 @@ function DesktopDivider() {
 function MobileDivider() {
   return (
     <span aria-hidden className="flex h-[43.4px] w-0 shrink-0 items-center justify-center">
-      <Image
+      <DecorativeIcon
         src="/assets/mobile/stats-divider.svg"
-        alt=""
-        width={44}
-        height={1}
-        className="h-[0.7px] w-[43.4px] max-w-none rotate-90"
+        className="h-[0.7px] w-[43.4px] rotate-90"
       />
     </span>
   );

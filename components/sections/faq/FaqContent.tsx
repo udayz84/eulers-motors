@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiFaqFaqsSection, StrapiFaqPageItem } from "@/types/strapi";
 
 interface CategoryMeta {
@@ -137,27 +137,18 @@ export default function FaqContent({ data }: { data?: StrapiFaqFaqsSection }) {
         <div className="relative flex w-[373px] max-w-[calc(100vw_-_20px)] self-center flex-col items-center gap-4 sm:w-full sm:max-w-full sm:self-auto sm:gap-5 md:gap-[20px]">
           {/* Tapered Frosted Filter Tray Background on Desktop / Wide Tablets (Figma 3538:26363) */}
           <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-[9.75px] left-1/2 hidden h-[76px] w-[811px] -translate-x-1/2 select-none min-[880px]:block"
-          >
-            <Image
-              src="/assets/faq/filter-tray.svg"
-              alt=""
-              width={811}
-              height={76}
-              className="size-full object-contain"
-            />
-          </div>
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[9.75px] left-1/2 hidden h-[76px] w-[811px] -translate-x-1/2 select-none bg-contain bg-center bg-no-repeat min-[880px]:block"
+            style={{ backgroundImage: "url('/assets/faq/filter-tray.svg')" }}
+          />
 
           {/* Search Row Input Box (Figma 3538:26364 / 2979:8417) */}
           <div className="relative z-10 flex h-[42px] w-full items-center justify-between rounded-[50px] border border-black/[0.06] bg-[#f3f4f5] px-3.5 py-1 sm:h-[46px] sm:rounded-[500px] sm:border-black/[0.04] sm:py-[3px] sm:pl-4 sm:pr-3 sm:drop-shadow-[0px_2px_2px_rgba(0,0,0,0.1)] lg:h-[46px] lg:rounded-[500px] lg:border-black/[0.04] lg:py-[3px] lg:pl-4 lg:pr-[3px] lg:drop-shadow-[0px_2px_4px_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center gap-2.5 sm:gap-3">
               <div className="flex size-4 shrink-0 items-center justify-center sm:size-5">
-                <Image
+                <DecorativeIcon
                   src="/assets/faq/icon-search.svg"
-                  alt=""
-                  width={18}
-                  height={18}
+                  fit="contain"
                   className="size-3.5 opacity-80 sm:size-[18px]"
                 />
               </div>
@@ -295,22 +286,16 @@ export default function FaqContent({ data }: { data?: StrapiFaqFaqsSection }) {
                           {faq.title}
                         </span>
                         <span className="relative flex size-5 shrink-0 items-center justify-center sm:size-5.5 md:size-6">
-                          <Image
+                          <DecorativeIcon
                             src="/assets/faq/icon-plus.svg"
-                            alt=""
-                            width={24}
-                            height={24}
-                            aria-hidden
+                            fit="contain"
                             className={`absolute size-5 select-none transition-all duration-300 sm:size-5.5 md:size-6 ${
                               isOpen ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
                             }`}
                           />
-                          <Image
+                          <DecorativeIcon
                             src="/assets/faq/icon-minus.svg"
-                            alt=""
-                            width={24}
-                            height={24}
-                            aria-hidden
+                            fit="contain"
                             className={`absolute size-5 select-none transition-all duration-300 sm:size-5.5 md:size-6 ${
                               isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                             }`}

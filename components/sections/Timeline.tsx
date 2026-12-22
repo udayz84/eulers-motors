@@ -308,22 +308,16 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
           <div className="flex flex-col gap-[14px] w-full max-w-[680px]">
             {/* Eyebrow */}
             <div className="content-stretch flex gap-[4px] items-center relative shrink-0 w-full">
-              <div className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] overflow-hidden">
-                <Image
-                  src="/assets/timeline/mobile-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-                <Image
-                  src="/assets/timeline/mobile-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/timeline/mobile-rect-1.svg')" }}
+              />
+              <div
+                aria-hidden="true"
+                className="h-[16px] relative shrink-0 w-[14.794px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/timeline/mobile-rect-2.svg')" }}
+              />
               <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
                 {eyebrow}
               </p>
@@ -401,7 +395,7 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
                     <div className="absolute inset-0 overflow-hidden">
                       <Image
                         src={item.mobileImage}
-                        alt=""
+                        alt={item.title || `${item.year} milestone`}
                         fill
                         className="h-[234.09%] left-[0.02%] top-[-53.68%] w-[99.95%] object-cover"
                       />
@@ -435,22 +429,16 @@ export default function Timeline({ sectionData, milestones }: TimelineProps = {}
           <div className="flex w-full flex-col items-center gap-4 text-center">
             {/* Eyebrow */}
             <div className="relative inline-flex items-center gap-[6px]">
-              <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                <Image
-                  src="/assets/timeline/desktop-rect-1.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                <Image
-                  src="/assets/timeline/desktop-rect-2.svg"
-                  alt=""
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/timeline/desktop-rect-1.svg')" }}
+              />
+              <div
+                aria-hidden="true"
+                className="h-[20.355px] relative shrink-0 w-[18.821px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/timeline/desktop-rect-2.svg')" }}
+              />
               <p className="relative shrink-0 font-sans text-[14px] font-bold uppercase leading-normal tracking-[0.7px] text-white">
                 {eyebrow}
               </p>

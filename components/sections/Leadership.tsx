@@ -41,27 +41,21 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
       <div className="mx-auto flex w-full max-w-[680px] flex-col items-center gap-[24px] sm:gap-[32px] px-5 sm:px-8 py-[24px] sm:py-[40px] lg:hidden">
         {/* Header */}
         <div className="flex flex-col gap-[14px] items-start w-full">
-          <div className="flex gap-[4px] items-center relative shrink-0 w-full">
-            <div className="absolute h-[16px] left-[3.15px] top-0 w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/leader-rect-1.svg"
-                alt=""
-                fill
-                className="object-cover"
+            <div className="content-stretch flex gap-[4px] items-center relative shrink-0 w-full">
+              <div
+                aria-hidden="true"
+                className="absolute h-[16px] left-[3.15px] top-0 w-[116.978px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/leader-rect-1.svg')" }}
               />
-            </div>
-            <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/leader-rect-2.svg"
-                alt=""
-                fill
-                className="object-cover"
+              <div
+                aria-hidden="true"
+                className="h-[16px] relative shrink-0 w-[14.794px] bg-cover bg-no-repeat"
+                style={{ backgroundImage: "url('/assets/about-euler/leader-rect-2.svg')" }}
               />
+              <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
+                {eyebrow}
+              </p>
             </div>
-            <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
-              {eyebrow}
-            </p>
-          </div>
           <p className="font-display text-[28px] sm:text-[36px] font-semibold leading-[1.15] not-italic relative shrink-0 text-[#121212] tracking-[-0.56px] w-full">
             {title}
           </p>
@@ -97,7 +91,7 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
                     <div className="absolute inset-0 overflow-hidden rounded-[8px]">
                       {isCutoutAsset ? (
                         <div className="absolute" style={cropStyle}>
-                          <Image src={mobileImg} alt="" fill />
+                          <Image src={mobileImg} alt={member.name} fill />
                         </div>
                       ) : (
                         <Image src={mobileImg} alt={member.name} fill className="object-cover object-top" />
@@ -121,22 +115,16 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
           <div className="flex flex-[1_0_0] items-end justify-center min-w-px">
             <div className="flex flex-col gap-[16px] items-center justify-center">
               <div className="flex gap-[6px] items-center relative shrink-0">
-                <div className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] overflow-hidden">
-                  <Image
-                    src="/assets/about-euler/leader-desktop-rect-1.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="h-[20.355px] relative shrink-0 w-[18.821px] overflow-hidden">
-                  <Image
-                    src="/assets/about-euler/leader-desktop-rect-2.svg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute h-[20.355px] left-[3.43px] top-0 w-[148.821px] bg-cover bg-no-repeat"
+                  style={{ backgroundImage: "url('/assets/about-euler/leader-desktop-rect-1.svg')" }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="h-[20.355px] relative shrink-0 w-[18.821px] bg-cover bg-no-repeat"
+                  style={{ backgroundImage: "url('/assets/about-euler/leader-desktop-rect-2.svg')" }}
+                />
                 <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[14px] tracking-[0.7px] uppercase whitespace-nowrap">
                   {eyebrow}
                 </p>

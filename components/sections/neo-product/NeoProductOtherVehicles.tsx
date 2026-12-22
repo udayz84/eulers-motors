@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const STATS = [
   { label: "on one charge", value: "200", unit: "km", spaceBeforeUnit: true },
@@ -42,11 +43,9 @@ export default function NeoProductOtherVehicles() {
         >
           <div className="flex items-center gap-[6px]">
             <div className="relative size-[14px] shrink-0">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </div>
             <p className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap">
@@ -135,9 +134,7 @@ export default function NeoProductOtherVehicles() {
               See all vehicles
             </span>
             <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/arrow-white.svg"
                 className="h-[11.789px] w-[18.526px]"
               />
@@ -157,10 +154,9 @@ export default function NeoProductOtherVehicles() {
               "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.2) 24.792%, rgba(0, 0, 0, 0) 54.063%)",
           }}
         />
-        <img
-          alt=""
-          src="/assets/neo/product/other-vehicles-hicity.png"
-          className="hidden lg:block absolute inset-0 size-full max-w-none object-cover object-bottom"
+        <div
+          className="hidden lg:block absolute inset-0 size-full bg-cover bg-bottom bg-no-repeat"
+          style={{ backgroundImage: 'url("/assets/neo/product/other-vehicles-hicity.png")' }}
         />
       </div>
 
@@ -183,11 +179,9 @@ export default function NeoProductOtherVehicles() {
           <div className="flex flex-col items-start gap-[12px] lg:gap-[14px]" data-node-id="4168:9229">
             <div className="flex items-center gap-[12px]" data-node-id="4168:9230">
               <div className="relative size-[14px] shrink-0" data-node-id="4304:8824">
-                <img
-                  alt=""
-                  aria-hidden
+                <DecorativeIcon
                   src="/assets/neo/product/neo-logo-icon.svg"
-                  className="block size-full max-w-none"
+                  className="size-full"
                 />
               </div>
               <p
@@ -267,9 +261,7 @@ export default function NeoProductOtherVehicles() {
               className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]"
               data-node-id="4168:9259"
             >
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/arrow-white.svg"
                 className="h-[14px] w-[22px]"
               />

@@ -15,20 +15,21 @@ import {
   VERIFY_CMS,
 } from "@/lib/strapi/client";
 import { defaultServiceCentersPageData } from "@/lib/strapi/defaults/service-centers";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getServiceCentersPageData();
-  const seo = data?.seo;
-  return {
-    title: seo?.metaTitle || data?.hero?.title || "EV Service Centres | Euler Motors",
+  return buildPageMetadata({
+    title: data?.hero?.title || "EV Service Centres | Euler Motors",
     description:
-      seo?.metaDescription ||
       data?.hero?.subtitle ||
       "Find Euler Motors service centres for electric vehicle maintenance, repairs and support. Explore doorstep servicing with Euler Prime.",
-    keywords: seo?.keywords || "euler service center, commercial ev repairs, euler workshop, euler parts",
-  };
+    canonicalPath: "/service-centers",
+    seo: data?.seo,
+    keywords: "euler service center, commercial ev repairs, euler workshop, euler parts",
+  });
 }
 
 export default async function ServiceCentersPage() {

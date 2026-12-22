@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import ProductDetailView from "@/components/sections/products/ProductDetailView";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
+import { getProductMetadata } from "@/lib/product-seo";
 
-export const metadata: Metadata = {
-  title: "Turbo EV 1000 | Electric Cargo Vehicle",
-  description:
-    "Explore the Euler Turbo EV 1000, an electric cargo vehicle with up to 1,000 kg payload capacity. Discover its range, performance and features.",
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getProductMetadata("turbo-ev-1000");
+}
 
 export default function TurboPage() {
   return (

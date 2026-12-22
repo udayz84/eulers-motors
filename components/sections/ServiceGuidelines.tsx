@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Fragment } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import type { StrapiServiceGuidelines } from "@/types/strapi";
 
 const ASSET = "/assets/service-page/guidelines/";
@@ -29,40 +29,28 @@ function Eyebrow() {
     <div className="relative flex h-4 items-center gap-1 lg:h-[20.355px] lg:gap-1.5">
       {/* Swoosh underline */}
       <div className="absolute left-0 top-[0.33px] h-4 w-[116.978px] lg:hidden">
-        <Image
+        <DecorativeIcon
           src={`${ASSET}eyebrow-swoosh-mobile.svg`}
-          alt=""
-          width={114.561}
-          height={16}
-          className="absolute left-[1.205px] top-0 h-4 w-[114.561px] max-w-none"
+          className="absolute left-[1.205px] top-0 h-4 w-[114.561px]"
         />
       </div>
       <div className="absolute left-0 top-0 hidden h-[20.355px] w-[148.821px] lg:block">
-        <Image
+        <DecorativeIcon
           src={`${ASSET}eyebrow-swoosh-desktop.svg`}
-          alt=""
-          width={146.405}
-          height={20.355}
-          className="absolute left-[1.205px] top-0 h-[20.355px] w-[146.405px] max-w-none"
+          className="absolute left-[1.205px] top-0 h-[20.355px] w-[146.405px]"
         />
       </div>
       {/* Accent slash */}
       <div className="relative h-4 w-[14.794px] shrink-0 lg:hidden">
-        <Image
+        <DecorativeIcon
           src={`${ASSET}eyebrow-square-mobile.svg`}
-          alt=""
-          width={14.1899}
-          height={16}
-          className="absolute left-[0.604px] top-0 h-4 w-[14.1899px] max-w-none"
+          className="absolute left-[0.604px] top-0 h-4 w-[14.1899px]"
         />
       </div>
       <div className="relative hidden h-[20.355px] w-[18.821px] shrink-0 lg:block">
-        <Image
+        <DecorativeIcon
           src={`${ASSET}eyebrow-square-desktop.svg`}
-          alt=""
-          width={18.2171}
-          height={20.355}
-          className="absolute left-[0.604px] top-0 h-[20.355px] w-[18.2171px] max-w-none"
+          className="absolute left-[0.604px] top-0 h-[20.355px] w-[18.2171px]"
         />
       </div>
       <span className="relative font-sans text-xs font-bold uppercase leading-[16px] tracking-[0.6px] text-[#0e2f6d] lg:text-sm lg:leading-[19px] lg:tracking-[0.7px]">
@@ -88,17 +76,13 @@ function Badge({ tone }: { tone: "do" | "dont" }) {
             : "left-[12px] w-[93.892px] lg:left-[7px] lg:w-[120px]"
         }`}
       >
-        <Image
+        <DecorativeIcon
           src={`${ASSET}${isDont ? "badge-donts-mobile.svg" : "badge-dos-mobile.svg"}`}
-          alt=""
-          fill
-          className={`object-fill lg:hidden ${isDont ? "-scale-x-100" : ""}`}
+          className={`size-full lg:hidden ${isDont ? "-scale-x-100" : ""}`}
         />
-        <Image
+        <DecorativeIcon
           src={`${ASSET}${isDont ? "badge-donts-desktop.svg" : "badge-dos-desktop.svg"}`}
-          alt=""
-          fill
-          className="hidden object-fill lg:block"
+          className="hidden size-full lg:block"
         />
       </div>
       <span
@@ -156,19 +140,13 @@ function Icon({ tone }: { tone: "do" | "dont" }) {
 
   return (
     <>
-      <Image
+      <DecorativeIcon
         src={`${ASSET}${isDont ? "icon-cancel-mobile.svg" : "icon-check-mobile.svg"}`}
-        alt=""
-        width={20}
-        height={20}
-        className="h-[20px] w-[20px] lg:hidden"
+        className="size-5 lg:hidden"
       />
-      <Image
+      <DecorativeIcon
         src={`${ASSET}${isDont ? "icon-cancel.svg" : "icon-check.svg"}`}
-        alt=""
-        width={18}
-        height={18}
-        className="hidden h-[18px] w-[18px] lg:block"
+        className="hidden size-[18px] lg:block"
       />
     </>
   );

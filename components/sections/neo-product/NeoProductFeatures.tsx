@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 interface FeatureItem {
   id: string;
@@ -78,11 +79,9 @@ export default function NeoProductFeatures() {
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4100:10488">
             <div className="relative size-[14px] shrink-0" data-node-id="4304:8792">
-              <img
-                alt=""
-                aria-hidden
+              <DecorativeIcon
                 src="/assets/neo/product/neo-logo-icon.svg"
-                className="block size-full max-w-none"
+                className="size-full"
               />
             </div>
             <p
@@ -143,10 +142,9 @@ export default function NeoProductFeatures() {
                   >
                     <div className="-rotate-30 flex-none">
                       <div className="relative h-[107.94px] w-[316.002px]">
-                        <img
-                          alt=""
+                        <DecorativeIcon
                           src="/assets/neo/product/glow-green.svg"
-                          className="absolute inset-[-170.19%_-58.13%] block size-full max-w-none"
+                          className="absolute inset-[-170.19%_-58.13%] size-full"
                         />
                       </div>
                     </div>
@@ -159,10 +157,9 @@ export default function NeoProductFeatures() {
                   >
                     <div className="flex-none rotate-[-31.12deg]">
                       <div className="relative h-[106.013px] w-[328.66px]">
-                        <img
-                          alt=""
+                        <DecorativeIcon
                           src="/assets/neo/product/glow-blue.svg"
-                          className="absolute inset-[-173.28%_-55.89%] block size-full max-w-none"
+                          className="absolute inset-[-173.28%_-55.89%] size-full"
                         />
                       </div>
                     </div>
@@ -179,10 +176,9 @@ export default function NeoProductFeatures() {
                         isActive ? "bg-white" : "bg-[#121212]"
                       }`}
                     >
-                      <img
-                        alt=""
-                        aria-hidden
+                      <DecorativeIcon
                         src={item.icon}
+                        fit="contain"
                         className={`size-[24px] transition-all duration-300 ease-out ${
                           shouldInvertIcon ? "invert" : ""
                         }`}
@@ -264,10 +260,9 @@ export default function NeoProductFeatures() {
                     isActive ? "opacity-100" : "opacity-0"
                   }`}
                 >
-                  <img
-                    alt=""
+                  <DecorativeIcon
                     src="/assets/neo/product/glow-green.svg"
-                    className="absolute inset-[-69.07%_-61.05%] block size-full max-w-none"
+                    className="absolute inset-[-69.07%_-61.05%] size-full"
                   />
                 </div>
                 <div
@@ -276,10 +271,9 @@ export default function NeoProductFeatures() {
                     isActive ? "opacity-100" : "opacity-0"
                   }`}
                 >
-                  <img
-                    alt=""
+                  <DecorativeIcon
                     src="/assets/neo/product/glow-blue.svg"
-                    className="absolute inset-[-49.36%_-46.47%] block size-full max-w-none"
+                    className="absolute inset-[-49.36%_-46.47%] size-full"
                   />
                 </div>
 
@@ -309,10 +303,9 @@ export default function NeoProductFeatures() {
                       isActive ? "bg-white" : "bg-[#121212]"
                     }`}
                   >
-                    <img
-                      alt=""
-                      aria-hidden
+                    <DecorativeIcon
                       src={item.icon}
+                      fit="contain"
                       className={`size-[17.455px] transition-all duration-300 ${
                         shouldInvertIcon ? "invert" : ""
                       }`}

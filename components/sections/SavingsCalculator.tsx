@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import {
   DEFAULT_TCO_INPUTS,
   EULER_VEHICLES,
@@ -49,12 +50,8 @@ function RangeSlider({
   return (
     <div className="group relative h-3 w-full">
       {/* tick track — Line 92, vertically centered on the 12px container */}
-      <Image
+      <DecorativeIcon
         src="/assets/calculator/slider-line.svg"
-        alt=""
-        aria-hidden
-        width={464}
-        height={21}
         className="absolute left-0 top-1/2 h-[12.25px] w-full -translate-y-1/2 lg:h-[21.434px]"
       />
       {/* gradient fill — blue reaches past the thumb center (11px mobile / 19px desktop) */}

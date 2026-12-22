@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@layer base {
+  .bg-graphic {
+    display: block;
+  }
+}
+
+.bg-fill-to-md-contain {
+  background-size: 100% 100%;
+}
+@media (min-width: 768px) {
+  .bg-fill-to-md-contain {
+    background-size: contain;
+  }
+}
+
+.bg-fill-to-sm-cover {
+  background-size: 100% 100%;
+}
+@media (min-width: 640px) {
+  .bg-fill-to-sm-cover {
+    background-size: cover;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Euler Motors — design tokens sourced from the Figma file            */
 /* (variables: --ink, --ink-3, --on-dark-2, --r-md:16, --r-lg:24 …)    */

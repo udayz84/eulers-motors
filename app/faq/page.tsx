@@ -5,31 +5,23 @@ import FaqContent from "@/components/sections/faq/FaqContent";
 import FaqQuickHelp from "@/components/sections/faq/FaqQuickHelp";
 import ContactSection from "@/components/sections/ContactSection";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
-import { getFaqPageData } from "@/lib/strapi/client";
+import { getFaqPageData, mediaUrl } from "@/lib/strapi/client";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getFaqPageData();
-  const seo = data?.seo;
-  const title = seo?.metaTitle || "Frequently Asked Questions | Euler Motors";
-  const description =
-    seo?.metaDescription ||
-    "Find answers to the most common questions about Euler Motors electric vehicles, charging, service, warranty, and privacy policies.";
+  const fallbackImage = data?.hero?.image ? mediaUrl(data.hero.image) : undefined;
 
-  return {
-    title,
-    description,
-    keywords: seo?.keywords || "",
-    ...(seo?.preventIndexing
-      ? {
-          robots: {
-            index: false,
-            follow: false,
-          },
-        }
-      : {}),
-  };
+  return buildPageMetadata({
+    title: "Frequently Asked Questions | Euler Motors",
+    description:
+      "Find answers to the most common questions about Euler Motors electric vehicles, charging, service, warranty, and privacy policies.",
+    canonicalPath: "/faq",
+    seo: data?.seo,
+    fallbackImage,
+  });
 }
 
 export default async function FaqPage() {

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const MOBILE_STAT_ROWS = [
   [
@@ -36,11 +37,7 @@ export default function NeoAboutNumbers() {
               data-node-id="4618:15350"
             >
               <div className="relative size-[14px] shrink-0" data-node-id="4618:15351">
-                <img
-                  src="/assets/neo/about/logo.svg"
-                  alt=""
-                  className="block size-full"
-                />
+                <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-full" />
               </div>
               <p
                 className="font-sans text-[16px] font-normal uppercase leading-[normal] text-white"
@@ -75,16 +72,16 @@ export default function NeoAboutNumbers() {
         >
           {/* Glow Ellipse Center */}
           <div
+            aria-hidden="true"
             className="pointer-events-none absolute left-[calc(50%-108.67px)] top-[-114.64px] flex h-[517.422px] w-[638.022px] -translate-x-1/2 items-center justify-center max-lg:hidden"
             data-node-id="4618:15358"
           >
             <div className="flex-none rotate-[-31.12deg]">
               <div className="relative h-[243.12px] w-[598.493px]">
                 <div className="absolute inset-[-75.56%_-30.69%]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-ellipse-3430.svg"
+                    className="size-full"
                   />
                 </div>
               </div>
@@ -93,16 +90,16 @@ export default function NeoAboutNumbers() {
 
           {/* Glow Ellipse Left */}
           <div
+            aria-hidden="true"
             className="pointer-events-none absolute right-[1084.62px] top-[-189.54px] flex h-[566.454px] w-[737.948px] items-center justify-center max-lg:hidden"
             data-node-id="4618:15359"
           >
             <div className="-rotate-30 flex-none">
               <div className="relative h-[243.12px] w-[711.753px]">
                 <div className="absolute inset-[-75.56%_-25.81%]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-ellipse-3435.svg"
+                    className="size-full"
                   />
                 </div>
               </div>
@@ -111,16 +108,16 @@ export default function NeoAboutNumbers() {
 
           {/* Glow Ellipse Right */}
           <div
+            aria-hidden="true"
             className="pointer-events-none absolute right-[23.62px] top-[-189.54px] flex h-[566.454px] w-[737.948px] items-center justify-center max-lg:hidden"
             data-node-id="4618:15360"
           >
             <div className="-rotate-30 flex-none">
               <div className="relative h-[243.12px] w-[711.753px]">
                 <div className="absolute inset-[-75.56%_-25.81%]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-ellipse-3435.svg"
+                    className="size-full"
                   />
                 </div>
               </div>
@@ -156,10 +153,9 @@ export default function NeoAboutNumbers() {
             <div className="flex-none rotate-90">
               <div className="relative h-0 w-[32px]">
                 <div className="absolute inset-[-1px_0_0_0]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-line-86.svg"
+                    className="h-px w-full"
                   />
                 </div>
               </div>
@@ -195,10 +191,9 @@ export default function NeoAboutNumbers() {
             <div className="flex-none rotate-90">
               <div className="relative h-0 w-[32px]">
                 <div className="absolute inset-[-1px_0_0_0]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-line-86.svg"
+                    className="h-px w-full"
                   />
                 </div>
               </div>
@@ -234,10 +229,9 @@ export default function NeoAboutNumbers() {
             <div className="flex-none rotate-90">
               <div className="relative h-0 w-[32px]">
                 <div className="absolute inset-[-1px_0_0_0]">
-                  <img
-                    alt=""
-                    className="block size-full max-w-none"
+                  <DecorativeIcon
                     src="/assets/neo/about/numbers-line-86.svg"
+                    className="h-px w-full"
                   />
                 </div>
               </div>
@@ -276,11 +270,7 @@ export default function NeoAboutNumbers() {
         <div className="mx-auto flex w-full max-w-[353px] flex-col items-start gap-[36px] min-[640px]:max-[1023px]:max-w-[760px]">
           <div className="flex w-full flex-col items-start gap-[14px]">
             <div className="flex items-center gap-[6px]">
-              <img
-                src="/assets/neo/about/logo.svg"
-                alt=""
-                className="h-[14px] w-[14px] shrink-0"
-              />
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[14px]" />
               <span className="font-sans text-[12px] font-normal uppercase leading-[16px] text-white whitespace-nowrap">
                 NEO IN NUMBERS
               </span>
@@ -295,21 +285,19 @@ export default function NeoAboutNumbers() {
 
           <div className="relative flex w-full flex-col overflow-hidden rounded-[12px] bg-[rgba(0,0,0,0.42)] p-[20px] backdrop-blur-[38.85px]">
             {/* Glow Ellipses */}
-            <div className="pointer-events-none absolute left-[-129.4px] top-[6.34px] h-[172px] w-[182px] select-none">
+            <div aria-hidden="true" className="pointer-events-none absolute left-[-129.4px] top-[6.34px] h-[172px] w-[182px] select-none">
               <div className="absolute inset-[-82.75%_-78.17%]">
-                <img
-                  alt=""
-                  className="block size-full max-w-none"
+                <DecorativeIcon
                   src="/assets/neo/about/partner-ellipse-left.svg"
+                  className="size-full"
                 />
               </div>
             </div>
-            <div className="pointer-events-none absolute right-[-119.6px] top-[6.34px] h-[172px] w-[182px] select-none">
+            <div aria-hidden="true" className="pointer-events-none absolute right-[-119.6px] top-[6.34px] h-[172px] w-[182px] select-none">
               <div className="absolute inset-[-82.75%_-78.17%]">
-                <img
-                  alt=""
-                  className="block size-full max-w-none"
+                <DecorativeIcon
                   src="/assets/neo/about/partner-ellipse-right.svg"
+                  className="size-full"
                 />
               </div>
             </div>

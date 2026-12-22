@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const TABS = ["Test drive", "Price Enquiry", "Fleet"] as const;
 
@@ -38,20 +38,10 @@ export default function NextStepMobile() {
         <div className="flex flex-col gap-[14px] items-start relative shrink-0 w-full">
           <div className="flex gap-[4px] items-center relative shrink-0 w-full">
             <div className="absolute h-[16px] left-[3.43px] top-0 w-[116.978px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/next-step-rect-1-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
+              <DecorativeIcon src="/assets/about-euler/next-step-rect-1-new.svg" fit="cover" className="size-full" />
             </div>
             <div className="h-[16px] relative shrink-0 w-[14.794px] overflow-hidden">
-              <Image
-                src="/assets/about-euler/next-step-rect-2-new.svg"
-                alt=""
-                fill
-                className="object-cover"
-              />
+              <DecorativeIcon src="/assets/about-euler/next-step-rect-2-new.svg" fit="cover" className="size-full" />
             </div>
             <p className="font-sans font-bold leading-normal relative shrink-0 text-[#0e2f6d] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
               Next step
@@ -149,12 +139,7 @@ export default function NextStepMobile() {
                     Continue
                   </p>
                   <div className="h-[12px] relative shrink-0 w-[18.857px] overflow-hidden">
-                    <Image
-                      src="/assets/about-euler/next-step-arrow-new.svg"
-                      alt=""
-                      fill
-                      className="object-cover"
-                    />
+                    <DecorativeIcon src="/assets/about-euler/next-step-arrow-new.svg" fit="cover" className="size-full" />
                   </div>
                 </button>
               </div>
@@ -167,12 +152,7 @@ export default function NextStepMobile() {
             {CONTACTS.map((contact, index) => (
               <div key={index} className="bg-[#f3f4f5] flex gap-[10px] items-center p-[8px] relative rounded-[8px] shrink-0 w-[353px]">
                 <div className="bg-[#0c2c66] relative rounded-[5.88px] shrink-0 size-[42px] overflow-hidden">
-                  <Image
-                    src={contact.icon}
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
+                  <DecorativeIcon src={contact.icon} fit="cover" className="size-full" />
                 </div>
                 <div className="flex flex-col gap-[6px] items-start justify-center leading-[1.15] relative shrink-0 text-[#121212] text-center whitespace-nowrap">
                   <p className="font-sans font-bold relative shrink-0 text-[14px] tracking-[-0.28px]">

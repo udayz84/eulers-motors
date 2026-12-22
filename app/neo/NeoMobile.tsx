@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { NeoAboutMobile } from "@/components/sections/NeoAbout";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoSavingsCalculatorMobile from "@/components/sections/NeoSavingsCalculatorMobile";
@@ -33,7 +34,7 @@ function TechnologyGlowLayer({
 }) {
   const image = (
     <div className={`absolute ${insetClass}`}>
-      <Image src={`/assets/neo/figma/technology/${asset}.svg`} alt="" fill sizes="1127px" className="max-w-none" />
+      <DecorativeIcon src={`/assets/neo/figma/technology/${asset}.svg`} className="size-full" />
     </div>
   );
 
@@ -81,13 +82,19 @@ export default function NeoMobile() {
             const productCutout = i === 1 || i === 2;
             return (
               <article key={item.tag} className={`relative ${wide ? "col-span-2 min-h-[170px]" : "min-h-[205px]"} overflow-hidden rounded-md bg-[#0b2630] p-3 text-white max-[1023px]:rounded-[6px] max-[1023px]:bg-[#121212] max-[1023px]:p-0 ${wide ? "max-[1023px]:h-[180px] max-[1023px]:min-h-0" : "max-[1023px]:h-[220px] max-[1023px]:min-h-0"} min-[640px]:max-[1023px]:col-span-1 min-[640px]:max-[1023px]:h-[230px]`}>
-                {i === 0 && <Image src="/assets/neo/figma/technology/technology-card-shepherd-full.png" alt="" width={3061} height={1053} quality={100} sizes="353px" className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover max-[1023px]:z-[1] max-[1023px]:left-[-25.81%] max-[1023px]:block max-[1023px]:w-[148.23%]" />}
-                {i === 3 && <Image src="/assets/neo/figma/technology/technology-card-shepherd-full.png" alt="" width={3061} height={1053} quality={100} sizes="353px" className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover max-[1023px]:z-[1] max-[1023px]:left-[-37.32%] max-[1023px]:block max-[1023px]:w-[164.7%]" />}
-                {i === 3 && <Image src="/assets/neo/figma/technology/technology-card-charging-full.png" alt="" width={2249} height={1180} quality={100} sizes="353px" className="absolute inset-0 hidden h-full w-full max-w-none object-cover max-[1023px]:z-[1] max-[1023px]:block" />}
+                {i === 0 && <Image src="/assets/neo/figma/technology/technology-card-shepherd-full.png" alt={item.title} width={3061} height={1053} quality={100} sizes="353px" className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover max-[1023px]:z-[1] max-[1023px]:left-[-25.81%] max-[1023px]:block max-[1023px]:w-[148.23%]" />}
+                {i === 3 && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-0 hidden h-full w-full bg-cover bg-center bg-no-repeat max-[1023px]:z-[1] max-[1023px]:left-[-37.32%] max-[1023px]:block max-[1023px]:w-[164.7%]"
+                    style={{ backgroundImage: 'url("/assets/neo/figma/technology/technology-card-shepherd-full.png")' }}
+                  />
+                )}
+                {i === 3 && <Image src="/assets/neo/figma/technology/technology-card-charging-full.png" alt={item.title} width={2249} height={1180} quality={100} sizes="353px" className="absolute inset-0 hidden h-full w-full max-w-none object-cover max-[1023px]:z-[1] max-[1023px]:block" />}
                 {wide && i === 0 ? (
                   <Image
                     src={`${A}${item.src}`}
-                    alt=""
+                    alt={item.title}
                     width={383}
                     height={132}
                     sizes="353px"
@@ -96,17 +103,17 @@ export default function NeoMobile() {
                 ) : (
                   <Image
                     src={`${A}${item.src}`}
-                    alt=""
+                    alt={item.title}
                     fill
                     sizes={wide ? "90vw" : "45vw"}
                     className={productCutout ? "object-contain object-right-bottom opacity-90 max-[1023px]:hidden" : `object-cover opacity-65 ${i === 3 ? "max-[1023px]:hidden" : "max-[1023px]:opacity-100"}`}
                   />
                 )}
-                {i === 1 && <Image src={`${A}${item.src}`} alt="" width={187} height={89} quality={100} sizes="187px" className="absolute left-[38.04px] top-[140.66px] z-[1] hidden h-[89px] w-[187px] max-w-none object-cover max-[1023px]:block" />}
+                {i === 1 && <Image src={`${A}${item.src}`} alt={item.title} width={187} height={89} quality={100} sizes="187px" className="absolute left-[38.04px] top-[140.66px] z-[1] hidden h-[89px] w-[187px] max-w-none object-cover max-[1023px]:block" />}
                 {i === 2 && (
                   <div className="absolute left-[calc(50%+14.73px)] top-[126.66px] z-[1] hidden h-[116.36px] w-[242.285px] -translate-x-1/2 -scale-y-100 rotate-180 max-[1023px]:block">
                     <div className="absolute inset-0 overflow-hidden">
-                      <Image src={`${A}${item.src}`} alt="" width={1470} height={1070} quality={100} sizes="242px" className="absolute left-[7.38%] top-[4.75%] h-full w-[65.88%] max-w-none object-cover" />
+                      <Image src={`${A}${item.src}`} alt={item.title} width={1470} height={1070} quality={100} sizes="242px" className="absolute left-[7.38%] top-[4.75%] h-full w-[65.88%] max-w-none object-cover" />
                     </div>
                   </div>
                 )}
@@ -159,9 +166,9 @@ export default function NeoMobile() {
           ].map((step, i) => (
             <article key={step.title} className={`relative flex h-[300px] w-[320px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[12px] border-4 border-white p-5 text-white shadow-[0_12px_12px_rgba(33,158,182,0.2)] max-[767px]:shadow-[0_12px_18px_rgba(33,158,182,0.2)] min-[640px]:max-[1023px]:h-[360px] min-[640px]:max-[1023px]:w-[420px] ${i === 0 ? "ml-5 scroll-ml-5 min-[640px]:max-[1023px]:ml-0" : ""}`}>
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[12px]">
-                <Image src={`/assets/neo/how-it-works/step-${i + 1}.png`} alt="" fill quality={100} unoptimized={i === 0} sizes="320px" className={`max-w-none object-cover ${step.crop}`} />
+                <Image src={`/assets/neo/how-it-works/step-${i + 1}.png`} alt={step.title} fill quality={100} unoptimized={i === 0} sizes="320px" className={`max-w-none object-cover ${step.crop}`} />
                 <div aria-hidden className="absolute inset-0 rounded-[12px] bg-[linear-gradient(180deg,transparent_63.322%,rgba(0,0,0,.8)_73.947%)]" />
-                <Image src={i % 2 === 0 ? "/assets/overlay-1.svg" : "/assets/overlay-2.svg"} alt="" width={1007} height={630} className="absolute -bottom-[216px] -left-[68px] h-[470px] w-[689px] max-w-none rotate-[-21.89deg] opacity-90" />
+                <DecorativeIcon src={i % 2 === 0 ? "/assets/overlay-1.svg" : "/assets/overlay-2.svg"} className="absolute -bottom-[216px] -left-[68px] h-[470px] w-[689px] rotate-[-21.89deg] opacity-90" />
               </div>
               <div className="relative z-[1] flex gap-1">
                 {Array.from({ length: i + 1 }, (_, marker) => <i key={marker} className="size-2 rounded-[2px] bg-white" />)}

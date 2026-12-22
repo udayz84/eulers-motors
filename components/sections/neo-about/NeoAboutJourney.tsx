@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 interface JourneyItem {
@@ -276,11 +277,7 @@ export default function NeoAboutJourney() {
               data-node-id="4619:16319"
             >
               <div className="relative size-[14px] shrink-0" data-node-id="4619:16320">
-                <img
-                  src="/assets/neo/about/belief-logo.svg"
-                  alt=""
-                  className="block size-full"
-                />
+                <DecorativeIcon src="/assets/neo/about/belief-logo.svg" className="size-full" />
               </div>
               <p
                 className="font-sans text-[16px] font-normal uppercase leading-[normal] text-[#121212]"
@@ -445,10 +442,9 @@ export default function NeoAboutJourney() {
           >
             <div className="-scale-y-100 flex-none rotate-180">
               <div className="relative size-[55px]">
-                <img
-                  alt=""
-                  className="block size-full max-w-none"
+                <DecorativeIcon
                   src="/assets/neo/about/journey-arrow-prev.svg"
+                  className="size-full"
                 />
               </div>
             </div>
@@ -463,10 +459,9 @@ export default function NeoAboutJourney() {
             style={{ right: "max(24px, calc((100vw - 1440px) / 2 + 50px))" }}
             data-node-id="4619:16316"
           >
-            <img
-              alt=""
-              className="block size-full max-w-none"
+            <DecorativeIcon
               src="/assets/neo/about/journey-arrow-next.svg"
+              className="size-full"
             />
           </button>
         </div>
@@ -506,11 +501,7 @@ export default function NeoAboutJourney() {
           {/* Eyebrow */}
           <div className="flex items-center gap-[6px]" data-node-id="4738:16188">
             <div className="relative size-[14px] shrink-0" data-node-id="4738:16189">
-              <img
-                src="/assets/neo/about/logo.svg"
-                alt=""
-                className="block size-full"
-              />
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-full" />
             </div>
             <p
               className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap"
@@ -547,7 +538,7 @@ export default function NeoAboutJourney() {
           <div className="relative h-[234px] w-full overflow-hidden min-[640px]:max-[1023px]:h-[280px]" data-node-id="4738:16196">
             <img
               src={currentItem.image}
-              alt=""
+              alt={`${currentItem.year} — ${currentItem.title}`}
               className="block size-full object-cover"
             />
           </div>

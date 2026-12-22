@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import ProductDetailView from "@/components/sections/products/ProductDetailView";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
+import { getProductMetadata } from "@/lib/product-seo";
 
-export const metadata: Metadata = {
-  title: "Storm EV LongRange 200 | Euler Motors",
-  description:
-    "Discover Storm EV LongRange 200 with 200+ km RealRange™, 1,500 kg payload capacity and advanced vehicle features.",
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getProductMetadata("storm-ev-lr200");
+}
 
 export default function Lr200Page() {
   return (

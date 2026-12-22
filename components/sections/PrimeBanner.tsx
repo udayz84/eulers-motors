@@ -60,32 +60,26 @@ export default function PrimeBanner({
         {/* mobile background (<768px) */}
         <div className="absolute inset-0 overflow-hidden md:hidden">
           {mobileBackgroundImage ? (
-            <Image
-              src={mobileBackgroundImage}
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-bottom"
+            <div
+              className="absolute inset-0 bg-cover bg-bottom"
+              style={{ backgroundImage: `url("${mobileBackgroundImage}")` }}
             />
           ) : isServicePage ? (
-            <Image
-              src="/assets/prime/service-prime-mobile.webp"
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-[50%_100%]"
+            <div
+              className="absolute inset-0 bg-cover bg-[50%_100%]"
+              style={{ backgroundImage: "url('/assets/prime/service-prime-mobile.webp')" }}
             />
           ) : (
-            <Image
-              src="/assets/prime/bg-3.png"
-              alt=""
-              width={2186}
-              height={941}
-              priority
-              className="absolute max-w-none"
-              style={{ left: "-78.67%", top: "48.03%", width: "178.63%", height: "51.83%" }}
+            <div
+              className="absolute bg-no-repeat"
+              style={{
+                left: "-78.67%",
+                top: "48.03%",
+                width: "178.63%",
+                height: "51.83%",
+                backgroundImage: "url('/assets/prime/bg-3.png')",
+                backgroundSize: "100% 100%",
+              }}
             />
           )}
           {/* Mobile dark vignette overlay to ensure text is 100% readable over vehicle */}
@@ -102,10 +96,9 @@ export default function PrimeBanner({
         <div className={`hidden bg-[#030a18] md:block ${backgroundImage ? "relative w-full" : "absolute inset-0"}`}>
           {backgroundImage ? (
             <div className="relative w-full">
-              <img
-                src={backgroundImage}
-                alt=""
-                className="block h-auto w-full min-h-[520px] select-none object-cover object-right"
+              <div
+                className="block min-h-[520px] w-full bg-cover bg-right"
+                style={{ backgroundImage: `url("${backgroundImage}")` }}
               />
               <div
                 className="pointer-events-none absolute inset-0"
@@ -116,36 +109,41 @@ export default function PrimeBanner({
               />
             </div>
           ) : isServicePage ? (
-            <Image
-              src="/assets/prime/service-prime-desktop.webp"
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-[75%_center] lg:object-center"
+            <div
+              className="absolute inset-0 bg-cover bg-[75%_center] lg:bg-center"
+              style={{ backgroundImage: "url('/assets/prime/service-prime-desktop.webp')" }}
             />
           ) : (
             <>
               <div className="absolute inset-0 bg-white" />
-              <Image src="/assets/prime/bg-1.png" alt="" fill sizes="100vw" className="object-cover" />
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: "url('/assets/prime/bg-1.png')" }}
+              />
               <div className="absolute inset-0 overflow-hidden">
-                <Image
-                  src="/assets/prime/bg-2.png"
-                  alt=""
-                  width={1670}
-                  height={942}
-                  className="absolute max-w-none"
-                  style={{ left: "-4.68%", top: "-37.93%", width: "119.36%", height: "175.86%" }}
+                <div
+                  className="absolute bg-no-repeat"
+                  style={{
+                    left: "-4.68%",
+                    top: "-37.93%",
+                    width: "119.36%",
+                    height: "175.86%",
+                    backgroundImage: "url('/assets/prime/bg-2.png')",
+                    backgroundSize: "100% 100%",
+                  }}
                 />
               </div>
               <div className="absolute inset-0 overflow-hidden">
-                <Image
-                  src="/assets/prime/bg-3.png"
-                  alt=""
-                  width={2186}
-                  height={941}
-                  className="absolute max-w-none"
-                  style={{ left: "-1%", top: "-1%", width: "105%", height: "108%" }}
+                <div
+                  className="absolute bg-no-repeat"
+                  style={{
+                    left: "-1%",
+                    top: "-1%",
+                    width: "105%",
+                    height: "108%",
+                    backgroundImage: "url('/assets/prime/bg-3.png')",
+                    backgroundSize: "100% 100%",
+                  }}
                 />
               </div>
               <div

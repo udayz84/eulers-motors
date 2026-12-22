@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
+import DecorativeIcon from "../ui/DecorativeIcon";
 import { HomeContactFormData } from "@/types/strapi";
 import {
   submitLead,
@@ -232,16 +232,10 @@ export default function ContactSection({
         {/* left column — heading top · contacts bottom */}
         <div className="relative flex min-w-0 flex-1 flex-col gap-6 lg:justify-between lg:gap-0 min-[1360px]:flex-none">
           <div
-            className="pointer-events-none absolute left-[-8px] top-[139.55px] hidden h-[441px] w-full max-w-[631px] overflow-hidden rounded-[8px] lg:block min-[1360px]:w-[631px]"
+            className="pointer-events-none absolute left-[-8px] top-[139.55px] hidden h-[441px] w-full max-w-[631px] overflow-hidden rounded-[8px] bg-cover bg-center lg:block min-[1360px]:w-[631px]"
+            style={{ backgroundImage: `url("${image}")` }}
             aria-hidden="true"
           >
-            <Image
-              src={image}
-              alt=""
-              width={631}
-              height={441}
-              className="size-full object-cover"
-            />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_65.285%,white_100%),linear-gradient(270deg,transparent_71.138%,white_100%),linear-gradient(0deg,transparent_69.07%,white_100%),linear-gradient(180deg,transparent_51.97%,white_99.827%)]" />
           </div>
 
@@ -412,12 +406,8 @@ export default function ContactSection({
                   </option>
                 ))}
               </select>
-              <Image
+              <DecorativeIcon
                 src="/assets/contact/chevron-new.svg"
-                alt=""
-                width={14}
-                height={6}
-                aria-hidden
                 className="pointer-events-none absolute right-4 top-1/2 h-1.5 w-3.5 -translate-y-1/2 -scale-y-100"
               />
             </div>
@@ -473,8 +463,8 @@ function ContactCard({ icon, title, sub }: { icon: string; title: string; sub: s
   return (
     <div className="flex w-full items-center gap-2.5 rounded-[8px] bg-surface p-2 lg:w-auto lg:gap-4 lg:rounded-2xl lg:p-4 min-[1360px]:gap-6 min-[1360px]:p-5">
       <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[6px] bg-deep-card lg:size-[50px] lg:rounded-[8.12px] lg:bg-white min-[1360px]:size-[58px]">
-        <Image src={icon} alt="" width={16} height={16} aria-hidden className="size-4 brightness-0 invert lg:hidden" />
-        <Image src={icon} alt="" width={24} height={24} aria-hidden className="hidden size-5 lg:block min-[1360px]:size-6" />
+        <DecorativeIcon src={icon} fit="contain" className="size-4 brightness-0 invert lg:hidden" />
+        <DecorativeIcon src={icon} fit="contain" className="hidden size-5 lg:block min-[1360px]:size-6" />
       </span>
       <span className="flex flex-col gap-[6px] leading-[1.15]">
         <span className="whitespace-nowrap text-[14px] font-bold tracking-[-0.32px] text-ink lg:text-[15px] min-[1360px]:text-[16px]">{title}</span>

@@ -1,4 +1,5 @@
 import React from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const MOBILE_LOGO_SCALE = 0.357037;
 
@@ -61,7 +62,7 @@ function PartnerLogoGroup({
           }}
         >
           <img
-            alt={duplicate ? "" : logo.name}
+            alt={logo.name}
             className="pointer-events-none max-h-full max-w-full object-contain"
             src={logo.src}
           />
@@ -80,21 +81,19 @@ export default function NeoAboutPartners() {
         data-name="Partners"
       >
         {/* Background Ellipses */}
-        <div className="pointer-events-none absolute left-[-150px] top-[calc(50%-0.23px)] h-[222px] w-[235px] -translate-y-1/2 select-none">
+        <div aria-hidden="true" className="pointer-events-none absolute left-[-150px] top-[calc(50%-0.23px)] h-[222px] w-[235px] -translate-y-1/2 select-none">
           <div className="absolute inset-[-82.75%_-78.17%]">
-            <img
-              alt=""
-              className="block size-full max-w-none"
+            <DecorativeIcon
               src="/assets/neo/about/partner-ellipse-left.svg"
+              className="size-full"
             />
           </div>
         </div>
-        <div className="pointer-events-none absolute right-[-143px] top-[calc(50%+24.77px)] h-[222px] w-[235px] -translate-y-1/2 select-none">
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-143px] top-[calc(50%+24.77px)] h-[222px] w-[235px] -translate-y-1/2 select-none">
           <div className="absolute inset-[-82.75%_-78.17%]">
-            <img
-              alt=""
-              className="block size-full max-w-none"
+            <DecorativeIcon
               src="/assets/neo/about/partner-ellipse-right.svg"
+              className="size-full"
             />
           </div>
         </div>
@@ -103,7 +102,7 @@ export default function NeoAboutPartners() {
         <div className="relative z-10 flex w-full max-w-[1440px] flex-col items-center px-5">
           <div className="flex max-w-full shrink-0 flex-col items-center gap-[12px] text-center text-white">
             <div className="flex items-center gap-[10px]">
-              <img src="/assets/neo/about/logo.svg" alt="" className="size-[14px] shrink-0" />
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[14px]" />
               <span className="font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-white/90">
                 Partners and Investors
               </span>
@@ -141,21 +140,19 @@ export default function NeoAboutPartners() {
         data-name="Logos"
       >
         {/* Background Ellipses */}
-        <div className="pointer-events-none absolute left-[-168.4px] top-[142px] h-[172px] w-[182px] select-none">
+        <div aria-hidden="true" className="pointer-events-none absolute left-[-168.4px] top-[142px] h-[172px] w-[182px] select-none">
           <div className="absolute inset-[-82.75%_-78.17%]">
-            <img
-              alt=""
-              className="block size-full max-w-none"
+            <DecorativeIcon
               src="/assets/neo/about/partner-ellipse-left.svg"
+              className="size-full"
             />
           </div>
         </div>
-        <div className="pointer-events-none absolute left-[370.6px] top-[142px] h-[172px] w-[182px] select-none">
+        <div aria-hidden="true" className="pointer-events-none absolute left-[370.6px] top-[142px] h-[172px] w-[182px] select-none">
           <div className="absolute inset-[-82.75%_-78.17%]">
-            <img
-              alt=""
-              className="block size-full max-w-none"
+            <DecorativeIcon
               src="/assets/neo/about/partner-ellipse-right.svg"
+              className="size-full"
             />
           </div>
         </div>
@@ -164,7 +161,7 @@ export default function NeoAboutPartners() {
         <div className="relative z-10 flex w-full flex-col items-center px-[20px] min-[640px]:max-[1023px]:px-8">
           <div className="flex w-[353px] max-w-full flex-col items-center gap-[10px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
             <div className="flex items-center gap-[8px]">
-              <img src="/assets/neo/about/logo.svg" alt="" className="size-[12px] shrink-0" />
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[12px]" />
               <span className="font-sans text-[11px] font-medium uppercase tracking-[0.06em] text-white/90">
                 Partners and Investors
               </span>

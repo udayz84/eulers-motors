@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, useCallback } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PagerBar from "@/components/ui/PagerBar";
 import CarouselArrows from "@/components/ui/CarouselArrows";
@@ -248,7 +249,10 @@ function MobileLoadCard({ card }: { card: StrapiTechnologyLoadCard }) {
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px]">
         {imgUrl && (
           <div className="absolute inset-0 overflow-hidden rounded-[12px]">
-            <img src={imgUrl} alt="" className="absolute inset-0 size-full rounded-[12px] object-cover object-top" />
+            <div
+              className="absolute inset-0 size-full rounded-[12px] bg-cover bg-top bg-no-repeat"
+              style={{ backgroundImage: `url("${imgUrl}")` }}
+            />
           </div>
         )}
         <div className="absolute inset-0 rounded-[12px] bg-gradient-to-b from-transparent from-[53.37%] to-black to-[73.84%]" />
@@ -293,10 +297,9 @@ function DesktopLoadCard({ card }: { card: StrapiTechnologyLoadCard }) {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[12px]">
         {imgUrl && (
-          <img
-            src={imgUrl}
-            alt=""
-            className="absolute left-[0.117px] top-[-32.237px] h-[106.547%] w-[99.951%] max-w-none rounded-[12px] object-cover"
+          <div
+            className="absolute left-[0.117px] top-[-32.237px] h-[106.547%] w-[99.951%] rounded-[12px] bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url("${imgUrl}")` }}
           />
         )}
         <div className="absolute inset-0 rounded-[12px] bg-gradient-to-b from-transparent from-[53.37%] to-black to-[73.84%]" />
@@ -305,8 +308,8 @@ function DesktopLoadCard({ card }: { card: StrapiTechnologyLoadCard }) {
       <div className="relative flex min-w-0 flex-1 flex-col items-start gap-[12px] overflow-clip text-white">
         {card.eyebrow && (
           <div className="relative flex h-4 items-center gap-1">
-            <img src={`${A}/load__imgRectangle42112.svg`} alt="" width="114.561" height="16" className="absolute left-[3.43px] top-[0.33px] max-w-none" />
-            <img src={`${A}/load__imgRectangle42113.svg`} alt="" width="14.1899" height="16" className="relative max-w-none" />
+            <DecorativeIcon src={`${A}/load__imgRectangle42112.svg`} className="absolute left-[3.43px] top-[0.33px] h-4 w-[114.561px]" />
+            <DecorativeIcon src={`${A}/load__imgRectangle42113.svg`} className="relative h-4 w-[14.1899px]" />
             <span className="relative whitespace-nowrap font-sans text-[12px] font-bold uppercase tracking-[0.6px]">{card.eyebrow}</span>
           </div>
         )}

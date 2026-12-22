@@ -1,5 +1,7 @@
 "use client";
 
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
+
 export default function NeoTechBuiltByEuler() {
   return (
     <section
@@ -16,10 +18,9 @@ export default function NeoTechBuiltByEuler() {
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[12px] lg:hidden"
         >
-          <img
-            src="/assets/neo/technology/built-by-euler/mobile-banner.png"
-            alt=""
-            className="absolute h-[111.98%] left-[-85.51%] top-[19.36%] w-[264%] max-w-none select-none sm:left-0 sm:top-0 sm:h-full sm:w-full sm:object-cover sm:object-[65%_bottom]"
+          <div
+            className="bg-fill-to-sm-cover absolute h-[111.98%] left-[-85.51%] top-[19.36%] w-[264%] select-none bg-no-repeat sm:left-0 sm:top-0 sm:h-full sm:w-full sm:bg-[65%_bottom]"
+            style={{ backgroundImage: 'url("/assets/neo/technology/built-by-euler/mobile-banner.png")' }}
           />
           <div
             className="absolute inset-0 rounded-[12px]"
@@ -35,10 +36,9 @@ export default function NeoTechBuiltByEuler() {
           aria-hidden
           className="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-[12px] lg:block"
         >
-          <img
-            src="/assets/neo/technology/built-by-euler/banner-bg.png"
-            alt=""
-            className="h-full w-full select-none object-cover object-center"
+          <div
+            className="size-full select-none bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/technology/built-by-euler/banner-bg.png")' }}
           />
         </div>
         <div
@@ -46,10 +46,9 @@ export default function NeoTechBuiltByEuler() {
           className="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-[12px] lg:block"
           data-node-id="4257:12981"
         >
-          <img
-            src="/assets/neo/technology/built-by-euler/banner-overlay.png"
-            alt=""
-            className="h-full w-full select-none object-cover object-center"
+          <div
+            className="size-full select-none bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url("/assets/neo/technology/built-by-euler/banner-overlay.png")' }}
           />
         </div>
 
@@ -66,13 +65,7 @@ export default function NeoTechBuiltByEuler() {
           data-node-id="4257:12985"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12986">
-            <img
-              src="/assets/neo/technology/logo.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px] shrink-0"
-            />
+            <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4257:12989"
@@ -105,13 +98,7 @@ export default function NeoTechBuiltByEuler() {
           className="absolute left-1/2 top-[53%] z-20 size-[50px] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-105 active:scale-95 lg:top-1/2 lg:size-[80px]"
           data-node-id="4265:13079"
         >
-          <img
-            src="/assets/neo/technology/built-by-euler/play-button.svg"
-            alt=""
-            width={80}
-            height={80}
-            className="block size-full"
-          />
+          <DecorativeIcon src="/assets/neo/technology/built-by-euler/play-button.svg" className="size-full" />
         </button>
       </div>
     </section>

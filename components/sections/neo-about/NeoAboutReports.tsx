@@ -1,4 +1,5 @@
 import React from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
 const reports = [
   {
@@ -103,10 +104,9 @@ export default function NeoAboutReports() {
                         className="size-[50px] bg-[#121212] rounded-[6px] flex items-center justify-center shrink-0 cursor-pointer transition-opacity hover:opacity-85 border-0"
                       >
                         <div className="size-[25.801px] flex items-center justify-center">
-                          <img
-                            alt=""
-                            className="max-w-none size-auto"
+                          <DecorativeIcon
                             src="/assets/neo/about/reports-download.svg"
+                            className="h-[18.5444px] w-[19.6195px]"
                           />
                         </div>
                       </button>
@@ -116,10 +116,9 @@ export default function NeoAboutReports() {
                         className="size-[50px] bg-[#f3f4f5] border-[1.613px] border-[rgba(18,18,18,0.5)] rounded-[6px] flex items-center justify-center shrink-0 cursor-pointer transition-colors hover:border-black"
                       >
                         <div className="size-[25.801px] flex items-center justify-center">
-                          <img
-                            alt=""
-                            className="max-w-none size-auto"
+                          <DecorativeIcon
                             src="/assets/neo/about/reports-eye.svg"
+                            className="h-[17.4694px] w-[23.9196px]"
                           />
                         </div>
                       </button>
@@ -151,11 +150,7 @@ export default function NeoAboutReports() {
         <div className="mx-auto flex w-full max-w-[353px] flex-col items-start gap-[20px] min-[640px]:max-[1023px]:max-w-[760px]">
           <div className="flex w-full flex-col items-start gap-[14px]">
             <div className="flex items-center gap-[6px]">
-              <img
-                src="/assets/neo/about/esg-logo.svg"
-                alt=""
-                className="h-[14px] w-[14px] shrink-0"
-              />
+              <DecorativeIcon src="/assets/neo/about/esg-logo.svg" className="size-[14px]" />
               <span className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap">
                 REPORTS AND DISCLOSURES
               </span>
@@ -197,22 +192,14 @@ export default function NeoAboutReports() {
                     aria-label={`Download ${report.title}`}
                     className="flex size-[32px] items-center justify-center rounded-[4px] bg-[#121212]"
                   >
-                    <img
-                      src="/assets/neo/about/reports-download.svg"
-                      alt=""
-                      className="h-[16px] w-[16px]"
-                    />
+                    <DecorativeIcon src="/assets/neo/about/reports-download.svg" className="size-[16px]" />
                   </button>
                   <button
                     type="button"
                     aria-label={`View ${report.title}`}
                     className="flex size-[32px] items-center justify-center rounded-[4px] border border-[#121212]/50 bg-[#f3f4f5]"
                   >
-                    <img
-                      src="/assets/neo/about/reports-eye.svg"
-                      alt=""
-                      className="h-[16px] w-[16px]"
-                    />
+                    <DecorativeIcon src="/assets/neo/about/reports-eye.svg" className="size-[16px]" />
                   </button>
                 </div>
               </div>

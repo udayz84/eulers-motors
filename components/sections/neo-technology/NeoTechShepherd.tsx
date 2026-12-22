@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
 
 type ShepherdCard = {
@@ -211,13 +212,7 @@ export default function NeoTechShepherd() {
           data-node-id="4257:12392"
         >
           <div className="flex items-center gap-[6px] lg:gap-[12px]" data-node-id="4257:12393">
-            <img
-              src="/assets/neo/technology/logo.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px] shrink-0"
-            />
+            <DecorativeIcon src="/assets/neo/technology/logo.svg" className="size-[14px]" />
             <p
               className="font-sans text-[12px] font-normal uppercase leading-normal text-white lg:text-[16px]"
               data-node-id="4257:12396"
@@ -261,11 +256,8 @@ export default function NeoTechShepherd() {
             className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]"
             data-node-id="4741:16740"
           >
-            <img
+            <DecorativeIcon
               src="/assets/neo/technology/arrow-container.svg"
-              alt=""
-              width={22}
-              height={14}
               className="h-[14px] w-[22px] transition-transform duration-200 group-hover:translate-x-0.5"
             />
           </span>
@@ -335,13 +327,7 @@ export default function NeoTechShepherd() {
           data-node-id="4992:17263"
         >
           <span className="-scale-y-100 rotate-180 block size-[55px]">
-            <img
-              src="/assets/neo/technology/why-it-matters/arrow-left.svg"
-              alt=""
-              width={55}
-              height={55}
-              className="block size-full"
-            />
+            <DecorativeIcon src="/assets/neo/technology/why-it-matters/arrow-left.svg" className="size-full" />
           </span>
         </button>
 
@@ -353,13 +339,7 @@ export default function NeoTechShepherd() {
           className="hidden lg:flex absolute right-[max(24px,calc((100vw-1440px)/2+50px))] top-1/2 z-20 size-[55px] -translate-y-1/2 cursor-pointer items-center justify-center transition-transform hover:scale-105 active:scale-95"
           data-node-id="4992:17265"
         >
-          <img
-            src="/assets/neo/technology/why-it-matters/arrow-right.svg"
-            alt=""
-            width={55}
-            height={55}
-            className="block size-full"
-          />
+          <DecorativeIcon src="/assets/neo/technology/why-it-matters/arrow-right.svg" className="size-full" />
         </button>
       </div>
 
@@ -400,11 +380,8 @@ export default function NeoTechShepherd() {
             Download Shepherd
           </span>
           <span className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]">
-            <img
+            <DecorativeIcon
               src="/assets/neo/technology/arrow-container.svg"
-              alt=""
-              width={19}
-              height={12}
               className="h-[11.79px] w-[18.53px] transition-transform duration-200 group-hover:translate-x-0.5"
             />
           </span>

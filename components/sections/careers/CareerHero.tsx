@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -418,26 +417,22 @@ export default function CareerHero({
         <div className="absolute inset-0 bg-[url('/assets/careers/hero-texture.webp')] bg-[length:cover] bg-[position:center_bottom] bg-no-repeat opacity-[0.12] lg:bg-left-top lg:bg-[length:1440px_810.895px]" />
         <div className="absolute inset-x-0 top-[155.67px] bottom-0 min-h-[579px] w-full overflow-hidden lg:inset-0 lg:top-auto lg:bottom-[-204px] lg:h-[909px] lg:w-full">
           <div className="absolute inset-0 bg-black" />
-          <Image
-            src={mobileHeroImg}
-            alt=""
-            width={1440}
-            height={1394}
-            priority
-            className="absolute top-[-53.43%] left-1/2 -translate-x-1/2 h-[153.36%] w-[max(100%,500px)] max-w-none object-cover object-bottom lg:hidden"
+          <div
+            className="absolute top-[-53.43%] left-1/2 -translate-x-1/2 h-[153.36%] w-[max(100%,500px)] bg-cover bg-bottom bg-no-repeat lg:hidden"
             style={{
+              backgroundImage: `url("${mobileHeroImg}")`,
               maskImage:
                 "linear-gradient(to bottom, transparent 42%, black 60%, black 67%, transparent 100%)",
               WebkitMaskImage:
                 "linear-gradient(to bottom, transparent 42%, black 60%, black 67%, transparent 100%)",
             }}
           />
-          <Image
-            src={desktopHeroImg}
-            alt=""
-            width={1440}
-            height={1394}
-            className="absolute top-[-53.45%] left-[46.45%] hidden h-[153.36%] w-[54.44%] max-w-none object-fill lg:block"
+          <div
+            className="absolute top-[-53.45%] left-[46.45%] hidden h-[153.36%] w-[54.44%] bg-no-repeat lg:block"
+            style={{
+              backgroundImage: `url("${desktopHeroImg}")`,
+              backgroundSize: "100% 100%",
+            }}
           />
           <div
             className="absolute inset-0 hidden lg:block"
