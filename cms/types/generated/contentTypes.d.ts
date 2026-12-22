@@ -1430,6 +1430,178 @@ export interface ApiNavbarNavbar extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiNeoAboutPageNeoAboutPage extends Struct.SingleTypeSchema {
+  collectionName: 'neo_about_pages';
+  info: {
+    description: 'NEO by Euler about page sections and SEO';
+    displayName: 'Neo About Page';
+    pluralName: 'neo-about-pages';
+    singularName: 'neo-about-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    beliefSection: Schema.Attribute.Component<
+      'neo-about.belief-section',
+      false
+    >;
+    contactSection: Schema.Attribute.Component<'neo.contact-section', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    drivesSection: Schema.Attribute.Component<
+      'neo-about.drives-section',
+      false
+    >;
+    esgSection: Schema.Attribute.Component<'neo-about.esg-section', false>;
+    hero: Schema.Attribute.Component<'neo-about.hero', false>;
+    journeySection: Schema.Attribute.Component<
+      'neo-about.journey-section',
+      false
+    >;
+    lifeSection: Schema.Attribute.Component<'neo-about.life-section', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::neo-about-page.neo-about-page'
+    > &
+      Schema.Attribute.Private;
+    numbersSection: Schema.Attribute.Component<
+      'neo-about.numbers-section',
+      false
+    >;
+    partnersSection: Schema.Attribute.Component<
+      'neo-about.partners-section',
+      false
+    >;
+    peopleSection: Schema.Attribute.Component<
+      'neo-about.people-section',
+      false
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    reportsSection: Schema.Attribute.Component<
+      'neo-about.reports-section',
+      false
+    >;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNeoHomePageNeoHomePage extends Struct.SingleTypeSchema {
+  collectionName: 'neo_home_pages';
+  info: {
+    description: 'NEO by Euler homepage layout, modular sections, and SEO';
+    displayName: 'Neo Home Page';
+    pluralName: 'neo-home-pages';
+    singularName: 'neo-home-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aboutSection: Schema.Attribute.Component<'neo.about-section', false>;
+    contactSection: Schema.Attribute.Component<'neo.contact-section', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    enterpriseSection: Schema.Attribute.Component<
+      'neo.enterprise-section',
+      false
+    >;
+    hero: Schema.Attribute.Component<'neo.hero', false>;
+    howItWorksSection: Schema.Attribute.Component<
+      'neo.how-it-works-section',
+      false
+    >;
+    insightsSection: Schema.Attribute.Component<'neo.insights-section', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::neo-home-page.neo-home-page'
+    > &
+      Schema.Attribute.Private;
+    primeBanner: Schema.Attribute.Component<'neo.prime-banner', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    roadStoriesSection: Schema.Attribute.Component<
+      'neo.road-stories-section',
+      false
+    >;
+    savingsCalculator: Schema.Attribute.Component<
+      'shared.savings-calculator',
+      false
+    >;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    technologySection: Schema.Attribute.Component<
+      'neo.technology-section',
+      false
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNeoTechnologyPageNeoTechnologyPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'neo_technology_pages';
+  info: {
+    description: 'NEO by Euler technology page sections and SEO';
+    displayName: 'Neo Technology Page';
+    pluralName: 'neo-technology-pages';
+    singularName: 'neo-technology-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    builtByEuler: Schema.Attribute.Component<'neo-tech.built-by-euler', false>;
+    chargingNetwork: Schema.Attribute.Component<
+      'neo-tech.charging-network',
+      false
+    >;
+    chargingSection: Schema.Attribute.Component<
+      'neo-tech.charging-section',
+      false
+    >;
+    contactSection: Schema.Attribute.Component<'neo.contact-section', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    hero: Schema.Attribute.Component<'neo-tech.hero', false>;
+    insideNeoSection: Schema.Attribute.Component<
+      'neo-tech.inside-neo-section',
+      false
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::neo-technology-page.neo-technology-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    shepherdSection: Schema.Attribute.Component<
+      'neo-tech.shepherd-section',
+      false
+    >;
+    testedProvenSection: Schema.Attribute.Component<
+      'neo-tech.tested-proven-section',
+      false
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whyMattersSection: Schema.Attribute.Component<
+      'neo-tech.why-matters-section',
+      false
+    >;
+  };
+}
+
 export interface ApiNeoTestDriveNeoTestDrive
   extends Struct.CollectionTypeSchema {
   collectionName: 'neo_test_drives';
@@ -2441,6 +2613,9 @@ declare module '@strapi/strapi' {
       'api::insights-page.insights-page': ApiInsightsPageInsightsPage;
       'api::leadership-member.leadership-member': ApiLeadershipMemberLeadershipMember;
       'api::navbar.navbar': ApiNavbarNavbar;
+      'api::neo-about-page.neo-about-page': ApiNeoAboutPageNeoAboutPage;
+      'api::neo-home-page.neo-home-page': ApiNeoHomePageNeoHomePage;
+      'api::neo-technology-page.neo-technology-page': ApiNeoTechnologyPageNeoTechnologyPage;
       'api::neo-test-drive.neo-test-drive': ApiNeoTestDriveNeoTestDrive;
       'api::privacy-policy.privacy-policy': ApiPrivacyPolicyPrivacyPolicy;
       'api::product-variant.product-variant': ApiProductVariantProductVariant;

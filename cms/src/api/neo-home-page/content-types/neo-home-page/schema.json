@@ -1,0 +1,71 @@
+{
+  "kind": "singleType",
+  "collectionName": "neo_home_pages",
+  "info": {
+    "singularName": "neo-home-page",
+    "pluralName": "neo-home-pages",
+    "displayName": "Neo Home Page",
+    "description": "NEO by Euler homepage layout, modular sections, and SEO"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.hero"
+    },
+    "aboutSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.about-section"
+    },
+    "technologySection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.technology-section"
+    },
+    "savingsCalculator": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.savings-calculator"
+    },
+    "howItWorksSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.how-it-works-section"
+    },
+    "primeBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.prime-banner"
+    },
+    "roadStoriesSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.road-stories-section"
+    },
+    "enterpriseSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.enterprise-section"
+    },
+    "insightsSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.insights-section"
+    },
+    "contactSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.contact-section"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

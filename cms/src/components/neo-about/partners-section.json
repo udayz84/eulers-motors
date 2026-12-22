@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_partners",
+  "info": {
+    "displayName": "Neo About Partners Section",
+    "icon": "globe",
+    "description": "Partners & investors marquee section on NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "PARTNERS & INVESTORS"
+    },
+    "title": {
+      "type": "string",
+      "default": "Backed by partners who believe in electric mobility."
+    },
+    "description": {
+      "type": "text"
+    },
+    "logos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.partner-logo"
+    }
+  }
+}

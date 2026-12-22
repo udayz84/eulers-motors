@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
 import NeoHome from "./NeoHome";
+import { getNeoHomePageData, mediaUrl } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "NEO by Euler | More trips. Less kharcha.",
-  description:
-    "Meet NEO by Euler. Electric three-wheelers designed around real drives, lower running costs and everyday work.",
-  canonicalPath: "/neo",
-  siteName: "NEO by Euler",
-  fallbackImage: "/assets/neo/main-image/hero-bg-figma.png",
-});
+export const revalidate = 60;
 
-export default function NeoPage() {
-  return <NeoHome />;
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getNeoHomePageData();
+  const heroImage = data?.hero?.desktopImage
+    ? mediaUrl(data.hero.desktopImage, "/assets/neo/main-image/hero-bg-figma.png")
+    : "/assets/neo/main-image/hero-bg-figma.png";
+
+  return buildPageMetadata({
+    title: "NEO by Euler | More trips. Less kharcha.",
+    description:
+      "Meet NEO by Euler. Electric three-wheelers designed around real drives, lower running costs and everyday work.",
+    canonicalPath: "/neo",
+    seo: data?.seo,
+    siteName: "NEO by Euler",
+    fallbackImage: heroImage,
+  });
+}
+
+export default async function NeoPage() {
+  const data = await getNeoHomePageData();
+  return <NeoHome data={data} />;
 }

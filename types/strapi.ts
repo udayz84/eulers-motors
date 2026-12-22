@@ -270,10 +270,12 @@ export interface StrapiServiceSupportSection {
   eyebrow?: string;
   heading?: string;
   body?: string;
-  panelHeading?: string;
   helplineLabel?: string;
+  helplineNumber?: string;
+  emailLabel?: string;
+  emailAddress?: string;
   primeCtaLabel?: string;
-  whatsappCtaLabel?: string;
+  primeCtaHref?: string;
 }
 
 export interface StrapiServiceGuidelines {
@@ -1641,6 +1643,336 @@ export interface StrapiEsgReport {
   iconVariant?: "default" | "highlight";
   isActive?: boolean;
   order?: number;
+}
+
+export interface StrapiNeoHero {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  proofValue?: string;
+  proofLabel?: string;
+  cta?: StrapiCTA;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+  stats?: StrapiStat[];
+}
+
+export interface StrapiNeoAboutSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cta?: StrapiCTA;
+  vehicleImage?: StrapiMedia | string;
+  mobileVehicleImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechnologyCard {
+  tag: string;
+  title: string;
+  description: string;
+  image?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechnologySection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: StrapiNeoTechnologyCard[];
+}
+
+export interface StrapiNeoStepCard {
+  title: string;
+  description: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoHowItWorksSection {
+  eyebrow?: string;
+  title?: string;
+  steps?: StrapiNeoStepCard[];
+}
+
+export interface StrapiNeoPrimeBanner {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cta?: StrapiCTA;
+  facts?: StrapiStat[];
+  backgroundImage?: StrapiMedia | string;
+  vehicleImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoRoadStory {
+  name: string;
+  routeOrRole?: string;
+  quote?: string;
+  image?: StrapiMedia | string;
+  videoUrl?: string;
+}
+
+export interface StrapiNeoRoadStoriesSection {
+  eyebrow?: string;
+  title?: string;
+  cta?: StrapiCTA;
+  stories?: StrapiNeoRoadStory[];
+}
+
+export interface StrapiNeoEnterpriseCard {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  cta?: StrapiCTA;
+  backgroundImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoEnterpriseSection {
+  fleetCard?: StrapiNeoEnterpriseCard;
+  dealerCard?: StrapiNeoEnterpriseCard;
+}
+
+export interface StrapiNeoInsightsSection {
+  eyebrow?: string;
+  title?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  articles?: ArticleItem[];
+}
+
+export interface StrapiNeoContactSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  phone?: string;
+  phoneHours?: string;
+  email?: string;
+  emailSubtitle?: string;
+  dealerTitle?: string;
+  dealerSubtitle?: string;
+  formTitle?: string;
+  formSubtitle?: string;
+}
+
+export interface StrapiNeoHomePageData {
+  hero?: StrapiNeoHero;
+  aboutSection?: StrapiNeoAboutSection;
+  technologySection?: StrapiNeoTechnologySection;
+  savingsCalculator?: SavingsCalculatorData;
+  howItWorksSection?: StrapiNeoHowItWorksSection;
+  primeBanner?: StrapiNeoPrimeBanner;
+  roadStoriesSection?: StrapiNeoRoadStoriesSection;
+  enterpriseSection?: StrapiNeoEnterpriseSection;
+  insightsSection?: StrapiNeoInsightsSection;
+  contactSection?: StrapiNeoContactSection;
+  seo?: StrapiSEO;
+}
+
+export interface StrapiNeoTechHero {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  cta?: StrapiCTA;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechWhyMattersCard {
+  tag: string;
+  eyebrow?: string;
+  title: string;
+  description: string;
+  footnote?: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechWhyMattersSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: StrapiNeoTechWhyMattersCard[];
+}
+
+export interface StrapiNeoTechBuiltByEuler {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  videoUrl?: string;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechSubsystem {
+  key: string;
+  label: string;
+  eyebrow?: string;
+  title: string;
+  description: string;
+  statValue?: string;
+  statLabel?: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechInsideNeoSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  subsystems?: StrapiNeoTechSubsystem[];
+}
+
+export interface StrapiNeoTechChargingCard {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechChargingSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: StrapiNeoTechChargingCard[];
+}
+
+export interface StrapiNeoTechTestingItem {
+  key: string;
+  title: string;
+  description: string;
+  icon?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechTestedProvenSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items?: StrapiNeoTechTestingItem[];
+}
+
+export interface StrapiNeoTechChargingNetwork {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cta?: StrapiCTA;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechShepherdCard {
+  title: string;
+  description: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoTechShepherdSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: StrapiNeoTechShepherdCard[];
+}
+
+export interface StrapiNeoTechnologyPageData {
+  hero?: StrapiNeoTechHero;
+  whyMattersSection?: StrapiNeoTechWhyMattersSection;
+  builtByEuler?: StrapiNeoTechBuiltByEuler;
+  insideNeoSection?: StrapiNeoTechInsideNeoSection;
+  chargingSection?: StrapiNeoTechChargingSection;
+  testedProvenSection?: StrapiNeoTechTestedProvenSection;
+  chargingNetwork?: StrapiNeoTechChargingNetwork;
+  shepherdSection?: StrapiNeoTechShepherdSection;
+  contactSection?: StrapiNeoContactSection;
+  seo?: StrapiSEO;
+}
+
+export interface StrapiNeoAboutHero {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  cta?: StrapiCTA;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoAboutNumbersSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  stats?: StrapiStat[];
+}
+
+export interface StrapiNeoAboutDrivesCard {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  image?: StrapiMedia | string;
+}
+
+export interface StrapiNeoAboutDrivesSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: StrapiNeoAboutDrivesCard[];
+}
+
+export interface StrapiNeoAboutBeliefSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  desktopImage?: StrapiMedia | string;
+  mobileImage?: StrapiMedia | string;
+}
+
+export interface StrapiNeoAboutJourneySection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  milestones?: StrapiTimelineMilestone[];
+}
+
+export interface StrapiNeoAboutPeopleSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  members?: StrapiLeadershipMember[];
+}
+
+export interface StrapiNeoAboutLifeSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cta?: StrapiCTA;
+  images?: (StrapiMedia | string)[];
+}
+
+export interface StrapiNeoAboutPartnersSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  logos?: {
+    name: string;
+    logo?: StrapiMedia | string;
+  }[];
+}
+
+export interface StrapiNeoAboutReportsSection {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  image?: StrapiMedia | string;
+  reports?: StrapiEsgReport[];
+}
+
+export interface StrapiNeoAboutPageData {
+  hero?: StrapiNeoAboutHero;
+  numbersSection?: StrapiNeoAboutNumbersSection;
+  drivesSection?: StrapiNeoAboutDrivesSection;
+  beliefSection?: StrapiNeoAboutBeliefSection;
+  journeySection?: StrapiNeoAboutJourneySection;
+  peopleSection?: StrapiNeoAboutPeopleSection;
+  lifeSection?: StrapiNeoAboutLifeSection;
+  partnersSection?: StrapiNeoAboutPartnersSection;
+  esgSection?: StrapiAboutEsgSection;
+  reportsSection?: StrapiNeoAboutReportsSection;
+  contactSection?: StrapiNeoContactSection;
+  seo?: StrapiSEO;
 }
 
 /**

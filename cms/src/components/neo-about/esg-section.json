@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_esg",
+  "info": {
+    "displayName": "Neo About ESG Section",
+    "icon": "earth",
+    "description": "Environment, People, Governance tabs section on NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "OUR IMPACT"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built for sustainable impact."
+    },
+    "description": {
+      "type": "text"
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.esg-tab"
+    }
+  }
+}

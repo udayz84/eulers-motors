@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_numbers",
+  "info": {
+    "displayName": "Neo About Numbers Section",
+    "icon": "chartCircle",
+    "description": "Neo in numbers impact stats section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "NEO IN NUMBERS"
+    },
+    "title": {
+      "type": "string",
+      "default": "Already moving with India."
+    },
+    "description": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_neo_technology_cards",
+  "info": {
+    "displayName": "Neo Technology Card",
+    "icon": "layer",
+    "description": "Single technology feature card on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "tag": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

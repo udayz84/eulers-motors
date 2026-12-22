@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_neo_about_life",
+  "info": {
+    "displayName": "Neo About Life Section",
+    "icon": "briefcase",
+    "description": "Life at Neo gallery & careers CTA section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Life at Neo"
+    },
+    "title": {
+      "type": "string",
+      "default": "Good work needs good people."
+    },
+    "description": {
+      "type": "text",
+      "default": "From the engineering floor to the test track, people here work on problems that matter."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

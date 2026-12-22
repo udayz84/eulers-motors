@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_tech_tested_proven_sections",
+  "info": {
+    "displayName": "Neo Tech Tested Proven Section",
+    "icon": "shield",
+    "description": "Tested, Certified, Proven section on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Tested & Proven"
+    },
+    "title": {
+      "type": "string",
+      "default": "Tested, Certified, Proven."
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-tech.testing-item"
+    }
+  }
+}

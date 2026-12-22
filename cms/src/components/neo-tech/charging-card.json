@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_neo_tech_charging_cards",
+  "info": {
+    "displayName": "Neo Tech Charging Card",
+    "icon": "lightning",
+    "description": "Charging scenario card on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

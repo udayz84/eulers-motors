@@ -26,8 +26,14 @@ import {
   StrapiFooterData,
   StrapiServiceCentersPageData,
   StrapiPageHero,
+  StrapiNeoHomePageData,
+  StrapiNeoTechnologyPageData,
+  StrapiNeoAboutPageData,
 } from "@/types/strapi";
 import { DEFAULT_HOME_PAGE } from "./defaults/home";
+import { DEFAULT_NEO_HOME_PAGE } from "./defaults/neo";
+import { DEFAULT_NEO_TECHNOLOGY_PAGE } from "./defaults/neo-technology";
+import { DEFAULT_NEO_ABOUT_PAGE } from "./defaults/neo-about";
 import {
   DEFAULT_DEALER_LOCATOR_PAGE,
   DEFAULT_CHARGING_STATIONS_PAGE,
@@ -1525,5 +1531,266 @@ export async function getEsgReports(): Promise<StrapiEsgReport[]> {
       revalidate: 60,
     },
     DEFAULT_ESG_REPORTS
+  );
+}
+
+/**
+ * Fetch the Neo Homepage data from Strapi with full section population.
+ */
+export async function getNeoHomePageData(): Promise<StrapiNeoHomePageData> {
+  const populate = {
+    seo: { populate: "*" },
+    hero: {
+      populate: {
+        cta: { populate: "*" },
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+        stats: { populate: "*" },
+      },
+    },
+    aboutSection: {
+      populate: {
+        cta: { populate: "*" },
+        vehicleImage: { populate: "*" },
+        mobileVehicleImage: { populate: "*" },
+      },
+    },
+    technologySection: {
+      populate: {
+        cards: {
+          populate: {
+            image: { populate: "*" },
+            mobileImage: { populate: "*" },
+          },
+        },
+      },
+    },
+    savingsCalculator: { populate: "*" },
+    howItWorksSection: {
+      populate: {
+        steps: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    primeBanner: {
+      populate: {
+        cta: { populate: "*" },
+        facts: { populate: "*" },
+        backgroundImage: { populate: "*" },
+        vehicleImage: { populate: "*" },
+      },
+    },
+    roadStoriesSection: {
+      populate: {
+        cta: { populate: "*" },
+        stories: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    enterpriseSection: {
+      populate: {
+        fleetCard: {
+          populate: {
+            cta: { populate: "*" },
+            backgroundImage: { populate: "*" },
+          },
+        },
+        dealerCard: {
+          populate: {
+            cta: { populate: "*" },
+            backgroundImage: { populate: "*" },
+          },
+        },
+      },
+    },
+    insightsSection: {
+      populate: {
+        articles: { populate: "*" },
+      },
+    },
+    contactSection: { populate: "*" },
+  };
+
+  return getSingleType<StrapiNeoHomePageData>(
+    "neo-home-page",
+    { populate, revalidate: 60 },
+    DEFAULT_NEO_HOME_PAGE
+  );
+}
+
+/**
+ * Fetch the Neo Technology Page data from Strapi with full section population.
+ */
+export async function getNeoTechnologyPageData(): Promise<StrapiNeoTechnologyPageData> {
+  const populate = {
+    seo: { populate: "*" },
+    hero: {
+      populate: {
+        cta: { populate: "*" },
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+      },
+    },
+    whyMattersSection: {
+      populate: {
+        cards: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    builtByEuler: {
+      populate: {
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+      },
+    },
+    insideNeoSection: {
+      populate: {
+        subsystems: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    chargingSection: {
+      populate: {
+        cards: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    testedProvenSection: {
+      populate: {
+        items: {
+          populate: {
+            icon: { populate: "*" },
+          },
+        },
+      },
+    },
+    chargingNetwork: {
+      populate: {
+        cta: { populate: "*" },
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+      },
+    },
+    shepherdSection: {
+      populate: {
+        cards: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    contactSection: { populate: "*" },
+  };
+
+  return getSingleType<StrapiNeoTechnologyPageData>(
+    "neo-technology-page",
+    { populate, revalidate: 60 },
+    DEFAULT_NEO_TECHNOLOGY_PAGE
+  );
+}
+
+/**
+ * Fetch the Neo About Page data from Strapi with full section population.
+ */
+export async function getNeoAboutPageData(): Promise<StrapiNeoAboutPageData> {
+  const populate = {
+    seo: { populate: "*" },
+    hero: {
+      populate: {
+        cta: { populate: "*" },
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+      },
+    },
+    numbersSection: {
+      populate: {
+        stats: { populate: "*" },
+      },
+    },
+    drivesSection: {
+      populate: {
+        cards: {
+          populate: {
+            image: { populate: "*" },
+          },
+        },
+      },
+    },
+    beliefSection: {
+      populate: {
+        desktopImage: { populate: "*" },
+        mobileImage: { populate: "*" },
+      },
+    },
+    journeySection: {
+      populate: {
+        milestones: { populate: "*" },
+      },
+    },
+    peopleSection: {
+      populate: {
+        members: {
+          populate: {
+            desktopPhoto: { populate: "*" },
+            mobilePhoto: { populate: "*" },
+          },
+        },
+      },
+    },
+    lifeSection: {
+      populate: {
+        cta: { populate: "*" },
+        images: { populate: "*" },
+      },
+    },
+    partnersSection: {
+      populate: {
+        logos: { populate: "*" },
+      },
+    },
+    esgSection: {
+      populate: {
+        tabs: {
+          populate: {
+            image: { populate: "*" },
+            stats: { populate: "*" },
+            cards: { populate: "*" },
+          },
+        },
+      },
+    },
+    reportsSection: {
+      populate: {
+        image: { populate: "*" },
+        reports: {
+          populate: {
+            file: { populate: "*" },
+          },
+        },
+      },
+    },
+    contactSection: { populate: "*" },
+  };
+
+  return getSingleType<StrapiNeoAboutPageData>(
+    "neo-about-page",
+    { populate, revalidate: 60 },
+    DEFAULT_NEO_ABOUT_PAGE
   );
 }

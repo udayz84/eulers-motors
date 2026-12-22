@@ -1,8 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { mediaUrl } from "@/lib/strapi/client";
+import type { StrapiNeoTechHero } from "@/types/strapi";
 
-export default function NeoTechHero() {
+export default function NeoTechHero({ data }: { data?: StrapiNeoTechHero } = {}) {
+  const eyebrow = data?.eyebrow || "Neo Technology";
+  const title = data?.title || "Technology that works for your day.";
+  const subtitle =
+    data?.subtitle ||
+    "Every part of Neo is built to help you drive, earn and worry less.";
+  const ctaLabel = data?.cta?.label || "Explore Vehicles";
+  const ctaHref = data?.cta?.href || "/neo/product";
+  const desktopBg = data?.desktopImage
+    ? mediaUrl(data.desktopImage, "/assets/neo/technology/hero-bg.png")
+    : "/assets/neo/technology/hero-bg.png";
+  const mobileBg = data?.mobileImage
+    ? mediaUrl(data.mobileImage, "/assets/neo/technology/mobile-hero-bg.png")
+    : "/assets/neo/technology/mobile-hero-bg.png";
   return (
     <section
       className="relative h-[670px] w-full overflow-hidden bg-[#040a10] text-white md:h-[800px]"
@@ -18,7 +33,7 @@ export default function NeoTechHero() {
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
           <div
             className="absolute right-0 top-[22px] h-[calc(100%-22px)] w-full select-none bg-cover bg-right bg-no-repeat lg:translate-x-[8%] min-[1440px]:translate-x-0 [mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_95%,transparent_100%)]"
-            style={{ backgroundImage: 'url("/assets/neo/technology/hero-bg.png")' }}
+            style={{ backgroundImage: `url("${desktopBg}")` }}
           />
         </div>
         {/* Left-to-right readability gradient matching Figma 4257:11884 */}
@@ -40,7 +55,7 @@ export default function NeoTechHero() {
       >
         <div
           className="bg-fill-to-sm-cover absolute h-[113.34%] left-[-34.85%] top-[0.04%] w-[150.27%] select-none bg-no-repeat sm:inset-0 sm:h-full sm:w-full sm:bg-center"
-          style={{ backgroundImage: 'url("/assets/neo/technology/mobile-hero-bg.png")' }}
+          style={{ backgroundImage: `url("${mobileBg}")` }}
         />
         <div
           className="absolute inset-0"
@@ -67,7 +82,7 @@ export default function NeoTechHero() {
               className="font-sans text-[12px] font-normal uppercase leading-normal text-white md:text-[16px]"
               data-node-id="4257:11896"
             >
-              Neo Technology
+              {eyebrow}
             </p>
           </div>
 
@@ -77,19 +92,19 @@ export default function NeoTechHero() {
             className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-white md:text-[36px] md:tracking-[-0.84px] min-[1440px]:text-[42px]"
             data-node-id="4257:11897"
           >
-            Technology that works for your day.
+            {title}
           </h1>
 
           <p
             className="hidden w-[255px] font-sans text-[16px] font-normal leading-normal text-white/95 md:block"
             data-node-id="4257:11898"
           >
-            Every part of Neo is built to help you drive, earn and worry less.
+            {subtitle}
           </p>
 
           <div className="mt-1 hidden items-start md:flex" data-node-id="4992:17157">
             <Link
-              href="/neo/product"
+              href={ctaHref}
               className="group flex h-[42px] items-center justify-center gap-[20px] rounded-[4px] pl-[24px] pr-[2px] text-white no-underline transition-opacity hover:opacity-95"
               style={{
                 backgroundImage:
@@ -101,7 +116,7 @@ export default function NeoTechHero() {
                 className="whitespace-nowrap font-display text-[16px] font-semibold leading-none text-white"
                 data-node-id="4992:17159"
               >
-                Explore Vehicles
+                {ctaLabel}
               </span>
               <span
                 className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]"
@@ -121,11 +136,11 @@ export default function NeoTechHero() {
               className="min-w-0 flex-1 font-sans text-[12px] font-normal leading-normal text-white/95"
               data-node-id="4992:17282"
             >
-              Every part of Neo is built to help you drive, earn and worry less.
+              {subtitle}
             </p>
 
             <Link
-              href="/neo/product"
+              href={ctaHref}
               className="group flex shrink-0 items-center gap-[8px] rounded-[4px] py-[2px] pl-[10px] pr-[2px] text-white no-underline transition-opacity hover:opacity-95"
               style={{
                 backgroundImage:
@@ -137,7 +152,7 @@ export default function NeoTechHero() {
                 className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white"
                 data-node-id="4992:17284"
               >
-                Explore Vehicles
+                {ctaLabel}
               </span>
               <span
                 className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212]"

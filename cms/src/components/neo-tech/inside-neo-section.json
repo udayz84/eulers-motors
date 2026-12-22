@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_tech_inside_neo_sections",
+  "info": {
+    "displayName": "Neo Tech Inside Neo Section",
+    "icon": "cog",
+    "description": "Inside Neo interactive subsystems section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Inside Neo"
+    },
+    "title": {
+      "type": "string",
+      "default": "Every component engineered together."
+    },
+    "description": {
+      "type": "text"
+    },
+    "subsystems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-tech.subsystem"
+    }
+  }
+}

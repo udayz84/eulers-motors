@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_neo_about_drives_cards",
+  "info": {
+    "displayName": "Neo About Drives Card",
+    "icon": "layer",
+    "description": "Feature card in the What Drives Us section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

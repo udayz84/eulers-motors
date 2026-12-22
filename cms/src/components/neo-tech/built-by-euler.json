@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_neo_tech_built_by_eulers",
+  "info": {
+    "displayName": "Neo Tech Built By Euler",
+    "icon": "play",
+    "description": "Built by Euler showcase banner on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Built by Euler"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built with technology. Tested in the real world."
+    },
+    "description": {
+      "type": "text",
+      "default": "From battery and software to final assembly, every part comes together to make one vehicle."
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

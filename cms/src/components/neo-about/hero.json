@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_neo_about_heroes",
+  "info": {
+    "displayName": "Neo About Hero",
+    "icon": "crown",
+    "description": "Hero banner for the NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "About Neo"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built around the people who keep India moving."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "We build electric vehicles around the needs of the people who drive them every day."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

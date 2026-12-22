@@ -34,6 +34,23 @@ export async function POST(req: NextRequest) {
         revalidatePath("/");
         revalidated.push("/");
       }
+      if (model === "neo-home-page" || model === "article") {
+        revalidatePath("/neo");
+        revalidated.push("/neo");
+      }
+      if (model === "neo-technology-page") {
+        revalidatePath("/neo/technology");
+        revalidated.push("/neo/technology");
+      }
+      if (
+        model === "neo-about-page" ||
+        model === "timeline-milestone" ||
+        model === "leadership-member" ||
+        model === "esg-report"
+      ) {
+        revalidatePath("/neo/about");
+        revalidated.push("/neo/about");
+      }
       if (model === "technology-page" || model === "review") {
         revalidatePath("/technology");
         revalidated.push("/technology");

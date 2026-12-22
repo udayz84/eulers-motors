@@ -1,8 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { mediaUrl } from "@/lib/strapi/client";
+import type { StrapiNeoAboutHero } from "@/types/strapi";
 
-export default function NeoAboutHero() {
+export default function NeoAboutHero({ data }: { data?: StrapiNeoAboutHero } = {}) {
+  const eyebrow = data?.eyebrow || "About Neo";
+  const title = data?.title || "Built around the people who keep India moving.";
+  const subtitle =
+    data?.subtitle ||
+    "We build electric vehicles around the needs of the people who drive them every day.";
+  const ctaLabel = data?.cta?.label || "Explore Vehicles";
+  const ctaHref = data?.cta?.href || "/neo/product";
+  const desktopBg = data?.desktopImage
+    ? mediaUrl(data.desktopImage, "/assets/neo/about/hero-bg.png")
+    : "/assets/neo/about/hero-bg.png";
+  const mobileBg = data?.mobileImage
+    ? mediaUrl(data.mobileImage, "/assets/neo/about/mobile-hero-bg.png")
+    : "/assets/neo/about/mobile-hero-bg.png";
   return (
     <section
       className="relative h-[749px] w-full overflow-hidden bg-black text-white md:h-[800px]"
@@ -14,7 +29,7 @@ export default function NeoAboutHero() {
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="absolute left-[0.05%] top-[-34.73%] h-[320.14%] w-[99.91%] translate-x-[6%] scale-[1.06] origin-right select-none bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: 'url("/assets/neo/about/hero-bg.png")' }}
+            style={{ backgroundImage: `url("${desktopBg}")` }}
           />
         </div>
         {/* Left & Bottom Gradient Overlays */}
@@ -27,11 +42,11 @@ export default function NeoAboutHero() {
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="absolute left-0 -top-[21px] h-[1200px] w-full select-none bg-cover bg-top bg-no-repeat min-[640px]:max-[1023px]:hidden"
-            style={{ backgroundImage: 'url("/assets/neo/about/mobile-hero-bg.png")' }}
+            style={{ backgroundImage: `url("${mobileBg}")` }}
           />
           <div
             className="hidden h-[540px] w-full select-none bg-cover bg-[center_18%] bg-no-repeat min-[640px]:max-[1023px]:block"
-            style={{ backgroundImage: 'url("/assets/neo/about/hero-bg.png")' }}
+            style={{ backgroundImage: `url("${desktopBg}")` }}
           />
         </div>
         <div
@@ -69,7 +84,7 @@ export default function NeoAboutHero() {
               className="font-sans text-[12px] font-normal uppercase leading-none text-white md:text-[14px] md:leading-[normal] md:tracking-[0.04em] md:text-white/90"
               data-node-id="4249:19514"
             >
-              About Neo
+              {eyebrow}
             </p>
           </div>
 
@@ -81,13 +96,13 @@ export default function NeoAboutHero() {
             className="mt-[12px] font-display text-[32px] font-semibold leading-[37px] tracking-[-0.64px] text-white md:mt-0 md:text-[52px] md:leading-[1.08] md:tracking-[-1.04px]"
             data-node-id="4249:19517"
           >
-            Built around the people who keep India moving.
+            {title}
           </h1>
 
           {/* Desktop Gradient CTA Button */}
           <div className="hidden pt-[4px] md:block" data-node-id="4249:19520">
             <Link
-              href="/neo/product"
+              href={ctaHref}
               className="flex h-[42px] items-center justify-center gap-[16px] rounded-[4px] pl-[20px] pr-[2px] text-white no-underline transition-transform hover:scale-[1.02]"
               style={{
                 backgroundImage:
@@ -99,7 +114,7 @@ export default function NeoAboutHero() {
                 className="whitespace-nowrap font-display text-[15px] font-semibold leading-none text-white"
                 data-node-id="4249:19522"
               >
-                Explore Vehicles
+                {ctaLabel}
               </span>
               <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[2px] bg-[#121212]">
                 <svg viewBox="0 0 24 24" className="size-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
@@ -112,7 +127,7 @@ export default function NeoAboutHero() {
           {/* Mobile Bottom row: Paragraph + CTA Button */}
           <div className="mt-[12px] flex w-full items-start justify-between gap-[12px] md:hidden" data-node-id="4738:16098">
             <p className="min-w-0 flex-1 max-w-[209px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[420px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]" data-node-id="4738:16099">
-              We build electric vehicles around the needs of the people who drive them every day.
+              {subtitle}
             </p>
 
             <Link
@@ -122,7 +137,7 @@ export default function NeoAboutHero() {
               data-name="Right Button Container"
             >
               <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white" data-node-id="4738:16101">
-                Explore Vehicles
+                {ctaLabel}
               </span>
             </Link>
           </div>

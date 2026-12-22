@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_neo_road_stories_sections",
+  "info": {
+    "displayName": "Neo Road Stories Section",
+    "icon": "play",
+    "description": "Driver road stories carousel section on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "ROAD STORIES"
+    },
+    "title": {
+      "type": "string",
+      "default": "Hear from drivers on the road."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "stories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo.road-story"
+    }
+  }
+}

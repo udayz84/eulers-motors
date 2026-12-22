@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_tech_why_matters_sections",
+  "info": {
+    "displayName": "Neo Tech Why Matters Section",
+    "icon": "bulletList",
+    "description": "Why technology matters carousel section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Why it matters"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built for real roads and real work."
+    },
+    "description": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-tech.why-matters-card"
+    }
+  }
+}

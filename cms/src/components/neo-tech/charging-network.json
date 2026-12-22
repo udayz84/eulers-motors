@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_neo_tech_charging_networks",
+  "info": {
+    "displayName": "Neo Tech Charging Network",
+    "icon": "pinMap",
+    "description": "Charging network banner on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Charging network"
+    },
+    "title": {
+      "type": "string",
+      "default": "Need a charge on the way?"
+    },
+    "description": {
+      "type": "text",
+      "default": "Find a charging station near your route."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

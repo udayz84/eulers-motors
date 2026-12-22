@@ -10,28 +10,41 @@ import NeoTechChargingNetwork from "@/components/sections/neo-technology/NeoTech
 import NeoTechShepherd from "@/components/sections/neo-technology/NeoTechShepherd";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoFooter from "@/components/sections/NeoFooter";
+import { getNeoTechnologyPageData, mediaUrl } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "NEO Technology | Technology that works for your day",
-  description:
-    "Every part of Neo is built to help you drive, earn and worry less.",
-  canonicalPath: "/neo/technology",
-  siteName: "NEO by Euler",
-  fallbackImage: "/assets/neo/technology/hero-bg.png",
-});
+export const revalidate = 60;
 
-export default function NeoTechnologyPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getNeoTechnologyPageData();
+  const heroImage = data?.hero?.desktopImage
+    ? mediaUrl(data.hero.desktopImage, "/assets/neo/technology/hero-bg.png")
+    : "/assets/neo/technology/hero-bg.png";
+
+  return buildPageMetadata({
+    title: "NEO Technology | Technology that works for your day",
+    description:
+      "Every part of Neo is built to help you drive, earn and worry less.",
+    canonicalPath: "/neo/technology",
+    seo: data?.seo,
+    siteName: "NEO by Euler",
+    fallbackImage: heroImage,
+  });
+}
+
+export default async function NeoTechnologyPage() {
+  const data = await getNeoTechnologyPageData();
+
   return (
     <main className="relative min-h-screen overflow-x-clip bg-black text-white">
       <NeoNavbar glow borderless />
-      <NeoTechHero />
+      <NeoTechHero data={data?.hero} />
       <NeoTechWhyMatters />
-      <NeoTechBuiltByEuler />
+      <NeoTechBuiltByEuler data={data?.builtByEuler} />
       <NeoTechInsideNeo />
       <NeoTechCharging />
       <NeoTechTestedProven />
-      <NeoTechChargingNetwork />
+      <NeoTechChargingNetwork data={data?.chargingNetwork} />
       <NeoTechShepherd />
       <div className="md:hidden">
         <NeoContactSection mode="mobile" sectionId="contact-mobile" />

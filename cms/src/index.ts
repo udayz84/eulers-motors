@@ -17,6 +17,9 @@
  */
 const REVALIDATABLE_MODELS = [
   'api::home-page.home-page',
+  'api::neo-home-page.neo-home-page',
+  'api::neo-technology-page.neo-technology-page',
+  'api::neo-about-page.neo-about-page',
   'api::about-page.about-page',
   'api::careers-page.careers-page',
   'api::career-position.career-position',

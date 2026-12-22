@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_neo_step_cards",
+  "info": {
+    "displayName": "Neo Step Card",
+    "icon": "bulletList",
+    "description": "How it works step card on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

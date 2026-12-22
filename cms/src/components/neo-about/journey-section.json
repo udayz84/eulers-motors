@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_journeys",
+  "info": {
+    "displayName": "Neo About Journey Section",
+    "icon": "clock",
+    "description": "Journey timeline section on NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "OUR JOURNEY"
+    },
+    "title": {
+      "type": "string",
+      "default": "From the first prototype to Neo."
+    },
+    "description": {
+      "type": "text"
+    },
+    "milestones": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::timeline-milestone.timeline-milestone"
+    }
+  }
+}

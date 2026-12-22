@@ -1343,6 +1343,667 @@ export interface LegalSectionItem extends Struct.ComponentSchema {
   };
 }
 
+export interface NeoAboutBeliefSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_beliefs';
+  info: {
+    description: 'Our belief full-bleed banner on NEO About page';
+    displayName: 'Neo About Belief Section';
+    icon: 'heart';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our belief'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Technology should work for the people who keep cities moving.'>;
+  };
+}
+
+export interface NeoAboutDrivesCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_drives_cards';
+  info: {
+    description: 'Feature card in the What Drives Us section';
+    displayName: 'Neo About Drives Card';
+    icon: 'layer';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoAboutDrivesSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_drives';
+  info: {
+    description: 'What drives us section on NEO About page';
+    displayName: 'Neo About Drives Section';
+    icon: 'rocket';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'neo-about.drives-card', true>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'WHAT DRIVES US'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built for real routes, real loads and real earnings.'>;
+  };
+}
+
+export interface NeoAboutEsgSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_esg';
+  info: {
+    description: 'Environment, People, Governance tabs section on NEO About page';
+    displayName: 'Neo About ESG Section';
+    icon: 'earth';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'OUR IMPACT'>;
+    tabs: Schema.Attribute.Component<'about.esg-tab', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built for sustainable impact.'>;
+  };
+}
+
+export interface NeoAboutHero extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_heroes';
+  info: {
+    description: 'Hero banner for the NEO About page';
+    displayName: 'Neo About Hero';
+    icon: 'crown';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'About Neo'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    subtitle: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'We build electric vehicles around the needs of the people who drive them every day.'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built around the people who keep India moving.'>;
+  };
+}
+
+export interface NeoAboutJourneySection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_journeys';
+  info: {
+    description: 'Journey timeline section on NEO About page';
+    displayName: 'Neo About Journey Section';
+    icon: 'clock';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'OUR JOURNEY'>;
+    milestones: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::timeline-milestone.timeline-milestone'
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'From the first prototype to Neo.'>;
+  };
+}
+
+export interface NeoAboutLifeSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_life';
+  info: {
+    description: 'Life at Neo gallery & careers CTA section';
+    displayName: 'Neo About Life Section';
+    icon: 'briefcase';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'From the engineering floor to the test track, people here work on problems that matter.'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Life at Neo'>;
+    images: Schema.Attribute.Media<'images', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Good work needs good people.'>;
+  };
+}
+
+export interface NeoAboutNumbersSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_numbers';
+  info: {
+    description: 'Neo in numbers impact stats section';
+    displayName: 'Neo About Numbers Section';
+    icon: 'chartCircle';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'NEO IN NUMBERS'>;
+    stats: Schema.Attribute.Component<'shared.stat-item', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Already moving with India.'>;
+  };
+}
+
+export interface NeoAboutPartnersSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_partners';
+  info: {
+    description: 'Partners & investors marquee section on NEO About page';
+    displayName: 'Neo About Partners Section';
+    icon: 'globe';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'PARTNERS & INVESTORS'>;
+    logos: Schema.Attribute.Component<'shared.partner-logo', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Backed by partners who believe in electric mobility.'>;
+  };
+}
+
+export interface NeoAboutPeopleSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_people';
+  info: {
+    description: 'People behind Neo leadership grid';
+    displayName: 'Neo About People Section';
+    icon: 'user';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'THE PEOPLE'>;
+    members: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::leadership-member.leadership-member'
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Meet the people building Neo.'>;
+  };
+}
+
+export interface NeoAboutReportsSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_reports';
+  info: {
+    description: 'ESG reports & disclosures section on NEO About page';
+    displayName: 'Neo About Reports Section';
+    icon: 'filePdf';
+  };
+  attributes: {
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Browse reports and policies that highlight our environmental, social and governance initiatives.'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'REPORTS AND DISCLOSURES'>;
+    image: Schema.Attribute.Media<'images'>;
+    reports: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::esg-report.esg-report'
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'ESG Reports & Policies'>;
+  };
+}
+
+export interface NeoTechBuiltByEuler extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_built_by_eulers';
+  info: {
+    description: 'Built by Euler showcase banner on NEO Technology page';
+    displayName: 'Neo Tech Built By Euler';
+    icon: 'play';
+  };
+  attributes: {
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'From battery and software to final assembly, every part comes together to make one vehicle.'>;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built by Euler'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built with technology. Tested in the real world.'>;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface NeoTechChargingCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_charging_cards';
+  info: {
+    description: 'Charging scenario card on NEO Technology page';
+    displayName: 'Neo Tech Charging Card';
+    icon: 'lightning';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechChargingNetwork extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_charging_networks';
+  info: {
+    description: 'Charging network banner on NEO Technology page';
+    displayName: 'Neo Tech Charging Network';
+    icon: 'pinMap';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Find a charging station near your route.'>;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Charging network'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Need a charge on the way?'>;
+  };
+}
+
+export interface NeoTechChargingSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_charging_sections';
+  info: {
+    description: 'Charging flexibility section on NEO Technology page';
+    displayName: 'Neo Tech Charging Section';
+    icon: 'battery';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'neo-tech.charging-card', true>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Charging'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Charge where your day takes you.'>;
+  };
+}
+
+export interface NeoTechHero extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_heroes';
+  info: {
+    description: 'Hero banner for the NEO Technology page';
+    displayName: 'Neo Tech Hero';
+    icon: 'crown';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Neo Technology'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    subtitle: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Every part of Neo is built to help you drive, earn and worry less.'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Technology that works for your day.'>;
+  };
+}
+
+export interface NeoTechInsideNeoSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_inside_neo_sections';
+  info: {
+    description: 'Inside Neo interactive subsystems section';
+    displayName: 'Neo Tech Inside Neo Section';
+    icon: 'cog';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Inside Neo'>;
+    subsystems: Schema.Attribute.Component<'neo-tech.subsystem', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Every component engineered together.'>;
+  };
+}
+
+export interface NeoTechShepherdCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_shepherd_cards';
+  info: {
+    description: 'Shepherd app feature card on NEO Technology page';
+    displayName: 'Neo Tech Shepherd Card';
+    icon: 'phone';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechShepherdSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_shepherd_sections';
+  info: {
+    description: 'Shepherd connected app carousel section on NEO Technology page';
+    displayName: 'Neo Tech Shepherd Section';
+    icon: 'apps';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'neo-tech.shepherd-card', true>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Shepherd App'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Your vehicle in your pocket.'>;
+  };
+}
+
+export interface NeoTechSubsystem extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_subsystems';
+  info: {
+    description: 'Interactive subsystem tab item for Inside Neo';
+    displayName: 'Neo Tech Subsystem';
+    icon: 'microchip';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    statLabel: Schema.Attribute.String;
+    statValue: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechTestedProvenSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_tested_proven_sections';
+  info: {
+    description: 'Tested, Certified, Proven section on NEO Technology page';
+    displayName: 'Neo Tech Tested Proven Section';
+    icon: 'shield';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Tested & Proven'>;
+    items: Schema.Attribute.Component<'neo-tech.testing-item', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Tested, Certified, Proven.'>;
+  };
+}
+
+export interface NeoTechTestingItem extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_testing_items';
+  info: {
+    description: 'Testing / certification item in Tested, Certified, Proven';
+    displayName: 'Neo Tech Testing Item';
+    icon: 'check';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    icon: Schema.Attribute.Media<'images'>;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechWhyMattersCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_why_matters_cards';
+  info: {
+    description: 'Feature card in the Why Technology Matters carousel';
+    displayName: 'Neo Tech Why Matters Card';
+    icon: 'layer';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    footnote: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    tag: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechWhyMattersSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_tech_why_matters_sections';
+  info: {
+    description: 'Why technology matters carousel section';
+    displayName: 'Neo Tech Why Matters Section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'neo-tech.why-matters-card', true>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Why it matters'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built for real roads and real work.'>;
+  };
+}
+
+export interface NeoAboutSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_about_sections';
+  info: {
+    description: 'About NEO by Euler section';
+    displayName: 'Neo About Section';
+    icon: 'information';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"Neo is Euler Motors' EV brand for drivers on the road. Each vehicle is designed for their routes and work to help them earn more.">;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'ABOUT NEO'>;
+    mobileVehicleImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Built for drivers on the road.'>;
+    vehicleImage: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface NeoContactSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_contact_sections';
+  info: {
+    description: 'Contact & test-drive booking section on the NEO homepage';
+    displayName: 'Neo Contact Section';
+    icon: 'phone';
+  };
+  attributes: {
+    dealerSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'112 locations, 24 states'>;
+    dealerTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Find your nearest dealer'>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Book a test drive, check pricing, or speak with our fleet specialists.'>;
+    email: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'fleet@eulermotors.com'>;
+    emailSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'For fleets over 50 vehicles'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'GET IN TOUCH'>;
+    formSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Share your details and our team will call you within one working day.'>;
+    formTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Book a callback'>;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'1800 000 0000'>;
+    phoneHours: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'9 am to 8 pm Monday to Saturday'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Talk to our team.'>;
+  };
+}
+
+export interface NeoEnterpriseCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_enterprise_cards';
+  info: {
+    description: 'Enterprise fleet or dealer CTA card on the NEO homepage';
+    displayName: 'Neo Enterprise Card';
+    icon: 'briefcase';
+  };
+  attributes: {
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoEnterpriseSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_enterprise_sections';
+  info: {
+    description: 'Enterprise fleet and dealer cards section on the NEO homepage';
+    displayName: 'Neo Enterprise Section';
+    icon: 'globe';
+  };
+  attributes: {
+    dealerCard: Schema.Attribute.Component<'neo.enterprise-card', false>;
+    fleetCard: Schema.Attribute.Component<'neo.enterprise-card', false>;
+  };
+}
+
+export interface NeoHero extends Struct.ComponentSchema {
+  collectionName: 'components_neo_heroes';
+  info: {
+    description: 'Hero banner for the NEO by Euler homepage';
+    displayName: 'Neo Hero';
+    icon: 'crown';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    desktopImage: Schema.Attribute.Media<'images'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'NEO BY EULER'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    proofLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'RealRange\u2122 on a single charge'>;
+    proofValue: Schema.Attribute.String & Schema.Attribute.DefaultTo<'200+ km'>;
+    stats: Schema.Attribute.Component<'shared.stat-item', true>;
+    subtitle: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Meet NEO by Euler. Electric three-wheelers designed around real drives, lower running costs and everyday work.'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'More trips. Less kharcha.'>;
+  };
+}
+
+export interface NeoHowItWorksSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_how_it_works_sections';
+  info: {
+    description: 'A day with Neo step carousel section';
+    displayName: 'Neo How It Works Section';
+    icon: 'clock';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'HOW IT WORKS'>;
+    steps: Schema.Attribute.Component<'neo.step-card', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'A day with Neo.'>;
+  };
+}
+
+export interface NeoInsightsSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_insights_sections';
+  info: {
+    description: 'Insights & articles section on the NEO homepage';
+    displayName: 'Neo Insights Section';
+    icon: 'book';
+  };
+  attributes: {
+    articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
+    ctaHref: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/insights'>;
+    ctaLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'All stories'>;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'INSIGHTS'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Guides and stories for EV owners.'>;
+  };
+}
+
+export interface NeoPrimeBanner extends Struct.ComponentSchema {
+  collectionName: 'components_neo_prime_banners';
+  info: {
+    description: 'Euler Prime service banner on the NEO homepage';
+    displayName: 'Neo Prime Banner';
+    icon: 'star';
+  };
+  attributes: {
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Doorstep service, battery warranty and roadside support built for drivers who cannot afford downtime.'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'EULER PRIME'>;
+    facts: Schema.Attribute.Component<'shared.stat-item', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Your vehicle stays on the road.'>;
+    vehicleImage: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface NeoRoadStoriesSection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_road_stories_sections';
+  info: {
+    description: 'Driver road stories carousel section on the NEO homepage';
+    displayName: 'Neo Road Stories Section';
+    icon: 'play';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'ROAD STORIES'>;
+    stories: Schema.Attribute.Component<'neo.road-story', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Hear from drivers on the road.'>;
+  };
+}
+
+export interface NeoRoadStory extends Struct.ComponentSchema {
+  collectionName: 'components_neo_road_stories';
+  info: {
+    description: 'Driver road story card on the NEO homepage';
+    displayName: 'Neo Road Story';
+    icon: 'quote';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    quote: Schema.Attribute.Text;
+    routeOrRole: Schema.Attribute.String;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface NeoStepCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_step_cards';
+  info: {
+    description: 'How it works step card on the NEO homepage';
+    displayName: 'Neo Step Card';
+    icon: 'bulletList';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechnologyCard extends Struct.ComponentSchema {
+  collectionName: 'components_neo_technology_cards';
+  info: {
+    description: 'Single technology feature card on the NEO homepage';
+    displayName: 'Neo Technology Card';
+    icon: 'layer';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    mobileImage: Schema.Attribute.Media<'images'>;
+    tag: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NeoTechnologySection extends Struct.ComponentSchema {
+  collectionName: 'components_neo_technology_sections';
+  info: {
+    description: 'Technology section on the NEO homepage';
+    displayName: 'Neo Technology Section';
+    icon: 'microchip';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'neo.technology-card', true>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.'>;
+    eyebrow: Schema.Attribute.String & Schema.Attribute.DefaultTo<'TECHNOLOGY'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Your vehicle tells you what's happening.">;
+  };
+}
+
 export interface PressArticle extends Struct.ComponentSchema {
   collectionName: 'components_press_articles';
   info: {
@@ -1794,18 +2455,20 @@ export interface ServiceStatItem extends Struct.ComponentSchema {
 export interface ServiceSupportSection extends Struct.ComponentSchema {
   collectionName: 'components_service_support_sections';
   info: {
-    description: 'Customer support banner with helpline and WhatsApp CTAs';
+    description: 'Single unified customer support card with Euler Care helpline, email, and Euler Prime CTA';
     displayName: 'Support Section';
     icon: 'headphones';
   };
   attributes: {
     body: Schema.Attribute.Text;
+    emailAddress: Schema.Attribute.String;
+    emailLabel: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     helplineLabel: Schema.Attribute.String;
-    panelHeading: Schema.Attribute.String;
+    helplineNumber: Schema.Attribute.String;
+    primeCtaHref: Schema.Attribute.String;
     primeCtaLabel: Schema.Attribute.String;
-    whatsappCtaLabel: Schema.Attribute.String;
   };
 }
 
@@ -2369,6 +3032,43 @@ declare module '@strapi/strapi' {
       'legal.intro': LegalIntro;
       'legal.list-item': LegalListItem;
       'legal.section-item': LegalSectionItem;
+      'neo-about.belief-section': NeoAboutBeliefSection;
+      'neo-about.drives-card': NeoAboutDrivesCard;
+      'neo-about.drives-section': NeoAboutDrivesSection;
+      'neo-about.esg-section': NeoAboutEsgSection;
+      'neo-about.hero': NeoAboutHero;
+      'neo-about.journey-section': NeoAboutJourneySection;
+      'neo-about.life-section': NeoAboutLifeSection;
+      'neo-about.numbers-section': NeoAboutNumbersSection;
+      'neo-about.partners-section': NeoAboutPartnersSection;
+      'neo-about.people-section': NeoAboutPeopleSection;
+      'neo-about.reports-section': NeoAboutReportsSection;
+      'neo-tech.built-by-euler': NeoTechBuiltByEuler;
+      'neo-tech.charging-card': NeoTechChargingCard;
+      'neo-tech.charging-network': NeoTechChargingNetwork;
+      'neo-tech.charging-section': NeoTechChargingSection;
+      'neo-tech.hero': NeoTechHero;
+      'neo-tech.inside-neo-section': NeoTechInsideNeoSection;
+      'neo-tech.shepherd-card': NeoTechShepherdCard;
+      'neo-tech.shepherd-section': NeoTechShepherdSection;
+      'neo-tech.subsystem': NeoTechSubsystem;
+      'neo-tech.tested-proven-section': NeoTechTestedProvenSection;
+      'neo-tech.testing-item': NeoTechTestingItem;
+      'neo-tech.why-matters-card': NeoTechWhyMattersCard;
+      'neo-tech.why-matters-section': NeoTechWhyMattersSection;
+      'neo.about-section': NeoAboutSection;
+      'neo.contact-section': NeoContactSection;
+      'neo.enterprise-card': NeoEnterpriseCard;
+      'neo.enterprise-section': NeoEnterpriseSection;
+      'neo.hero': NeoHero;
+      'neo.how-it-works-section': NeoHowItWorksSection;
+      'neo.insights-section': NeoInsightsSection;
+      'neo.prime-banner': NeoPrimeBanner;
+      'neo.road-stories-section': NeoRoadStoriesSection;
+      'neo.road-story': NeoRoadStory;
+      'neo.step-card': NeoStepCard;
+      'neo.technology-card': NeoTechnologyCard;
+      'neo.technology-section': NeoTechnologySection;
       'press.article': PressArticle;
       'press.category': PressCategory;
       'press.contact-section': PressContactSection;

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_people",
+  "info": {
+    "displayName": "Neo About People Section",
+    "icon": "user",
+    "description": "People behind Neo leadership grid"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "THE PEOPLE"
+    },
+    "title": {
+      "type": "string",
+      "default": "Meet the people building Neo."
+    },
+    "description": {
+      "type": "text"
+    },
+    "members": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::leadership-member.leadership-member"
+    }
+  }
+}

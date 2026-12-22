@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_neo_enterprise_sections",
+  "info": {
+    "displayName": "Neo Enterprise Section",
+    "icon": "globe",
+    "description": "Enterprise fleet and dealer cards section on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "fleetCard": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.enterprise-card"
+    },
+    "dealerCard": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.enterprise-card"
+    }
+  }
+}

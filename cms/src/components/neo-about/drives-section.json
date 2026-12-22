@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_about_drives",
+  "info": {
+    "displayName": "Neo About Drives Section",
+    "icon": "rocket",
+    "description": "What drives us section on NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "WHAT DRIVES US"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built for real routes, real loads and real earnings."
+    },
+    "description": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-about.drives-card"
+    }
+  }
+}

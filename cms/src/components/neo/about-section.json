@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_neo_about_sections",
+  "info": {
+    "displayName": "Neo About Section",
+    "icon": "information",
+    "description": "About NEO by Euler section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "ABOUT NEO"
+    },
+    "title": {
+      "type": "string",
+      "default": "Built for drivers on the road."
+    },
+    "description": {
+      "type": "text",
+      "default": "Neo is Euler Motors' EV brand for drivers on the road. Each vehicle is designed for their routes and work to help them earn more."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "vehicleImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileVehicleImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

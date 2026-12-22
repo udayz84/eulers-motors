@@ -15,6 +15,12 @@ import { NeoNavbarDesktop as NeoHeaderDesktop } from "@/components/sections/NeoN
 import { NeoFooterDesktop } from "@/components/sections/NeoFooter";
 import { NeoEnterpriseDesktop } from "@/components/sections/NeoEnterprise";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
+import { mediaUrl } from "@/lib/strapi/client";
+import type {
+  StrapiNeoHomePageData,
+  StrapiNeoHowItWorksSection,
+  StrapiNeoTechnologySection,
+} from "@/types/strapi";
 
 const vehicleImage = "/assets/neo/figma/neo-image-6.png";
 const reviewImages = ["/assets/neo/figma/stories/story-1.png", "/assets/neo/figma/stories/story-2.png", "/assets/neo/figma/stories/story-3.jpeg", "/assets/neo/figma/stories/story-4.png"];
@@ -154,7 +160,13 @@ function TechnologyGlow({ src, className, flipped = false }: { src: string; clas
   </div>;
 }
 
-function Technology() {
+function Technology({ data }: { data?: StrapiNeoTechnologySection }) {
+  const eyebrow = data?.eyebrow || "TECHNOLOGY";
+  const title = data?.title;
+  const description =
+    data?.description ||
+    "No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.";
+  const cards = data?.cards && data.cards.length >= 4 ? data.cards : undefined;
   const ellipse33 = "/assets/neo/figma/technology/ellipse-3433.svg";
   const ellipse30 = "/assets/neo/figma/technology/ellipse-3430.svg";
   const sectionRef = useRef<HTMLElement>(null);
@@ -218,13 +230,13 @@ function Technology() {
       >
         <div className="flex items-center gap-[12px] font-sans text-[16px] font-normal leading-normal text-[#121212]" data-node-id="4064:13921">
           <DecorativeIcon src="/assets/neo/main-image/logo.svg" className="size-[14px]" />
-          <span>TECHNOLOGY</span>
+          <span>{eyebrow}</span>
         </div>
         <h2 className="m-0 w-full max-w-[552.26px] font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] lg:text-[42px] lg:tracking-[-0.84px] text-center" data-node-id="4064:13925">
-          Your vehicle tells you<br />what&apos;s happening.
+          {title || <>Your vehicle tells you<br />what&apos;s happening.</>}
         </h2>
         <p className="m-0 w-full max-w-[476px] font-sans text-[16px] font-normal leading-normal text-[#121212] lg:text-[18px] text-center" data-node-id="4741:16616">
-          No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.
+          {description}
         </p>
       </header>
 
@@ -247,9 +259,9 @@ function Technology() {
           </div>
           <TechnologyGlow src={ellipse30} className="bottom-[37.34px] right-[447.9px] h-[678.493px] w-[720.63px]" />
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
-            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">SHEPHERD APP</span>
-            <h3 className="m-0 w-[212.338px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">Track your vehicle from your phone</h3>
-            <p className="m-0 w-[229.127px] font-sans text-[14px] font-normal leading-normal">Live location, battery, trip history and anti-theft alerts.</p>
+            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">{cards?.[0]?.tag || "SHEPHERD APP"}</span>
+            <h3 className="m-0 w-[212.338px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">{cards?.[0]?.title || "Track your vehicle from your phone"}</h3>
+            <p className="m-0 w-[229.127px] font-sans text-[14px] font-normal leading-normal">{cards?.[0]?.description || "Live location, battery, trip history and anti-theft alerts."}</p>
           </div>
         </article>
 
@@ -269,9 +281,9 @@ function Technology() {
             <div className="absolute inset-[-69.07%_-61.05%]"><DecorativeIcon src={ellipse33} className="size-full" /></div>
           </div>
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[330px] max-w-[calc(100%_-_48px)] flex-col items-start gap-[10px] text-white">
-            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">XAVIER™ CLUSTER</span>
-            <h3 className="m-0 w-full font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">See speed, charge and distance at a glance</h3>
-            <p className="m-0 w-[205.72px] max-w-full font-sans text-[14px] font-normal leading-normal">See speed, charge and distance at a glance</p>
+            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">{cards?.[1]?.tag || "XAVIER™ CLUSTER"}</span>
+            <h3 className="m-0 w-full font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">{cards?.[1]?.title || "See speed, charge and distance at a glance"}</h3>
+            <p className="m-0 w-[205.72px] max-w-full font-sans text-[14px] font-normal leading-normal">{cards?.[1]?.description || "See speed, charge and distance at a glance"}</p>
           </div>
           <Image src="/assets/technology-page/know-your-vehicle/vehicle-cluster.png" alt="Xavier vehicle instrument cluster" width={1750} height={899} className="absolute left-[154px] top-[98px] h-[190.782px] w-[397.826px] max-w-none object-cover" />
         </article>
@@ -294,9 +306,9 @@ function Technology() {
             <div className="absolute inset-[-27.07%_-25.49%] scale-y-[-1]"><DecorativeIcon src="/assets/neo/figma/technology/ellipse-3435.svg" className="size-full" /></div>
           </div>
           <div className="absolute left-[24px] top-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
-            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">BUILT FOR OUR ROADS</span>
-            <h3 className="m-0 w-[239.513px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">0.8mm metal body. 13% thicker.</h3>
-            <p className="m-0 w-[191.582px] font-sans text-[14px] font-normal leading-normal">Hill assist for smoother climbs with heavy loads.</p>
+            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">{cards?.[2]?.tag || "BUILT FOR OUR ROADS"}</span>
+            <h3 className="m-0 w-[239.513px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">{cards?.[2]?.title || "0.8mm metal body. 13% thicker."}</h3>
+            <p className="m-0 w-[191.582px] font-sans text-[14px] font-normal leading-normal">{cards?.[2]?.description || "Hill assist for smoother climbs with heavy loads."}</p>
           </div>
           <div className="absolute left-[8.23px] top-[73px] h-[288.523px] w-[601.639px] scale-x-[-1]">
             <div className="absolute inset-0 overflow-hidden">
@@ -323,9 +335,9 @@ function Technology() {
           </div>
           <TechnologyGlow src={ellipse30} className="bottom-[24.1px] right-[497.9px] h-[678.493px] w-[720.63px]" />
           <div className="absolute bottom-[24px] left-[24px] z-[2] flex w-[260px] flex-col items-start gap-[10px] text-white">
-            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">BATTERY &amp; CHARGING</span>
-            <h3 className="m-0 w-[180.807px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">Charge with a 16-amp socket.</h3>
-            <p className="m-0 w-[195.018px] font-sans text-[14px] font-normal leading-normal">Charge from zero to full in about 3.5 hours.</p>
+            <span className="font-sans text-[12px] font-bold leading-[1.15] tracking-[1.2px] opacity-80">{cards?.[3]?.tag || "BATTERY & CHARGING"}</span>
+            <h3 className="m-0 w-[180.807px] font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.44px]">{cards?.[3]?.title || "Charge with a 16-amp socket."}</h3>
+            <p className="m-0 w-[195.018px] font-sans text-[14px] font-normal leading-normal">{cards?.[3]?.description || "Charge from zero to full in about 3.5 hours."}</p>
           </div>
         </article>
         </div>
@@ -353,7 +365,21 @@ const stepImages = [
   "/assets/neo/how-it-works/step-3.png",
   "/assets/neo/how-it-works/step-4.png",
 ];
-function HowItWorks() {
+function HowItWorks({ data }: { data?: StrapiNeoHowItWorksSection }) {
+  const eyebrow = data?.eyebrow || "HOW IT WORKS";
+  const title = data?.title || "A day with Neo.";
+  const resolvedSteps =
+    data?.steps && data.steps.length > 0
+      ? data.steps.map((s, idx) => ({
+          title: s.title,
+          description: s.description,
+          image: s.image ? mediaUrl(s.image, stepImages[idx % stepImages.length]) : stepImages[idx % stepImages.length],
+        }))
+      : steps.map((label, idx) => ({
+          title: label,
+          description: stepCopy[idx],
+          image: stepImages[idx],
+        }));
   const [slideProgress, setSlideProgress] = useState(0);
   const activeRef = useRef(0);
   const rail = useRef<HTMLDivElement>(null);
@@ -500,14 +526,14 @@ function HowItWorks() {
     <div className="mb-[50px] flex flex-col items-center gap-[14px] text-center">
       <div className="flex items-center gap-[8px] font-sans text-[16px] font-normal leading-[18px] text-[#111]">
         <DecorativeIcon src="/assets/logo-icon.svg" className="size-[14px]" />
-        <span>HOW IT WORKS</span>
+        <span>{eyebrow}</span>
       </div>
-      <h2 className="m-0 text-[42px] font-semibold leading-[1.15] tracking-[-.02em] text-[#111]">A day with Neo.</h2>
+      <h2 className="m-0 text-[42px] font-semibold leading-[1.15] tracking-[-.02em] text-[#111]">{title}</h2>
     </div>
     <div ref={rail} onScroll={updateActive} className="how-it-works-rail flex cursor-grab snap-x snap-mandatory gap-[16px] overflow-x-auto px-[max(5.55vw,32px)] lg:!pl-[80px] lg:scroll-pl-[80px] lg:snap-none pb-[32px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {steps.map((step, i) => <article key={step} className="group relative flex aspect-[1.083/1] w-[clamp(320px,29vw,418px)] shrink-0 snap-start lg:h-[386px] lg:w-[418px] flex-col justify-between overflow-hidden rounded-[12px] border-[4px] border-white bg-[#536060] px-[18px] py-[20px] text-white shadow-[0_12px_12px_rgba(33,158,182,0.2)] lg:items-start">
+      {resolvedSteps.map((step, i) => <article key={step.title} className="group relative flex aspect-[1.083/1] w-[clamp(320px,29vw,418px)] shrink-0 snap-start lg:h-[386px] lg:w-[418px] flex-col justify-between overflow-hidden rounded-[12px] border-[4px] border-white bg-[#536060] px-[18px] py-[20px] text-white shadow-[0_12px_12px_rgba(33,158,182,0.2)] lg:items-start">
         <div className="absolute inset-0 overflow-hidden">
-          <Image src={stepImages[i]} alt={step} fill sizes="(min-width: 1440px) 418px, 29vw" className={`max-w-none object-cover ${i === 0 ? "!h-[162.32%] !w-[216.79%] !left-[-3.66%] !top-[-5%]" : i === 1 ? "!h-full !w-[104.32%] !left-[-2.16%] !top-[-10.36%]" : i === 2 ? "!h-full !w-[119.97%] !left-[-17.16%] !top-0" : "!h-full !w-full !left-0 !top-0"}`} />
+          <Image src={step.image} alt={step.title} fill sizes="(min-width: 1440px) 418px, 29vw" className={`max-w-none object-cover ${i === 0 ? "!h-[162.32%] !w-[216.79%] !left-[-3.66%] !top-[-5%]" : i === 1 ? "!h-full !w-[104.32%] !left-[-2.16%] !top-[-10.36%]" : i === 2 ? "!h-full !w-[119.97%] !left-[-17.16%] !top-0" : "!h-full !w-full !left-0 !top-0"}`} />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_63.322%,rgba(0,0,0,.8)_73.947%)]" />
           <DecorativeIcon src={i % 2 === 0 ? "/assets/overlay-1.svg" : "/assets/overlay-2.svg"} className="pointer-events-none absolute -bottom-[176px] -left-[108px] h-[470px] w-[689px] rotate-[-21.89deg] opacity-90" />
         </div>
@@ -516,8 +542,8 @@ function HowItWorks() {
         </div>
         <div className="relative z-[1] flex flex-col items-start gap-[10px]">
           <span className="font-sans text-[14px] font-extrabold tracking-[1.4px] text-white/80">0{i + 1}</span>
-          <h3 className="m-0 font-display text-[22px] font-semibold leading-[1.2] tracking-[-.44px]">{step}</h3>
-          <p className="m-0 max-w-[340px] font-sans text-[14px] font-normal leading-[1.45] text-white">{stepCopy[i]}</p>
+          <h3 className="m-0 font-display text-[22px] font-semibold leading-[1.2] tracking-[-.44px]">{step.title}</h3>
+          <p className="m-0 max-w-[340px] font-sans text-[14px] font-normal leading-[1.45] text-white">{step.description}</p>
         </div>
       </article>)}
     </div>
@@ -550,7 +576,7 @@ function Contact() {
 
 
 
-export default function NeoHomePage() {
-  return <><div className="lg:hidden"><NeoMobile /></div><div id="top" className={`${tw.neo} hidden lg:block`}><NeoHeaderDesktop /><main><NeoMainImage /><NeoAbout /><Technology /><NeoSavingsCalculator /><HowItWorks /><Prime /><Reviews /><Enterprise /><Insights /><Contact /></main><NeoFooterDesktop /></div></>;
+export default function NeoHomePage({ data }: { data?: StrapiNeoHomePageData } = {}) {
+  return <><div className="lg:hidden"><NeoMobile data={data} /></div><div id="top" className={`${tw.neo} hidden lg:block`}><NeoHeaderDesktop /><main><NeoMainImage /><NeoAbout /><Technology data={data?.technologySection} /><NeoSavingsCalculator /><HowItWorks data={data?.howItWorksSection} /><Prime /><Reviews /><Enterprise /><Insights /><Contact /></main><NeoFooterDesktop /></div></>;
 }
 

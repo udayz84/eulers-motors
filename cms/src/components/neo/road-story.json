@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_neo_road_stories",
+  "info": {
+    "displayName": "Neo Road Story",
+    "icon": "quote",
+    "description": "Driver road story card on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "routeOrRole": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "videoUrl": {
+      "type": "string"
+    }
+  }
+}

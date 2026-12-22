@@ -1,0 +1,76 @@
+{
+  "kind": "singleType",
+  "collectionName": "neo_about_pages",
+  "info": {
+    "singularName": "neo-about-page",
+    "pluralName": "neo-about-pages",
+    "displayName": "Neo About Page",
+    "description": "NEO by Euler about page sections and SEO"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.hero"
+    },
+    "numbersSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.numbers-section"
+    },
+    "drivesSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.drives-section"
+    },
+    "beliefSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.belief-section"
+    },
+    "journeySection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.journey-section"
+    },
+    "peopleSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.people-section"
+    },
+    "lifeSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.life-section"
+    },
+    "partnersSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.partners-section"
+    },
+    "esgSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.esg-section"
+    },
+    "reportsSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo-about.reports-section"
+    },
+    "contactSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "neo.contact-section"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

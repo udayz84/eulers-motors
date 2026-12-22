@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_neo_how_it_works_sections",
+  "info": {
+    "displayName": "Neo How It Works Section",
+    "icon": "clock",
+    "description": "A day with Neo step carousel section"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "HOW IT WORKS"
+    },
+    "title": {
+      "type": "string",
+      "default": "A day with Neo."
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo.step-card"
+    }
+  }
+}

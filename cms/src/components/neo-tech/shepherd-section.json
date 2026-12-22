@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_tech_shepherd_sections",
+  "info": {
+    "displayName": "Neo Tech Shepherd Section",
+    "icon": "apps",
+    "description": "Shepherd connected app carousel section on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Shepherd App"
+    },
+    "title": {
+      "type": "string",
+      "default": "Your vehicle in your pocket."
+    },
+    "description": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-tech.shepherd-card"
+    }
+  }
+}

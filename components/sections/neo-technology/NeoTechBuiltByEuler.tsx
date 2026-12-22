@@ -1,8 +1,21 @@
 "use client";
 
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import { mediaUrl } from "@/lib/strapi/client";
+import type { StrapiNeoTechBuiltByEuler } from "@/types/strapi";
 
-export default function NeoTechBuiltByEuler() {
+export default function NeoTechBuiltByEuler({ data }: { data?: StrapiNeoTechBuiltByEuler } = {}) {
+  const eyebrow = data?.eyebrow || "Built by Euler";
+  const title = data?.title;
+  const description =
+    data?.description ||
+    "From battery and software to final assembly, every part comes together to make one vehicle.";
+  const desktopBg = data?.desktopImage
+    ? mediaUrl(data.desktopImage, "/assets/neo/technology/built-by-euler/banner-bg.png")
+    : "/assets/neo/technology/built-by-euler/banner-bg.png";
+  const mobileBg = data?.mobileImage
+    ? mediaUrl(data.mobileImage, "/assets/neo/technology/built-by-euler/mobile-banner.png")
+    : "/assets/neo/technology/built-by-euler/mobile-banner.png";
   return (
     <section
       aria-label="Built by Euler"
@@ -20,7 +33,7 @@ export default function NeoTechBuiltByEuler() {
         >
           <div
             className="bg-fill-to-sm-cover absolute h-[111.98%] left-[-85.51%] top-[19.36%] w-[264%] select-none bg-no-repeat sm:left-0 sm:top-0 sm:h-full sm:w-full sm:bg-[65%_bottom]"
-            style={{ backgroundImage: 'url("/assets/neo/technology/built-by-euler/mobile-banner.png")' }}
+            style={{ backgroundImage: `url("${mobileBg}")` }}
           />
           <div
             className="absolute inset-0 rounded-[12px]"
@@ -38,7 +51,7 @@ export default function NeoTechBuiltByEuler() {
         >
           <div
             className="size-full select-none bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: 'url("/assets/neo/technology/built-by-euler/banner-bg.png")' }}
+            style={{ backgroundImage: `url("${desktopBg}")` }}
           />
         </div>
         <div
@@ -70,7 +83,7 @@ export default function NeoTechBuiltByEuler() {
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4257:12989"
             >
-              Built by Euler
+              {eyebrow}
             </p>
           </div>
 
@@ -78,16 +91,20 @@ export default function NeoTechBuiltByEuler() {
             className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:text-[34px] lg:w-[502px] lg:text-[42px] lg:tracking-[-0.84px]"
             data-node-id="4257:12990"
           >
-            <span className="block">Built with technology.</span>
-            <span className="block lg:inline">Tested in the </span>
-            <span className="block lg:inline">real world.</span>
+            {title || (
+              <>
+                <span className="block">Built with technology.</span>
+                <span className="block lg:inline">Tested in the </span>
+                <span className="block lg:inline">real world.</span>
+              </>
+            )}
           </h2>
 
           <p
             className="font-sans text-[12px] font-normal leading-[1.4] text-[#121212] sm:text-[14px] lg:max-w-[405px] lg:text-[16px] lg:leading-normal"
             data-node-id="4257:12991"
           >
-            From battery and software to final assembly, every part comes together to make one vehicle.
+            {description}
           </p>
         </div>
 

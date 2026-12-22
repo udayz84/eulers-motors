@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_neo_heroes",
+  "info": {
+    "displayName": "Neo Hero",
+    "icon": "crown",
+    "description": "Hero banner for the NEO by Euler homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "NEO BY EULER"
+    },
+    "title": {
+      "type": "string",
+      "default": "More trips. Less kharcha."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "Meet NEO by Euler. Electric three-wheelers designed around real drives, lower running costs and everyday work."
+    },
+    "proofValue": {
+      "type": "string",
+      "default": "200+ km"
+    },
+    "proofLabel": {
+      "type": "string",
+      "default": "RealRange™ on a single charge"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    }
+  }
+}

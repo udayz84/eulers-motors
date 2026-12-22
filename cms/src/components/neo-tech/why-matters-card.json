@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_neo_tech_why_matters_cards",
+  "info": {
+    "displayName": "Neo Tech Why Matters Card",
+    "icon": "layer",
+    "description": "Feature card in the Why Technology Matters carousel"
+  },
+  "options": {},
+  "attributes": {
+    "tag": {
+      "type": "string",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "footnote": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

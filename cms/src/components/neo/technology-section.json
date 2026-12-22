@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_neo_technology_sections",
+  "info": {
+    "displayName": "Neo Technology Section",
+    "icon": "microchip",
+    "description": "Technology section on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "TECHNOLOGY"
+    },
+    "title": {
+      "type": "string",
+      "default": "Your vehicle tells you what's happening."
+    },
+    "description": {
+      "type": "text",
+      "default": "No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard."
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo.technology-card"
+    }
+  }
+}

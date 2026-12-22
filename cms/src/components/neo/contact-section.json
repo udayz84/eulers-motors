@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_neo_contact_sections",
+  "info": {
+    "displayName": "Neo Contact Section",
+    "icon": "phone",
+    "description": "Contact & test-drive booking section on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "GET IN TOUCH"
+    },
+    "title": {
+      "type": "string",
+      "default": "Talk to our team."
+    },
+    "description": {
+      "type": "text",
+      "default": "Book a test drive, check pricing, or speak with our fleet specialists."
+    },
+    "phone": {
+      "type": "string",
+      "default": "1800 000 0000"
+    },
+    "phoneHours": {
+      "type": "string",
+      "default": "9 am to 8 pm Monday to Saturday"
+    },
+    "email": {
+      "type": "string",
+      "default": "fleet@eulermotors.com"
+    },
+    "emailSubtitle": {
+      "type": "string",
+      "default": "For fleets over 50 vehicles"
+    },
+    "dealerTitle": {
+      "type": "string",
+      "default": "Find your nearest dealer"
+    },
+    "dealerSubtitle": {
+      "type": "string",
+      "default": "112 locations, 24 states"
+    },
+    "formTitle": {
+      "type": "string",
+      "default": "Book a callback"
+    },
+    "formSubtitle": {
+      "type": "string",
+      "default": "Share your details and our team will call you within one working day."
+    }
+  }
+}

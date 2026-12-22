@@ -12,22 +12,35 @@ import NeoAboutESG from "@/components/sections/neo-about/NeoAboutESG";
 import NeoAboutReports from "@/components/sections/neo-about/NeoAboutReports";
 import NeoContactSection from "@/components/sections/NeoContactSection";
 import NeoFooter from "@/components/sections/NeoFooter";
+import { getNeoAboutPageData, mediaUrl } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "About NEO | Built around the people who keep India moving",
-  description:
-    "We build electric vehicles around the needs of the people who drive them every day. Learn about NEO by Euler.",
-  canonicalPath: "/neo/about",
-  siteName: "NEO by Euler",
-  fallbackImage: "/assets/neo/about/hero-bg.png",
-});
+export const revalidate = 60;
 
-export default function NeoAboutPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getNeoAboutPageData();
+  const heroImage = data?.hero?.desktopImage
+    ? mediaUrl(data.hero.desktopImage, "/assets/neo/about/hero-bg.png")
+    : "/assets/neo/about/hero-bg.png";
+
+  return buildPageMetadata({
+    title: "About NEO | Built around the people who keep India moving",
+    description:
+      "We build electric vehicles around the needs of the people who drive them every day. Learn about NEO by Euler.",
+    canonicalPath: "/neo/about",
+    seo: data?.seo,
+    siteName: "NEO by Euler",
+    fallbackImage: heroImage,
+  });
+}
+
+export default async function NeoAboutPage() {
+  const data = await getNeoAboutPageData();
+
   return (
     <main className="relative min-h-screen overflow-x-clip bg-black text-white">
       <NeoNavbar glow borderless />
-      <NeoAboutHero />
+      <NeoAboutHero data={data?.hero} />
       <NeoAboutNumbers />
       <NeoAboutDrivesUs />
       <NeoAboutBelief />

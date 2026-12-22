@@ -14,6 +14,7 @@ import EulerPrimeBannerMobile from "@/components/sections/EulerPrimeBannerMobile
 import InsightsSection from "@/components/sections/NeoInsights";
 import { NeoNavbarMobile as NeoHeaderMobile } from "@/components/sections/NeoNavbar";
 import { useDraggableScroll } from "@/lib/hooks/useDraggableScroll";
+import type { StrapiNeoHomePageData } from "@/types/strapi";
 
 const A = "/assets/neo/figma/";
 const arrow = "inline-flex h-9 items-center gap-3 rounded bg-gradient-to-r from-[#00e99c] to-[#1685ff] px-3 text-[11px] font-semibold text-white";
@@ -49,7 +50,12 @@ function TechnologyGlowLayer({
   );
 }
 
-export default function NeoMobile() {
+export default function NeoMobile({ data }: { data?: StrapiNeoHomePageData } = {}) {
+  const techEyebrow = data?.technologySection?.eyebrow || "Technology";
+  const techTitle = data?.technologySection?.title;
+  const techDescription =
+    data?.technologySection?.description ||
+    "No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.";
   const howItWorksRow = useRef<HTMLDivElement>(null);
   useDraggableScroll(howItWorksRow);
   const [howItWorksProgress, setHowItWorksProgress] = useState(0);
@@ -67,9 +73,9 @@ export default function NeoMobile() {
       <NeoAboutMobile />
       <section id="technology" className="px-4 py-8 max-[1023px]:flex max-[1023px]:w-full max-[1023px]:flex-col max-[1023px]:items-start max-[1023px]:gap-8 max-[1023px]:px-5 max-[1023px]:pb-5 max-[1023px]:pt-[42px] min-[640px]:max-[1023px]:gap-10 min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:pt-12">
         <div className="max-[1023px]:mx-auto max-[1023px]:flex max-[1023px]:w-full max-[1023px]:max-w-[353px] max-[1023px]:flex-col max-[1023px]:items-start max-[1023px]:gap-[14px] min-[640px]:max-[1023px]:max-w-[736px]">
-          <div className={`${label} max-[1023px]:text-[12px] max-[1023px]:font-sans max-[1023px]:font-normal max-[1023px]:uppercase max-[1023px]:text-[#121212]`}>Technology</div>
-          <h2 className="mt-3 text-[22px] font-semibold leading-tight max-[1023px]:mt-0 max-[1023px]:self-stretch max-[1023px]:font-display max-[1023px]:text-[28px] max-[1023px]:font-semibold max-[1023px]:leading-[1.15] max-[1023px]:tracking-[-0.56px] max-[1023px]:text-[#121212] min-[640px]:max-[1023px]:text-[36px]">Your vehicle tells you<br />what&apos;s happening.</h2>
-          <p className="mt-3 text-[11px] leading-[1.4] max-[1023px]:mt-0 max-[1023px]:w-[318.758px] max-[1023px]:max-w-full max-[1023px]:font-sans max-[1023px]:text-[12px] max-[1023px]:font-normal max-[1023px]:leading-normal max-[1023px]:text-[#121212] min-[640px]:max-[1023px]:w-full min-[640px]:max-[1023px]:max-w-[650px] min-[640px]:max-[1023px]:text-[14px]">No manuals, no guessing. Everything you need to know sits on your phone and on your dashboard.</p>
+          <div className={`${label} max-[1023px]:text-[12px] max-[1023px]:font-sans max-[1023px]:font-normal max-[1023px]:uppercase max-[1023px]:text-[#121212]`}>{techEyebrow}</div>
+          <h2 className="mt-3 text-[22px] font-semibold leading-tight max-[1023px]:mt-0 max-[1023px]:self-stretch max-[1023px]:font-display max-[1023px]:text-[28px] max-[1023px]:font-semibold max-[1023px]:leading-[1.15] max-[1023px]:tracking-[-0.56px] max-[1023px]:text-[#121212] min-[640px]:max-[1023px]:text-[36px]">{techTitle || <>Your vehicle tells you<br />what&apos;s happening.</>}</h2>
+          <p className="mt-3 text-[11px] leading-[1.4] max-[1023px]:mt-0 max-[1023px]:w-[318.758px] max-[1023px]:max-w-full max-[1023px]:font-sans max-[1023px]:text-[12px] max-[1023px]:font-normal max-[1023px]:leading-normal max-[1023px]:text-[#121212] min-[640px]:max-[1023px]:w-full min-[640px]:max-[1023px]:max-w-[650px] min-[640px]:max-[1023px]:text-[14px]">{techDescription}</p>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-2.5 max-[1023px]:mx-auto max-[1023px]:mt-0 max-[1023px]:w-full max-[1023px]:max-w-[353px] max-[1023px]:gap-3 min-[640px]:max-[1023px]:max-w-[736px] min-[640px]:max-[1023px]:gap-4">
           {[

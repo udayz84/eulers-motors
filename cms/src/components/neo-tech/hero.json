@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_neo_tech_heroes",
+  "info": {
+    "displayName": "Neo Tech Hero",
+    "icon": "crown",
+    "description": "Hero banner for the NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Neo Technology"
+    },
+    "title": {
+      "type": "string",
+      "default": "Technology that works for your day."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "Every part of Neo is built to help you drive, earn and worry less."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

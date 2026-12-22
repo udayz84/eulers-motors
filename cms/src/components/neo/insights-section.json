@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_neo_insights_sections",
+  "info": {
+    "displayName": "Neo Insights Section",
+    "icon": "book",
+    "description": "Insights & articles section on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "INSIGHTS"
+    },
+    "title": {
+      "type": "string",
+      "default": "Guides and stories for EV owners."
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "All stories"
+    },
+    "ctaHref": {
+      "type": "string",
+      "default": "/insights"
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article"
+    }
+  }
+}

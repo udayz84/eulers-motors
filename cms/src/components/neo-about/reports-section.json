@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_neo_about_reports",
+  "info": {
+    "displayName": "Neo About Reports Section",
+    "icon": "filePdf",
+    "description": "ESG reports & disclosures section on NEO About page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "REPORTS AND DISCLOSURES"
+    },
+    "title": {
+      "type": "string",
+      "default": "ESG Reports & Policies"
+    },
+    "description": {
+      "type": "text",
+      "default": "Browse reports and policies that highlight our environmental, social and governance initiatives."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "reports": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::esg-report.esg-report"
+    }
+  }
+}

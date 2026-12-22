@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_neo_tech_charging_sections",
+  "info": {
+    "displayName": "Neo Tech Charging Section",
+    "icon": "battery",
+    "description": "Charging flexibility section on NEO Technology page"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Charging"
+    },
+    "title": {
+      "type": "string",
+      "default": "Charge where your day takes you."
+    },
+    "description": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "neo-tech.charging-card"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_neo_tech_testing_items",
+  "info": {
+    "displayName": "Neo Tech Testing Item",
+    "icon": "check",
+    "description": "Testing / certification item in Tested, Certified, Proven"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

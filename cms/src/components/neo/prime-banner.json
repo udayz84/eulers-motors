@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_neo_prime_banners",
+  "info": {
+    "displayName": "Neo Prime Banner",
+    "icon": "star",
+    "description": "Euler Prime service banner on the NEO homepage"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "EULER PRIME"
+    },
+    "title": {
+      "type": "string",
+      "default": "Your vehicle stays on the road."
+    },
+    "description": {
+      "type": "text",
+      "default": "Doorstep service, battery warranty and roadside support built for drivers who cannot afford downtime."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-button"
+    },
+    "facts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    },
+    "backgroundImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "vehicleImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

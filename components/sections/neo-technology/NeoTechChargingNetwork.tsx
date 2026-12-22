@@ -2,8 +2,25 @@
 
 import Link from "next/link";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import { mediaUrl } from "@/lib/strapi/client";
+import type { StrapiNeoTechChargingNetwork } from "@/types/strapi";
 
-export default function NeoTechChargingNetwork() {
+export default function NeoTechChargingNetwork({
+  data,
+}: {
+  data?: StrapiNeoTechChargingNetwork;
+} = {}) {
+  const eyebrow = data?.eyebrow || "Charging network";
+  const title = data?.title || "Need a charge on the way?";
+  const description = data?.description || "Find a charging station near your route.";
+  const ctaLabel = data?.cta?.label || "Find Charging Stations";
+  const ctaHref = data?.cta?.href || "/charging-stations";
+  const desktopBg = data?.desktopImage
+    ? mediaUrl(data.desktopImage, "/assets/neo/technology/charging-network/bg.png")
+    : "/assets/neo/technology/charging-network/bg.png";
+  const mobileBg = data?.mobileImage
+    ? mediaUrl(data.mobileImage, "/assets/neo/technology/charging-network/mobile.png")
+    : "/assets/neo/technology/charging-network/mobile.png";
   return (
     <section
       aria-label="Charging network"
@@ -14,7 +31,7 @@ export default function NeoTechChargingNetwork() {
       <div aria-hidden className="pointer-events-none absolute inset-0 lg:hidden">
         <div
           className="size-full select-none bg-cover bg-[78%_bottom] bg-no-repeat"
-          style={{ backgroundImage: 'url("/assets/neo/technology/charging-network/mobile.png")' }}
+          style={{ backgroundImage: `url("${mobileBg}")` }}
         />
         <div
           className="absolute inset-0"
@@ -37,7 +54,7 @@ export default function NeoTechChargingNetwork() {
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
           <div
             className="size-full select-none bg-cover bg-bottom bg-no-repeat"
-            style={{ backgroundImage: 'url("/assets/neo/technology/charging-network/bg.png")' }}
+            style={{ backgroundImage: `url("${desktopBg}")` }}
           />
           <div className="pointer-events-none absolute inset-y-0 left-0 w-[100px] bg-gradient-to-r from-[#101820] to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-[100px] bg-gradient-to-l from-[#101820] to-transparent" />
@@ -64,7 +81,7 @@ export default function NeoTechChargingNetwork() {
               className="font-sans text-[12px] font-normal uppercase leading-normal text-white lg:text-[16px]"
               data-node-id="4257:12278"
             >
-              Charging network
+              {eyebrow}
             </p>
           </div>
 
@@ -72,18 +89,18 @@ export default function NeoTechChargingNetwork() {
             className="max-w-[259px] font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white sm:max-w-[355px] sm:text-[36px] lg:w-[355px] lg:text-[42px] lg:tracking-[-0.84px]"
             data-node-id="4257:12279"
           >
-            Need a charge on the way?
+            {title}
           </h2>
 
           <p
             className="max-w-[413px] font-sans text-[12px] font-normal leading-normal text-white/95 sm:text-[14px] lg:text-[16px]"
             data-node-id="4257:12280"
           >
-            Find a charging station near your route.
+            {description}
           </p>
 
           <Link
-            href="/charging-stations"
+            href={ctaHref}
             className="group flex h-[36px] items-center justify-center gap-[8px] rounded-[4px] py-[2px] pl-[12px] pr-[2px] text-white no-underline transition-opacity hover:opacity-95 lg:mt-1 lg:h-[42px] lg:gap-[20px] lg:py-0 lg:pl-[24px]"
             style={{
               backgroundImage:
@@ -95,7 +112,7 @@ export default function NeoTechChargingNetwork() {
               className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-white lg:text-[16px]"
               data-node-id="4257:12303"
             >
-              Find Charging Stations
+              {ctaLabel}
             </span>
             <span
               className="flex size-[32px] shrink-0 items-center justify-center rounded-[1.684px] bg-[#121212] lg:size-[38px] lg:rounded-[2px]"
