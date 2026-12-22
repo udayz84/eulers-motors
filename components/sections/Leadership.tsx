@@ -73,11 +73,12 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
             );
             const isCutoutAsset = mobileImg.includes("leader-");
             const cropStyle = MOBILE_PHOTO_STYLES[idx % MOBILE_PHOTO_STYLES.length];
+            const designation = (member.role || member.designation || "").trim();
 
             return (
               <div
                 key={member.slug || `${member.name}-${idx}`}
-                className="bg-white flex min-w-0 flex-col gap-[6px] sm:gap-[10px] items-center pb-[4px] sm:pb-[8px] relative rounded-[12px]"
+                className="bg-white flex min-w-0 flex-col gap-[6px] sm:gap-[10px] items-center pb-[8px] sm:pb-[10px] relative rounded-[12px]"
               >
                 <div className="h-[128px] sm:h-[180px] relative rounded-[8px] shrink-0 w-full">
                   <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]">
@@ -99,9 +100,16 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
                     </div>
                   </div>
                 </div>
-                <p className="font-sans font-bold leading-normal relative shrink-0 text-[#121212] text-[12px] sm:text-[14px] text-center tracking-[0.6px] uppercase w-full">
-                  {member.name}
-                </p>
+                <div className="flex w-full flex-col items-center gap-[2px] px-1.5 text-center">
+                  <p className="font-sans font-bold leading-normal relative shrink-0 text-[#121212] text-[12px] sm:text-[14px] text-center tracking-[0.6px] uppercase w-full">
+                    {member.name}
+                  </p>
+                  {designation && (
+                    <p className="font-sans font-medium leading-[1.3] text-[#121212]/70 text-[10px] sm:text-[12px] w-full">
+                      {designation}
+                    </p>
+                  )}
+                </div>
               </div>
             );
           })}
@@ -150,11 +158,12 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
             const cropPosition = isCutoutAsset
               ? DESKTOP_CROP_STYLES[idx % DESKTOP_CROP_STYLES.length]
               : "center top / cover no-repeat";
+            const designation = (member.role || member.designation || "").trim();
 
             return (
               <div
                 key={member.slug || `${member.name}-${idx}`}
-                className="bg-white flex flex-col gap-[16.271px] justify-between items-center pb-[10.847px] relative rounded-[14px] shrink-0 w-[303.729px]"
+                className="bg-white flex flex-col gap-[14px] items-center pb-[14px] relative rounded-[14px] shrink-0 w-[303.729px]"
               >
                 <div
                   className="h-[265px] self-stretch rounded-[12px]"
@@ -162,9 +171,16 @@ export default function Leadership({ sectionData, members }: LeadershipProps = {
                     background: `url('${desktopImg}') ${cropPosition}, radial-gradient(117.41% 117.41% at 50% 135.3%, #9BBFFD 0%, #D9E1EB 100%) lightgray`,
                   }}
                 />
-                <p className="font-sans font-bold leading-normal relative shrink-0 text-[#121212] text-[28px] text-center tracking-[1.4px] uppercase w-full">
-                  {member.name}
-                </p>
+                <div className="flex w-full flex-col items-center gap-[4px] px-3 text-center">
+                  <p className="font-sans font-bold leading-normal relative shrink-0 text-[#121212] text-[28px] text-center tracking-[1.4px] uppercase w-full">
+                    {member.name}
+                  </p>
+                  {designation && (
+                    <p className="font-sans font-medium leading-[1.35] text-[#121212]/70 text-[14px] tracking-[0.2px] w-full">
+                      {designation}
+                    </p>
+                  )}
+                </div>
               </div>
             );
           })}

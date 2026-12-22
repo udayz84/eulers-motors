@@ -51,11 +51,11 @@ export const SPEC_CONTENT: SpecContent = {
   },
   Performance: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Telematics", value: "200+ km" },
-      { icon: "spec-ic-charge.svg", label: "RealRange™ on one charge", value: "Eco and Thunder" },
-      { icon: "spec-ic-target.svg", label: "Hill Assist", value: "Yes" },
-      { icon: "spec-ic-analytics.svg", label: "Top speed", value: "to be confirmed" },
-      { icon: "spec-ic-location.svg", label: "Gradeability", value: "to be confirmed" },
+      { icon: "spec-ic-bolt.png", label: "Telematics", value: "200+ km" },
+      { icon: "spec-ic-steering.png", label: "RealRange™ on one charge", value: "Eco and Thunder" },
+      { icon: "spec-ic-rocket.png", label: "Hill Assist", value: "Yes" },
+      { icon: "spec-ic-speedometer.png", label: "Top speed", value: "to be confirmed" },
+      { icon: "spec-ic-rocket.png", label: "Gradeability", value: "to be confirmed" },
     ],
     image: "/assets/technology-page/hero__imgRectangle42158.png",
     imageAlt: "Euler Motors vehicle on an Indian road",
@@ -112,11 +112,11 @@ export const HILOAD_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: strin
   },
   Performance: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Peak Motor Power", value: "11.7 kW (PMSM motor)" },
-      { icon: "spec-ic-charge.svg", label: "Peak Torque", value: "88.55 Nm" },
-      { icon: "spec-ic-target.svg", label: "Gradeability", value: "21% (Range) | 30% (Thunder)" },
-      { icon: "spec-ic-analytics.svg", label: "Top Speed", value: "45 km/h (Range) | 55 km/h (Thunder)" },
-      { icon: "spec-ic-location.svg", label: "Drive Modes", value: "RANGE & THUNDER modes" },
+      { icon: "spec-ic-bolt.png", label: "Peak Motor Power", value: "11.7 kW (PMSM motor)" },
+      { icon: "spec-ic-rocket.png", label: "Peak Torque", value: "88.55 Nm" },
+      { icon: "spec-ic-rocket.png", label: "Gradeability", value: "21% (Range) | 30% (Thunder)" },
+      { icon: "spec-ic-speedometer.png", label: "Top Speed", value: "45 km/h (Range) | 55 km/h (Thunder)" },
+      { icon: "spec-ic-steering.png", label: "Drive Modes", value: "RANGE & THUNDER modes" },
     ],
     image: "/assets/technology-page/hero__imgRectangle42158.png",
     imageAlt: "Euler HiLoad EV driving with heavy cargo",
@@ -182,10 +182,10 @@ export const TURBO_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: string
   },
   Performance: {
     rows: [
-      { icon: "spec-ic-charge.svg", label: "Peak Torque", value: "140 Nm" },
-      { icon: "spec-ic-analytics.svg", label: "Top Speed", value: "70 km/h (Thunder Mode)" },
-      { icon: "spec-ic-location.svg", label: "Drive Modes", value: "Range & Thunder modes" },
-      { icon: "spec-ic-phone.svg", label: "Steering", value: "Electronic Power Steering (EPS)" },
+      { icon: "spec-ic-rocket.png", label: "Peak Torque", value: "140 Nm" },
+      { icon: "spec-ic-speedometer.png", label: "Top Speed", value: "70 km/h (Thunder Mode)" },
+      { icon: "spec-ic-steering.png", label: "Drive Modes", value: "Range & Thunder modes" },
+      { icon: "spec-ic-bolt.png", label: "Steering", value: "Electronic Power Steering (EPS)" },
       { icon: "spec-ic-target.svg", label: "Gradeability", value: "High gradeability for flyovers" },
     ],
     image: "/assets/technology-page/hero__imgRectangle42158.png",
@@ -252,11 +252,11 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
   },
   Performance: {
     rows: [
-      { icon: "spec-ic-phone.svg", label: "Peak Motor Power", value: "30 kW IPM Motor" },
-      { icon: "spec-ic-charge.svg", label: "Peak Torque", value: "140 Nm with E-Axle" },
-      { icon: "spec-ic-analytics.svg", label: "Maximum Speed", value: "70 km/h" },
+      { icon: "spec-ic-bolt.png", label: "Peak Motor Power", value: "30 kW IPM Motor" },
+      { icon: "spec-ic-rocket.png", label: "Peak Torque", value: "140 Nm with E-Axle" },
+      { icon: "spec-ic-speedometer.png", label: "Maximum Speed", value: "70 km/h" },
       { icon: "spec-ic-target.svg", label: "Water Wading", value: "420 mm wading depth" },
-      { icon: "spec-ic-location.svg", label: "Regenerative Braking", value: "Yes, multi-level" },
+      { icon: "spec-ic-steering.png", label: "Regenerative Braking", value: "Yes, multi-level" },
     ],
     image: "/assets/technology-page/hero__imgRectangle42158.png",
     imageAlt: "Euler Storm EV T1500 heavy payload performance",
@@ -297,6 +297,45 @@ export const STORM_T1500_SPEC_CONTENT: Record<string, { rows: SpecRow[]; image: 
     imageAlt: "Euler Storm EV T1500 cabin comfort",
   },
 };
+
+const ALL_SPEC_ICONS = [
+  "spec-ic-bolt.png",
+  "spec-ic-rocket.png",
+  "spec-ic-speedometer.png",
+  "spec-ic-steering.png",
+  "spec-ic-target.svg",
+  "spec-ic-charge.svg",
+  "spec-ic-clock.svg",
+  "spec-ic-bell.svg",
+  "spec-ic-doc.svg",
+  "spec-ic-location.svg",
+  "spec-ic-analytics.svg",
+  "spec-ic-phone.svg",
+];
+
+/**
+ * Ensures every row within a single spec tab renders a distinct icon,
+ * shuffling duplicates across the 12-icon spec pool.
+ */
+function withDistinctTabIcons(rows: SpecRow[], tabIndex: number): SpecRow[] {
+  const used = new Set<string>();
+  const startOffset = Math.max(0, tabIndex) * 3;
+
+  return rows.map((row, rowIndex) => {
+    let icon = row.icon || ALL_SPEC_ICONS[(startOffset + rowIndex) % ALL_SPEC_ICONS.length];
+    if (used.has(icon)) {
+      for (let offset = 0; offset < ALL_SPEC_ICONS.length; offset++) {
+        const candidate = ALL_SPEC_ICONS[(startOffset + rowIndex + offset) % ALL_SPEC_ICONS.length];
+        if (!used.has(candidate)) {
+          icon = candidate;
+          break;
+        }
+      }
+    }
+    used.add(icon);
+    return icon === row.icon ? row : { ...row, icon };
+  });
+}
 
 /**
  * /products specifications — Figma 3245:17543. Section px-79/py-48, header row
@@ -399,7 +438,7 @@ export default function ProductSpecs({
           </div>
 
           <div className="flex min-w-px flex-1 flex-col gap-1.5 max-lg:relative max-lg:z-10 max-lg:order-2 max-lg:-mt-16 lg:h-[424px] lg:gap-3 lg:pt-3">
-            {currentSpec.rows.map((f, i) => (
+            {withDistinctTabIcons(currentSpec.rows, activeTabIndex).map((f, i) => (
               <div
                 key={f.label}
                 className={
@@ -409,8 +448,11 @@ export default function ProductSpecs({
                 }
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2 pr-3">
-                  <span className="flex size-[26px] shrink-0 items-center justify-center rounded-[3.25px] bg-[#eff3f8] lg:size-8 lg:rounded-[4px]">
-                    <DecorativeIcon src={`${ASSET}${f.icon}`} className="size-5" />
+                  <span className="flex size-[26px] shrink-0 items-center justify-center overflow-hidden rounded-[3.25px] bg-[#eff3f8] lg:size-8 lg:rounded-[4px]">
+                    <DecorativeIcon
+                      src={`${ASSET}${f.icon}`}
+                      className={f.icon.endsWith(".png") ? "size-full" : "size-5"}
+                    />
                   </span>
                   <p className="min-w-0 whitespace-normal break-words text-left font-sans text-[12px] font-bold capitalize leading-normal text-ink lg:text-[16px]">{f.label}</p>
                 </div>

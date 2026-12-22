@@ -1612,6 +1612,7 @@ export interface StrapiLeadershipMember {
   documentId?: string;
   name: string;
   role?: string;
+  designation?: string;
   slug?: string;
   desktopPhoto?: StrapiMedia | string;
   mobilePhoto?: StrapiMedia | string;
