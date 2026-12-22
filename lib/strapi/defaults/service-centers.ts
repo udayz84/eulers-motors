@@ -30,6 +30,17 @@ export const defaultServiceCentersPageData: StrapiServiceCentersPageData = {
       { value: "Mobile teams", label: "Technicians, bikes and vans" },
     ],
   },
+  supportSection: {
+    eyebrow: "Customer Support",
+    heading: "Need support? Connect with Euler.",
+    body: "Get help with service requests, vehicle-related queries and maintenance support through Euler Motors’ customer care team.",
+    helplineLabel: "Toll-Free Helpline",
+    helplineNumber: "1800-2128-2128",
+    emailLabel: "Email Support",
+    emailAddress: "customer.support@eulermotors.com",
+    primeCtaLabel: "Explore Euler Prime",
+    primeCtaHref: "/products",
+  },
   faqSection: DEFAULT_CHARGING_STATIONS_PAGE.faqSection,
   seo: {
     metaTitle: "EV Service Centres | Euler Motors",

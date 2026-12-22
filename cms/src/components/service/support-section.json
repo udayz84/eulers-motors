@@ -3,16 +3,18 @@
   "info": {
     "displayName": "Support Section",
     "icon": "headphones",
-    "description": "Customer support banner with helpline and WhatsApp CTAs"
+    "description": "Single unified customer support card with Euler Care helpline, email, and Euler Prime CTA"
   },
   "options": {},
   "attributes": {
     "eyebrow": { "type": "string" },
     "heading": { "type": "string", "required": true },
     "body": { "type": "text" },
-    "panelHeading": { "type": "string" },
     "helplineLabel": { "type": "string" },
+    "helplineNumber": { "type": "string" },
+    "emailLabel": { "type": "string" },
+    "emailAddress": { "type": "string" },
     "primeCtaLabel": { "type": "string" },
-    "whatsappCtaLabel": { "type": "string" }
+    "primeCtaHref": { "type": "string" }
   }
 }

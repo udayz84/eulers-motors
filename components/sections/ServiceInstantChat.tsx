@@ -34,7 +34,12 @@ export default function ServiceInstantChat({
     data?.body ||
     "Get help with service requests, vehicle-related queries and maintenance support through Euler Motors' customer care team.";
   const helplineLabelText = data?.helplineLabel || "Toll-Free Helpline";
+  const helplineNumber = data?.helplineNumber || "1800-2128-2128";
+  const helplineHref = `tel:${helplineNumber.replace(/[^+\d]/g, "")}`;
+  const emailLabelText = data?.emailLabel || "Email Support";
+  const emailAddress = data?.emailAddress || "customer.support@eulermotors.com";
   const primeCtaText = data?.primeCtaLabel || "Explore Euler Prime";
+  const primeCtaHref = data?.primeCtaHref || "/products";
 
   return (
     <section
@@ -62,7 +67,7 @@ export default function ServiceInstantChat({
             </div>
 
             <Link
-              href="/products"
+              href={primeCtaHref}
               data-node-id="4859:10142"
               className="inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[8px] rounded-[6px] bg-[#121212] px-5 transition-colors hover:bg-[#262626] sm:w-auto"
             >
@@ -103,7 +108,7 @@ export default function ServiceInstantChat({
 
             <div className="flex flex-col gap-4">
               <a
-                href="tel:180021282128"
+                href={helplineHref}
                 className="group flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.06] px-4 py-3 transition-colors hover:bg-white/[0.12]"
               >
                 <svg
@@ -125,13 +130,13 @@ export default function ServiceInstantChat({
                     {helplineLabelText}
                   </span>
                   <span className="font-display text-[19px] font-semibold leading-[24px] tracking-[-0.38px] text-white group-hover:underline">
-                    1800-2128-2128
+                    {helplineNumber}
                   </span>
                 </div>
               </a>
 
               <a
-                href="mailto:customer.support@eulermotors.com"
+                href={`mailto:${emailAddress}`}
                 className="group flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.06] px-4 py-3 transition-colors hover:bg-white/[0.12]"
               >
                 <svg
@@ -151,10 +156,10 @@ export default function ServiceInstantChat({
                 </svg>
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <span className="font-sans text-[12px] font-normal text-[#c5d4f0]">
-                    Email Support
+                    {emailLabelText}
                   </span>
                   <span className="break-all font-display text-[14px] font-semibold leading-[20px] tracking-[-0.2px] text-white group-hover:underline sm:break-normal sm:text-[15px]">
-                    customer.support@eulermotors.com
+                    {emailAddress}
                   </span>
                 </div>
               </a>
