@@ -34,28 +34,6 @@ function CareerCard({
   mobileHidden?: boolean;
   desktopHidden?: boolean;
 }) {
-  const [shareMessage, setShareMessage] = useState("");
-
-  const shareOpening = async () => {
-    const url = `${window.location.origin}/careers#open-positions`;
-    const shareData = { title: opening.title, text: `Explore this Euler Motors role: ${opening.title}`, url };
-
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        setShareMessage("Opening shared.");
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(`${shareData.text} ${url}`);
-        setShareMessage("Role link copied.");
-      } else {
-        setShareMessage("Sharing is not supported by this browser.");
-      }
-    } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
-      setShareMessage("Could not share this role. Please try again.");
-    }
-  };
-
   const handleCardOpen = () => {
     onOpenJd(opening);
   };
@@ -109,10 +87,10 @@ function CareerCard({
           className="flex size-[44px] aspect-square shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-black/50 bg-white text-ink hover:bg-mist"
           onClick={(e) => {
             e.stopPropagation();
-            shareOpening();
+            handleCardOpen();
           }}
-          aria-label={`Share ${opening.title}`}
-          title="Share this opening"
+          aria-label={`View job description for ${opening.title}`}
+          title="View job description"
         >
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[14px]">
             <path
@@ -126,9 +104,6 @@ function CareerCard({
           </svg>
         </button>
       </div>
-      <span className="sr-only" aria-live="polite">
-        {shareMessage}
-      </span>
     </article>
   );
 }
