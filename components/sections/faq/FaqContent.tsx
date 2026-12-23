@@ -224,17 +224,24 @@ export default function FaqContent({ data }: { data?: StrapiFaqFaqsSection }) {
         {/* ============================================================== */}
         {!isSearching && introParagraphs.length > 0 && (
           <div className="hidden w-full max-w-[1040px] flex-col font-sans text-[15px] leading-[1.6] text-ink md:flex md:h-auto md:min-h-[275px] lg:text-[18px]">
+            {introParagraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index < introParagraphs.length - 1 || lastUpdated
+                    ? "mb-3 md:mb-4"
+                    : undefined
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
             {lastUpdated && (
-              <p className="mb-3 md:mb-4">
+              <p>
                 <span className="font-normal">Last updated: </span>
                 <span className="font-bold text-ink">{lastUpdated}</span>
               </p>
             )}
-            {introParagraphs.map((paragraph, index) => (
-              <p key={index} className={index < introParagraphs.length - 1 ? "mb-3 md:mb-4" : undefined}>
-                {paragraph}
-              </p>
-            ))}
           </div>
         )}
 

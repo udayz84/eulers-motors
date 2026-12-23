@@ -60,8 +60,7 @@ export default function FaqHero({ data }: { data?: StrapiFaqHero }) {
             photoDesktop ? "lg:mt-0 lg:items-start lg:text-left lg:text-[#121212]" : "lg:mt-0 lg:items-center lg:text-center lg:text-white"
           }`}
         >
-          <div className="contents lg:inline-flex lg:flex-col lg:gap-6 lg:items-[inherit]">
-            {/* Eyebrow */}
+          {/* Eyebrow */}
             <div className="flex h-6 items-center">
               {photoMobile === photoDesktop ? (
                 <Eyebrow
@@ -105,7 +104,6 @@ export default function FaqHero({ data }: { data?: StrapiFaqHero }) {
             >
               {description}
             </p>
-          </div>
         </div>
       </section>
     </div>

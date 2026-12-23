@@ -41,6 +41,7 @@ export default function FloatingWidget({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   if (pathname?.startsWith("/neo")) {
     return null;
@@ -75,13 +76,18 @@ export default function FloatingWidget({
       }`}
     >
       <div className="relative flex items-end gap-[19px]">
-        {/* Figma desktop detail labels: hidden until the rail is hovered or focused. */}
+        {/* Figma desktop detail labels: show only the hovered/focused action's label. */}
         <div
           aria-hidden
-          className="pointer-events-none hidden h-[278px] w-[138px] shrink-0 flex-col items-end justify-between pb-[80px] pt-[24px] text-right text-[14px] font-medium leading-none text-white opacity-0 transition-opacity duration-200 group-hover/floating-widget:opacity-100 group-focus-within/floating-widget:opacity-100 lg:flex"
+          className="pointer-events-none hidden h-[278px] w-[138px] shrink-0 flex-col items-end justify-between pb-[80px] pt-[24px] text-right text-[14px] font-medium leading-none text-white lg:flex"
         >
-          {ACTIONS.map((action) => (
-            <span key={action.label} className="drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+          {ACTIONS.map((action, idx) => (
+            <span
+              key={action.label}
+              className={`drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] transition-opacity duration-200 ${
+                activeIndex === idx ? "opacity-100" : "opacity-0"
+              }`}
+            >
               {action.label}
             </span>
           ))}
@@ -113,11 +119,15 @@ export default function FloatingWidget({
             className={`flex flex-col gap-[4px] overflow-hidden pb-0 transition-[max-height,padding-bottom,opacity] duration-300 lg:max-h-none lg:overflow-visible lg:pb-[4px] lg:opacity-100 ${open ? "max-h-[220px] pb-[4px] opacity-100" : "max-h-0 pb-0 opacity-0"
               }`}
           >
-            {ACTIONS.map((a) => (
+            {ACTIONS.map((a, idx) => (
               <button
                 key={a.label}
                 type="button"
                 aria-label={a.label}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseLeave={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                onFocus={() => setActiveIndex(idx)}
+                onBlur={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
                 className="glass-shine flex size-[36px] items-center justify-center rounded-full bg-white/[0.12] backdrop-blur-[20px] transition-transform duration-200 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[0.96] lg:size-[50px]"
               >
                 <DecorativeIcon

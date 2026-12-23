@@ -447,7 +447,7 @@ export default function CareerHero({
 
       <div className="absolute top-[101.31px] left-5 w-[calc(100%_-_40px)] max-w-[518.52px] lg:top-[var(--desktop-form-top,407px)] lg:left-[max(80px,calc((100vw-1440px)/2+80px))] lg:w-[518.52px]">
         <form className="flex flex-col items-stretch gap-3 lg:gap-2" onSubmit={findJobs}>
-          <label className="flex h-[42px] items-center gap-2 rounded-[50px] border border-black/[0.06] bg-white px-3 text-ink">
+          <label className="flex h-[42px] items-center gap-2 rounded-[4px] border border-black/[0.06] bg-white px-3 text-ink">
             <SearchIcon />
             <span className="sr-only">Search open roles</span>
             <input

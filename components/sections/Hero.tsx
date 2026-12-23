@@ -322,7 +322,7 @@ export default function Hero({ slides }: HeroProps = {}) {
               />
               
               {/* Content (Text + CTA) */}
-              <div className="absolute inset-x-0 bottom-[62px] flex flex-col items-start gap-2.5 px-5 lg:bottom-[60.52px] lg:items-center lg:gap-5">
+              <div className="absolute inset-x-0 bottom-[62px] mx-auto flex w-full max-w-[1440px] flex-col items-start gap-2.5 px-5 lg:bottom-[60.52px] lg:items-start lg:gap-5 lg:px-20">
                 {slide.tag && (
                   <span className="inline-block font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 bg-white/10 px-3 py-1 rounded-full border border-white/15 backdrop-blur-[6px] sm:text-[11px] lg:text-[12px] lg:tracking-[0.18em]">
                     {slide.tag}
@@ -332,20 +332,20 @@ export default function Hero({ slides }: HeroProps = {}) {
                   const HeadingTag = i === primaryHeadlineIndex ? "h1" : "h2";
                   return (
                     <HeadingTag
-                      className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[1060px] xl:max-w-[1160px] font-display font-semibold text-white [text-wrap:balance] text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] ${
+                      className={`w-full max-w-[340px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[760px] xl:max-w-[840px] font-display font-semibold text-white [text-wrap:balance] text-[23px] leading-[1.22] tracking-[-0.46px] sm:text-[28px] sm:leading-[1.2] sm:tracking-[-0.56px] ${
                         headlineLen > 80
                           ? "lg:text-[32px] xl:text-[36px] lg:leading-[1.15] lg:tracking-[-0.72px]"
                           : isLongHeadline
                           ? "lg:text-[36px] xl:text-[38px] lg:leading-[1.15] lg:tracking-[-0.76px]"
                           : "lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]"
-                      } lg:text-center`}
+                      } lg:text-left`}
                     >
                       {slide.headline}
                     </HeadingTag>
                   );
                 })()}
                 {slide.subheading && (
-                  <p className="max-w-[340px] sm:max-w-[580px] md:max-w-[680px] text-[14px] text-white/85 lg:max-w-[788.543px] lg:text-center lg:text-[18px] lg:leading-relaxed">
+                  <p className="max-w-[340px] sm:max-w-[580px] md:max-w-[680px] text-[14px] text-white/85 lg:max-w-[680px] lg:text-left lg:text-[18px] lg:leading-relaxed">
                     {slide.subheading}
                   </p>
                 )}

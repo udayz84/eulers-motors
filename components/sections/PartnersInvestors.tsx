@@ -1,5 +1,6 @@
 import { PartnersSectionData } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const DEFAULT_PARTNERS = [
   { src: "/assets/partners-investors/qrg.webp", alt: "QRG", width: 79.834, desktopWidth: 223.602 },
@@ -79,64 +80,48 @@ export default function PartnersInvestors({
   return (
     <section
       aria-labelledby="partners-investors-title"
-      className="relative h-[300px] overflow-hidden text-white px-5 py-[42px] sm:px-8 lg:h-[370px] lg:p-0"
+      className="relative h-[300px] overflow-hidden bg-[#F5F8FD] text-[#121212] px-5 py-[42px] sm:px-8 lg:h-[370px] lg:p-0"
       style={{
         background:
-          "linear-gradient(180deg, #041231 0%, #041231 45%, rgba(4, 18, 49, 0) 100%), linear-gradient(0deg, rgba(29, 111, 255, 0.55) -20%, rgba(14, 47, 109, 0) 55%), linear-gradient(0deg, rgba(0, 0, 0, 0.40) 0%, rgba(0, 0, 0, 0.40) 100%), linear-gradient(272deg, #0E2F6D -63.51%, #1D6FFF 87.23%)",
+          "radial-gradient(65% 60% at 50% 100%, rgba(29, 111, 255, 0.12) 0%, rgba(29, 111, 255, 0) 100%), linear-gradient(180deg, #F8FAFE 0%, #EEF4FD 52%, #F6F9FE 100%)",
       }}
     >
-      {/* Decorative orbit ring + blue glow from Figma, layered above the background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-[-423.63px] top-[-484.38px] size-[1335.635px]">
-          <div
-            className="absolute inset-[-1.73%] bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/orbit.svg')", backgroundSize: "100% 100%" }}
-          />
-        </div>
-        <div className="absolute left-1/2 top-[255px] h-[482.379px] w-[2475.52px] -translate-x-1/2 opacity-75">
-          <div
-            className="absolute inset-y-[-43.95%] inset-x-[-8.56%] bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/blue-glow.svg')", backgroundSize: "100% 100%" }}
-          />
-        </div>
+      {/* Subtle light-mode decorative glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute left-1/2 top-[220px] h-[360px] w-[1400px] -translate-x-1/2 rounded-full opacity-60 blur-[80px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(29, 111, 255, 0.14) 0%, rgba(14, 47, 109, 0) 70%)",
+          }}
+        />
       </div>
 
-      {/* Edge gradient masks to fade logos cleanly into the #041231 background */}
+      {/* Edge gradient masks to fade logos cleanly into the light background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-[130px] bottom-0 z-10 w-[80px] lg:inset-y-0 lg:w-[260px]"
         style={{
-          background: "linear-gradient(90deg, #041231 0%, rgba(4, 18, 49, 0) 100%)",
+          background: "linear-gradient(90deg, #F6F9FE 0%, rgba(246, 249, 254, 0) 100%)",
         }}
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-[130px] bottom-0 z-10 w-[80px] lg:inset-y-0 lg:w-[260px]"
         style={{
-          background: "linear-gradient(270deg, #041231 0%, rgba(4, 18, 49, 0) 100%)",
+          background: "linear-gradient(270deg, #F6F9FE 0%, rgba(246, 249, 254, 0) 100%)",
         }}
       />
 
       {/* Desktop Layout */}
       <header className="absolute left-1/2 top-[60px] hidden w-max -translate-x-1/2 flex-col items-center gap-4 lg:flex">
-        <div className="relative flex h-[20.355px] items-center gap-[6px] whitespace-nowrap">
-          <span
-            aria-hidden="true"
-            className="absolute left-[3px] top-0 h-[20.355px] w-[148.8px] bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/underline.svg')", backgroundSize: "100% 100%" }}
-          />
-          <span
-            aria-hidden="true"
-            className="relative h-[20.355px] w-[18.8px] shrink-0 bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/badge-mark.svg')", backgroundSize: "100% 100%" }}
-          />
-          <p className="relative font-sans text-[14px] font-bold uppercase tracking-[0.7px]">
-            {sectionEyebrow}
-          </p>
-        </div>
+        <Eyebrow label={sectionEyebrow} dark={false} icons="navy" />
         <h2
           id="partners-investors-title"
-          className="whitespace-nowrap font-display text-[42px] font-semibold not-italic leading-normal tracking-[-0.84px] text-white"
+          className="whitespace-nowrap font-display text-[42px] font-semibold not-italic leading-normal tracking-[-0.84px] text-[#121212]"
         >
           {sectionTitle}
         </h2>
@@ -152,24 +137,10 @@ export default function PartnersInvestors({
         <PartnerLogos partners={partnersList} duplicate />
       </div>
 
-      {/* Mobile Layout - Figma Design */}
+      {/* Mobile Layout */}
       <div className="lg:hidden absolute flex flex-col gap-[14px] items-start left-5 sm:left-8 top-[42.33px] w-[calc(100%-40px)] sm:w-[calc(100%-64px)] max-w-[500px]">
-        <div className="flex gap-[4px] items-center relative shrink-0 w-full">
-          <div
-            aria-hidden="true"
-            className="absolute h-[16px] left-[3.43px] top-[0.33px] w-[116.978px] bg-cover bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/underline.svg')" }}
-          />
-          <div
-            aria-hidden="true"
-            className="h-[16px] relative shrink-0 w-[14.794px] bg-cover bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/partners-investors/badge-mark.svg')" }}
-          />
-          <p className="font-sans font-bold leading-normal relative shrink-0 text-[12px] text-white tracking-[0.6px] uppercase whitespace-nowrap">
-            {sectionEyebrow}
-          </p>
-        </div>
-        <p className="font-display text-[28px] sm:text-[34px] font-semibold leading-[1.15] not-italic relative shrink-0 text-white tracking-[-0.56px] whitespace-nowrap">
+        <Eyebrow label={sectionEyebrow} dark={false} icons="navy" />
+        <p className="font-display text-[28px] sm:text-[34px] font-semibold leading-[1.15] not-italic relative shrink-0 text-[#121212] tracking-[-0.56px] whitespace-nowrap">
           {sectionTitle}
         </p>
       </div>
