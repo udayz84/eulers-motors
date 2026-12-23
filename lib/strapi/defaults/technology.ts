@@ -13,7 +13,7 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
       "Powering every delivery through precision engineering and purposeful innovation.",
     cta: {
       label: "Book a Test Drive",
-      href: "/#contact",
+      href: "#book-test-drive",
       variant: "primary",
     },
     desktopImage: "/uploads/tech_hero_desktop_88d2a37665.webp",
@@ -300,7 +300,7 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
       {
         title: "Use the Shepherd App",
         subtitle: "Locate stations and track charging live",
-        href: "/#contact",
+        href: "https://play.google.com/store/apps/details?id=com.euler.shepherdlite",
         iconType: "app",
       },
     ],
@@ -343,12 +343,12 @@ export const DEFAULT_TECHNOLOGY_PAGE: StrapiTechnologyPageData = {
     appImage: "/uploads/shepherd_dashboard_34ad02294a.webp",
     cta: {
       label: "Download the App",
-      href: "/#contact",
+      href: "https://play.google.com/store/apps/details?id=com.euler.shepherdlite",
       variant: "primary",
     },
     secondaryCta: {
       label: "See How It Works",
-      href: "/#contact",
+      href: "#book-test-drive",
       variant: "outline",
     },
     features: [

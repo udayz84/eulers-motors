@@ -10,6 +10,11 @@
     "title": { "type": "string", "required": true },
     "body": { "type": "text" },
     "stats": { "type": "component", "repeatable": true, "component": "service.stat-item" },
-    "ctaLabel": { "type": "string" }
+    "ctaLabel": { "type": "string" },
+    "ctaHref": {
+      "type": "string",
+      "default": "/#prime-banner",
+      "description": "Target for the Euler Prime CTA button (defaults to the Euler Prime banner on the home page)"
+    }
   }
 }

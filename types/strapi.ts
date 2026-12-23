@@ -263,6 +263,7 @@ export interface StrapiServicePrimeBanner {
   body?: string;
   stats?: StrapiServiceStatItem[];
   ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export interface StrapiServiceSupportSection {

@@ -39,7 +39,7 @@ const NAV_MEGA_3W = [
 ];
 
 const NAV_COMPANY = [
-  { label: "About us", desc: "EV Revolution for India", href: "/about" },
+  { label: "About us", desc: "EV Revolution for India", href: "/neo/about" },
   { label: "Leadership", desc: "Founders and board", href: "#" },
   { label: "Careers", desc: "Find the right role for you.", href: "/careers" },
   { label: "In press", desc: "News and media kit", href: "/in-press" },
@@ -254,7 +254,7 @@ function NeoNav({
             onToggle={() => setOpen(open === "Company" ? null : "Company")}
           />
           <Link
-            href="/technology"
+            href="/neo/technology"
             className="shrink-0 whitespace-nowrap font-sans text-[14px] font-semibold leading-[normal] text-white no-underline hover:text-white/80 transition-colors"
             data-node-id="4064:13793"
           >
@@ -345,7 +345,7 @@ function NeoNav({
             <div aria-hidden className="ml-[28px] mr-[29px] w-px self-stretch bg-white/15" />
 
             <Link
-              href="/products"
+              href="/neo"
               className="group relative block h-[355px] w-[305px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-[#1b62cd] px-5 pt-6 no-underline transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
               <Image

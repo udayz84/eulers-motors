@@ -321,7 +321,9 @@ export const defaultFaqPageData: StrapiFaqPageData = {
         title: "Book a test drive",
         description: "Not sure which vehicle fits your route? We bring one to your depot with a load.",
         buttonText: "Book Now",
-        href: "/contact",
+        // No /contact route exists — the form is ContactSection's
+        // id="book-test-drive" on this same page.
+        href: "#book-test-drive",
       },
       {
         icon: "/assets/faq/icon-dealer.png",

@@ -38,7 +38,9 @@ export default function PrimeBanner({
   eyebrow = "Euler Prime",
   title = "Get free check-up at your depot with Prime",
   ctaLabel = "Explore Euler Prime",
-  ctaHref = "/products",
+  // Euler Prime's full pitch lives in this banner on the home page — never
+  // default to the products grid.
+  ctaHref = "/#prime-banner",
   features,
   isServicePage = false,
   backgroundImage,

@@ -2,14 +2,20 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
 
-const ACTIONS = [
-  { icon: "/assets/widget/icon-calculator.svg", label: "Savings Calculator", size: 18 },
+const ACTIONS: {
+  icon: string;
+  label: string;
+  size: number;
+  href?: string;
+}[] = [
+  { icon: "/assets/widget/icon-calculator.svg", label: "Savings Calculator", size: 18, href: "/#savings-calculator" },
   { icon: "/assets/widget/icon-download.svg", label: "Download Brochure", size: 20 },
-  { icon: "/assets/widget/icon-call.svg", label: "1800-1238-1238", size: 16 },
-  { icon: "/assets/widget/icon-test-drive.svg", label: "Book a Test Drive", size: 20 },
+  { icon: "/assets/widget/icon-call.svg", label: "1800-1238-1238", size: 16, href: "tel:180012381238" },
+  { icon: "/assets/widget/icon-test-drive.svg", label: "Book a Test Drive", size: 20, href: "/#book-test-drive" },
 ];
 
 /**
@@ -76,15 +82,15 @@ export default function FloatingWidget({
       }`}
     >
       <div className="relative flex items-end gap-[19px]">
-        {/* Figma desktop detail labels: show only the hovered/focused action's label. */}
+        {/* Figma desktop detail labels: show only the hovered/focused action's label with high-contrast pill. */}
         <div
           aria-hidden
-          className="pointer-events-none hidden h-[278px] w-[138px] shrink-0 flex-col items-end justify-between pb-[80px] pt-[24px] text-right text-[14px] font-medium leading-none text-white lg:flex"
+          className="pointer-events-none hidden h-[278px] shrink-0 flex-col items-end justify-between pb-[74px] pt-[18px] text-right text-[13px] font-medium leading-none text-white lg:flex"
         >
           {ACTIONS.map((action, idx) => (
             <span
               key={action.label}
-              className={`drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] transition-opacity duration-200 ${
+              className={`whitespace-nowrap rounded-full border border-white/15 bg-[#121212]/92 px-3 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.28)] backdrop-blur-md transition-opacity duration-200 ${
                 activeIndex === idx ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -93,10 +99,10 @@ export default function FloatingWidget({
           ))}
         </div>
 
-        {/* rail — black glass, rounded on the left only (Figma 1:5427) */}
+        {/* rail — dark glass, rounded on the left only (Figma 1:5427) */}
         <aside
           aria-label="Quick actions"
-          className="pointer-events-auto flex w-[70px] flex-col overflow-clip rounded-l-[22px] bg-black/80 py-[4px] pl-[4px] pr-[30px] lg:w-[98px] lg:rounded-l-[32px] lg:py-[6px] lg:pl-[6px] lg:pr-[42px]"
+          className="pointer-events-auto flex w-[70px] flex-col overflow-clip rounded-l-[22px] bg-[#121212]/95 py-[4px] pl-[4px] pr-[30px] shadow-[0_8px_28px_rgba(0,0,0,0.32)] ring-1 ring-white/15 backdrop-blur-md lg:w-[98px] lg:rounded-l-[32px] lg:py-[6px] lg:pl-[6px] lg:pr-[42px]"
         >
           {/* expand/collapse toggle — mobile only; chevron flips when open */}
           <button
@@ -119,25 +125,67 @@ export default function FloatingWidget({
             className={`flex flex-col gap-[4px] overflow-hidden pb-0 transition-[max-height,padding-bottom,opacity] duration-300 lg:max-h-none lg:overflow-visible lg:pb-[4px] lg:opacity-100 ${open ? "max-h-[220px] pb-[4px] opacity-100" : "max-h-0 pb-0 opacity-0"
               }`}
           >
-            {ACTIONS.map((a, idx) => (
-              <button
-                key={a.label}
-                type="button"
-                aria-label={a.label}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onMouseLeave={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
-                onFocus={() => setActiveIndex(idx)}
-                onBlur={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
-                className="glass-shine flex size-[36px] items-center justify-center rounded-full bg-white/[0.12] backdrop-blur-[20px] transition-transform duration-200 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[0.96] lg:size-[50px]"
-              >
+            {ACTIONS.map((a, idx) => {
+              const sharedClass =
+                "glass-shine flex size-[36px] items-center justify-center rounded-full bg-white/[0.14] ring-1 ring-white/15 backdrop-blur-[20px] transition-[transform,background-color] duration-200 hover:scale-[1.04] hover:bg-white/[0.22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[0.96] lg:size-[50px]";
+              const icon = (
                 <DecorativeIcon
                   src={a.icon}
                   fit="contain"
                   style={{ width: a.size, height: a.size }}
                   className="scale-[0.86] lg:scale-100"
                 />
-              </button>
-            ))}
+              );
+
+              if (a.href?.startsWith("tel:")) {
+                return (
+                  <a
+                    key={a.label}
+                    href={a.href}
+                    aria-label={a.label}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onMouseLeave={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                    onFocus={() => setActiveIndex(idx)}
+                    onBlur={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                    className={sharedClass}
+                  >
+                    {icon}
+                  </a>
+                );
+              }
+
+              if (a.href) {
+                return (
+                  <Link
+                    key={a.label}
+                    href={a.href}
+                    aria-label={a.label}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onMouseLeave={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                    onFocus={() => setActiveIndex(idx)}
+                    onBlur={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                    className={sharedClass}
+                  >
+                    {icon}
+                  </Link>
+                );
+              }
+
+              return (
+                <button
+                  key={a.label}
+                  type="button"
+                  aria-label={a.label}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onMouseLeave={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                  onFocus={() => setActiveIndex(idx)}
+                  onBlur={() => setActiveIndex((prev) => (prev === idx ? null : prev))}
+                  className={sharedClass}
+                >
+                  {icon}
+                </button>
+              );
+            })}
           </div>
 
           {/* WhatsApp — persistent bottom CTA; green logo in a white ring on all

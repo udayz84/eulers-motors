@@ -2433,6 +2433,8 @@ export interface ServicePrimeBanner extends Struct.ComponentSchema {
   };
   attributes: {
     body: Schema.Attribute.Text;
+    ctaHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/#prime-banner'>;
     ctaLabel: Schema.Attribute.String;
     stats: Schema.Attribute.Component<'service.stat-item', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;

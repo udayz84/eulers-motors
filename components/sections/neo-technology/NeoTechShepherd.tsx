@@ -11,6 +11,11 @@ type ShepherdCard = {
   imageClassName: string;
 };
 
+// Official Euler Motors listing on Google Play ("Shepherd Lite",
+// com.euler.shepherdlite). Swap for an iOS/App Store URL here when one exists.
+const SHEPHERD_DOWNLOAD_URL =
+  "https://play.google.com/store/apps/details?id=com.euler.shepherdlite";
+
 const CARDS: ShepherdCard[] = [
   {
     title: "Live tracking",
@@ -236,9 +241,12 @@ export default function NeoTechShepherd() {
           </p>
         </div>
 
-        {/* Desktop CTA */}
+        {/* Desktop CTA — opens the official store listing instead of scrolling
+            to the enquiry form */}
         <a
-          href="#contact"
+          href={SHEPHERD_DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group hidden h-[42px] shrink-0 items-center justify-center gap-[20px] rounded-[4px] pl-[24px] pr-[2px] text-white no-underline transition-opacity hover:opacity-95 lg:flex"
           style={{
             backgroundImage:
@@ -367,9 +375,12 @@ export default function NeoTechShepherd() {
           />
         </div>
 
-        {/* Mobile CTA */}
+        {/* Mobile CTA — opens the official store listing instead of scrolling
+            to the enquiry form */}
         <a
-          href="#contact-mobile"
+          href={SHEPHERD_DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group flex h-[36px] shrink-0 items-center justify-center gap-[8px] rounded-[4px] py-[2px] pl-[12px] pr-[2px] text-white no-underline transition-opacity hover:opacity-95 lg:hidden"
           style={{
             backgroundImage:

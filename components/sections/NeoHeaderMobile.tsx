@@ -102,8 +102,8 @@ export default function NeoHeaderMobile({
         {menuOpen && (
           <nav className="absolute left-0 right-0 top-full grid gap-3 border-b border-white/10 bg-[#101719]/95 p-5 text-sm text-white shadow-xl backdrop-blur-[24px]">
             <a href="/products" onClick={() => setMenuOpen(false)}>Vehicles</a>
-            <a href="/technology" onClick={() => setMenuOpen(false)}>Technology</a>
-            <a href="/about" onClick={() => setMenuOpen(false)}>About us</a>
+            <a href="/neo/technology" onClick={() => setMenuOpen(false)}>Technology</a>
+            <a href="/neo/about" onClick={() => setMenuOpen(false)}>About us</a>
             <a href="/careers" onClick={() => setMenuOpen(false)}>Careers</a>
             <a href="/in-press" onClick={() => setMenuOpen(false)}>In press</a>
             <a href="/dealer-locator" onClick={() => setMenuOpen(false)}>Find a dealer</a>

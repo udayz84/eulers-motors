@@ -85,7 +85,6 @@ export const defaultFooterData: StrapiFooterData = {
       links: [
         { label: "About us", href: "/about" },
         { label: "Careers", href: "/careers" },
-        { label: "Sitemap", href: "#" },
       ],
     },
     {

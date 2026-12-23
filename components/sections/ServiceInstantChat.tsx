@@ -39,7 +39,7 @@ export default function ServiceInstantChat({
   const emailLabelText = data?.emailLabel || "Email Support";
   const emailAddress = data?.emailAddress || "customer.support@eulermotors.com";
   const primeCtaText = data?.primeCtaLabel || "Explore Euler Prime";
-  const primeCtaHref = data?.primeCtaHref || "/products";
+  const primeCtaHref = data?.primeCtaHref || "/#prime-banner";
 
   return (
     <section

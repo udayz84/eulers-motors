@@ -24,6 +24,7 @@ export const defaultServiceCentersPageData: StrapiServiceCentersPageData = {
     title: "Get expert on-site assistance with Euler Prime",
     body: "Get on-the-spot assistance from trained technicians and mobile service teams to help minimise vehicle downtime.",
     ctaLabel: "Explore Euler Prime",
+    ctaHref: "/#prime-banner",
     stats: [
       { value: "90 mins*", label: "Urban service response" },
       { value: "On-the-spot", label: "Service at your location" },
@@ -39,7 +40,7 @@ export const defaultServiceCentersPageData: StrapiServiceCentersPageData = {
     emailLabel: "Email Support",
     emailAddress: "customer.support@eulermotors.com",
     primeCtaLabel: "Explore Euler Prime",
-    primeCtaHref: "/products",
+    primeCtaHref: "/#prime-banner",
   },
   faqSection: DEFAULT_CHARGING_STATIONS_PAGE.faqSection,
   seo: {

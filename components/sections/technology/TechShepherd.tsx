@@ -11,6 +11,11 @@ import { StrapiTechnologyShepherdSection } from "@/types/strapi";
 
 const A = "/assets/technology-page";
 
+// Official Euler Motors listing on Google Play ("Shepherd Lite",
+// com.euler.shepherdlite). Swap for an iOS/App Store URL here when one exists.
+const SHEPHERD_DOWNLOAD_URL =
+  "https://play.google.com/store/apps/details?id=com.euler.shepherdlite";
+
 export interface TechShepherdProps {
   data?: StrapiTechnologyShepherdSection;
 }
@@ -21,8 +26,19 @@ export default function TechShepherd({ data }: TechShepherdProps) {
   const title = data?.title || "";
   const subtitle = data?.subtitle || "";
   const appImageUrl = mediaUrl(data?.appImage);
-  const primaryCta = data?.cta;
-  const secondaryCta = data?.secondaryCta;
+  // "Download the App" opens the store listing; "See How It Works" falls back to
+  // this page's own enquiry form — never the products grid.
+  const primaryCta = data?.cta
+    ? { ...data.cta, href: data.cta.href || SHEPHERD_DOWNLOAD_URL }
+    : undefined;
+  const secondaryCta = data?.secondaryCta
+    ? { ...data.secondaryCta, href: data.secondaryCta.href || "#book-test-drive" }
+    : undefined;
+  const primaryHref = primaryCta?.href || SHEPHERD_DOWNLOAD_URL;
+  const primaryIsExternal = primaryHref.startsWith("http");
+  const primaryLinkProps = primaryIsExternal
+    ? { target: "_blank" as const, rel: "noopener noreferrer" }
+    : {};
   const features = data?.features || [];
   const loopedFeatures = features.length > 0 ? [...features, ...features] : [];
 
@@ -148,7 +164,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
           {(primaryCta?.label || secondaryCta?.label) && (
             <div className="flex flex-wrap items-center gap-3">
               {primaryCta?.label && (
-                <Link href={primaryCta.href || "/products"} className="flex h-[44px] items-center justify-center gap-2 rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-4 hover:bg-white transition-colors md:h-[50.477px] md:px-6">
+                <Link href={primaryHref} {...primaryLinkProps} className="flex h-[44px] items-center justify-center gap-2 rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-4 hover:bg-white transition-colors md:h-[50.477px] md:px-6">
                   <span className="whitespace-nowrap font-display text-[14px] font-semibold leading-none text-ink md:text-[16px]">
                     {primaryCta.label}
                   </span>
@@ -158,7 +174,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
                 </Link>
               )}
               {secondaryCta?.label && (
-                <Link href={secondaryCta.href || "/products"} className="flex h-[44px] items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-4 hover:bg-black transition-colors md:h-[50.477px] md:px-6">
+                <Link href={secondaryCta.href || "#book-test-drive"} className="flex h-[44px] items-center justify-center gap-2 rounded-[4px] border-[0.5px] border-white bg-[#121212] px-4 hover:bg-black transition-colors md:h-[50.477px] md:px-6">
                   <span className="whitespace-nowrap font-display text-[14px] font-semibold leading-none text-white md:text-[16px]">
                     {secondaryCta.label}
                   </span>
@@ -275,7 +291,8 @@ export default function TechShepherd({ data }: TechShepherdProps) {
           <div className="absolute left-1/2 top-[585px] flex w-[353px] -translate-x-1/2 items-start gap-2">
             {primaryCta?.label && (
               <Link
-                href={primaryCta.href || "/products"}
+                href={primaryHref}
+                {...primaryLinkProps}
                 className="flex h-11 min-w-px flex-1 items-center justify-center gap-2 rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] px-4 hover:bg-white transition-colors"
               >
                 <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none text-ink">
@@ -286,7 +303,7 @@ export default function TechShepherd({ data }: TechShepherdProps) {
             )}
             {secondaryCta?.label && (
               <Link
-                href={secondaryCta.href || "/products"}
+                href={secondaryCta.href || "#book-test-drive"}
                 className="flex h-11 min-w-px flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#121212] px-4 hover:bg-black transition-colors"
               >
                 <span className="whitespace-nowrap font-display text-[12px] font-bold leading-none text-white">

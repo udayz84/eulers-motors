@@ -63,6 +63,7 @@ export default async function ServiceCentersPage() {
           title={data.primeBanner?.title || defaultServiceCentersPageData.primeBanner?.title}
           description={data.primeBanner?.body || defaultServiceCentersPageData.primeBanner?.body}
           ctaLabel={data.primeBanner?.ctaLabel || defaultServiceCentersPageData.primeBanner?.ctaLabel}
+          ctaHref={data.primeBanner?.ctaHref || defaultServiceCentersPageData.primeBanner?.ctaHref}
           features={(data.primeBanner?.stats?.length
             ? data.primeBanner.stats
             : defaultServiceCentersPageData.primeBanner?.stats ?? []

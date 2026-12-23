@@ -30,7 +30,10 @@ export default function TechHero({ data, showPhilosophy = true }: TechHeroProps)
   const title = data?.title || "";
   const subtitle = data?.subtitle || "";
   const ctaLabel = data?.cta?.label || "";
-  const ctaHref = data?.cta?.href || "/products";
+  // "Book a Test Drive" targets this page's own enquiry form (ContactSection
+  // renders id="book-test-drive"); never send it to the products grid.
+  const ctaHref =
+    !data?.cta?.href || data.cta.href === "/products" ? "#book-test-drive" : data.cta.href;
   const desktopImg = mediaUrl(data?.desktopImage);
   const mobileImg = mediaUrl(data?.mobileImage) || desktopImg;
 

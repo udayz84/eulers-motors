@@ -128,8 +128,8 @@ function MenuPanel({
     <div
       className={
         isHome
-          ? "hidden border-b border-white/[0.32] bg-black/40 px-20 py-8 backdrop-blur-[15px] lg:block"
-          : "hidden border-b border-[#EAECEF] bg-white px-20 py-8 backdrop-blur-[15px] lg:block"
+          ? "pointer-events-auto hidden border-b border-white/[0.32] bg-black/40 px-20 py-8 backdrop-blur-[15px] lg:block"
+          : "pointer-events-auto hidden border-b border-[#EAECEF] bg-white px-20 py-8 backdrop-blur-[15px] lg:block"
       }
     >
       <div className="flex gap-[60px] xl:gap-[100px]">
@@ -373,6 +373,18 @@ export default function Navbar({
   const [bannerOpen, setBannerOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
+  // Below lg the bar is translucent (bg-black/20 + blur), so in-page controls
+  // that scroll beneath it (FAQ filter pills, section CTAs) stay visible and
+  // kept getting taps meant for them — the bar's own logo/links won. Once the
+  // page scrolls, switch the bar to opaque so nothing appears (or taps)
+  // through it. Home keeps its glass-over-hero look at every scroll position.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const navRef = useRef<HTMLDivElement>(null);
 
   /* close dropdown on Escape and on outside click */
@@ -407,10 +419,18 @@ export default function Navbar({
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100]">
+    /* Click-through header: the fixed bar overlays the top ~72px of the page, so
+       in-page controls that scroll under it (e.g. FAQ filter pills) were getting
+       taps meant for them — clicks landed on the bar's logo/links instead and
+       navigated away. The header container and the nav's empty background are now
+       pointer-events-none; only the actual controls (banner, logo, links, search,
+       CTA) and the dropdown/mobile panels capture events. While any menu is open
+       the nav band becomes solid again so hover can travel from a link down into
+       its panel without firing navRef's mouseleave. */
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[100]">
       {bannerOpen && (
         <div
-          className="relative flex h-6 items-center justify-center lg:h-[22px]"
+          className="pointer-events-auto relative flex h-6 items-center justify-center lg:h-[22px]"
           style={{
             backgroundImage:
               "linear-gradient(90deg, #1D6FFF 0%, #4A8CFF 50%, #347EFF 75%, #4A8CFF 100%)",
@@ -445,15 +465,15 @@ export default function Navbar({
 
       <div ref={navRef} onMouseLeave={() => { if (!menuOpen) setOpenDropdown(null); }}>
         <nav
-          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${isHome
+          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${openDropdown || menuOpen ? "pointer-events-auto" : "pointer-events-none"} ${isHome
             ? "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:bg-black/40 lg:backdrop-blur-[30px]"
-            : "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px]"
+            : `border-white/[0.32] backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px] ${scrolled ? "bg-black/90" : "bg-black/20"}`
             }`}
           aria-label="Main navigation"
         >
           {/* mobile: hamburger — Figma "menu-01" icon (1:5204): 13.6×12.1
               white bars, 1.64 stroke, round caps, inset in an 18×18 button */}
-          <div className="flex items-center py-[13px] lg:hidden">
+          <div className="pointer-events-auto flex items-center py-[13px] lg:hidden">
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -479,7 +499,7 @@ export default function Navbar({
           </div>
 
           {/* mobile: logo (flex-centered in available space to avoid collision) */}
-          <div className="flex flex-1 items-center justify-center pr-2 lg:hidden">
+          <div className="pointer-events-auto flex flex-1 items-center justify-center pr-2 lg:hidden">
             <Link href="/" aria-label="Euler Motors home">
               <Image
                 src={logoSrc}
@@ -493,7 +513,7 @@ export default function Navbar({
 
           {/* desktop: logo + links */}
           <div className="hidden items-center lg:contents">
-            <Link href="/" aria-label="Euler Motors home" className="flex items-center">
+            <Link href="/" aria-label="Euler Motors home" className="pointer-events-auto flex items-center">
               <Image
                 src={logoSrc}
                 alt="Euler Motors"
@@ -503,7 +523,7 @@ export default function Navbar({
                 priority
               />
             </Link>
-            <div className="flex items-center">
+            <div className="pointer-events-auto flex items-center">
               <ul className="flex items-center gap-12 px-2.5">
                 {/* Figma 1:2259 link order: Product · Company · Technology ·
                     Support — Support carries the Iconex/Light/Call phone icon */}
@@ -580,7 +600,7 @@ export default function Navbar({
           </div>
 
           {/* right cluster — desktop search + CTA / mobile CTA */}
-          <div className="flex items-center lg:h-12 lg:gap-12 lg:pr-[3px]">
+          <div className="pointer-events-auto flex items-center lg:h-12 lg:gap-12 lg:pr-[3px]">
             <form
               role="search"
               action="/"
@@ -633,7 +653,7 @@ export default function Navbar({
         {/* Product mega-menu (Figma "Property 1=Component 4"): full-width glass
             panel, 420px tall, 80px side padding, vehicle cards + Neo promo */}
         {openDropdown === "Product" && (
-          <div className={isHome ? "hidden bg-black/40 backdrop-blur-[30px] lg:block" : "hidden bg-white backdrop-blur-[30px] lg:block"}>
+          <div className={`pointer-events-auto ${isHome ? "hidden bg-black/40 backdrop-blur-[30px] lg:block" : "hidden bg-white backdrop-blur-[30px] lg:block"}`}>
             <div className="flex items-start px-20 py-8">
               <div className="flex w-[632px] flex-col gap-[26px]">
                 <Link
@@ -669,7 +689,7 @@ export default function Navbar({
 
               {/* Neo promo card — using the new image as full background */}
               <Link
-                href="/products"
+                href="/neo"
                 onClick={() => setOpenDropdown(null)}
                 className="group relative block h-[355px] w-[305px] cursor-pointer overflow-hidden rounded-2xl px-5 pt-6 bg-[#1b62cd] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
@@ -716,7 +736,7 @@ export default function Navbar({
         {menuOpen && (
           <div
             id="mobile-menu"
-            className={`flex flex-col overflow-hidden ${isHome ? "bg-black/40" : "bg-white"} backdrop-blur-[24px] lg:hidden`}
+            className={`pointer-events-auto flex flex-col overflow-hidden ${isHome ? "bg-black/40" : "bg-white"} backdrop-blur-[24px] lg:hidden`}
             style={{ height: `calc(100dvh - ${bannerOpen ? 71 : 47}px)` }}
           >
             <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
@@ -749,7 +769,7 @@ export default function Navbar({
                   </div>
                   {/* Neo promo card — now properly inside the Products accordion */}
                   <Link
-                    href="/products"
+                    href="/neo"
                     onClick={() => {
                       setMenuOpen(false);
                       setOpenDropdown(null);

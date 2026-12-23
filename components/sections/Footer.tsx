@@ -28,7 +28,7 @@ const COLUMNS: FooterColumn[] = [
     openOnMobile: false,
   },
   { title: "Resources", links: ["Blogs", "In press"], openOnMobile: false },
-  { title: "Company", links: ["About us", "Careers", "Sitemap"], openOnMobile: false },
+  { title: "Company", links: ["About us", "Careers"], openOnMobile: false },
   {
     title: "Legal",
     links: ["Privacy policy", "Terms and conditions", "Cookie policy", "Refund policy"],
