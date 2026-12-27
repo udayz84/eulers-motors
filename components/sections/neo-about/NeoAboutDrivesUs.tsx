@@ -18,7 +18,7 @@ export default function NeoAboutDrivesUs() {
 
   return (
     <section
-      className="relative isolate h-[450px] w-full overflow-hidden bg-[#121212] text-white md:h-[620px]"
+      className="relative isolate h-[450px] w-full overflow-hidden bg-[#121212] text-white md:h-[550px]"
       data-node-id="4251:19549"
       data-name="Saving Calculator"
     >
@@ -26,7 +26,7 @@ export default function NeoAboutDrivesUs() {
       {/* Background Wave Graphic (Desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[-51.04px] top-[273.16px] hidden h-[435.875px] w-[1559.973px] md:block"
+        className="pointer-events-none absolute left-[-51.04px] top-[233.16px] hidden h-[435.875px] w-[1559.973px] md:block"
         data-node-id="4259:9508"
       >
         <div className="absolute inset-[-34.41%_-9.62%]">
@@ -39,7 +39,7 @@ export default function NeoAboutDrivesUs() {
 
       {/* Header Container (Desktop) */}
       <div
-        className="absolute left-1/2 top-[52px] hidden h-[196px] w-[488.07px] max-w-[calc(100%-48px)] -translate-x-1/2 flex-col items-center justify-between text-center md:flex"
+        className="absolute left-1/2 top-[57px] hidden w-[488.07px] max-w-[calc(100%-48px)] -translate-x-1/2 flex-col items-center gap-[14px] text-center md:flex"
         data-node-id="4251:19553"
       >
         {/* Eyebrow Tag: Logo + WHAT DRIVES US */}
@@ -68,20 +68,11 @@ export default function NeoAboutDrivesUs() {
         >
           Making electric work for everyone.
         </h2>
-
-        {/* Subtitle */}
-        <p
-          className="w-[488.07px] max-w-full font-sans text-[18px] font-normal leading-[normal] text-white"
-          data-node-id="4251:19559"
-        >
-          We believe an electric vehicle should make everyday work simpler,
-          more affordable and easier to manage.
-        </p>
       </div>
 
-      {/* Three Cards Container (Desktop) */}
+      {/* Four Cards Container (Desktop) */}
       <div
-        className="absolute left-1/2 top-[319px] hidden h-[433px] w-[1280px] max-w-[calc(100%-64px)] -translate-x-1/2 items-center gap-[22px] md:flex"
+        className="absolute left-1/2 top-[249px] hidden h-[433px] w-full max-w-[1440px] -translate-x-1/2 items-center gap-[22px] px-[80px] md:flex"
         data-node-id="4253:19711"
       >
         {/* Card 1: Our mission */}
@@ -91,13 +82,13 @@ export default function NeoAboutDrivesUs() {
           data-name="Commitment"
         >
           <p
-            className="w-full font-sans text-[22px] font-semibold leading-[30px] text-white"
+            className="w-full font-sans text-[22px] font-semibold leading-[normal] text-white"
             data-node-id="4251:19657"
           >
             Our mission
           </p>
           <p
-            className="w-full font-sans text-[16px] font-normal leading-[26px] text-[#ccc]"
+            className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#e6e6e6]"
             data-node-id="4251:19658"
           >
             Make electric easier to choose. Build vehicles that make sense for
@@ -112,13 +103,13 @@ export default function NeoAboutDrivesUs() {
           data-name="Commitment"
         >
           <p
-            className="w-full font-sans text-[22px] font-semibold leading-[30px] text-white"
+            className="w-full font-sans text-[22px] font-semibold leading-[normal] text-white"
             data-node-id="4253:19709"
           >
             Our vision
           </p>
           <p
-            className="w-full font-sans text-[16px] font-normal leading-[26px] text-[#ccc]"
+            className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#e6e6e6]"
             data-node-id="4253:19710"
           >
             Make electric the everyday choice. A future where more drivers can
@@ -133,17 +124,38 @@ export default function NeoAboutDrivesUs() {
           data-name="Commitment"
         >
           <p
-            className="w-full font-sans text-[22px] font-semibold leading-[30px] text-white"
+            className="w-full font-sans text-[22px] font-semibold leading-[normal] text-white"
             data-node-id="4253:19713"
           >
             Our promise
           </p>
           <p
-            className="w-full font-sans text-[16px] font-normal leading-[26px] text-[#ccc]"
+            className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#e6e6e6]"
             data-node-id="4253:19714"
           >
             Build for real life. Better vehicles, useful technology and
             support that stays with you.
+          </p>
+        </div>
+
+        {/* Card 4: Our belief */}
+        <div
+          className="flex h-full flex-[1_0_0] flex-col items-start gap-[24px] overflow-clip rounded-[12px] bg-gradient-to-b from-[rgba(0,0,0,0.42)] to-[rgba(0,0,0,0)] p-[24px] backdrop-blur-[38.85px]"
+          data-node-id="4886:13845"
+          data-name="Commitment"
+        >
+          <p
+            className="w-full font-sans text-[22px] font-semibold leading-[normal] text-white"
+            data-node-id="4886:13846"
+          >
+            Our belief
+          </p>
+          <p
+            className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#e6e6e6]"
+            data-node-id="4886:13847"
+          >
+            Some vehicles carry goods. Neo carries someone’s livelihood. Every
+            part of Neo is designed with the working day in mind.
           </p>
         </div>
       </div>
@@ -189,7 +201,7 @@ export default function NeoAboutDrivesUs() {
             <div className="relative size-[14px] shrink-0" data-node-id="4738:16167">
               <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-full" />
             </div>
-            <p className="whitespace-nowrap font-sans text-[12px] font-normal uppercase leading-none text-white" data-node-id="4738:16170">
+            <p className="whitespace-nowrap font-sans text-[12px] font-normal uppercase leading-[normal] text-white" data-node-id="4738:16170">
               mission &amp; vision
             </p>
           </div>
@@ -202,14 +214,6 @@ export default function NeoAboutDrivesUs() {
         >
           Making electric work for everyone.
         </h2>
-
-        {/* Subtitle */}
-        <p
-          className="min-h-[32px] w-full max-w-[353px] font-sans text-[12px] font-normal leading-[16px] text-white min-[640px]:max-[1023px]:max-w-[540px] min-[640px]:max-[1023px]:text-[14px] min-[640px]:max-[1023px]:leading-[20px]"
-          data-node-id="4738:16172"
-        >
-          We believe an electric vehicle should make everyday work simpler, more affordable and easier to manage.
-        </p>
       </div>
 
       {/* Mobile Scrollable Cards Container */}
@@ -225,7 +229,7 @@ export default function NeoAboutDrivesUs() {
           data-node-id="4738:16154"
           data-name="Commitment"
         >
-          <p className="w-full font-display text-[22px] font-semibold leading-normal text-white text-center" data-node-id="4738:16155">
+          <p className="w-full font-sans text-[22px] font-semibold leading-normal text-white text-center" data-node-id="4738:16155">
             Our mission
           </p>
           <p className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#ccc] text-center" data-node-id="4738:16156">
@@ -239,7 +243,7 @@ export default function NeoAboutDrivesUs() {
           data-node-id="4738:16157"
           data-name="Commitment"
         >
-          <p className="w-full font-display text-[22px] font-semibold leading-normal text-white" data-node-id="4738:16158">
+          <p className="w-full font-sans text-[22px] font-semibold leading-normal text-white" data-node-id="4738:16158">
             Our vision
           </p>
           <p className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#ccc]" data-node-id="4738:16159">
@@ -253,11 +257,25 @@ export default function NeoAboutDrivesUs() {
           data-node-id="4738:16160"
           data-name="Commitment"
         >
-          <p className="w-full font-display text-[22px] font-semibold leading-normal text-white" data-node-id="4738:16161">
+          <p className="w-full font-sans text-[22px] font-semibold leading-normal text-white" data-node-id="4738:16161">
             Our promise
           </p>
           <p className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#ccc]" data-node-id="4738:16162">
             Build for real life. Better vehicles, useful technology and support that stays with you.
+          </p>
+        </div>
+
+        {/* Card 4: Our belief */}
+        <div
+          className="flex h-full w-[353px] shrink-0 snap-center flex-col items-start gap-[24px] overflow-clip rounded-[12px] border border-[rgba(204,204,204,0.12)] bg-[rgba(0,0,0,0.2)] px-[20px] py-[24px] text-left backdrop-blur-[38.85px]"
+          data-node-id="4886:13845"
+          data-name="Commitment"
+        >
+          <p className="w-full font-sans text-[22px] font-semibold leading-normal text-white" data-node-id="4886:13846">
+            Our belief
+          </p>
+          <p className="w-full font-sans text-[16px] font-normal leading-[1.62] text-[#ccc]" data-node-id="4886:13847">
+            Some vehicles carry goods. Neo carries someone’s livelihood. Every part of Neo is designed with the working day in mind.
           </p>
         </div>
       </div>

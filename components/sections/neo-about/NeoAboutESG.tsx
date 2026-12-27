@@ -112,19 +112,19 @@ export default function NeoAboutESG() {
                     src="/assets/neo/about/esg-logo.svg"
                   />
                 </div>
-                <p className="font-sans font-normal text-[16px] text-[#121212] uppercase whitespace-nowrap leading-[22px]">
+                <p className="font-sans font-normal text-[16px] text-[#121212] uppercase whitespace-nowrap leading-[normal]">
                   ESG IN ACTION
                 </p>
               </div>
 
               {/* Subheader */}
-              <div className="w-[444px] h-[96px] font-display font-semibold text-[#121212] text-[42px] tracking-[-0.84px] leading-[48px] shrink-0">
-                <p className="leading-[48px] m-0">Building a Better</p>
-                <p className="leading-[48px] m-0">Tomorrow</p>
+              <div className="w-[444px] h-[96px] font-display font-semibold text-[#121212] text-[42px] tracking-[-0.84px] leading-[1.15] shrink-0">
+                <p className="leading-[1.15] m-0">Building a Better</p>
+                <p className="leading-[1.15] m-0">Tomorrow</p>
               </div>
 
               {/* Description */}
-              <p className="font-sans font-normal text-[#121212] text-[18px] leading-[25px] w-[487px] h-[50px] shrink-0">
+              <p className="font-sans font-normal text-[#121212] text-[18px] leading-[normal] w-[487px] h-[50px] shrink-0">
                 See how we&apos;re creating a positive impact through sustainability,
                 people and responsible business practices.
               </p>
@@ -157,7 +157,7 @@ export default function NeoAboutESG() {
           <div className="w-full flex gap-[32px] items-center shrink-0">
             {/* Left: Photo Card (Card 0) */}
             <div
-              className="h-[384.279px] relative rounded-[12px] shrink-0 w-[738.814px] overflow-hidden"
+              className="h-[250px] relative rounded-[12px] shrink-0 w-[57.7%] max-w-[738.814px] overflow-hidden"
               style={{
                 transform: getCardTransform(0),
                 opacity: isVisible ? 1 : 0,
@@ -178,7 +178,7 @@ export default function NeoAboutESG() {
 
             {/* Right: Dark Stats Card (Card 1) */}
             <div
-              className="flex flex-1 flex-row items-center self-stretch h-[384.279px]"
+              className="flex flex-1 flex-row items-center self-stretch h-[250px]"
               style={{
                 transform: getCardTransform(1),
                 opacity: isVisible ? 1 : 0,
@@ -190,57 +190,51 @@ export default function NeoAboutESG() {
             >
               <div className="bg-[#121212] flex flex-1 flex-col h-full items-start justify-between p-[20px] relative rounded-[12px]">
                 {/* Content Container */}
-                <div className="w-full flex flex-col gap-[10px] items-start shrink-0">
-                  <h3 className="font-display font-semibold text-[32px] text-white tracking-[-0.64px] leading-[1.15] w-full">
-                    Every kilometre driven electric is diesel never burned.
+                <div className="w-full flex flex-col gap-[14px] items-start shrink-0">
+                  <h3 className="font-display font-semibold text-[24px] text-white tracking-[-0.48px] leading-[1.15] w-full">
+                    Every electric kilometre saves diesel.
                   </h3>
-                  <p className="font-sans font-normal text-[16px] text-white/80 leading-normal w-[449px]">
-                    Our vehicles replace diesel on routes that run six days a
-                    week. The saving turns up in the fuel bill long before it turns
-                    up in a report.
+                  <p className="font-sans font-normal text-[16px] text-white/80 leading-normal w-full max-w-[449px]">
+                    Replacing diesel vehicles with EVs reduces fuel costs and emissions.
                   </p>
                 </div>
 
                 {/* Stats Row */}
-                <div className="w-full h-[65px] flex items-center justify-between shrink-0">
+                <div className="w-full h-[62px] flex items-center justify-between shrink-0">
                   {/* Stat 1 */}
                   <div className="w-[133px] flex flex-col gap-[2px] items-start shrink-0">
-                    <p className="font-display font-semibold text-white tracking-[-0.72px] leading-[1.15] text-[36px] w-full">
+                    <p className="font-display font-semibold text-white tracking-[-0.02em] leading-[1.15] text-[36px] whitespace-nowrap w-full">
                       480M{" "}
-                      <span className="font-medium text-[20px] leading-[1.15]">
-                        km
-                      </span>
+                      <span className="text-[20px] font-medium">km</span>
                     </p>
-                    <p className="font-sans font-normal text-[16px] text-white/80 leading-normal w-full">
+                    <p className="font-sans font-normal text-[14px] text-white/80 leading-normal w-full">
                       driven electric
                     </p>
                   </div>
 
                   {/* Divider 1 */}
-                  <div className="w-px h-[65px] bg-white/20 shrink-0" />
+                  <div className="w-px h-[62px] bg-white/20 shrink-0" />
 
                   {/* Stat 2 */}
                   <div className="w-[108px] flex flex-col gap-[2px] items-start shrink-0">
-                    <p className="font-display font-semibold text-[36px] text-white tracking-[-0.72px] leading-[1.15] w-full">
+                    <p className="font-display font-semibold text-[36px] text-white tracking-[-0.02em] leading-[1.15] whitespace-nowrap w-full">
                       1,000+
                     </p>
-                    <p className="font-sans font-normal text-[16px] text-white/80 leading-normal w-full">
+                    <p className="font-sans font-normal text-[14px] text-white/80 leading-normal w-full">
                       EVs on road
                     </p>
                   </div>
 
                   {/* Divider 2 */}
-                  <div className="w-px h-[65px] bg-white/20 shrink-0" />
+                  <div className="w-px h-[62px] bg-white/20 shrink-0" />
 
                   {/* Stat 3 */}
                   <div className="w-[107px] flex flex-col gap-[2px] items-start shrink-0">
-                    <p className="font-display font-semibold text-white tracking-[-0.72px] leading-[1.15] text-[36px] w-full">
+                    <p className="font-display font-semibold text-white tracking-[-0.02em] leading-[1.15] text-[36px] whitespace-nowrap w-full">
                       40{" "}
-                      <span className="font-medium text-[20px] leading-[1.15] tracking-[-0.4px]">
-                        cities
-                      </span>
+                      <span className="text-[20px] font-medium">cities</span>
                     </p>
-                    <p className="font-sans font-normal text-[16px] text-white/80 leading-normal w-full">
+                    <p className="font-sans font-normal text-[14px] text-white/80 leading-normal w-full">
                       with charging
                     </p>
                   </div>
@@ -270,14 +264,14 @@ export default function NeoAboutESG() {
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
-                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[44px] h-[44px] whitespace-nowrap">
+                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[normal] h-[44px] whitespace-nowrap">
                   01
                 </p>
-                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[27px] h-[27px] whitespace-nowrap">
+                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[normal] h-[27px] whitespace-nowrap">
                   Emissions cut at the source
                 </p>
-                <div className="font-sans font-normal text-[#121212] text-[14px] leading-[19px] w-[235px]">
-                  <p className="leading-[19px] m-0">
+                <div className="font-sans font-normal text-[#121212] text-[14px] leading-[normal] w-[235px]">
+                  <p className="leading-[normal] m-0">
                     Every Euler on a route takes a diesel vehicle off it. Four
                     hundred and eighty million kilometres so far, none of them
                     burning fuel.
@@ -305,13 +299,13 @@ export default function NeoAboutESG() {
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
-                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[44px] h-[44px] whitespace-nowrap">
+                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[normal] h-[44px] whitespace-nowrap">
                   02
                 </p>
-                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[27px] h-[27px] whitespace-nowrap">
+                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[normal] h-[27px] whitespace-nowrap">
                   A second life for every pack
                 </p>
-                <p className="font-sans font-normal text-[#121212] text-[14px] leading-[19px] w-[202.823px]">
+                <p className="font-sans font-normal text-[#121212] text-[14px] leading-[normal] w-[202.823px]">
                   Packs come back to us at the end of their vehicle life. Cells
                   that still hold charge go to stationary storage, the rest go to a
                   licensed recycler.
@@ -338,13 +332,13 @@ export default function NeoAboutESG() {
                 />
               </div>
               <div className="absolute left-[20px] top-[20px] w-[235px] flex flex-col gap-[8px] items-start">
-                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[44px] h-[44px] whitespace-nowrap">
+                <p className="bg-clip-text text-transparent bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[77.27%] font-sans font-bold text-[32px] leading-[normal] h-[44px] whitespace-nowrap">
                   03
                 </p>
-                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[27px] h-[27px] whitespace-nowrap">
+                <p className="font-sans font-bold text-[#121212] text-[20px] leading-[normal] h-[27px] whitespace-nowrap">
                   A plant that uses less to build more
                 </p>
-                <p className="font-sans font-normal text-[#121212] text-[14px] leading-[19px] w-[220px]">
+                <p className="font-sans font-normal text-[#121212] text-[14px] leading-[normal] w-[220px]">
                   Rooftop solar, LED retrofits and a rebuilt compressed-air system
                   cut the energy used for every vehicle we assemble.
                 </p>
@@ -375,7 +369,7 @@ export default function NeoAboutESG() {
               />
             </div>
             <p
-              className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap"
+              className="font-sans text-[12px] font-normal uppercase leading-[normal] text-[#121212] whitespace-nowrap"
               data-node-id="4738:16307"
             >
               ESG IN ACTION
@@ -392,7 +386,7 @@ export default function NeoAboutESG() {
 
           {/* Subtitle */}
           <p
-            className="w-full font-sans text-[12px] font-normal leading-[16px] text-[#121212]"
+            className="w-full font-sans text-[12px] font-normal leading-[normal] text-[#121212]"
             data-node-id="4738:16309"
           >
             See how we&apos;re creating a positive impact through sustainability,
@@ -448,13 +442,13 @@ export default function NeoAboutESG() {
             data-name="Content container"
           >
             <h3
-              className="w-[331.664px] max-w-full font-display text-[18px] font-semibold leading-[21px] tracking-[-0.36px] text-[#121212]"
+              className="w-[331.664px] max-w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] text-[#121212]"
               data-node-id="4738:16320"
             >
               Every kilometre driven electric is diesel never burned.
             </h3>
             <p
-              className="w-[331.664px] max-w-full font-sans text-[12px] font-normal leading-[16px] text-[#121212]/75"
+              className="w-[331.664px] max-w-full font-sans text-[12px] font-normal leading-[normal] text-[#121212]/75"
               data-node-id="4738:16321"
             >
               Our vehicles replace diesel on routes that run six days a week.
@@ -472,9 +466,7 @@ export default function NeoAboutESG() {
             <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16323">
               <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
                 480M{" "}
-                <span className="font-medium text-[14px] tracking-normal">
-                  km
-                </span>
+                km
               </p>
               <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
                 driven electric
@@ -499,9 +491,7 @@ export default function NeoAboutESG() {
             <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16331">
               <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
                 40{" "}
-                <span className="font-medium text-[14px] tracking-normal">
-                  cities
-                </span>
+                cities
               </p>
               <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
                 with charging
@@ -535,13 +525,13 @@ export default function NeoAboutESG() {
               style={{ backgroundImage: 'url("/assets/neo/about/esg-card-1.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
-              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[24px] font-bold leading-[normal] text-transparent">
                 01
               </p>
-              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+              <p className="font-sans text-[16px] font-bold leading-[normal] text-[#121212]">
                 Emissions cut at the source
               </p>
-              <p className="w-[205px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+              <p className="w-[205px] font-sans text-[12px] font-normal leading-[normal] text-[#121212]">
                 Every Euler on a route takes a diesel vehicle off it. Four
                 hundred and eighty million kilometres so far, none of them
                 burning fuel.
@@ -560,13 +550,13 @@ export default function NeoAboutESG() {
               style={{ backgroundImage: 'url("/assets/neo/about/esg-card-2.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
-              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[24px] font-bold leading-[normal] text-transparent">
                 02
               </p>
-              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+              <p className="font-sans text-[16px] font-bold leading-[normal] text-[#121212]">
                 A second life for every pack
               </p>
-              <p className="w-[200px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+              <p className="w-[200px] font-sans text-[12px] font-normal leading-[normal] text-[#121212]">
                 Packs come back to us at the end of their vehicle life. Cells
                 that still hold charge go to stationary storage, the rest go to
                 a licensed recycler.
@@ -582,13 +572,13 @@ export default function NeoAboutESG() {
               style={{ backgroundImage: 'url("/assets/neo/about/esg-card-3.png")', backgroundSize: "100% 100%" }}
             />
             <div className="relative z-10 flex flex-col items-start gap-[6px] px-[14px] py-[12px]">
-              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[32px] font-bold leading-[40px] text-transparent">
+              <p className="h-[40px] bg-gradient-to-b from-[rgba(18,18,18,0.8)] from-[27.25%] to-[rgba(18,18,18,0)] to-[85%] bg-clip-text font-sans text-[24px] font-bold leading-[normal] text-transparent">
                 03
               </p>
-              <p className="font-sans text-[16px] font-bold leading-snug text-[#121212]">
+              <p className="font-sans text-[16px] font-bold leading-[normal] text-[#121212]">
                 A plant that uses less to build more
               </p>
-              <p className="w-[210px] font-sans text-[12px] font-normal leading-[1.35] text-[#121212]">
+              <p className="w-[210px] font-sans text-[12px] font-normal leading-[normal] text-[#121212]">
                 Rooftop solar, LED retrofits and a rebuilt compressed-air system
                 cut the energy used for every vehicle we assemble.
               </p>

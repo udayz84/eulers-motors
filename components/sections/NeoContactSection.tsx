@@ -170,14 +170,16 @@ export default function NeoContactSection({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitState === "submitting") return;
+    const form = event.currentTarget;
     setSubmitState("submitting");
     setSubmitError("");
     const result = await submitLead("neo-test-drive", {
-      ...leadDataFromForm(event.currentTarget),
+      ...leadDataFromForm(form),
       enquiryTab: enquiryTabValue(kind),
       sourcePage: currentPagePath(),
     });
     if (result.ok) {
+      form.reset();
       setSubmitState("submitted");
     } else {
       setSubmitError(result.error);
@@ -253,7 +255,7 @@ export default function NeoContactSection({
     <div className="w-full bg-white text-[#121212]">
       <section
         id="contact"
-        className="relative isolate mx-auto grid min-h-[789px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_minmax(0,470px)] items-stretch gap-10 overflow-hidden bg-white px-12 pb-[42px] pt-[64px] text-[#121212] min-[1440px]:grid-cols-[minmax(0,1fr)_minmax(0,517px)] min-[1440px]:gap-[60px] min-[1440px]:px-[80px] max-[767px]:min-h-0 max-[767px]:grid-cols-1 max-[767px]:gap-6 max-[767px]:px-6 max-[767px]:py-8"
+        className="relative isolate mx-auto grid min-h-[789px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_minmax(0,470px)] items-stretch gap-10 overflow-hidden bg-white px-12 pb-[42px] pt-[64px] text-[#121212] lg:px-[80px] min-[1440px]:grid-cols-[minmax(0,1fr)_minmax(0,517px)] min-[1440px]:gap-[60px] max-[767px]:min-h-0 max-[767px]:grid-cols-1 max-[767px]:gap-6 max-[767px]:px-6 max-[767px]:py-8"
       >
       <div aria-hidden className="pointer-events-none absolute left-[-8px] top-[192px] -z-10 h-[441px] w-[630.733px] max-w-[60%] max-[767px]:left-0 max-[767px]:top-[110px] max-[767px]:w-[80%]">
         <div className="size-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/faq/next-step-dashboard.png")' }} />

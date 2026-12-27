@@ -345,7 +345,7 @@ export default function NeoAboutJourney() {
                       type="button"
                       onClick={() => scrollToIndex(idx)}
                       className={`relative flex h-[32px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-transparent px-[16px] font-sans text-[16px] font-semibold leading-none tabular-nums transition-colors duration-200 ${
-                        isActive ? "text-white" : "text-white/90 hover:text-white"
+                        isActive ? "text-white" : "text-white"
                       }`}
                     >
                       <span
@@ -427,7 +427,7 @@ export default function NeoAboutJourney() {
                       {item.title}
                     </p>
                     <p
-                      className="w-[310px] max-w-full font-sans text-[16px] font-normal leading-[normal] text-white/80"
+                      className="w-[310px] max-w-full font-sans text-[16px] font-normal leading-[normal] text-white"
                       data-node-id="4619:16275"
                     >
                       {item.description}
@@ -531,7 +531,7 @@ export default function NeoAboutJourney() {
               <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-full" />
             </div>
             <p
-              className="font-sans text-[12px] font-normal uppercase leading-none text-[#121212] whitespace-nowrap"
+              className="font-sans text-[12px] font-normal uppercase leading-[normal] text-[#121212] whitespace-nowrap"
               data-node-id="4738:16192"
             >
               Our journey
@@ -589,7 +589,7 @@ export default function NeoAboutJourney() {
               {currentItem.title}
             </p>
             <p
-              className="w-full font-sans text-[12px] font-normal leading-normal text-white opacity-70"
+              className="w-full font-sans text-[12px] font-normal leading-normal text-white"
               data-node-id="4738:16200"
             >
               {currentItem.description}
@@ -617,7 +617,7 @@ export default function NeoAboutJourney() {
                   type="button"
                   onClick={() => setSelectedYear(yr)}
                   className={`relative flex h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-transparent px-[16px] font-sans text-[12px] font-semibold leading-none tabular-nums transition-colors duration-200 ${
-                    isActive ? "text-white shadow-sm" : "text-white/90 hover:text-white"
+                    isActive ? "text-white shadow-sm" : "text-white"
                   }`}
                 >
                   <span

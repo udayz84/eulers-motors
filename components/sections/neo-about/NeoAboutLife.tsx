@@ -12,7 +12,7 @@ export default function NeoAboutLife() {
       >
         <div className="w-full max-w-[1440px] flex flex-col gap-[50px] items-center px-[80px] py-[60px]">
           {/* Header */}
-          <div className="w-[1280px] h-[196px] flex items-end justify-between shrink-0">
+          <div className="w-full h-[196px] flex items-end justify-between shrink-0">
             {/* Left Title & Description */}
             <div className="w-[454.458px] h-[196px] flex flex-col gap-[14px] items-start shrink-0">
               {/* Tag */}
@@ -24,18 +24,18 @@ export default function NeoAboutLife() {
                     src="/assets/neo/about/life-logo.svg"
                   />
                 </div>
-                <p className="font-sans font-normal text-[16px] text-white uppercase whitespace-nowrap leading-[22px]">
+                <p className="font-sans font-normal text-[16px] text-white uppercase whitespace-nowrap leading-[normal]">
                   Life at Neo
                 </p>
               </div>
 
               {/* Heading */}
-              <h2 className="font-display font-semibold text-[42px] text-white tracking-[-0.84px] leading-[48px] w-[454.458px] h-[96px]">
+              <h2 className="font-display font-semibold text-[42px] text-white tracking-[-0.84px] leading-[1.15] w-[454.458px] h-[96px]">
                 Good work needs good people.
               </h2>
 
               {/* Description */}
-              <p className="font-sans font-normal text-[18px] text-white leading-[25px] w-[371.324px] h-[50px]">
+              <p className="font-sans font-normal text-[18px] text-white leading-[normal] w-[371.324px] h-[50px]">
                 From the engineering floor to the test track, people here work on problems that matter.
               </p>
             </div>
@@ -76,9 +76,9 @@ export default function NeoAboutLife() {
           </div>
 
           {/* Gallery / Image Container */}
-          <div className="w-[1280px] h-[489.701px] flex gap-[17.973px] items-center shrink-0">
+          <div className="w-full h-[489.701px] flex gap-[17.973px] items-center shrink-0">
             {/* Column 1: Office Image */}
-            <div className="h-full relative rounded-[8.986px] shrink-0 w-[399.493px]">
+            <div className="h-full relative rounded-[8.986px] flex-[1.35] min-w-0">
               <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[8.986px]">
                 <img
                   alt="Office culture"
@@ -89,9 +89,9 @@ export default function NeoAboutLife() {
             </div>
 
             {/* Column 2: Vertical Image Container */}
-            <div className="flex flex-col gap-[18.042px] h-full items-start shrink-0 w-[548.165px]">
+            <div className="flex flex-col gap-[18.042px] h-full items-start flex-[1.85] min-w-0">
               {/* Top: Office handshake */}
-              <div className="flex-[1_0_0] min-h-px relative rounded-[8.986px] w-[548.98px]">
+              <div className="flex-[1_0_0] min-h-px relative rounded-[8.986px] w-full">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[8.986px]">
                   <img
                     alt="Office handshake"
@@ -101,7 +101,7 @@ export default function NeoAboutLife() {
                 </div>
               </div>
               {/* Bottom: Team Image */}
-              <div className="h-[265.951px] relative rounded-[8.986px] shrink-0 w-[548.98px]">
+              <div className="h-[265.951px] relative rounded-[8.986px] shrink-0 w-full">
                 <img
                   alt="Team working together"
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8.986px] size-full"
@@ -111,7 +111,7 @@ export default function NeoAboutLife() {
             </div>
 
             {/* Column 3: Vertical Image Container */}
-            <div className="flex flex-col gap-[18.042px] h-full items-start shrink-0 w-[296.398px]">
+            <div className="flex flex-col gap-[18.042px] h-full items-start flex-1 min-w-0">
               {/* Top: Office handshake portrait */}
               <div className="h-[330.998px] relative rounded-[8.986px] shrink-0 w-full">
                 <img
@@ -190,7 +190,7 @@ export default function NeoAboutLife() {
             data-name="Right Button Container"
           >
             <span
-              className="font-display font-semibold text-[14px] leading-none text-white whitespace-nowrap"
+              className="font-display font-semibold text-[12px] leading-none text-white whitespace-nowrap"
               data-node-id="4738:16257"
             >
               View Job Openings

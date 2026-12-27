@@ -289,7 +289,7 @@ export function NeoFooterDesktop() {
     >
       <FooterArt />
       <div
-        className="absolute left-1/2 top-[62px] flex w-full max-w-[1440px] -translate-x-1/2 flex-col gap-[49px] px-12 min-[1440px]:px-[80px]"
+        className="absolute left-1/2 top-[62px] flex w-full max-w-[1440px] -translate-x-1/2 flex-col gap-[49px] px-12 lg:px-[80px]"
         data-node-id="4064:14566"
       >
         <div
@@ -326,7 +326,7 @@ export function NeoFooterDesktop() {
           ))}
         </div>
       </div>
-      <div className="absolute bottom-[38.05px] left-1/2 flex w-full max-w-[1440px] -translate-x-1/2 items-center justify-between px-12 min-[1440px]:px-[80px]">
+      <div className="absolute bottom-[38.05px] left-1/2 flex w-full max-w-[1440px] -translate-x-1/2 items-center justify-between px-12 lg:px-[80px]">
         <p className="font-sans text-[14px] font-medium leading-[21px] text-white" data-node-id="4064:14551">
           © 2026 Euler Motors. All rights reserved. CIN U34100DL2018PTC000000.
         </p>

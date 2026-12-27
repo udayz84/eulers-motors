@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import NeoNavbar from "@/components/sections/NeoNavbar";
 import NeoAboutHero from "@/components/sections/neo-about/NeoAboutHero";
-import NeoAboutNumbers from "@/components/sections/neo-about/NeoAboutNumbers";
 import NeoAboutDrivesUs from "@/components/sections/neo-about/NeoAboutDrivesUs";
 // import NeoAboutBelief from "@/components/sections/neo-about/NeoAboutBelief";
 import NeoAboutJourney from "@/components/sections/neo-about/NeoAboutJourney";
@@ -41,7 +40,6 @@ export default async function NeoAboutPage() {
     <main className="relative min-h-screen overflow-x-clip bg-black text-white">
       <NeoNavbar glow borderless />
       <NeoAboutHero data={data?.hero} />
-      <NeoAboutNumbers />
       <NeoAboutDrivesUs />
       <NeoAboutJourney />
       {/* <NeoAboutBelief /> */}

@@ -115,9 +115,9 @@ function CardBackgroundWave() {
   );
 }
 
-function MemberCard({ member }: { member: TeamMember }) {
+function MemberCard({ member, className = "w-[303.729px]" }: { member: TeamMember; className?: string }) {
   return (
-    <div className="bg-white flex flex-col gap-[16.271px] items-center pb-[10.847px] relative rounded-[14px] shrink-0 w-[303.729px]">
+    <div className={`bg-white flex flex-col gap-[16.271px] items-center pb-[10.847px] relative rounded-[14px] shrink-0 ${className}`}>
       <div className="bg-[#121212] h-[265px] overflow-clip relative rounded-[12px] shrink-0 w-full">
         <CardBackgroundWave />
         <div
@@ -150,7 +150,7 @@ function MemberCard({ member }: { member: TeamMember }) {
           )}
         </div>
       </div>
-      <p className="font-display font-semibold text-[#121212] text-[28px] text-center tracking-[-0.56px] leading-[32px] h-[32px] w-full">
+      <p className="font-display font-semibold text-[#121212] text-[28px] text-center tracking-[-0.56px] leading-[1.15] h-[32px] w-full">
         {member.name}
       </p>
     </div>
@@ -162,8 +162,8 @@ export default function NeoAboutPeople() {
     <section className="flex w-full flex-col items-center overflow-x-clip bg-[#f3f4f5]">
       <div className="flex w-full max-w-[1440px] flex-col items-center gap-[32px] px-[20px] py-[40px] min-[640px]:max-[1023px]:px-8 min-[640px]:max-[1023px]:py-12 lg:gap-[40px] lg:px-[80px] lg:py-[60px]">
         {/* Header */}
-        <div className="flex w-full max-w-[1280px] shrink-0 items-end justify-center lg:h-[127px]">
-          <div className="flex w-full max-w-[652px] shrink-0 flex-col items-center gap-[14px] text-center lg:h-[127px] lg:justify-between">
+        <div className="flex w-full max-w-[1280px] shrink-0 items-end justify-center">
+          <div className="flex w-full max-w-[652px] shrink-0 flex-col items-center gap-[16px] text-center">
             <div className="flex h-[22px] shrink-0 items-center gap-[12px]">
               <div className="relative size-[14px] shrink-0">
                 <img
@@ -172,14 +172,14 @@ export default function NeoAboutPeople() {
                   src="/assets/neo/about/people-logo.svg"
                 />
               </div>
-              <p className="font-sans text-[12px] font-normal uppercase leading-[22px] text-[#121212] whitespace-nowrap lg:text-[16px]">
+              <p className="font-sans text-[12px] font-normal uppercase leading-[normal] text-[#121212] whitespace-nowrap lg:text-[16px]">
                 The people
               </p>
             </div>
-            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] min-[640px]:max-[1023px]:text-[36px] lg:h-[48px] lg:whitespace-nowrap lg:text-[42px] lg:leading-[48px] lg:tracking-[-0.84px]">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] min-[640px]:max-[1023px]:text-[36px] lg:h-[48px] lg:whitespace-nowrap lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px]">
               The people building what’s next.
             </h2>
-            <p className="font-sans text-[12px] font-normal leading-[16px] text-[#121212] min-[640px]:max-[1023px]:text-[14px] lg:h-[25px] lg:whitespace-nowrap lg:text-[18px] lg:leading-[25px]">
+            <p className="font-sans text-[12px] font-normal leading-[normal] text-[#121212] min-[640px]:max-[1023px]:text-[14px] lg:h-[25px] lg:whitespace-nowrap lg:text-[18px] lg:leading-[normal]">
               Different teams, one goal: making everyday electric driving better.
             </p>
           </div>
@@ -192,18 +192,18 @@ export default function NeoAboutPeople() {
           ))}
         </div>
 
-        <div className="hidden w-[1280px] max-w-full shrink-0 flex-col items-center gap-[20px] lg:flex">
+        <div className="hidden w-full shrink-0 flex-col items-center gap-[20px] lg:flex">
           {/* Row 1: 4 cards */}
           <div className="flex w-full shrink-0 items-center justify-center gap-[20px]">
             {row1Members.map((member) => (
-              <MemberCard key={member.name} member={member} />
+              <MemberCard key={member.name} member={member} className="min-w-0 flex-1 max-w-[303.729px]" />
             ))}
           </div>
 
           {/* Row 2: 3 cards */}
-          <div className="flex shrink-0 items-center justify-center gap-[20px]">
+          <div className="flex w-full shrink-0 items-center justify-center gap-[20px]">
             {row2Members.map((member) => (
-              <MemberCard key={member.name} member={member} />
+              <MemberCard key={member.name} member={member} className="min-w-0 w-[calc((100%-60px)/4)] max-w-[303.729px]" />
             ))}
           </div>
         </div>

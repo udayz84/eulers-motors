@@ -76,7 +76,7 @@ export default function NeoAboutPartners() {
   return (
     <>
       <section
-        className="relative hidden h-[340px] w-full flex-col items-center justify-center gap-[42px] overflow-hidden bg-black py-[52px] lg:flex"
+        className="relative hidden w-full flex-col items-center gap-[50px] overflow-hidden bg-black py-[51px] lg:flex"
         data-node-id="4621:16667"
         data-name="Partners"
       >
@@ -100,10 +100,10 @@ export default function NeoAboutPartners() {
 
         {/* Header */}
         <div className="relative z-10 flex w-full max-w-[1440px] flex-col items-center px-5">
-          <div className="flex max-w-full shrink-0 flex-col items-center gap-[12px] text-center text-white">
-            <div className="flex items-center gap-[10px]">
+          <div className="flex max-w-full shrink-0 flex-col items-center gap-[14px] text-center text-white">
+            <div className="flex items-center gap-[12px]">
               <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[14px]" />
-              <span className="font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-white/90">
+              <span className="font-sans text-[16px] font-normal uppercase leading-[normal] text-white">
                 Partners and Investors
               </span>
             </div>
@@ -162,11 +162,11 @@ export default function NeoAboutPartners() {
           <div className="flex w-[353px] max-w-full flex-col items-center gap-[10px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
             <div className="flex items-center gap-[8px]">
               <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[12px]" />
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.06em] text-white/90">
+              <span className="font-sans text-[12px] font-normal uppercase text-white">
                 Partners and Investors
               </span>
             </div>
-            <h2 className="font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:text-[36px] min-[640px]:max-[1023px]:leading-[1.15]">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white min-[640px]:max-[1023px]:text-[36px] min-[640px]:max-[1023px]:leading-[1.15]">
               Trusted by investors.
             </h2>
           </div>

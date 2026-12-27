@@ -317,10 +317,10 @@ export default function NeoAboutNumbers() {
                         <div aria-hidden className="h-[32px] w-px shrink-0 bg-white/40" />
                       )}
                       <div className="flex flex-1 min-w-0 flex-col items-start justify-center gap-[8px] px-[2px]">
-                        <p className="font-display text-[28px] font-medium leading-[32px] tracking-[-0.56px] text-white">
+                        <p className="font-display text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
                           {stat.value}
                         </p>
-                        <p className="font-sans text-[12px] font-medium leading-[16px] text-white/80 whitespace-nowrap">
+                        <p className="font-sans text-[12px] font-medium leading-[normal] text-white/80 whitespace-nowrap">
                           {stat.label}
                         </p>
                       </div>
