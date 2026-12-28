@@ -135,7 +135,7 @@ export default function NeoAboutPartners() {
 
       {/* Mobile Partners Section (Figma 4738:16271) */}
       <section
-        className="relative flex h-[315px] w-full flex-col items-center overflow-hidden bg-black pt-[32px] min-[640px]:max-[1023px]:h-[340px] min-[640px]:max-[1023px]:pt-12 lg:hidden"
+        className="relative flex h-[315px] w-full flex-col items-center overflow-hidden bg-black pt-[40px] min-[640px]:max-[1023px]:h-[340px] min-[640px]:max-[1023px]:pt-12 lg:hidden"
         data-node-id="4738:16271"
         data-name="Logos"
       >
@@ -159,10 +159,10 @@ export default function NeoAboutPartners() {
 
         {/* Header */}
         <div className="relative z-10 flex w-full flex-col items-center px-[20px] min-[640px]:max-[1023px]:px-8">
-          <div className="flex w-[353px] max-w-full flex-col items-center gap-[10px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
-            <div className="flex items-center gap-[8px]">
-              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[12px]" />
-              <span className="font-sans text-[12px] font-normal uppercase text-white">
+          <div className="flex w-[353px] max-w-full flex-col items-center gap-[14px] text-center text-white min-[640px]:max-[1023px]:w-[760px]">
+            <div className="flex items-center gap-[6px]">
+              <DecorativeIcon src="/assets/neo/about/logo.svg" className="size-[14px]" />
+              <span className="font-sans text-[12px] font-normal uppercase leading-normal tracking-normal text-white">
                 Partners and Investors
               </span>
             </div>

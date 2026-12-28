@@ -24,6 +24,24 @@ const FOOTER_COLUMNS = [
   },
 ] as const;
 
+const MOBILE_FOOTER_COLUMNS = [
+  {
+    title: "Euler Motors",
+    links: ["Storm EV LongRange 200", "Storm EV T1500", "HiLoad EV", "Turbo EV 1000"],
+    nodeId: "4736:15758",
+    mobileNodeId: "4736:15758",
+  },
+  {
+    title: "NEO by Euler",
+    links: ["HiRange", "HiCity"],
+    nodeId: "4064:14582",
+    mobileNodeId: "4064:14582",
+  },
+  ...FOOTER_COLUMNS,
+] as const;
+
+type FooterColumn = (typeof MOBILE_FOOTER_COLUMNS)[number];
+
 const FOOTER_HREFS: Record<string, string> = {
   "Euler Motors": "/",
   "NEO by Euler": "/neo",
@@ -226,7 +244,7 @@ function MobileAccordion({
   open,
   onToggle,
 }: {
-  column: (typeof FOOTER_COLUMNS)[number];
+  column: FooterColumn;
   open: boolean;
   onToggle: () => void;
 }) {
@@ -337,7 +355,7 @@ export function NeoFooterDesktop() {
 }
 
 export function NeoFooterMobile() {
-  const [openColumn, setOpenColumn] = useState<string>(FOOTER_COLUMNS[0].title);
+  const [openColumn, setOpenColumn] = useState<string>("NEO by Euler");
 
   return (
     <footer
@@ -362,21 +380,7 @@ export function NeoFooterMobile() {
         </div>
         <div className="flex w-full flex-col gap-[20px]" data-node-id="4064:16449">
           <div className="flex w-full flex-col gap-[12px] min-[640px]:max-[1023px]:grid min-[640px]:max-[1023px]:grid-cols-2 min-[640px]:max-[1023px]:gap-4" data-node-id="4064:16450">
-            <Link
-              href="/"
-              className="flex w-full items-center justify-between rounded-[8px] bg-[#222] py-[12px] pl-[12px] pr-[20px] font-sans text-[14px] font-medium leading-[1.15] tracking-[-0.28px] text-white transition-colors hover:bg-[#2a2a2a]"
-              data-node-id="4736:15758"
-            >
-              <span>Euler Motors</span>
-            </Link>
-            <Link
-              href="/neo"
-              className="flex w-full items-center justify-between rounded-[8px] bg-[#222] py-[12px] pl-[12px] pr-[20px] font-sans text-[14px] font-medium leading-[1.15] tracking-[-0.28px] text-white transition-colors hover:bg-[#2a2a2a]"
-              data-node-id="4064:14582"
-            >
-              <span>NEO by Euler</span>
-            </Link>
-            {FOOTER_COLUMNS.map((column) => (
+            {MOBILE_FOOTER_COLUMNS.map((column) => (
               <MobileAccordion
                 key={column.title}
                 column={column}

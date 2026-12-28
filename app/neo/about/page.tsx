@@ -46,13 +46,15 @@ export default async function NeoAboutPage() {
       <NeoAboutPeople />
       <NeoAboutLife />
       <NeoAboutPartners />
-      <NeoAboutESG />
-      <NeoAboutReports />
-      <div className="md:hidden">
-        <NeoContactSection mode="mobile" sectionId="contact-mobile" />
-      </div>
-      <div className="hidden md:block">
-        <NeoContactSection mode="desktop" />
+      <div className="bg-white">
+        <NeoAboutESG />
+        <NeoAboutReports />
+        <div className="md:hidden">
+          <NeoContactSection mode="mobile" sectionId="contact-mobile" />
+        </div>
+        <div className="hidden md:block">
+          <NeoContactSection mode="desktop" />
+        </div>
       </div>
       <NeoFooter />
     </main>

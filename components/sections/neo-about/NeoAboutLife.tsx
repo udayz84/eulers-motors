@@ -181,7 +181,7 @@ export default function NeoAboutLife() {
           {/* CTA Button */}
           <Link
             href="/careers"
-            className="flex gap-[14px] items-center justify-between pl-[18px] pr-[3px] py-[3px] relative rounded-[5px] shrink-0 h-[44px] transition-opacity hover:opacity-90"
+            className="flex gap-[8px] items-center justify-between pl-[12px] pr-[2px] py-[2px] relative rounded-[4px] shrink-0 h-[36px] transition-opacity hover:opacity-90"
             data-node-id="4738:16256"
             style={{
               backgroundImage:
@@ -190,13 +190,13 @@ export default function NeoAboutLife() {
             data-name="Right Button Container"
           >
             <span
-              className="font-display font-semibold text-[12px] leading-none text-white whitespace-nowrap"
+              className="font-display font-semibold text-[12px] leading-none tracking-normal text-white whitespace-nowrap"
               data-node-id="4738:16257"
             >
               View Job Openings
             </span>
             <div
-              className="bg-[#121212] flex flex-col items-center justify-center relative rounded-[3px] shrink-0 size-[38px]"
+              className="bg-[#121212] flex flex-col items-center justify-center relative rounded-[1.684px] shrink-0 size-[32px]"
               data-node-id="4738:16258"
             >
               <div className="h-[11.789px] relative shrink-0 w-[18.526px]" data-node-id="4738:16259" data-name="Arrow Container">

@@ -435,75 +435,73 @@ export default function NeoAboutESG() {
             />
           </div>
 
-          {/* Feature Copy */}
+          {/* Dark Feature Card (Figcraft 54159) */}
           <div
-            className="flex w-full flex-col items-start gap-[10px]"
+            className="flex w-full flex-col items-start gap-[20px] rounded-[12px] bg-[#121212] p-[16px]"
             data-node-id="4738:16319"
-            data-name="Content container"
+            data-name="Frame 2147239536"
           >
-            <h3
-              className="w-[331.664px] max-w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] text-[#121212]"
-              data-node-id="4738:16320"
+            {/* Feature Copy */}
+            <div
+              className="flex w-full flex-col items-start gap-[10px]"
+              data-name="Content container"
             >
-              Every kilometre driven electric is diesel never burned.
-            </h3>
-            <p
-              className="w-[331.664px] max-w-full font-sans text-[12px] font-normal leading-[normal] text-[#121212]/75"
-              data-node-id="4738:16321"
+              <h3
+                className="w-full font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.36px] text-white"
+                data-node-id="4738:16320"
+              >
+                Every electric kilometre saves diesel.
+              </h3>
+              <p
+                className="w-full font-sans text-[12px] font-normal leading-normal text-white/80"
+                data-node-id="4738:16321"
+              >
+                Replacing diesel vehicles with EVs reduces fuel costs and emissions.
+              </p>
+            </div>
+
+            {/* 3-Column Metrics */}
+            <div
+              className="flex h-[46px] w-full items-center justify-between"
+              data-node-id="4738:16322"
             >
-              Our vehicles replace diesel on routes that run six days a week.
-              The saving turns up in the fuel bill long before it turns up in a
-              report.
-            </p>
-          </div>
+              {/* Metric 1 */}
+              <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16323">
+                <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-white whitespace-nowrap">
+                  480M{" "}
+                  <span className="text-[16px] font-medium">km</span>
+                </p>
+                <p className="font-sans text-[12px] font-normal leading-normal text-white/80 whitespace-nowrap">
+                  driven electric
+                </p>
+              </div>
 
-          {/* 3-Column Metrics */}
-          <div
-            className="flex h-[46px] w-full items-center justify-between"
-            data-node-id="4738:16322"
-          >
-            {/* Metric 1 */}
-            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16323">
-              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
-                480M{" "}
-                km
-              </p>
-              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
-                driven electric
-              </p>
-            </div>
+              <div className="h-[30px] w-px shrink-0 bg-[#6C6C6C]/50" />
 
-            <div className="h-[30px] w-px shrink-0 bg-[#121212]/20" />
+              {/* Metric 2 */}
+              <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16327">
+                <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-white whitespace-nowrap">
+                  1,000+
+                </p>
+                <p className="font-sans text-[12px] font-normal leading-normal text-white/80 whitespace-nowrap">
+                  EVs on road
+                </p>
+              </div>
 
-            {/* Metric 2 */}
-            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16327">
-              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
-                1,000+
-              </p>
-              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
-                EVs on road
-              </p>
-            </div>
+              <div className="h-[30px] w-px shrink-0 bg-[#6C6C6C]/50" />
 
-            <div className="h-[30px] w-px shrink-0 bg-[#121212]/20" />
-
-            {/* Metric 3 */}
-            <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16331">
-              <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-[#121212] whitespace-nowrap">
-                40{" "}
-                cities
-              </p>
-              <p className="font-sans text-[12px] font-normal leading-normal text-[#121212]/75 whitespace-nowrap">
-                with charging
-              </p>
+              {/* Metric 3 */}
+              <div className="flex flex-col items-start gap-[2px]" data-node-id="4738:16331">
+                <p className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.48px] text-white whitespace-nowrap">
+                  40{" "}
+                  <span className="text-[16px] font-medium">cities</span>
+                </p>
+                <p className="font-sans text-[12px] font-normal leading-normal text-white/80 whitespace-nowrap">
+                  with charging
+                </p>
+              </div>
             </div>
           </div>
-
-          {/* Bottom Divider Line */}
-          <div
-            className="h-px w-full bg-[#e5e5e5]"
-            data-node-id="4738:16334"
-          />
         </div>
 
         {/* Horizontal Swipeable Impact Cards */}

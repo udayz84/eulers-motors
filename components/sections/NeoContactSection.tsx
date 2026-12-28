@@ -62,8 +62,8 @@ function ContactCard({
       >
         <DecorativeIcon src={`${A}${contact.icon}`} className="size-6" />
       </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-[6px] leading-[1.2]">
-        <strong className="break-words font-sans text-[15px] font-bold tracking-[-0.32px] min-[1440px]:text-[16px]">
+      <span className={`flex min-w-0 flex-1 flex-col gap-[6px] ${mobile ? "leading-[1.15]" : "leading-[1.2]"}`}>
+        <strong className={`break-words font-sans font-bold tracking-[-0.32px] ${mobile ? "text-[16px]" : "text-[15px] min-[1440px]:text-[16px]"}`}>
           {contact.title}
         </strong>
         <span className="font-sans text-[12px] font-medium tracking-[-0.24px] text-white/85">
@@ -142,15 +142,20 @@ function ArrowButton({ kind, mobile = false, disabled }: { kind: ContactKind; mo
       <button
         type="submit"
         disabled={disabled}
-        className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] bg-[linear-gradient(108deg,#00ff87_28.559%,#1d6fff_124.97%)] text-white disabled:opacity-60 ${
-        mobile ? "gap-2 pl-3 pr-[2px] py-[2px]" : "h-[42px] gap-5 pl-6 pr-[2px]"
+        className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] text-white disabled:opacity-60 ${
+        mobile ? "h-[36px] gap-2 pl-3 pr-[2px] py-[2px]" : "h-[42px] gap-5 pl-6 pr-[2px]"
       }`}
+        style={{
+          backgroundImage: mobile
+            ? "linear-gradient(108deg, #00ff87 0%, #1d6fff 100%)"
+            : "linear-gradient(108deg, #00ff87 28.559%, #1d6fff 124.97%)",
+        }}
     >
-      <span className="whitespace-nowrap font-display text-[12px] font-semibold leading-none max-[767px]:text-[12px] min-[768px]:text-[16px]">
+      <span className={`whitespace-nowrap font-display font-semibold leading-none tracking-normal text-white ${mobile ? "text-[12px]" : "text-[16px]"}`}>
         {`Confirm ${kind.toLowerCase()}`}
       </span>
-      <span className={`grid shrink-0 place-items-center bg-[#121212] ${mobile ? "size-8 rounded-[2px]" : "size-[38px] rounded-[2px]"}`}>
-        <DecorativeIcon src={`${A}arrow.svg`} className="h-[14px] w-[22px]" />
+      <span className={`grid shrink-0 place-items-center bg-[#121212] ${mobile ? "size-8 rounded-[1.684px]" : "size-[38px] rounded-[2px]"}`}>
+        <DecorativeIcon src={`${A}arrow.svg`} className={mobile ? "h-[11.79px] w-[18.53px]" : "h-[14px] w-[22px]"} />
       </span>
     </button>
   );
