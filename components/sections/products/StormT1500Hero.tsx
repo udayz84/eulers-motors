@@ -304,7 +304,7 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
     setSelectedVariant(index);
     setVariantsExpanded(false);
   };
-  // CMS-driven content with hardcoded fallbacks (careers page pattern)
+  // Strictly CMS-driven: hidden when 0/1 variants in Strapi, appears automatically with 2+
   const variants: HeroVariant[] = data?.variants?.length
     ? data.variants.map((v) => ({
         name: v.name,
@@ -317,10 +317,10 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
           ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
           : undefined,
       }))
-    : VERIFY_CMS
-    ? []
-    : STORM_T1500_VARIANTS;
-  const selected = variants[selectedVariant];
+    : [];
+  const showVariants = variants.length > 1;
+  const selected = variants[selectedVariant] ?? variants[0];
+  const heroTitle = selected?.fullName || data?.title || "Storm EV T1500";
   const stats: HeroStat[] = selected?.stats?.length
     ? selected.stats
     : VERIFY_CMS
@@ -341,7 +341,7 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
 
   return (
     <section
-      aria-label={selected.fullName}
+      aria-label={heroTitle}
       className="relative w-full overflow-hidden bg-white max-lg:min-h-[762px] max-lg:h-auto sm:max-lg:min-h-[820px] max-lg:w-full lg:h-[800px]"
     >
       {/* Mobile background: Homepage perspective warehouse tunnel */}
@@ -399,7 +399,7 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[393px] sm:max-w-[560px] flex-col justify-between px-4 sm:px-6 pb-4 sm:pb-6 pt-[90px] sm:pt-[100px] lg:block lg:max-w-[1440px] lg:p-0">
         <div className="flex w-[302.801px] sm:w-[420px] max-w-full flex-col items-start justify-center gap-[12px] lg:absolute lg:left-20 lg:top-[130px] lg:w-[320px] lg:gap-4">
           <h1 className="self-stretch font-display text-[28px] sm:text-[36px] font-semibold leading-[115%] tracking-[-0.56px] text-[#121212] lg:text-[42px] lg:leading-[1.15] lg:tracking-[-0.84px] lg:text-ink">
-            {selected.fullName}
+            {heroTitle}
           </h1>
           <p className="w-[308.685px] sm:w-[420px] max-w-full font-sans text-[12px] sm:text-[14px] font-normal leading-normal text-[#121212] lg:w-[310px] lg:text-[16px] lg:text-ink">
             {tagline}
@@ -435,14 +435,18 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
 
         <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden">
           <Thumbs />
-          <VariantsTab selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+          {showVariants && (
+            <VariantsTab selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+          )}
           <SpecsGrid stats={stats} />
         </div>
 
         {/* Right variants (desktop) */}
-        <div ref={desktopPanelRef} className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]">
-          <DesktopVariantsPanel selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
-        </div>
+        {showVariants && (
+          <div ref={desktopPanelRef} className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]">
+            <DesktopVariantsPanel selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+          </div>
+        )}
 
         {/* Bottom-left thumbnails (desktop) */}
         <div className="hidden lg:block lg:absolute lg:bottom-8 lg:left-20">

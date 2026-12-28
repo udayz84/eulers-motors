@@ -20,9 +20,42 @@ type DropdownItem = {
   label: string;
   desc: string;
   href?: string;
+  icon?: string;
 };
 
-const DROPDOWNS: Record<"Product" | "Company" | "Support", { heading: string; items: readonly DropdownItem[] }> = {
+const COMPANY_ICONS: Record<string, string> = {
+  "about us": "/assets/nav/company-about.png",
+  "/about": "/assets/nav/company-about.png",
+  leadership: "/assets/nav/company-leadership.png",
+  "/about#leadership": "/assets/nav/company-leadership.png",
+  careers: "/assets/nav/company-careers.png",
+  "/careers": "/assets/nav/company-careers.png",
+  "in press": "/assets/nav/company-press.png",
+  "/in-press": "/assets/nav/company-press.png",
+};
+
+const SUPPORT_ICONS: Record<string, string> = {
+  "find a dealer": "/assets/nav/company-about.png",
+  "/dealer-locator": "/assets/nav/company-about.png",
+  "service centres": "/assets/nav/company-leadership.png",
+  "service centers": "/assets/nav/company-leadership.png",
+  "service centre": "/assets/nav/company-leadership.png",
+  "service center": "/assets/nav/company-leadership.png",
+  "/service-centers": "/assets/nav/company-leadership.png",
+  "charging stations": "/assets/nav/company-careers.png",
+  "charging station": "/assets/nav/company-careers.png",
+  "/charging-stations": "/assets/nav/company-careers.png",
+  "media kit": "/assets/nav/company-press.png",
+  "/in-press#media-kit": "/assets/nav/company-press.png",
+  faq: "/assets/nav/company-press.png",
+  faqs: "/assets/nav/company-press.png",
+  "/faq": "/assets/nav/company-press.png",
+};
+
+const DROPDOWNS: Record<
+  "Product" | "Company" | "Support",
+  { heading: string; items: readonly DropdownItem[] }
+> = {
   Product: {
     heading: "EULER MOTORS",
     items: [],
@@ -30,20 +63,65 @@ const DROPDOWNS: Record<"Product" | "Company" | "Support", { heading: string; it
   Company: {
     heading: "EULER MOTORS",
     items: [
-      { label: "About us", desc: "EV Revolution for India", href: "/about" },
-      { label: "Leadership", desc: "Founders and board", href: "/about#leadership" },
-      { label: "Careers", desc: "Find your right role", href: "/careers" },
-      { label: "In press", desc: "News and media kit", href: "/in-press" },
+      {
+        label: "About us",
+        desc: "EV Revolution for India",
+        href: "/about",
+        icon: "/assets/nav/company-about.png",
+      },
+      {
+        label: "Leadership",
+        desc: "Founders and board",
+        href: "/about#leadership",
+        icon: "/assets/nav/company-leadership.png",
+      },
+      {
+        label: "Careers",
+        desc: "Find the right role for you.",
+        href: "/careers",
+        icon: "/assets/nav/company-careers.png",
+      },
+      {
+        label: "In press",
+        desc: "News and media kit",
+        href: "/in-press",
+        icon: "/assets/nav/company-press.png",
+      },
     ],
   },
   Support: {
     heading: "HELP AND SERVICE",
     items: [
-      { label: "Find a dealer", desc: "112 dealers, 24 states", href: "/dealer-locator" },
-      { label: "Service centres", desc: "On the spot repair", href: "/service-centers" },
-      { label: "Charging stations", desc: "1,412 points on the app", href: "/charging-stations" },
-      { label: "Media Kit", desc: "Brochure and manuals", href: "/in-press#media-kit" },
-      { label: "FAQs", desc: "Common questions", href: "/faq" },
+      {
+        label: "Find a dealer",
+        desc: "112 dealers, 24 states",
+        href: "/dealer-locator",
+        icon: "/assets/nav/company-about.png",
+      },
+      {
+        label: "Service centres",
+        desc: "On the spot repair",
+        href: "/service-centers",
+        icon: "/assets/nav/company-leadership.png",
+      },
+      {
+        label: "Charging stations",
+        desc: "1,412 points on the app",
+        href: "/charging-stations",
+        icon: "/assets/nav/company-careers.png",
+      },
+      {
+        label: "Media Kit",
+        desc: "Brochure and manuals",
+        href: "/in-press#media-kit",
+        icon: "/assets/nav/company-press.png",
+      },
+      {
+        label: "FAQs",
+        desc: "Common questions",
+        href: "/faq",
+        icon: "/assets/nav/company-press.png",
+      },
     ],
   },
 };
@@ -59,20 +137,54 @@ const NAV_LINKS: readonly { label: string; href: string }[] = [
 ];
 
 /** Mobile Products menu cards — payloads from the Figma mega-menu data */
-const PRODUCT_MOBILE: readonly { label: string; desc?: string; href?: string }[] = [
+const PRODUCT_MOBILE: readonly {
+  label: string;
+  desc?: string;
+  href?: string;
+}[] = [
   { label: "Turbo EV 1000", desc: "1,000 kg", href: "/products/turbo-ev-1000" },
-  { label: "Storm EV T1500", desc: "1,500 kg", href: "/products/storm-ev-t1500" },
-  { label: "Storm EV LongRange 200", desc: "1,500 kg", href: "/products/lr200" },
+  {
+    label: "Storm EV T1500",
+    desc: "1,500 kg",
+    href: "/products/storm-ev-t1500",
+  },
+  {
+    label: "Storm EV LongRange 200",
+    desc: "1,500 kg",
+    href: "/products/lr200",
+  },
   { label: "HiLoad EV", desc: "688 kg", href: "/products/hiload-ev" },
 ];
 
 /** Product mega-menu data (Figma "Property 1=Component 4" variant of Component 20) */
 const MEGA_4W = [
-  { name: "Turbo EV 1000", payload: "1,000 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_3_421fc1a1c6.png", href: "/products/turbo-ev-1000" },
-  { name: "Storm EV T1500", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_T1500_1440_862px_8617cc8191.png", href: "/products/storm-ev-t1500" },
-  { name: "Storm EV LR 200", payload: "1,500 kg", img: "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png", href: "/products/lr200" },
+  {
+    name: "Turbo EV 1000",
+    payload: "1,000 kg",
+    img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_3_421fc1a1c6.png",
+    href: "/products/turbo-ev-1000",
+  },
+  {
+    name: "Storm EV T1500",
+    payload: "1,500 kg",
+    img: "/uploads/Copy_of_STORM_T1500_1440_862px_8617cc8191.png",
+    href: "/products/storm-ev-t1500",
+  },
+  {
+    name: "Storm EV LR 200",
+    payload: "1,500 kg",
+    img: "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png",
+    href: "/products/lr200",
+  },
 ];
-const MEGA_3W = [{ name: "HiLoad EV", payload: "688 kg", img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_2_0f412a5115.png", href: "/products/hiload-ev" }];
+const MEGA_3W = [
+  {
+    name: "HiLoad EV",
+    payload: "688 kg",
+    img: "/uploads/Copy_of_Web_Banners_1440_862px_copy_2_0f412a5115.png",
+    href: "/products/hiload-ev",
+  },
+];
 
 /** Figma card: 200×267, #F3F4F5, radius 16; image 180×180 white/radius 12; ink arrow FAB */
 function ProductCard({
@@ -95,11 +207,19 @@ function ProductCard({
       className="group relative block h-[267px] w-[200px] cursor-pointer rounded-2xl bg-[#F3F4F5] p-[10px] pb-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="flex h-[180px] w-[180px] items-center justify-center overflow-hidden rounded-xl bg-white">
-        <Image src={img} alt={name} width={180} height={180} className="h-[180px] w-[180px] rounded-lg object-contain scale-[1.55] transition-transform duration-200 group-hover:scale-[1.65]" />
+        <Image
+          src={img}
+          alt={name}
+          width={180}
+          height={180}
+          className="h-[180px] w-[180px] rounded-lg object-contain scale-[1.55] transition-transform duration-200 group-hover:scale-[1.65]"
+        />
       </div>
       <div className="mt-[15px] pl-[14px]">
         <p className="text-[16px] font-bold leading-[18px] text-ink">{name}</p>
-        <p className="mt-[6px] text-[12px] font-medium leading-[14px] text-ink">{payload}</p>
+        <p className="mt-[6px] text-[12px] font-medium leading-[14px] text-ink">
+          {payload}
+        </p>
       </div>
     </Link>
   );
@@ -145,13 +265,21 @@ function MenuPanel({
             {heading}
           </p>
           <div className="flex items-center gap-5">
-            {items.map((item) => (
+            {items.map((item) =>
               heading === "HELP AND SERVICE" ? (
-                <SupportMenuCard key={item.label} item={item} onNavigate={onNavigate} />
+                <SupportMenuCard
+                  key={item.label}
+                  item={item}
+                  onNavigate={onNavigate}
+                />
               ) : (
-                <MenuCard key={item.label} item={item} onNavigate={onNavigate} />
-              )
-            ))}
+                <MenuCard
+                  key={item.label}
+                  item={item}
+                  onNavigate={onNavigate}
+                />
+              ),
+            )}
           </div>
         </div>
       </div>
@@ -159,7 +287,13 @@ function MenuPanel({
   );
 }
 
-function SupportMenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate: () => void }) {
+function SupportMenuCard({
+  item,
+  onNavigate,
+}: {
+  item: DropdownItem;
+  onNavigate: () => void;
+}) {
   const href = item.href || "#";
   return (
     <Link
@@ -167,23 +301,51 @@ function SupportMenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate:
       onClick={onNavigate}
       className="group flex h-[160px] w-[220px] flex-col justify-between rounded-[24px] bg-[#F3F4F5] p-6 transition-all duration-200 hover:bg-[#EAECEF]"
     >
-      <div className="flex w-full justify-end">
-        <span className="flex size-[48px] shrink-0 items-center justify-center rounded-full bg-ink transition-transform duration-200 group-hover:scale-110">
-          <DecorativeIcon
-            src="/assets/nav/arrow-right-white.svg"
-            className="h-[17px] w-[11.5px] -rotate-90"
+      <div className="flex w-full items-center justify-between">
+        {item.icon ? (
+          <img
+            src={item.icon}
+            alt=""
+            aria-hidden="true"
+            className="size-12 shrink-0 rounded-full object-contain"
           />
-        </span>
+        ) : (
+          <span className="size-12 shrink-0 rounded-full bg-ink" />
+        )}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="size-6 shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-1"
+        >
+          <path
+            d="M4 12h16m0 0-6-6m6 6-6 6"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
       <span className="flex flex-col gap-[4px] whitespace-nowrap leading-[1.15] text-ink">
-        <span className="text-[18px] font-bold tracking-[-0.32px]">{item.label}</span>
-        <span className="text-[13px] font-medium tracking-[-0.24px] text-ink/80">{item.desc}</span>
+        <span className="text-[18px] font-bold tracking-[-0.32px]">
+          {item.label}
+        </span>
+        <span className="text-[13px] font-medium tracking-[-0.24px] text-ink/80">
+          {item.desc}
+        </span>
       </span>
     </Link>
   );
 }
 
-function MenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate: () => void }) {
+function MenuCard({
+  item,
+  onNavigate,
+}: {
+  item: DropdownItem;
+  onNavigate: () => void;
+}) {
   const href = item.href || "#";
   return (
     <Link
@@ -191,17 +353,39 @@ function MenuCard({ item, onNavigate }: { item: DropdownItem; onNavigate: () => 
       onClick={onNavigate}
       className="group flex h-[160px] w-[220px] flex-col justify-between rounded-[24px] bg-[#F3F4F5] p-6 transition-all duration-200 hover:bg-[#EAECEF]"
     >
-      <div className="flex w-full justify-end">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink transition-transform duration-200 group-hover:scale-110">
-          <DecorativeIcon
-            src="/assets/nav/arrow-right-white.svg"
-            className="h-[17px] w-[11.5px] -rotate-90"
+      <div className="flex w-full items-center justify-between">
+        {item.icon ? (
+          <img
+            src={item.icon}
+            alt=""
+            aria-hidden="true"
+            className="size-12 shrink-0 rounded-full object-contain"
           />
-        </span>
+        ) : (
+          <span className="size-12 shrink-0 rounded-full bg-ink" />
+        )}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="size-6 shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-1"
+        >
+          <path
+            d="M4 12h16m0 0-6-6m6 6-6 6"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
       <span className="flex flex-col gap-[4px] whitespace-nowrap leading-[1.15] text-ink">
-        <span className="text-[16px] font-bold tracking-[-0.32px]">{item.label}</span>
-        <span className="text-[12px] font-medium tracking-[-0.24px]">{item.desc}</span>
+        <span className="text-[16px] font-bold tracking-[-0.32px]">
+          {item.label}
+        </span>
+        <span className="text-[12px] font-medium tracking-[-0.24px]">
+          {item.desc}
+        </span>
       </span>
     </Link>
   );
@@ -261,7 +445,9 @@ function MenuRow({
           className="flex h-full items-center px-2"
         >
           <span aria-hidden className="relative block h-[20px] w-[20px]">
-            <span className={`absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 ${isHome ? "bg-white" : "bg-ink"}`} />
+            <span
+              className={`absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 ${isHome ? "bg-white" : "bg-ink"}`}
+            />
             <span
               className={`absolute left-1/2 top-0 h-full w-[1.5px] -translate-x-1/2 transition-transform duration-200 ${isHome ? "bg-white" : "bg-ink"} ${open ? "scale-y-0" : ""}`}
             />
@@ -295,13 +481,20 @@ function MenuCardLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className={`${isHome
-        ? "flex h-full flex-col justify-center gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
-        : "flex h-full flex-col justify-center gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
-        }${className ? ` ${className}` : ""}`}
+      className={`${
+        isHome
+          ? "flex h-full flex-col justify-center gap-1 rounded-[10px] bg-white px-3.5 py-3 transition-colors hover:bg-white/90"
+          : "flex h-full flex-col justify-center gap-1 rounded-[10px] border border-[#EAECEF] bg-white px-3.5 py-3 transition-colors hover:bg-[#F3F4F5]"
+      }${className ? ` ${className}` : ""}`}
     >
-      <span className="text-[15px] font-semibold leading-[1.2] text-ink">{item.label}</span>
-      {item.desc && <span className="text-[13px] leading-[1.3] text-ink-3">{item.desc}</span>}
+      <span className="text-[15px] font-semibold leading-[1.2] text-ink">
+        {item.label}
+      </span>
+      {item.desc && (
+        <span className="text-[13px] leading-[1.3] text-ink-3">
+          {item.desc}
+        </span>
+      )}
     </Link>
   );
 }
@@ -319,7 +512,7 @@ export default function Navbar({
 }) {
   // CMS-driven chrome with hardcoded fallbacks (careers page pattern)
   const navLinks = VERIFY_CMS
-    ? data?.links ?? []
+    ? (data?.links ?? [])
     : data?.links?.length
       ? data.links
       : NAV_LINKS;
@@ -329,23 +522,37 @@ export default function Navbar({
     Company: {
       ...DROPDOWNS.Company,
       items: data?.companyLinks?.length
-        ? data.companyLinks.map((i) => ({ label: i.label, desc: i.desc ?? "", href: i.href }))
+        ? data.companyLinks.map((i) => ({
+            label: i.label,
+            desc: i.desc ?? "",
+            href: i.href,
+            icon:
+              COMPANY_ICONS[i.label.toLowerCase()] ||
+              (i.href ? COMPANY_ICONS[i.href.toLowerCase()] : undefined),
+          }))
         : DROPDOWNS.Company.items,
     },
     Support: {
       ...DROPDOWNS.Support,
       items: data?.supportLinks?.length
-        ? data.supportLinks.map((i) => ({ label: i.label, desc: i.desc ?? "", href: i.href }))
+        ? data.supportLinks.map((i) => ({
+            label: i.label,
+            desc: i.desc ?? "",
+            href: i.href,
+            icon:
+              SUPPORT_ICONS[i.label.toLowerCase()] ||
+              (i.href ? SUPPORT_ICONS[i.href.toLowerCase()] : undefined),
+          }))
         : DROPDOWNS.Support.items,
     },
   };
   const rawProductMobile = VERIFY_CMS
-    ? data?.productLinks ?? []
+    ? (data?.productLinks ?? [])
     : data?.productLinks?.length
       ? data.productLinks
       : PRODUCT_MOBILE;
   const productMobile = rawProductMobile.filter(
-    (item) => !/neo\s*(hirange|hicity)/i.test(item.label)
+    (item) => !/neo\s*(hirange|hicity)/i.test(item.label),
   );
   const mapMega = (category: "4-Wheelers" | "3-Wheelers") =>
     (data?.megaVehicles ?? [])
@@ -356,10 +563,20 @@ export default function Navbar({
         href: v.href,
         img:
           (v.href && productImages?.[v.href]) ||
-          (v.image ? mediaUrl(v.image) : "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png"),
+          (v.image
+            ? mediaUrl(v.image)
+            : "/uploads/Copy_of_STORM_LR_1440_84px_copy_272b259acf.png"),
       }));
-  const mega4w = VERIFY_CMS ? mapMega("4-Wheelers") : data?.megaVehicles?.length ? mapMega("4-Wheelers") : MEGA_4W;
-  const mega3w = VERIFY_CMS ? mapMega("3-Wheelers") : data?.megaVehicles?.length ? mapMega("3-Wheelers") : MEGA_3W;
+  const mega4w = VERIFY_CMS
+    ? mapMega("4-Wheelers")
+    : data?.megaVehicles?.length
+      ? mapMega("4-Wheelers")
+      : MEGA_4W;
+  const mega3w = VERIFY_CMS
+    ? mapMega("3-Wheelers")
+    : data?.megaVehicles?.length
+      ? mapMega("3-Wheelers")
+      : MEGA_3W;
   const logoSrc = data?.logo || "/assets/nav/logo-white.svg";
   const ctaLabel = data?.ctaLabel || "Book a Test Drive";
   const ctaHref = data?.ctaHref || "#book-test-drive";
@@ -463,12 +680,18 @@ export default function Navbar({
         </div>
       )}
 
-      <div ref={navRef} onMouseLeave={() => { if (!menuOpen) setOpenDropdown(null); }}>
+      <div
+        ref={navRef}
+        onMouseLeave={() => {
+          if (!menuOpen) setOpenDropdown(null);
+        }}
+      >
         <nav
-          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${openDropdown || menuOpen ? "pointer-events-auto" : "pointer-events-none"} ${isHome
-            ? "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:bg-black/40 lg:backdrop-blur-[30px]"
-            : `border-white/[0.32] backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px] ${scrolled ? "bg-black/90" : "bg-black/20"}`
-            }`}
+          className={`relative flex items-center justify-between border-b py-0.5 pl-5 pr-0.5 lg:py-0 lg:pl-20 lg:pr-0 ${openDropdown || menuOpen ? "pointer-events-auto" : "pointer-events-none"} ${
+            isHome
+              ? "border-white/[0.32] bg-black/20 backdrop-blur-[15px] lg:bg-black/40 lg:backdrop-blur-[30px]"
+              : `border-white/[0.32] backdrop-blur-[15px] lg:border-[#EAECEF] lg:bg-white lg:shadow-[0_2px_16px_rgba(15,23,42,0.06)] lg:backdrop-blur-[30px] ${scrolled ? "bg-black/90" : "bg-black/20"}`
+          }`}
           aria-label="Main navigation"
         >
           {/* mobile: hamburger — Figma "menu-01" icon (1:5204): 13.6×12.1
@@ -513,7 +736,11 @@ export default function Navbar({
 
           {/* desktop: logo + links */}
           <div className="hidden items-center lg:contents">
-            <Link href="/" aria-label="Euler Motors home" className="pointer-events-auto flex items-center">
+            <Link
+              href="/"
+              aria-label="Euler Motors home"
+              className="pointer-events-auto flex items-center"
+            >
               <Image
                 src={logoSrc}
                 alt="Euler Motors"
@@ -535,8 +762,11 @@ export default function Navbar({
                   <Link
                     href={link(0).href}
                     onClick={() => setOpenDropdown(null)}
-                    className={`flex items-center text-[14px] font-semibold transition-colors ${isHome ? "text-white hover:text-white/80" : "text-ink hover:text-ink/80"
-                      }`}
+                    className={`flex items-center text-[14px] font-semibold transition-colors ${
+                      isHome
+                        ? "text-white hover:text-white/80"
+                        : "text-ink hover:text-ink/80"
+                    }`}
                   >
                     {link(0).label}
                   </Link>
@@ -578,7 +808,10 @@ export default function Navbar({
                     {link(2).label}
                   </Link>
                 </li>
-                <li className="relative" onMouseEnter={() => setOpenDropdown("Support")}>
+                <li
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown("Support")}
+                >
                   <button
                     type="button"
                     aria-haspopup="menu"
@@ -625,7 +858,9 @@ export default function Navbar({
               href={ctaHref}
               className={`flex h-[42px] items-center justify-center gap-[5.3px] rounded-[2px] max-lg:rounded-r-none px-3 lg:gap-2 lg:px-8 ${isHome ? "bg-white text-ink" : "bg-white text-ink lg:bg-ink lg:text-white"}`}
             >
-              <span className={`font-display text-[12px] font-semibold leading-none lg:text-[16px] ${isHome ? "text-ink" : "text-ink lg:text-white"}`}>
+              <span
+                className={`font-display text-[12px] font-semibold leading-none lg:text-[16px] ${isHome ? "text-ink" : "text-ink lg:text-white"}`}
+              >
                 {ctaLabel}
               </span>
               {isHome ? (
@@ -653,7 +888,9 @@ export default function Navbar({
         {/* Product mega-menu (Figma "Property 1=Component 4"): full-width glass
             panel, 420px tall, 80px side padding, vehicle cards + Neo promo */}
         {openDropdown === "Product" && (
-          <div className={`pointer-events-auto ${isHome ? "hidden bg-black/40 backdrop-blur-[30px] lg:block" : "hidden bg-white backdrop-blur-[30px] lg:block"}`}>
+          <div
+            className={`pointer-events-auto ${isHome ? "hidden bg-black/40 backdrop-blur-[30px] lg:block" : "hidden bg-white backdrop-blur-[30px] lg:block"}`}
+          >
             <div className="flex items-start px-20 py-8">
               <div className="flex w-[632px] flex-col gap-[26px]">
                 <Link
@@ -665,12 +902,19 @@ export default function Navbar({
                 </Link>
                 <div className="flex gap-4">
                   {mega4w.map((p) => (
-                    <ProductCard key={p.name} {...p} onNavigate={() => setOpenDropdown(null)} />
+                    <ProductCard
+                      key={p.name}
+                      {...p}
+                      onNavigate={() => setOpenDropdown(null)}
+                    />
                   ))}
                 </div>
               </div>
 
-              <div aria-hidden className="ml-[29px] mr-[30px] w-px self-stretch bg-[#CCC]/20" />
+              <div
+                aria-hidden
+                className="ml-[29px] mr-[30px] w-px self-stretch bg-[#CCC]/20"
+              />
 
               <div className="flex w-[226px] flex-col gap-[26px]">
                 <Link
@@ -681,11 +925,18 @@ export default function Navbar({
                   3 WHEELER GOODS VEHICLES
                 </Link>
                 {mega3w.map((p) => (
-                  <ProductCard key={p.name} {...p} onNavigate={() => setOpenDropdown(null)} />
+                  <ProductCard
+                    key={p.name}
+                    {...p}
+                    onNavigate={() => setOpenDropdown(null)}
+                  />
                 ))}
               </div>
 
-              <div aria-hidden className="ml-[28px] mr-[29px] w-px self-stretch bg-[#CCC]/20" />
+              <div
+                aria-hidden
+                className="ml-[28px] mr-[29px] w-px self-stretch bg-[#CCC]/20"
+              />
 
               {/* Neo promo card — using the new image as full background */}
               <Link
@@ -719,8 +970,8 @@ export default function Navbar({
                   HiRange and HiCity
                 </p>
                 <p className="relative z-10 mt-3 w-[263px] text-[12px] font-medium leading-[17px] text-white">
-                  Smaller vehicles for city delivery. Built for owner drivers and
-                  delivery partners.
+                  Smaller vehicles for city delivery. Built for owner drivers
+                  and delivery partners.
                 </p>
               </Link>
             </div>
@@ -740,7 +991,9 @@ export default function Navbar({
             style={{ height: `calc(100dvh - ${bannerOpen ? 71 : 47}px)` }}
           >
             <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
-              <div className={`flex flex-col border-t px-5 pb-6 ${isHome ? "border-white/25" : "border-[#EAECEF]"}`}>
+              <div
+                className={`flex flex-col border-t px-5 pb-6 ${isHome ? "border-white/25" : "border-[#EAECEF]"}`}
+              >
                 {/* PRODUCTS */}
                 <MenuRow
                   label="Products"
@@ -789,14 +1042,16 @@ export default function Navbar({
                         src="/assets/nav/neo-mark-white.svg"
                         className="h-5 w-[18px]"
                       />
-                      <span className="ml-[6px] text-[14px] font-bold leading-none text-white">Neo by Euler</span>
+                      <span className="ml-[6px] text-[14px] font-bold leading-none text-white">
+                        Neo by Euler
+                      </span>
                     </div>
                     <p className="relative z-10 mt-[10px] max-w-[200px] font-display text-[26px] font-semibold leading-[30px] text-white">
                       HiRange and HiCity
                     </p>
                     <p className="relative z-10 mt-2 max-w-[220px] text-[13px] font-medium leading-[1.4] text-white">
-                      Smaller vehicles for city delivery. Built for owner drivers and
-                      delivery partners.
+                      Smaller vehicles for city delivery. Built for owner
+                      drivers and delivery partners.
                     </p>
                     <span className="relative z-10 mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-white">
                       Explore Neo
@@ -819,8 +1074,19 @@ export default function Navbar({
                   Resources
                 </Link>
                 {/* COMPANY */}
-                <MenuRow label={link(1).label} open={openDropdown === "Company"} onToggle={() => toggleDropdown("Company")} isHome={isHome}>
-                  <div className={isHome ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
+                <MenuRow
+                  label={link(1).label}
+                  open={openDropdown === "Company"}
+                  onToggle={() => toggleDropdown("Company")}
+                  isHome={isHome}
+                >
+                  <div
+                    className={
+                      isHome
+                        ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4"
+                        : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"
+                    }
+                  >
                     {dropdowns.Company.items.map((item) => (
                       <MenuCardLink
                         key={item.label}
@@ -835,14 +1101,29 @@ export default function Navbar({
                   </div>
                 </MenuRow>
                 {/* SUPPORT */}
-                <MenuRow label={link(3).label} open={openDropdown === "Support"} onToggle={() => toggleDropdown("Support")} isHome={isHome}>
-                  <div className={isHome ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4" : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"}>
+                <MenuRow
+                  label={link(3).label}
+                  open={openDropdown === "Support"}
+                  onToggle={() => toggleDropdown("Support")}
+                  isHome={isHome}
+                >
+                  <div
+                    className={
+                      isHome
+                        ? "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-white/25 pb-4"
+                        : "grid auto-rows-fr grid-cols-2 gap-2.5 border-b border-[#EAECEF] pb-4"
+                    }
+                  >
                     {dropdowns.Support.items.map((item, i, arr) => (
                       <MenuCardLink
                         key={item.label}
                         item={item}
                         isHome={isHome}
-                        className={arr.length % 2 === 1 && i === arr.length - 1 ? "col-span-2" : undefined}
+                        className={
+                          arr.length % 2 === 1 && i === arr.length - 1
+                            ? "col-span-2"
+                            : undefined
+                        }
                         onNavigate={() => {
                           setMenuOpen(false);
                           setOpenDropdown(null);

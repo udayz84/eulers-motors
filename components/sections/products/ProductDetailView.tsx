@@ -411,8 +411,8 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const fallbackVariantNames: Record<ProductKey, string[]> = {
     "hiload-ev": ["HiLoad SR", "HiLoad XR"],
     "turbo-ev-1000": ["Turbo EV 1000 City", "Turbo EV 1000 Range Maxx", "Turbo EV 1000 Fast Charge"],
-    "storm-ev-t1500": ["T1500 – 220 cu. ft.", "T1500 – 260 cu. ft."],
-    "storm-ev-lr200": ["LR 200 DV", "LR 200 PV", "LR 200 FB"],
+    "storm-ev-t1500": [],
+    "storm-ev-lr200": [],
   };
   const heroVariantNames =
     heroVariants.length ? heroVariants.map((v) => v.name) : fallbackVariantNames[slug];

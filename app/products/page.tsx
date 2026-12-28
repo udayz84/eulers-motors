@@ -4,7 +4,7 @@ import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import { getProductMetadata } from "@/lib/product-seo";
 
-export const revalidate = 60;
+export const revalidate = 5;
 
 export async function generateMetadata(): Promise<Metadata> {
   return getProductMetadata("storm-ev-lr200", "/products");

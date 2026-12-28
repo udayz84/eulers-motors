@@ -5,7 +5,7 @@ import CareersClientView from "@/components/sections/careers/CareersClientView";
 import { getCareersPageData, getCareerPositions, mediaUrl } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 5;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getCareersPageData();

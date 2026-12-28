@@ -8,7 +8,7 @@ import { getProductMetadata } from "@/lib/product-seo";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
-export const revalidate = 60;
+export const revalidate = 5;
 
 function resolveCanonical(slug: string): ProductKey | null {
   return PRODUCT_ALIASES[slug] ?? null;

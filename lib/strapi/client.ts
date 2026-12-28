@@ -186,7 +186,7 @@ export async function fetchStrapi<T>(
     filters,
     sort,
     pagination,
-    revalidate = 60,
+    revalidate = 5,
     tags = [],
     headers = {},
   } = options;
@@ -438,7 +438,7 @@ export async function getDealers(): Promise<StrapiDealer[]> {
     {
       sort: "order:asc",
       pagination: { pageSize: 500 },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_DEALER_LOCATOR_PAGE.hero?.dealers || []
   );
@@ -453,7 +453,7 @@ export async function getChargingStations(): Promise<StrapiChargingStation[]> {
     {
       sort: "order:asc",
       pagination: { pageSize: 500 },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_DEALER_LOCATOR_PAGE.hero?.chargingStations || []
   );
@@ -468,7 +468,7 @@ export async function getServiceCenters(): Promise<StrapiServiceCenter[]> {
     {
       sort: "order:asc",
       pagination: { pageSize: 500 },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_DEALER_LOCATOR_PAGE.hero?.serviceCenters || []
   );
@@ -674,7 +674,7 @@ export async function getDealerLocatorPageData(): Promise<DealerLocatorPageData>
     "dealer-locator-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_DEALER_LOCATOR_PAGE
   );
@@ -716,7 +716,7 @@ export async function getChargingStationsPageData(): Promise<ChargingStationsPag
     "charging-stations-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_CHARGING_STATIONS_PAGE
   );
@@ -774,7 +774,7 @@ export async function getCareersPageData(): Promise<StrapiCareersPageData> {
     "careers-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultCareersPageData
   );
@@ -788,7 +788,7 @@ export async function getCareerPositions(): Promise<StrapiCareerPosition[]> {
     "career-positions",
     {
       sort: ["order:asc", "id:asc"],
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultCareerPositions
   );
@@ -836,7 +836,7 @@ export async function getServiceCentersPageData(): Promise<StrapiServiceCentersP
     "service-centers-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultServiceCentersPageData
   );
@@ -875,7 +875,7 @@ export async function getFaqPageData(): Promise<StrapiFaqPageData> {
     "faq-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultFaqPageData
   );
@@ -920,7 +920,7 @@ export async function getInPressPageData(): Promise<StrapiInPressPageData> {
     "in-press-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultInPressPageData
   );
@@ -960,7 +960,7 @@ export async function getInsightsPageData(): Promise<StrapiInsightsPageData> {
     "insights-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultInsightsPageData
   );
@@ -986,7 +986,7 @@ export async function getPrivacyPolicyPageData(): Promise<StrapiPrivacyPolicyPag
     "privacy-policy",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultPrivacyPolicyPageData
   );
@@ -1016,7 +1016,7 @@ export async function getRefundPolicyPageData(): Promise<StrapiRefundPolicyPageD
     "refund-policy",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultRefundPolicyPageData
   );
@@ -1177,7 +1177,7 @@ export async function getNavbarData(): Promise<StrapiNavbarData> {
     "navbar",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultNavbarData
   );
@@ -1200,7 +1200,7 @@ export async function getFooterData(): Promise<StrapiFooterData> {
     "footer",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     defaultFooterData
   );
@@ -1450,7 +1450,7 @@ export async function getAboutPageData(): Promise<StrapiAboutPageData> {
     "about-page",
     {
       populate,
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_ABOUT_PAGE
   );
@@ -1470,7 +1470,7 @@ export async function getTimelineMilestones(): Promise<StrapiTimelineMilestone[]
         desktopImage: { populate: "*" },
         mobileImage: { populate: "*" },
       },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_TIMELINE_MILESTONES
   );
@@ -1490,7 +1490,7 @@ export async function getLeadershipMembers(): Promise<StrapiLeadershipMember[]> 
         desktopPhoto: { populate: "*" },
         mobilePhoto: { populate: "*" },
       },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_LEADERSHIP_MEMBERS
   );
@@ -1509,7 +1509,7 @@ export async function getAwards(): Promise<StrapiAward[]> {
       populate: {
         image: { populate: "*" },
       },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_AWARDS
   );
@@ -1528,7 +1528,7 @@ export async function getEsgReports(): Promise<StrapiEsgReport[]> {
       populate: {
         file: { populate: "*" },
       },
-      revalidate: 60,
+      revalidate: 5,
     },
     DEFAULT_ESG_REPORTS
   );
@@ -1619,7 +1619,7 @@ export async function getNeoHomePageData(): Promise<StrapiNeoHomePageData> {
 
   return getSingleType<StrapiNeoHomePageData>(
     "neo-home-page",
-    { populate, revalidate: 60 },
+    { populate, revalidate: 5 },
     DEFAULT_NEO_HOME_PAGE
   );
 }
@@ -1700,7 +1700,7 @@ export async function getNeoTechnologyPageData(): Promise<StrapiNeoTechnologyPag
 
   return getSingleType<StrapiNeoTechnologyPageData>(
     "neo-technology-page",
-    { populate, revalidate: 60 },
+    { populate, revalidate: 5 },
     DEFAULT_NEO_TECHNOLOGY_PAGE
   );
 }
@@ -1790,7 +1790,7 @@ export async function getNeoAboutPageData(): Promise<StrapiNeoAboutPageData> {
 
   return getSingleType<StrapiNeoAboutPageData>(
     "neo-about-page",
-    { populate, revalidate: 60 },
+    { populate, revalidate: 5 },
     DEFAULT_NEO_ABOUT_PAGE
   );
 }
