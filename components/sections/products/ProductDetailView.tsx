@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import SavingsCalculator from "@/components/sections/SavingsCalculator";
-import CustomerReviews, { type ReviewItem as ReviewsReviewItem } from "@/components/sections/CustomerReviews";
+import CustomerReviews, {
+  type ReviewItem as ReviewsReviewItem,
+} from "@/components/sections/CustomerReviews";
 import ContactSection from "@/components/sections/ContactSection";
 import ProductHero from "@/components/sections/products/ProductHero";
 import HiLoadHero from "@/components/sections/products/HiLoadHero";
@@ -22,12 +24,28 @@ import ProductVariantsCompare, {
 } from "@/components/sections/products/ProductVariantsCompare";
 import ProductLoanCalculator from "@/components/sections/products/ProductLoanCalculator";
 import ProductOverview from "@/components/sections/products/ProductOverview";
-import ProductOtherVehicles, { type VehicleCard } from "@/components/sections/products/ProductOtherVehicles";
+import ProductOtherVehicles, {
+  type VehicleCard,
+} from "@/components/sections/products/ProductOtherVehicles";
 import { ProductVariantProvider } from "@/components/sections/products/ProductVariantContext";
-import { getHomePageData, getProductDetail, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
-import { mapSpecCategories, mapSpecContent, mapVariants, mapTruckImage } from "./mapProduct";
+import {
+  getHomePageData,
+  getProductDetail,
+  mediaUrl,
+  VERIFY_CMS,
+} from "@/lib/strapi/client";
+import {
+  mapSpecCategories,
+  mapSpecContent,
+  mapVariants,
+  mapTruckImage,
+} from "./mapProduct";
 
-export type ProductKey = "storm-ev-lr200" | "hiload-ev" | "turbo-ev-1000" | "storm-ev-t1500";
+export type ProductKey =
+  | "storm-ev-lr200"
+  | "hiload-ev"
+  | "turbo-ev-1000"
+  | "storm-ev-t1500";
 
 /**
  * Per-product presentation config: the bespoke hero component and the
@@ -74,125 +92,147 @@ const PRODUCT_CONFIG: Record<
   },
 };
 
-const LR200_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
-  title: "The Strength Behind Every Delivery",
-  cards: [
-    {
-      title: "Extended Range",
-      description: "200+ km of real range with a certified payload of 1,500 kg.",
-    },
-    {
-      title: "Motor Performance",
-      description: "35 kW peak power and 160 Nm peak torque.",
-    },
-    {
-      title: "Three Drive Modes",
-      description: "Range, Thunder and Rhino modes for different driving requirements.",
-    },
-    {
-      title: "Fast Charging",
-      description: "Get 100 km of range with just 15 minutes of DC fast charging.",
-    },
-    {
-      title: "Advanced Safety",
-      description: "ADAS, night vision, dash cam and reverse camera are included.",
-    },
-    {
-      title: "Cargo Capacity",
-      description: "330 cu. ft. container volume with a 10 ft. deck length.",
-    },
-  ],
-};
+const LR200_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection =
+  {
+    title: "The Strength Behind Every Delivery",
+    cards: [
+      {
+        title: "Extended Range",
+        description:
+          "200+ km of real range with a certified payload of 1,500 kg.",
+      },
+      {
+        title: "Motor Performance",
+        description: "35 kW peak power and 160 Nm peak torque.",
+      },
+      {
+        title: "Three Drive Modes",
+        description:
+          "Range, Thunder and Rhino modes for different driving requirements.",
+      },
+      {
+        title: "Fast Charging",
+        description:
+          "Get 100 km of range with just 15 minutes of DC fast charging.",
+      },
+      {
+        title: "Advanced Safety",
+        description:
+          "ADAS, night vision, dash cam and reverse camera are included.",
+      },
+      {
+        title: "Cargo Capacity",
+        description: "330 cu. ft. container volume with a 10 ft. deck length.",
+      },
+    ],
+  };
 
-const T1500_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
-  title: "The Strength Behind Every Delivery",
-  cards: [
-    {
-      title: "Heavy-Duty Payload",
-      description: "Carries a certified payload of 1,500 kg with 140+ km of real range.",
-    },
-    {
-      title: "Motor Performance",
-      description: "30 kW peak motor power and 140 Nm peak torque.",
-    },
-    {
-      title: "Three Drive Modes",
-      description: "Range, Thunder and Rhino modes for different driving requirements.",
-    },
-    {
-      title: "Fast Charging",
-      description: "Get 100 km of range with 30 minutes of DC fast charging.",
-    },
-    {
-      title: "Advanced Safety",
-      description: "ADAS, night vision, dash cam and reverse camera are included.",
-    },
-    {
-      title: "Heavy-Duty Chassis",
-      description: "Heavy-duty ladder frame chassis with increased thickness to bear extreme loads.",
-    },
-  ],
-};
+const T1500_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection =
+  {
+    title: "The Strength Behind Every Delivery",
+    cards: [
+      {
+        title: "Heavy-Duty Payload",
+        description:
+          "Carries a certified payload of 1,500 kg with 140+ km of real range.",
+      },
+      {
+        title: "Motor Performance",
+        description: "30 kW peak motor power and 140 Nm peak torque.",
+      },
+      {
+        title: "Three Drive Modes",
+        description:
+          "Range, Thunder and Rhino modes for different driving requirements.",
+      },
+      {
+        title: "Fast Charging",
+        description: "Get 100 km of range with 30 minutes of DC fast charging.",
+      },
+      {
+        title: "Advanced Safety",
+        description:
+          "ADAS, night vision, dash cam and reverse camera are included.",
+      },
+      {
+        title: "Heavy-Duty Chassis",
+        description:
+          "Heavy-duty ladder frame chassis with increased thickness to bear extreme loads.",
+      },
+    ],
+  };
 
-const TURBO_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
-  title: "The Strength Behind Every Delivery",
-  cards: [
-    {
-      title: "Real-World Range",
-      description: "135 km of real range with a certified payload capacity of 1,000 kg.",
-    },
-    {
-      title: "Motor Performance",
-      description: "15 kW peak power and 120 Nm peak torque for cargo operations.",
-    },
-    {
-      title: "Drive Modes",
-      description: "Range and Thunder modes let you choose between two driving modes.",
-    },
-    {
-      title: "Braking & Control",
-      description: "Regenerative braking and hill hold assist are built into the vehicle.",
-    },
-    {
-      title: "Battery Protection",
-      description: "IP67-rated battery protection with a water wading height of 1 foot.",
-    },
-    {
-      title: "Cargo Capacity",
-      description: "200 cu. ft. loadbody volume with a 7.6 ft. external deck length.",
-    },
-  ],
-};
+const TURBO_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection =
+  {
+    title: "The Strength Behind Every Delivery",
+    cards: [
+      {
+        title: "Real-World Range",
+        description:
+          "135 km of real range with a certified payload capacity of 1,000 kg.",
+      },
+      {
+        title: "Motor Performance",
+        description:
+          "15 kW peak power and 120 Nm peak torque for cargo operations.",
+      },
+      {
+        title: "Drive Modes",
+        description:
+          "Range and Thunder modes let you choose between two driving modes.",
+      },
+      {
+        title: "Braking & Control",
+        description:
+          "Regenerative braking and hill hold assist are built into the vehicle.",
+      },
+      {
+        title: "Battery Protection",
+        description:
+          "IP67-rated battery protection with a water wading height of 1 foot.",
+      },
+      {
+        title: "Cargo Capacity",
+        description:
+          "200 cu. ft. loadbody volume with a 7.6 ft. external deck length.",
+      },
+    ],
+  };
 
-const HILOAD_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection = {
-  title: "The Strength Behind Every Delivery.",
-  cards: [
-    {
-      title: "Real-World Range",
-      description: "120 km of real range for everyday cargo operations.",
-    },
-    {
-      title: "Motor Performance",
-      description: "8 kW peak power and 55 Nm peak torque.",
-    },
-    {
-      title: "Drive Modes",
-      description: "ECO and THUNDER modes for different driving requirements.",
-    },
-    {
-      title: "Battery Capacity",
-      description: "9.6 kWh lithium-ion battery with a nominal voltage of 48 V.",
-    },
-    {
-      title: "Battery Protection",
-      description: "IP67-rated battery protection with a water wading height of 250 mm.",
-    },
-    {
-      title: "Easy Manoeuvrability",
-      description: "3.4 m turning radius and 21% gradeability for everyday operations.",
-    },
-  ],
-};
+const HILOAD_OVERVIEW_FALLBACK: import("@/types/strapi").StrapiProductOverviewSection =
+  {
+    title: "The Strength Behind Every Delivery.",
+    cards: [
+      {
+        title: "Real-World Range",
+        description: "120 km of real range for everyday cargo operations.",
+      },
+      {
+        title: "Motor Performance",
+        description: "8 kW peak power and 55 Nm peak torque.",
+      },
+      {
+        title: "Drive Modes",
+        description:
+          "ECO and THUNDER modes for different driving requirements.",
+      },
+      {
+        title: "Battery Capacity",
+        description:
+          "9.6 kWh lithium-ion battery with a nominal voltage of 48 V.",
+      },
+      {
+        title: "Battery Protection",
+        description:
+          "IP67-rated battery protection with a water wading height of 250 mm.",
+      },
+      {
+        title: "Easy Manoeuvrability",
+        description:
+          "3.4 m turning radius and 21% gradeability for everyday operations.",
+      },
+    ],
+  };
 
 /** Hardcoded other-vehicle cards kept as fallback stats/colors per canonical slug. */
 const OTHER_VEHICLE_FALLBACKS: Record<string, VehicleCard> = {
@@ -251,23 +291,23 @@ const OTHER_VEHICLE_FALLBACKS: Record<string, VehicleCard> = {
 };
 
 function mapOtherVehicles(
-  items:
-    | import("@/types/strapi").StrapiOtherVehicleItem[]
-    | undefined
+  items: import("@/types/strapi").StrapiOtherVehicleItem[] | undefined,
 ): VehicleCard[] | undefined {
   if (!items || items.length === 0) return undefined;
 
   return items
     .filter((item) => item.slug)
     .map((item) => {
-      const fb = OTHER_VEHICLE_FALLBACKS[item.slug] || Object.values(OTHER_VEHICLE_FALLBACKS)[0];
+      const fb =
+        OTHER_VEHICLE_FALLBACKS[item.slug] ||
+        Object.values(OTHER_VEHICLE_FALLBACKS)[0];
       const cmsImageUrl = item.image ? mediaUrl(item.image, "") : "";
       // If CMS has the duplicate generic cutout or is missing, use the dedicated local artwork
       const isPlaceholderCutout =
         !cmsImageUrl ||
         cmsImageUrl.includes("vehicle_storm_lr200_clean") ||
         cmsImageUrl.includes("vehicle_storm_t1500_clean");
-      const image = isPlaceholderCutout ? (fb?.image || "") : cmsImageUrl;
+      const image = isPlaceholderCutout ? fb?.image || "" : cmsImageUrl;
       return {
         id: item.slug,
         name: fb?.name || item.slug,
@@ -280,7 +320,7 @@ function mapOtherVehicles(
 }
 
 function mapReviews(
-  reviews: import("@/types/strapi").ReviewItem[] | undefined
+  reviews: import("@/types/strapi").ReviewItem[] | undefined,
 ): ReviewsReviewItem[] | undefined {
   if (!reviews) return undefined;
 
@@ -296,7 +336,9 @@ function mapReviews(
     savingsMonthly: r.savingsMonthly,
     videoDuration: r.videoDuration,
     storyImage: r.storyImage ? mediaUrl(r.storyImage as never) : undefined,
-    overlayImage: r.overlayImage ? mediaUrl(r.overlayImage as never) : undefined,
+    overlayImage: r.overlayImage
+      ? mediaUrl(r.overlayImage as never)
+      : undefined,
     avatarImage: r.avatarImage ? mediaUrl(r.avatarImage as never) : undefined,
     video: r.video ? mediaUrl(r.video as never) : undefined,
     videoUrl: r.videoUrl || r.youtubeUrl || undefined,
@@ -326,11 +368,15 @@ export const PRODUCT_ALIASES: Record<string, ProductKey> = {
  * `product` collection; the per-product hardcoded constants act as offline
  * fallbacks, exactly like the careers page.
  */
-export default async function ProductDetailView({ slug }: { slug: ProductKey }) {
+export default async function ProductDetailView({
+  slug,
+}: {
+  slug: ProductKey;
+}) {
   const config = PRODUCT_CONFIG[slug];
-  const otherSlugs = (["storm-ev-lr200", "turbo-ev-1000", "hiload-ev", "storm-ev-t1500"] as const).filter(
-    (s) => s !== slug
-  );
+  const otherSlugs = (
+    ["storm-ev-lr200", "turbo-ev-1000", "hiload-ev", "storm-ev-t1500"] as const
+  ).filter((s) => s !== slug);
   const [product, homeData, ...otherProducts] = await Promise.all([
     getProductDetail(slug),
     getHomePageData(),
@@ -346,11 +392,11 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   });
 
   const specContent = VERIFY_CMS
-    ? mapSpecContent(product?.specs) ?? {}
-    : mapSpecContent(product?.specs) ?? config.specFallback;
+    ? (mapSpecContent(product?.specs) ?? {})
+    : (mapSpecContent(product?.specs) ?? config.specFallback);
   const variants = VERIFY_CMS
-    ? mapVariants(product?.variantsCompare) ?? []
-    : mapVariants(product?.variantsCompare) ?? config.variantsFallback;
+    ? (mapVariants(product?.variantsCompare) ?? [])
+    : (mapVariants(product?.variantsCompare) ?? config.variantsFallback);
   const heroPrimaryImage = product?.hero?.mainImage || product?.image;
   const truckImg = heroPrimaryImage
     ? mediaUrl(heroPrimaryImage, config.truckImgFallback)
@@ -360,7 +406,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
   const isTurbo = slug === "turbo-ev-1000";
   const isHiLoad = slug === "hiload-ev";
   const otherVehicles = VERIFY_CMS
-    ? mapOtherVehicles(product?.otherVehicles?.items) ?? []
+    ? (mapOtherVehicles(product?.otherVehicles?.items) ?? [])
     : mapOtherVehicles(product?.otherVehicles?.items);
   const overviewData =
     product?.overview ??
@@ -374,32 +420,42 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
             ? HILOAD_OVERVIEW_FALLBACK
             : undefined);
   const reviews = VERIFY_CMS
-    ? mapReviews(product?.reviews) ?? []
+    ? (mapReviews(product?.reviews) ?? [])
     : mapReviews(product?.reviews);
   const { Hero } = config;
-  const collectionVariants = Array.isArray(product?.variants) ? product.variants : [];
-  const heroVariants = collectionVariants.length
-    ? collectionVariants.map((v) => ({
-        id: v.id,
-        name: v.name,
-        fullName: v.fullName || v.name,
-        range: v.range || "",
-        price: v.price || "",
-        image: v.image,
-        tagline: v.tagline,
-        stats: v.stats,
-        specCategories: v.specCategories,
-        overviewCards: v.overviewCards,
-      }))
-    : Array.isArray(product?.hero?.variants)
-      ? product.hero.variants
-      : [];
+  const collectionVariants = Array.isArray(product?.variants)
+    ? product.variants
+    : [];
+  const heroVariants =
+    isLr200 || isT1500
+      ? []
+      : collectionVariants.length
+        ? collectionVariants.map((v) => ({
+            id: v.id,
+            name: v.name,
+            fullName: v.fullName || v.name,
+            range: v.range || "",
+            price: v.price || "",
+            image: v.image,
+            tagline: v.tagline,
+            stats: v.stats,
+            specCategories: v.specCategories,
+            overviewCards: v.overviewCards,
+          }))
+        : Array.isArray(product?.hero?.variants)
+          ? product.hero.variants
+          : [];
 
   const heroData = product?.hero
     ? {
         ...product.hero,
         mainImage: product.hero.mainImage || product.image,
-        variants: heroVariants.length ? heroVariants : product.hero.variants,
+        variants:
+          isLr200 || isT1500
+            ? []
+            : heroVariants.length
+              ? heroVariants
+              : product.hero.variants,
       }
     : heroVariants.length || product?.image
       ? {
@@ -410,12 +466,17 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
 
   const fallbackVariantNames: Record<ProductKey, string[]> = {
     "hiload-ev": ["HiLoad SR", "HiLoad XR"],
-    "turbo-ev-1000": ["Turbo EV 1000 City", "Turbo EV 1000 Range Maxx", "Turbo EV 1000 Fast Charge"],
+    "turbo-ev-1000": [
+      "Turbo EV 1000 City",
+      "Turbo EV 1000 Range Maxx",
+      "Turbo EV 1000 Fast Charge",
+    ],
     "storm-ev-t1500": [],
     "storm-ev-lr200": [],
   };
-  const heroVariantNames =
-    heroVariants.length ? heroVariants.map((v) => v.name) : fallbackVariantNames[slug];
+  const heroVariantNames = heroVariants.length
+    ? heroVariants.map((v) => v.name)
+    : fallbackVariantNames[slug];
 
   const showcaseImagesBySlug = Object.fromEntries(
     (homeData.productShowcase?.products ?? [])
@@ -423,7 +484,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         const img = p.image ? mediaUrl(p.image) : "";
         return p.slug && img ? [p.slug, img] : null;
       })
-      .filter((entry): entry is [string, string] => Boolean(entry))
+      .filter((entry): entry is [string, string] => Boolean(entry)),
   );
 
   const compareVariants =
@@ -431,15 +492,23 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
       ? variants.map((v) => {
           const lower = v.name.toLowerCase();
           const img = lower.includes("1500")
-            ? (isT1500 ? truckImg : showcaseImagesBySlug["storm-ev-t1500"])
-            : lower.includes("lr") || lower.includes("200") || lower.includes("long")
-              ? (isLr200 ? truckImg : showcaseImagesBySlug["storm-ev-lr200"])
+            ? isT1500
+              ? truckImg
+              : showcaseImagesBySlug["storm-ev-t1500"]
+            : lower.includes("lr") ||
+                lower.includes("200") ||
+                lower.includes("long")
+              ? isLr200
+                ? truckImg
+                : showcaseImagesBySlug["storm-ev-lr200"]
               : undefined;
           return img ? { ...v, image: img } : v;
         })
       : collectionVariants.some((v) => v.compareRows?.length)
         ? collectionVariants.map((v, idx) => {
-            const cmpMatch = Array.isArray(variants) ? variants[idx] : undefined;
+            const cmpMatch = Array.isArray(variants)
+              ? variants[idx]
+              : undefined;
             return {
               name: v.name,
               price: v.priceNumeric ?? cmpMatch?.price ?? 0,
@@ -457,7 +526,10 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         : variants;
 
   const variantSpecContent: Record<string, SpecContent> = {};
-  const variantOverviewCards: Record<string, import("@/types/strapi").StrapiOverviewCard[]> = {};
+  const variantOverviewCards: Record<
+    string,
+    import("@/types/strapi").StrapiOverviewCard[]
+  > = {};
   for (const v of heroVariants) {
     const mappedSpecs = mapSpecCategories(v.specCategories);
     if (mappedSpecs) variantSpecContent[v.name] = mappedSpecs;
@@ -470,7 +542,11 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
         <Hero data={heroData} />
         <ProductSpecs
           specContent={specContent}
-          variantSpecContent={Object.keys(variantSpecContent).length ? variantSpecContent : undefined}
+          variantSpecContent={
+            Object.keys(variantSpecContent).length
+              ? variantSpecContent
+              : undefined
+          }
           eyebrow={product?.specs?.eyebrow || undefined}
           title={
             product?.specs?.title ||
@@ -500,7 +576,7 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
                 const img = p.image ? mediaUrl(p.image) : "";
                 return key && img ? [key, img] : null;
               })
-              .filter((entry): entry is [string, string] => Boolean(entry))
+              .filter((entry): entry is [string, string] => Boolean(entry)),
           )}
         />
         <ProductVariantsCompare
@@ -509,8 +585,12 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           stormImages={
             isLr200 || isT1500
               ? {
-                  lr200: isLr200 ? truckImg : showcaseImagesBySlug["storm-ev-lr200"],
-                  t1500: isT1500 ? truckImg : showcaseImagesBySlug["storm-ev-t1500"],
+                  lr200: isLr200
+                    ? truckImg
+                    : showcaseImagesBySlug["storm-ev-lr200"],
+                  t1500: isT1500
+                    ? truckImg
+                    : showcaseImagesBySlug["storm-ev-t1500"],
                 }
               : undefined
           }
@@ -546,9 +626,15 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
               ? "Explore vehicle financing options and calculate your monthly EMI. Adjust the down payment and loan tenure to find a plan that works for you."
               : undefined)
           }
-          defaultDownPayment={product?.loanCalculator?.defaultDownPayment ?? undefined}
-          defaultTenureMonths={product?.loanCalculator?.defaultTenureMonths ?? undefined}
-          defaultInterestRate={product?.loanCalculator?.defaultInterestRate ?? undefined}
+          defaultDownPayment={
+            product?.loanCalculator?.defaultDownPayment ?? undefined
+          }
+          defaultTenureMonths={
+            product?.loanCalculator?.defaultTenureMonths ?? undefined
+          }
+          defaultInterestRate={
+            product?.loanCalculator?.defaultInterestRate ?? undefined
+          }
           ctaLabel={product?.loanCalculator?.cta?.label || undefined}
           ctaHref={product?.loanCalculator?.cta?.href || undefined}
         />
@@ -556,11 +642,17 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           autoScrollOnMobile={false}
           reviews={reviews}
           eyebrow={product?.reviews?.length ? "Customer stories" : undefined}
-          title={product?.reviews?.length ? "What our customers say" : undefined}
+          title={
+            product?.reviews?.length ? "What our customers say" : undefined
+          }
         />
         <ProductOverview
           data={overviewData}
-          variantOverviewCards={Object.keys(variantOverviewCards).length ? variantOverviewCards : undefined}
+          variantOverviewCards={
+            Object.keys(variantOverviewCards).length
+              ? variantOverviewCards
+              : undefined
+          }
         />
         <ProductOtherVehicles
           currentVehicleId={slug}
@@ -573,7 +665,11 @@ export default async function ProductDetailView({ slug }: { slug: ProductKey }) 
           description={homeData.contactSection?.description}
           phone={homeData.contactSection?.phone}
           email={homeData.contactSection?.email}
-          image={homeData.contactSection?.image ? mediaUrl(homeData.contactSection.image) : undefined}
+          image={
+            homeData.contactSection?.image
+              ? mediaUrl(homeData.contactSection.image)
+              : undefined
+          }
           form={homeData.contactSection?.form}
         />
       </main>

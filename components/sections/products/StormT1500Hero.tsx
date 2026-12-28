@@ -12,7 +12,8 @@ const ASSET = "/assets/products/";
 
 // Variant images may come from the CMS as absolute /uploads/... URLs or as
 // bare filenames in /assets/products/ — resolve both.
-const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? p : `${ASSET}${p}`;
+const variantImg = (p: string) =>
+  p.startsWith("/") || p.startsWith("http") ? p : `${ASSET}${p}`;
 
 const STATS = [
   { value: "140+", unit: "km", label: "Real Range" },
@@ -22,12 +23,32 @@ const STATS = [
 ];
 
 const STORM_T1500_VARIANTS = [
-  { name: "T1500 – 220 cu. ft.", fullName: "Storm EV T1500", range: "140+ km Real Range", price: "₹12.50 L", image: "vehicle-storm-t1500-clean.png" },
-  { name: "T1500 – 260 cu. ft.", fullName: "Storm EV T1500", range: "140+ km Real Range", price: "₹12.80 L", image: "vehicle-storm-t1500-clean.png" },
+  {
+    name: "T1500 – 220 cu. ft.",
+    fullName: "Storm EV T1500",
+    range: "140+ km Real Range",
+    price: "₹12.50 L",
+    image: "vehicle-storm-t1500-clean.png",
+  },
+  {
+    name: "T1500 – 260 cu. ft.",
+    fullName: "Storm EV T1500",
+    range: "140+ km Real Range",
+    price: "₹12.80 L",
+    image: "vehicle-storm-t1500-clean.png",
+  },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
-type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string; tagline?: string; stats?: HeroStat[] };
+type HeroVariant = {
+  name: string;
+  fullName?: string;
+  range: string;
+  price: string;
+  image: string;
+  tagline?: string;
+  stats?: HeroStat[];
+};
 
 type VariantSelectorProps = {
   selectedIndex: number;
@@ -38,7 +59,9 @@ type VariantSelectorProps = {
 
 function Thumbs({ className = "" }: { className?: string }) {
   return (
-    <div className={`inline-flex items-end justify-start gap-[10px] lg:gap-2 ${className}`}>
+    <div
+      className={`inline-flex items-end justify-start gap-[10px] lg:gap-2 ${className}`}
+    >
       <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
         <Image
           src="/assets/products/vehicle-storm-t1500-clean.png"
@@ -77,7 +100,13 @@ function Thumbs({ className = "" }: { className?: string }) {
   );
 }
 
-function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: VariantSelectorProps & { variants: HeroVariant[] }) {
+function VariantsTab({
+  selectedIndex,
+  expanded,
+  onToggle,
+  onSelect,
+  variants,
+}: VariantSelectorProps & { variants: HeroVariant[] }) {
   const selected = variants[selectedIndex];
   return (
     <div className="relative z-40 flex w-full flex-col rounded-[8px] border border-white/40 bg-white/20 p-1.5 shadow-sm backdrop-blur-[12px]">
@@ -97,7 +126,13 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
         >
           <div className="flex items-center gap-2">
             <div className="relative size-[30.414px] shrink-0 overflow-hidden rounded-[5.799px] bg-[#D9D9D9]">
-              <Image src={`${variantImg(selected.image)}`} alt={selected.name} fill sizes="30px" className="object-contain p-0.5" />
+              <Image
+                src={`${variantImg(selected.image)}`}
+                alt={selected.name}
+                fill
+                sizes="30px"
+                className="object-contain p-0.5"
+              />
             </div>
             <div className="flex flex-col justify-center items-start gap-[2px]">
               <span className="font-sans text-[14px] font-bold leading-[115%] tracking-[-0.28px] text-[#0E2F6D]">
@@ -145,7 +180,13 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
               >
                 <div className="flex items-center gap-2">
                   <div className="relative size-7 shrink-0 overflow-hidden rounded bg-gray-100">
-                    <Image src={`${variantImg(v.image)}`} alt={v.name} fill sizes="28px" className="object-contain p-0.5" />
+                    <Image
+                      src={`${variantImg(v.image)}`}
+                      alt={v.name}
+                      fill
+                      sizes="28px"
+                      className="object-contain p-0.5"
+                    />
                   </div>
                   <span className="text-[13px]">{v.name}</span>
                 </div>
@@ -158,7 +199,13 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
   );
 }
 
-function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, variants }: VariantSelectorProps & { variants: HeroVariant[] }) {
+function DesktopVariantsPanel({
+  selectedIndex,
+  expanded,
+  onToggle,
+  onSelect,
+  variants,
+}: VariantSelectorProps & { variants: HeroVariant[] }) {
   const selected = variants[selectedIndex];
   return (
     <div className="relative z-30 flex w-[285px] flex-col gap-3 rounded-lg border border-white/30 bg-white/20 p-[14px] shadow-sm backdrop-blur-[12px]">
@@ -177,7 +224,13 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[6px] bg-[#D9D9D9]">
-            <Image src={`${variantImg(selected.image)}`} alt={selected.name} fill sizes="42px" className="object-contain p-0.5" />
+            <Image
+              src={`${variantImg(selected.image)}`}
+              alt={selected.name}
+              fill
+              sizes="42px"
+              className="object-contain p-0.5"
+            />
           </div>
           <div className="flex flex-col justify-center gap-1 min-w-0">
             <p className="whitespace-nowrap font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0E2F6D]">
@@ -213,7 +266,13 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
             >
               <div className="flex items-center gap-2">
                 <div className="relative size-8 shrink-0 overflow-hidden rounded bg-gray-100">
-                  <Image src={`${variantImg(v.image)}`} alt={v.name} fill sizes="32px" className="object-contain p-0.5" />
+                  <Image
+                    src={`${variantImg(v.image)}`}
+                    alt={v.name}
+                    fill
+                    sizes="32px"
+                    className="object-contain p-0.5"
+                  />
                 </div>
                 <span className="text-[13px]">{v.name}</span>
               </div>
@@ -231,7 +290,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
       <div className="flex w-full items-start justify-between pb-2.5">
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[0].value} <span className="font-sans text-[14px] font-medium">{stats[0].unit}</span>
+            {stats[0].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[0].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[0].label}
@@ -240,7 +302,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         <div className="w-[1px] self-stretch bg-[#121212]/15" />
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[1].value} <span className="font-sans text-[14px] font-medium">{stats[1].unit}</span>
+            {stats[1].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[1].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[1].label}
@@ -251,7 +316,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
       <div className="flex w-full items-start justify-between pt-2.5">
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[2].value} <span className="font-sans text-[14px] font-medium">{stats[2].unit}</span>
+            {stats[2].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[2].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[2].label}
@@ -260,7 +328,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         <div className="w-[1px] self-stretch bg-[#121212]/15" />
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[3].value} <span className="font-sans text-[14px] font-medium">{stats[3].unit}</span>
+            {stats[3].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[3].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[3].label}
@@ -274,8 +345,12 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
 export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
   const variantCtx = useProductVariant();
   const [localSelectedVariant, setLocalSelectedVariant] = useState(0);
-  const selectedVariant = variantCtx ? variantCtx.selectedIndex : localSelectedVariant;
-  const setSelectedVariant = variantCtx ? variantCtx.setSelectedIndex : setLocalSelectedVariant;
+  const selectedVariant = variantCtx
+    ? variantCtx.selectedIndex
+    : localSelectedVariant;
+  const setSelectedVariant = variantCtx
+    ? variantCtx.setSelectedIndex
+    : setLocalSelectedVariant;
   const [variantsExpanded, setVariantsExpanded] = useState(false);
   const desktopPanelRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
@@ -285,8 +360,10 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node;
       if (
-        desktopPanelRef.current && !desktopPanelRef.current.contains(target) &&
-        mobilePanelRef.current && !mobilePanelRef.current.contains(target)
+        desktopPanelRef.current &&
+        !desktopPanelRef.current.contains(target) &&
+        mobilePanelRef.current &&
+        !mobilePanelRef.current.contains(target)
       ) {
         setVariantsExpanded(false);
       }
@@ -311,32 +388,51 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-storm-t1500-clean.png`) : `${ASSET}vehicle-storm-t1500-clean.png`,
+        image: v.image
+          ? mediaUrl(v.image, `${ASSET}vehicle-storm-t1500-clean.png`)
+          : `${ASSET}vehicle-storm-t1500-clean.png`,
         tagline: v.tagline || undefined,
         stats: v.stats?.length
-          ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+          ? v.stats.map((s) => ({
+              value: s.value,
+              unit: s.unit || "",
+              label: s.label,
+            }))
           : undefined,
       }))
     : [];
-  const showVariants = variants.length > 1;
+  const showVariants = false;
   const selected = variants[selectedVariant] ?? variants[0];
   const heroTitle = selected?.fullName || data?.title || "Storm EV T1500";
   const stats: HeroStat[] = selected?.stats?.length
     ? selected.stats
     : VERIFY_CMS
-    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : data?.stats?.length
-    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : STATS;
+      ? (data?.stats ?? []).map((s) => ({
+          value: s.value,
+          unit: s.unit || "",
+          label: s.label,
+        }))
+      : data?.stats?.length
+        ? data.stats.map((s) => ({
+            value: s.value,
+            unit: s.unit || "",
+            label: s.label,
+          }))
+        : STATS;
   const tagline =
     selected?.tagline ||
     (VERIFY_CMS
-      ? data?.tagline ?? ""
+      ? (data?.tagline ?? "")
       : data?.tagline ||
         "Built for heavy-duty cargo operations. Carries up to 1,500 kg with 140+ km of real range.");
-  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
+  const ctaLabel = VERIFY_CMS
+    ? (data?.primaryCta?.label ?? "")
+    : data?.primaryCta?.label || "Download Brochure";
   const heroVehicleImg = data?.mainImage
-    ? mediaUrl(data.mainImage, variantImg(selected?.image || "vehicle-storm-t1500-clean.png"))
+    ? mediaUrl(
+        data.mainImage,
+        variantImg(selected?.image || "vehicle-storm-t1500-clean.png"),
+      )
     : variantImg(selected?.image || "vehicle-storm-t1500-clean.png");
 
   return (
@@ -357,7 +453,10 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
       </div>
 
       {/* Desktop background: Homepage perspective warehouse tunnel */}
-      <div aria-hidden className="absolute inset-0 hidden pointer-events-none lg:block">
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden pointer-events-none lg:block"
+      >
         <Image
           src="/images/vehicel images.png"
           alt="Euler Storm EV T1500 background scene"
@@ -433,18 +532,36 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
           />
         </div>
 
-        <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden">
+        <div
+          ref={mobilePanelRef}
+          className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden"
+        >
           <Thumbs />
           {showVariants && (
-            <VariantsTab selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+            <VariantsTab
+              selectedIndex={selectedVariant}
+              expanded={variantsExpanded}
+              onToggle={toggleVariants}
+              onSelect={selectVariant}
+              variants={variants}
+            />
           )}
           <SpecsGrid stats={stats} />
         </div>
 
         {/* Right variants (desktop) */}
         {showVariants && (
-          <div ref={desktopPanelRef} className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]">
-            <DesktopVariantsPanel selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+          <div
+            ref={desktopPanelRef}
+            className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]"
+          >
+            <DesktopVariantsPanel
+              selectedIndex={selectedVariant}
+              expanded={variantsExpanded}
+              onToggle={toggleVariants}
+              onSelect={selectVariant}
+              variants={variants}
+            />
           </div>
         )}
 
@@ -457,10 +574,15 @@ export default function StormT1500Hero({ data }: { data?: StrapiProductHero }) {
         <div className="hidden lg:flex lg:absolute lg:bottom-8 lg:right-20 w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
-              {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}
+              {i > 0 && (
+                <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />
+              )}
               <div className="flex min-w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
                 <p className="font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.4px] text-ink">
-                  {s.value} <span className="font-sans text-[14px] font-medium">{s.unit}</span>
+                  {s.value}{" "}
+                  <span className="font-sans text-[14px] font-medium">
+                    {s.unit}
+                  </span>
                 </p>
                 <p className="font-sans text-[14px] font-medium capitalize leading-normal text-ink">
                   {s.label}

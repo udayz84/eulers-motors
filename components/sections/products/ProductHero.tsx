@@ -12,7 +12,8 @@ const ASSET = "/assets/products/";
 
 // Variant images may come from the CMS as absolute /uploads/... URLs or as
 // bare filenames in /assets/products/ — resolve both.
-const variantImg = (p: string) => (p.startsWith("/") || p.startsWith("http")) ? p : `${ASSET}${p}`;
+const variantImg = (p: string) =>
+  p.startsWith("/") || p.startsWith("http") ? p : `${ASSET}${p}`;
 
 /** Stats entries */
 const STATS = [
@@ -23,13 +24,39 @@ const STATS = [
 ];
 
 const VARIANTS = [
-  { name: "LR 200 DV", fullName: "Storm EV LongRange 200", range: "200+ km RealRange™", price: "₹13.94 L", image: "vehicle-storm-lr200-clean.png" },
-  { name: "LR 200 PV", fullName: "Storm EV LongRange 200 PV", range: "200+ km RealRange™", price: "₹13.49 L", image: "vehicle-storm-lr200-clean.png" },
-  { name: "LR 200 FB", fullName: "Storm EV LongRange 200 FB", range: "200+ km RealRange™", price: "₹13.60 L", image: "vehicle-storm-lr200-clean.png" },
+  {
+    name: "LR 200 DV",
+    fullName: "Storm EV LongRange 200",
+    range: "200+ km RealRange™",
+    price: "₹13.94 L",
+    image: "vehicle-storm-lr200-clean.png",
+  },
+  {
+    name: "LR 200 PV",
+    fullName: "Storm EV LongRange 200 PV",
+    range: "200+ km RealRange™",
+    price: "₹13.49 L",
+    image: "vehicle-storm-lr200-clean.png",
+  },
+  {
+    name: "LR 200 FB",
+    fullName: "Storm EV LongRange 200 FB",
+    range: "200+ km RealRange™",
+    price: "₹13.60 L",
+    image: "vehicle-storm-lr200-clean.png",
+  },
 ];
 
 type HeroStat = { value: string; unit: string; label: string };
-type HeroVariant = { name: string; fullName?: string; range: string; price: string; image: string; tagline?: string; stats?: HeroStat[] };
+type HeroVariant = {
+  name: string;
+  fullName?: string;
+  range: string;
+  price: string;
+  image: string;
+  tagline?: string;
+  stats?: HeroStat[];
+};
 
 type VariantSelectorProps = {
   selectedIndex: number;
@@ -38,7 +65,13 @@ type VariantSelectorProps = {
   onSelect: (index: number) => void;
 };
 
-function VariantOptions({ selectedIndex, onSelect, variants }: Pick<VariantSelectorProps, "selectedIndex" | "onSelect"> & { variants: HeroVariant[] }) {
+function VariantOptions({
+  selectedIndex,
+  onSelect,
+  variants,
+}: Pick<VariantSelectorProps, "selectedIndex" | "onSelect"> & {
+  variants: HeroVariant[];
+}) {
   return (
     <div className="flex flex-col gap-1.5">
       {variants.map((variant, index) => (
@@ -53,11 +86,21 @@ function VariantOptions({ selectedIndex, onSelect, variants }: Pick<VariantSelec
           aria-pressed={index === selectedIndex}
         >
           <span className="relative size-9 shrink-0 overflow-hidden rounded-[5px] bg-[#d9d9d9]">
-            <Image src={`${variantImg(variant.image)}`} alt={variant.name} fill sizes="36px" className="object-contain p-0.5" />
+            <Image
+              src={`${variantImg(variant.image)}`}
+              alt={variant.name}
+              fill
+              sizes="36px"
+              className="object-contain p-0.5"
+            />
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-sans text-[13px] font-bold leading-tight text-[#0E2F6D]">{variant.name}</span>
-            <span className="block truncate font-sans text-[11px] font-medium leading-tight text-[#0E2F6D]">{variant.range}</span>
+            <span className="block truncate font-sans text-[13px] font-bold leading-tight text-[#0E2F6D]">
+              {variant.name}
+            </span>
+            <span className="block truncate font-sans text-[11px] font-medium leading-tight text-[#0E2F6D]">
+              {variant.range}
+            </span>
           </span>
         </button>
       ))}
@@ -70,7 +113,9 @@ function VariantOptions({ selectedIndex, onSelect, variants }: Pick<VariantSelec
  */
 function Thumbs({ className = "" }: { className?: string }) {
   return (
-    <div className={`inline-flex items-end justify-start gap-[10px] lg:gap-2 ${className}`}>
+    <div
+      className={`inline-flex items-end justify-start gap-[10px] lg:gap-2 ${className}`}
+    >
       {/* Thumb 1 */}
       <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
         <Image
@@ -83,16 +128,43 @@ function Thumbs({ className = "" }: { className?: string }) {
       </div>
 
       {/* Thumb 2 */}
-      <div aria-hidden="true" className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
-        <span className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url("${ASSET}thumb-base.png")` }} />
-        <span className="absolute inset-0 size-full bg-bottom bg-no-repeat" style={{ backgroundImage: `url("${ASSET}thumb-2-mid.png")`, backgroundSize: "100% 100%" }} />
-        <span className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url("${ASSET}thumb-2-top.png")` }} />
+      <div
+        aria-hidden="true"
+        className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]"
+      >
+        <span
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${ASSET}thumb-base.png")` }}
+        />
+        <span
+          className="absolute inset-0 size-full bg-bottom bg-no-repeat"
+          style={{
+            backgroundImage: `url("${ASSET}thumb-2-mid.png")`,
+            backgroundSize: "100% 100%",
+          }}
+        />
+        <span
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${ASSET}thumb-2-top.png")` }}
+        />
       </div>
 
       {/* Thumb 3 (+5 overlay) */}
-      <div aria-hidden="true" className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]">
-        <span className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url("${ASSET}thumb-base.png")` }} />
-        <span className="absolute inset-0 size-full bg-bottom bg-no-repeat" style={{ backgroundImage: `url("${ASSET}thumb-2-mid.png")`, backgroundSize: "100% 100%" }} />
+      <div
+        aria-hidden="true"
+        className="relative size-[42px] shrink-0 overflow-hidden rounded-[4px] bg-[#D9D9D9] shadow-sm lg:size-[62px]"
+      >
+        <span
+          className="absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${ASSET}thumb-base.png")` }}
+        />
+        <span
+          className="absolute inset-0 size-full bg-bottom bg-no-repeat"
+          style={{
+            backgroundImage: `url("${ASSET}thumb-2-mid.png")`,
+            backgroundSize: "100% 100%",
+          }}
+        />
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
         <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-sans text-[13px] font-semibold text-white">
           +5
@@ -105,7 +177,13 @@ function Thumbs({ className = "" }: { className?: string }) {
 /**
  * Variants tab pill
  */
-function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: VariantSelectorProps & { variants: HeroVariant[] }) {
+function VariantsTab({
+  selectedIndex,
+  expanded,
+  onToggle,
+  onSelect,
+  variants,
+}: VariantSelectorProps & { variants: HeroVariant[] }) {
   const selected = variants[selectedIndex];
   return (
     <div className="relative z-40 flex w-full flex-col rounded-[8px] border border-white/40 bg-white/20 p-1.5 shadow-sm backdrop-blur-[12px]">
@@ -126,7 +204,13 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
         >
           <div className="flex items-center gap-2 min-w-0">
             <div className="relative size-[30.414px] shrink-0 overflow-hidden rounded-[5.799px] bg-[#D9D9D9]">
-              <Image src={`${variantImg(selected.image)}`} alt={`${selected.name} variant`} fill sizes="30px" className="object-contain p-0.5" />
+              <Image
+                src={`${variantImg(selected.image)}`}
+                alt={`${selected.name} variant`}
+                fill
+                sizes="30px"
+                className="object-contain p-0.5"
+              />
             </div>
 
             <div className="flex flex-col justify-center items-start gap-[2px] min-w-0">
@@ -162,7 +246,11 @@ function VariantsTab({ selectedIndex, expanded, onToggle, onSelect, variants }: 
           id="mobile-variant-options"
           className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[280px] overflow-y-auto rounded-[8px] border border-gray-200 bg-white p-2 shadow-2xl"
         >
-          <VariantOptions selectedIndex={selectedIndex} onSelect={onSelect} variants={variants} />
+          <VariantOptions
+            selectedIndex={selectedIndex}
+            onSelect={onSelect}
+            variants={variants}
+          />
         </div>
       )}
     </div>
@@ -180,7 +268,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         {/* Spec 1 */}
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[0].value} <span className="font-sans text-[14px] font-medium">{stats[0].unit}</span>
+            {stats[0].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[0].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[0].label}
@@ -193,7 +284,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         {/* Spec 2 */}
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[1].value} <span className="font-sans text-[14px] font-medium">{stats[1].unit}</span>
+            {stats[1].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[1].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[1].label}
@@ -209,7 +303,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         {/* Spec 3 */}
         <div className="flex flex-1 flex-col items-start pr-3">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[2].value} <span className="font-sans text-[14px] font-medium">{stats[2].unit}</span>
+            {stats[2].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[2].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[2].label}
@@ -222,7 +319,10 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
         {/* Spec 4 */}
         <div className="flex flex-1 flex-col items-start pl-4">
           <p className="font-display text-[20px] font-semibold leading-[115%] tracking-[-0.4px] text-[#121212]">
-            {stats[3].value} <span className="font-sans text-[14px] font-medium">{stats[3].unit}</span>
+            {stats[3].value}{" "}
+            <span className="font-sans text-[14px] font-medium">
+              {stats[3].unit}
+            </span>
           </p>
           <p className="font-sans text-[14px] font-medium capitalize leading-normal text-[#121212]">
             {stats[3].label}
@@ -236,7 +336,13 @@ function SpecsGrid({ stats }: { stats: HeroStat[] }) {
 /**
  * Desktop Variants Panel
  */
-function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, variants }: VariantSelectorProps & { variants: HeroVariant[] }) {
+function DesktopVariantsPanel({
+  selectedIndex,
+  expanded,
+  onToggle,
+  onSelect,
+  variants,
+}: VariantSelectorProps & { variants: HeroVariant[] }) {
   const selected = variants[selectedIndex];
   return (
     <div className="relative z-30 flex w-[320px] flex-col gap-3 rounded-lg border border-white/30 bg-white/20 p-[14px] shadow-sm backdrop-blur-[12px]">
@@ -255,7 +361,13 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="relative size-[42px] shrink-0 overflow-hidden rounded-[6px] bg-[#D9D9D9]">
-            <Image src={`${variantImg(selected.image)}`} alt={selected.name} fill sizes="42px" className="object-contain p-0.5" />
+            <Image
+              src={`${variantImg(selected.image)}`}
+              alt={selected.name}
+              fill
+              sizes="42px"
+              className="object-contain p-0.5"
+            />
           </div>
           <div className="flex flex-col justify-center gap-1 min-w-0">
             <p className="whitespace-nowrap font-sans text-[14px] font-bold leading-[1.15] tracking-[-0.28px] text-[#0E2F6D]">
@@ -278,7 +390,11 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
           id="desktop-variant-options"
           className="flex flex-col gap-1.5 rounded-lg border border-white/40 bg-white/95 p-2 shadow-lg backdrop-blur-md"
         >
-          <VariantOptions selectedIndex={selectedIndex} onSelect={onSelect} variants={variants} />
+          <VariantOptions
+            selectedIndex={selectedIndex}
+            onSelect={onSelect}
+            variants={variants}
+          />
         </div>
       )}
     </div>
@@ -291,8 +407,12 @@ function DesktopVariantsPanel({ selectedIndex, expanded, onToggle, onSelect, var
 export default function ProductHero({ data }: { data?: StrapiProductHero }) {
   const variantCtx = useProductVariant();
   const [localSelectedVariant, setLocalSelectedVariant] = useState(0);
-  const selectedVariant = variantCtx ? variantCtx.selectedIndex : localSelectedVariant;
-  const setSelectedVariant = variantCtx ? variantCtx.setSelectedIndex : setLocalSelectedVariant;
+  const selectedVariant = variantCtx
+    ? variantCtx.selectedIndex
+    : localSelectedVariant;
+  const setSelectedVariant = variantCtx
+    ? variantCtx.setSelectedIndex
+    : setLocalSelectedVariant;
   const [variantsExpanded, setVariantsExpanded] = useState(false);
   const desktopPanelRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
@@ -302,8 +422,10 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node;
       if (
-        desktopPanelRef.current && !desktopPanelRef.current.contains(target) &&
-        mobilePanelRef.current && !mobilePanelRef.current.contains(target)
+        desktopPanelRef.current &&
+        !desktopPanelRef.current.contains(target) &&
+        mobilePanelRef.current &&
+        !mobilePanelRef.current.contains(target)
       ) {
         setVariantsExpanded(false);
       }
@@ -328,32 +450,52 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
         fullName: v.fullName || v.name,
         range: v.range || "",
         price: v.price || "",
-        image: v.image ? mediaUrl(v.image, `${ASSET}vehicle-storm-lr200-clean.png`) : `${ASSET}vehicle-storm-lr200-clean.png`,
+        image: v.image
+          ? mediaUrl(v.image, `${ASSET}vehicle-storm-lr200-clean.png`)
+          : `${ASSET}vehicle-storm-lr200-clean.png`,
         tagline: v.tagline || undefined,
         stats: v.stats?.length
-          ? v.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
+          ? v.stats.map((s) => ({
+              value: s.value,
+              unit: s.unit || "",
+              label: s.label,
+            }))
           : undefined,
       }))
     : [];
-  const showVariants = variants.length > 1;
+  const showVariants = false;
   const selected = variants[selectedVariant] ?? variants[0];
-  const heroTitle = selected?.fullName || data?.title || "Storm EV LongRange 200";
+  const heroTitle =
+    selected?.fullName || data?.title || "Storm EV LongRange 200";
   const stats: HeroStat[] = selected?.stats?.length
     ? selected.stats
     : VERIFY_CMS
-    ? (data?.stats ?? []).map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : data?.stats?.length
-    ? data.stats.map((s) => ({ value: s.value, unit: s.unit || "", label: s.label }))
-    : STATS;
+      ? (data?.stats ?? []).map((s) => ({
+          value: s.value,
+          unit: s.unit || "",
+          label: s.label,
+        }))
+      : data?.stats?.length
+        ? data.stats.map((s) => ({
+            value: s.value,
+            unit: s.unit || "",
+            label: s.label,
+          }))
+        : STATS;
   const tagline =
     selected?.tagline ||
     (VERIFY_CMS
-      ? data?.tagline ?? ""
+      ? (data?.tagline ?? "")
       : data?.tagline ||
         "Built for long-distance cargo runs. Delivers 200+ km of real range on a single charge.");
-  const ctaLabel = VERIFY_CMS ? data?.primaryCta?.label ?? "" : data?.primaryCta?.label || "Download Brochure";
+  const ctaLabel = VERIFY_CMS
+    ? (data?.primaryCta?.label ?? "")
+    : data?.primaryCta?.label || "Download Brochure";
   const heroVehicleImg = data?.mainImage
-    ? mediaUrl(data.mainImage, variantImg(selected?.image || "vehicle-storm-lr200-clean.png"))
+    ? mediaUrl(
+        data.mainImage,
+        variantImg(selected?.image || "vehicle-storm-lr200-clean.png"),
+      )
     : variantImg(selected?.image || "vehicle-storm-lr200-clean.png");
 
   return (
@@ -374,7 +516,10 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
       </div>
 
       {/* Desktop background: Homepage perspective warehouse tunnel */}
-      <div aria-hidden className="absolute inset-0 hidden pointer-events-none lg:block">
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden pointer-events-none lg:block"
+      >
         <Image
           src="/images/vehicel images.png"
           alt="Storm EV LR 200 background scene"
@@ -452,13 +597,22 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
         </div>
 
         {/* Bottom group (mobile) */}
-        <div ref={mobilePanelRef} className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden">
+        <div
+          ref={mobilePanelRef}
+          className="relative z-20 flex w-full flex-col items-start gap-3 lg:hidden"
+        >
           {/* 3 Thumbnails element */}
           <Thumbs />
 
           {/* Variants tab pill */}
           {showVariants && (
-            <VariantsTab selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+            <VariantsTab
+              selectedIndex={selectedVariant}
+              expanded={variantsExpanded}
+              onToggle={toggleVariants}
+              onSelect={selectVariant}
+              variants={variants}
+            />
           )}
 
           {/* 2x2 Specs element */}
@@ -467,8 +621,17 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
 
         {/* Right variants (desktop) */}
         {showVariants && (
-          <div ref={desktopPanelRef} className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]">
-            <DesktopVariantsPanel selectedIndex={selectedVariant} expanded={variantsExpanded} onToggle={toggleVariants} onSelect={selectVariant} variants={variants} />
+          <div
+            ref={desktopPanelRef}
+            className="hidden lg:block lg:absolute lg:right-20 lg:top-[130px]"
+          >
+            <DesktopVariantsPanel
+              selectedIndex={selectedVariant}
+              expanded={variantsExpanded}
+              onToggle={toggleVariants}
+              onSelect={selectVariant}
+              variants={variants}
+            />
           </div>
         )}
 
@@ -481,10 +644,15 @@ export default function ProductHero({ data }: { data?: StrapiProductHero }) {
         <div className="hidden lg:flex lg:absolute lg:bottom-8 lg:right-20 w-fit min-w-[720px] max-w-[calc(100%-160px)] items-center justify-between gap-5 rounded-lg bg-white/60 px-5 py-[14px] backdrop-blur-[10px] shadow-sm">
           {stats.map((s, i) => (
             <Fragment key={s.label}>
-              {i > 0 && <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />}
+              {i > 0 && (
+                <span className="h-[21.143px] w-[0.8px] shrink-0 bg-ink/30" />
+              )}
               <div className="flex min-w-[120px] shrink-0 flex-col gap-[4.8px] whitespace-nowrap">
                 <p className="font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.4px] text-ink">
-                  {s.value} <span className="font-sans text-[14px] font-medium">{s.unit}</span>
+                  {s.value}{" "}
+                  <span className="font-sans text-[14px] font-medium">
+                    {s.unit}
+                  </span>
                 </p>
                 <p className="font-sans text-[14px] font-medium capitalize leading-normal text-ink">
                   {s.label}
