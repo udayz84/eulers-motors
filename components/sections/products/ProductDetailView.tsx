@@ -31,6 +31,7 @@ import { ProductVariantProvider } from "@/components/sections/products/ProductVa
 import {
   getHomePageData,
   getProductDetail,
+  getProductSummaryList,
   mediaUrl,
   VERIFY_CMS,
 } from "@/lib/strapi/client";
@@ -377,14 +378,15 @@ export default async function ProductDetailView({
   const otherSlugs = (
     ["storm-ev-lr200", "turbo-ev-1000", "hiload-ev", "storm-ev-t1500"] as const
   ).filter((s) => s !== slug);
-  const [product, homeData, ...otherProducts] = await Promise.all([
+  const [product, homeData, productSummaries] = await Promise.all([
     getProductDetail(slug),
     getHomePageData(),
-    ...otherSlugs.map((s) => getProductDetail(s)),
+    getProductSummaryList(),
   ]);
+  const summaryBySlug = new Map(productSummaries.map((p) => [p.slug, p]));
   const heroImagesBySlug: Record<string, string> = {};
-  otherSlugs.forEach((s, i) => {
-    const other = otherProducts[i];
+  otherSlugs.forEach((s) => {
+    const other = summaryBySlug.get(s);
     const img = other?.hero?.mainImage || other?.image;
     heroImagesBySlug[s] = img
       ? mediaUrl(img, PRODUCT_CONFIG[s].truckImgFallback)

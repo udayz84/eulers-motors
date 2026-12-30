@@ -411,16 +411,16 @@ export default function ChargingStationNextStep({ data }: ChargingStationNextSte
 
   return (
     <section className="relative isolate mx-auto flex h-auto w-full max-w-[1440px] flex-col items-stretch overflow-hidden bg-white p-0 lg:h-[611px] lg:flex-row lg:items-end lg:justify-between lg:px-20 lg:pt-16 lg:pb-[42px]">
-      <div className="pointer-events-none absolute left-[72px] top-[189.55px] -z-10 hidden h-[441px] w-[631px] lg:block" aria-hidden="true">
+      <div className="pointer-events-none absolute left-[72px] top-[189.55px] -z-10 hidden h-[441px] w-[631px] overflow-hidden lg:block" aria-hidden="true">
         <div
-          className="absolute inset-0 scale-[1.002] bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url("${bgImageSrc}")` }}
         />
         <div
-          className="absolute inset-0"
+          className="absolute -inset-px"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, transparent 65.285%, white 100%), linear-gradient(270deg, transparent 71.138%, white 100%), linear-gradient(0deg, transparent 69.07%, white 100%), linear-gradient(180deg, transparent 51.97%, white 99.827%)",
+              "linear-gradient(90deg, transparent 65.285%, white 99%), linear-gradient(270deg, transparent 71.138%, white 99%), linear-gradient(0deg, transparent 69.07%, white 99%), linear-gradient(180deg, transparent 51.97%, white 99%)",
           }}
         />
         <div

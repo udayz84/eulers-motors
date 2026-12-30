@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import type { StrapiProductHero } from "@/types/strapi";
 
 interface NeoVariant {
   id: string;
@@ -131,12 +132,40 @@ const MODELS: Record<"hirange" | "hicity", NeoModelConfig> = {
 /**
  * NEO Product Hero — Figma node 4088:8828 (1440×800 desktop + responsive mobile).
  */
-export default function NeoProductHero() {
+export default function NeoProductHero({
+  data,
+  mainImageUrl,
+  mobileImageUrl,
+}: {
+  data?: StrapiProductHero;
+  mainImageUrl?: string;
+  mobileImageUrl?: string;
+} = {}) {
   const [activeModelId, setActiveModelId] = useState<"hirange" | "hicity">("hirange");
   const [variantIdx, setVariantIdx] = useState(0);
   const [variantsOpen, setVariantsOpen] = useState(false);
 
-  const model = MODELS[activeModelId];
+  const baseModel = MODELS[activeModelId];
+  const heroStats = data?.stats?.length
+    ? data.stats.slice(0, 4).map((s, i) => ({
+        value: s.value,
+        unit: s.unit || "",
+        label: s.label,
+        iconBoxClass: baseModel.stats[i]?.iconBoxClass ?? "w-[43px]",
+        spriteClass:
+          baseModel.stats[i]?.spriteClass ??
+          "h-[234.78%] left-[-46.22%] top-[-6.85%] w-[324.65%]",
+      }))
+    : baseModel.stats;
+  const model: NeoModelConfig = {
+    ...baseModel,
+    title: data?.title || baseModel.title,
+    description: data?.tagline || baseModel.description,
+    stats: heroStats,
+  };
+  const eyebrowText = data?.eyebrow || "NEO BY EULER";
+  const desktopBg = mainImageUrl || "/assets/neo/product/hero-bg.png";
+  const mobileBg = mobileImageUrl || "/assets/neo/product/hero-mobile-bg.png";
   const selectedVariant = model.variants[variantIdx] ?? model.variants[0];
 
   const handleModelSwitch = (nextId: "hirange" | "hicity") => {
@@ -159,7 +188,7 @@ export default function NeoProductHero() {
       >
         <img
           alt={`NEO by Euler ${model.title} three-wheeler`}
-          src="/assets/neo/product/hero-bg.png"
+          src={desktopBg}
           className="size-full max-w-none object-cover object-center"
         />
       </div>
@@ -174,7 +203,7 @@ export default function NeoProductHero() {
           <div className="absolute inset-0 overflow-hidden opacity-60">
             <div
               className="absolute left-[-3.12%] top-[0.03%] h-[99.94%] w-[117.25%] bg-no-repeat"
-              style={{ backgroundImage: "url('/assets/neo/product/hero-mobile-bg.png')", backgroundSize: "100% 100%" }}
+              style={{ backgroundImage: `url('${mobileBg}')`, backgroundSize: "100% 100%" }}
             />
           </div>
           <div
@@ -217,7 +246,7 @@ export default function NeoProductHero() {
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
               data-node-id="4088:9115"
             >
-              NEO BY EULER
+              {eyebrowText}
             </p>
           </div>
 

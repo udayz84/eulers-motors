@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import type { StrapiProductOverviewSection } from "@/types/strapi";
 
 interface FeatureItem {
   id: string;
@@ -60,9 +61,32 @@ const FEATURES: FeatureItem[] = [
  * NEO Product Features ("Built in — What you get, and why it matters")
  * Figma node 4100:10486 (1440×724 desktop + responsive mobile).
  */
-export default function NeoProductFeatures() {
-  const [activeIndex, setActiveIndex] = useState(3);
-  const activeFeature = FEATURES[activeIndex] ?? FEATURES[3];
+export default function NeoProductFeatures({
+  data,
+  cardImages,
+}: {
+  data?: StrapiProductOverviewSection;
+  cardImages?: string[];
+} = {}) {
+  const features: FeatureItem[] = data?.cards?.length
+    ? data.cards.map((card, idx) => ({
+        id: `feature-${idx}`,
+        title: card.title,
+        description: card.description,
+        icon: FEATURES[idx % FEATURES.length].icon,
+        iconIsDarkOnLight: FEATURES[idx % FEATURES.length].iconIsDarkOnLight,
+        image: cardImages?.[idx] || FEATURES[idx % FEATURES.length].image,
+      }))
+    : FEATURES;
+  const [activeIndex, setActiveIndex] = useState(
+    Math.min(3, Math.max(0, features.length - 1))
+  );
+  const activeFeature = features[activeIndex] ?? features[0];
+  const eyebrowText = data?.eyebrow || "Built in";
+  const headingText = data?.title || "What you get, and why it matters";
+  const subtitleText =
+    data?.subtitle ||
+    "Not a list of parts. These are the things that change how your day actually goes.";
 
   return (
     <section
@@ -88,20 +112,20 @@ export default function NeoProductFeatures() {
               className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
               data-node-id="4100:10491"
             >
-              Built in
+              {eyebrowText}
             </p>
           </div>
           <h2
             className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:text-[36px] lg:text-[42px] lg:tracking-[-0.84px]"
             data-node-id="4100:10492"
           >
-            What you get, and why it matters
+            {headingText}
           </h2>
           <p
             className="font-sans text-[12px] font-normal leading-normal text-[#121212] lg:text-[16px]"
             data-node-id="4100:10493"
           >
-            Not a list of parts. These are the things that change how your day actually goes.
+            {subtitleText}
           </p>
         </div>
 
@@ -115,7 +139,7 @@ export default function NeoProductFeatures() {
             className="flex w-full flex-col items-start gap-[12px] lg:w-[626px] lg:shrink-0 lg:gap-[16px]"
             data-node-id="4100:11687"
           >
-            {FEATURES.map((item, idx) => {
+            {features.map((item, idx) => {
               const isActive = idx === activeIndex;
               // Active card uses a white icon box with dark icon; inactive uses a #121212 box with white icon.
               const shouldInvertIcon = item.iconIsDarkOnLight ? !isActive : isActive;
@@ -237,7 +261,7 @@ export default function NeoProductFeatures() {
           className="flex w-full flex-col items-start gap-[12px] lg:hidden"
           data-node-id="4736:14997"
         >
-          {FEATURES.map((item, idx) => {
+          {features.map((item, idx) => {
             const isActive = idx === activeIndex;
             const shouldInvertIcon = item.iconIsDarkOnLight ? !isActive : isActive;
 

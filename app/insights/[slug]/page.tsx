@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import SiteFooter from "@/components/sections/chrome/SiteFooter";
 
-export const revalidate = 5;
+export const revalidate = 3600;
 
 async function resolveArticle(slug: string): Promise<{
   article: MappedInsightArticle;

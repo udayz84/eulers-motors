@@ -54,7 +54,7 @@ export default function PrimeBanner({
     <section
       id="prime-banner"
       className={`relative min-h-[760px] overflow-clip bg-[#030a18] ${
-        backgroundImage ? "md:min-h-[520px]" : "md:h-[600px]"
+        backgroundImage || isServicePage ? "md:min-h-[560px]" : "md:h-[600px]"
       }`}
       aria-label="Euler Prime"
     >
@@ -99,7 +99,7 @@ export default function PrimeBanner({
           {backgroundImage ? (
             <div className="relative w-full">
               <div
-                className="block min-h-[520px] w-full bg-cover bg-right"
+                className="block min-h-[560px] w-full bg-cover bg-[right_75%]"
                 style={{ backgroundImage: `url("${backgroundImage}")` }}
               />
               <div
@@ -112,7 +112,7 @@ export default function PrimeBanner({
             </div>
           ) : isServicePage ? (
             <div
-              className="absolute inset-0 bg-cover bg-[75%_center] lg:bg-center"
+              className="absolute inset-0 bg-cover bg-[right_75%]"
               style={{ backgroundImage: "url('/assets/prime/service-prime-desktop.webp')" }}
             />
           ) : (
@@ -180,7 +180,7 @@ export default function PrimeBanner({
       {/* Content column: left-anchored on tablet & desktop, keeps all text & cards clear of truck */}
       <div
         className={`z-10 flex min-h-[760px] flex-col items-start justify-start gap-[14px] px-[20px] pt-[36px] pb-8 md:min-h-0 md:justify-center md:gap-[18px] min-[1440px]:gap-[25px] md:pt-0 md:pb-0 md:px-0 md:pl-[max(32px,calc(50vw-640px))] lg:pl-[max(80px,calc(50vw-640px))] md:w-[calc(max(32px,calc(50vw-640px))+min(520px,46vw))] lg:w-[calc(max(80px,calc(50vw-640px))+min(560px,39vw))] min-[1440px]:w-[calc(max(80px,calc(50vw-640px))+636px)] ${
-          backgroundImage ? "relative md:absolute md:inset-y-0 md:left-0" : "relative md:h-full"
+          backgroundImage || isServicePage ? "relative md:absolute md:inset-y-0 md:left-0" : "relative md:h-full"
         }`}
       >
         {eyebrow && <Eyebrow label={eyebrow} dark />}

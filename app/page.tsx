@@ -18,7 +18,7 @@ import { getHomePageData, mediaUrl, VERIFY_CMS } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 import { ProductItem } from "@/types/strapi";
 
-export const revalidate = 5;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomePageData();

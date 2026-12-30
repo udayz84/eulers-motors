@@ -174,10 +174,10 @@ export default function ServiceGuidelines({
         {/* Header */}
         <div className="flex w-full flex-col items-center gap-[14px] text-center lg:gap-[16px]">
           <Eyebrow />
-          <h2 className="w-full max-w-[580px] font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-[42px] lg:leading-[48px] lg:tracking-[-0.84px]">
+          <h2 className="w-full max-w-[580px] font-display text-[28px] font-semibold leading-[32px] tracking-[-0.56px] text-[#121212] lg:w-auto lg:max-w-none lg:whitespace-nowrap lg:text-[42px] lg:leading-[48px] lg:tracking-[-0.84px]">
             {title}
           </h2>
-          <p className="w-full max-w-[580px] font-sans text-xs font-normal leading-[16px] text-[#121212] lg:w-auto lg:whitespace-nowrap lg:text-base lg:leading-[22px]">
+          <p className="w-full max-w-[580px] font-sans text-xs font-normal leading-[16px] text-[#121212] lg:w-auto lg:max-w-none lg:whitespace-nowrap lg:text-base lg:leading-[22px]">
             {subtitle}
           </p>
         </div>

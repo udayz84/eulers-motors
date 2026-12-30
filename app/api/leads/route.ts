@@ -16,7 +16,7 @@
 const STRAPI_BASE_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL ||
   process.env.STRAPI_URL ||
-  "http://localhost:1337";
+  "http://localhost:1339";
 
 // Lead token is separate from STRAPI_API_TOKEN (which lib/strapi/client.ts
 // attaches to ALL CMS reads). The lead token is create-only, so mixing them

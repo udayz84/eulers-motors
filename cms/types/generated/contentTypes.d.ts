@@ -726,7 +726,7 @@ export interface ApiChargingEnquiryChargingEnquiry
   collectionName: 'charging_enquiries';
   info: {
     description: 'Leads from the "Host a charging point" form on the charging-stations page';
-    displayName: 'Charging Enquiry';
+    displayName: 'Lead - Charging Enquiry';
     pluralName: 'charging-enquiries';
     singularName: 'charging-enquiry';
   };
@@ -856,7 +856,7 @@ export interface ApiDealerEnquiryDealerEnquiry
   collectionName: 'dealer_enquiries';
   info: {
     description: 'Leads from the dealer-locator page contact form';
-    displayName: 'Dealer Enquiry';
+    displayName: 'Lead - Dealer Enquiry';
     pluralName: 'dealer-enquiries';
     singularName: 'dealer-enquiry';
   };
@@ -1120,7 +1120,7 @@ export interface ApiGeneralEnquiryGeneralEnquiry
   collectionName: 'general_enquiries';
   info: {
     description: 'Leads from the "What are you looking for?" contact form (home, about, FAQ, technology and product pages)';
-    displayName: 'General Enquiry';
+    displayName: 'Lead - General Enquiry';
     pluralName: 'general-enquiries';
     singularName: 'general-enquiry';
   };
@@ -1265,7 +1265,7 @@ export interface ApiInsightsEnquiryInsightsEnquiry
   collectionName: 'insights_enquiries';
   info: {
     description: 'Leads from the "Book a test drive" card on insights article pages';
-    displayName: 'Insights Enquiry';
+    displayName: 'Lead - Insights Enquiry';
     pluralName: 'insights-enquiries';
     singularName: 'insights-enquiry';
   };
@@ -1607,7 +1607,7 @@ export interface ApiNeoTestDriveNeoTestDrive
   collectionName: 'neo_test_drives';
   info: {
     description: 'Leads from the Neo "Book a test drive" form (Neo home, Neo about, Neo product pages)';
-    displayName: 'Neo Test Drive';
+    displayName: 'Lead - Neo Test Drive';
     pluralName: 'neo-test-drives';
     singularName: 'neo-test-drive';
   };

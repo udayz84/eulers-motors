@@ -62,14 +62,14 @@ export default function PolicyHero({
       )}
 
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-3 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:gap-6 lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-14 lg:pb-0 ${
+        className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-3 lg:h-[480px] lg:w-full lg:max-w-full lg:justify-center lg:gap-3.5 lg:px-[max(80px,calc((100vw-1440px)/2+80px))] lg:pt-14 lg:pb-0 ${
           photoMobile ? "mt-12 items-start text-left text-[#121212]" : "items-center text-center text-white"
         } ${
           photoDesktop ? "lg:mt-0 lg:items-start lg:text-left lg:text-[#121212]" : "lg:mt-0 lg:items-center lg:text-center lg:text-white"
         }`}
       >
         <div
-          className={`flex flex-col gap-3 lg:inline-flex lg:flex-col lg:gap-6 ${
+          className={`flex flex-col gap-3 lg:inline-flex lg:flex-col lg:gap-3.5 ${
             photoMobile ? "items-start" : "items-center"
           } ${photoDesktop ? "lg:items-start" : "lg:items-center"}`}
         >
@@ -107,9 +107,13 @@ export default function PolicyHero({
           </h1>
           {/* Description */}
           <p
-            className={`max-w-[311px] font-sans text-[12px] font-normal leading-normal sm:max-w-[420px] sm:text-[14px] lg:max-w-none lg:text-[16px] ${
+            className={`max-w-[311px] font-sans text-[12px] font-normal leading-normal sm:max-w-[420px] sm:text-[14px] lg:text-[16px] lg:leading-[1.4] ${
               photoMobile ? "text-[#121212]" : "text-white"
-            } ${photoDesktop ? "lg:text-left lg:text-[#121212]" : "lg:text-center lg:text-white"}`}
+            } ${
+              photoDesktop
+                ? "lg:max-w-[380px] lg:text-left lg:text-[#121212]"
+                : "lg:max-w-none lg:text-center lg:text-white"
+            }`}
           >
             {description}
           </p>

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "charging-enquiry",
     "pluralName": "charging-enquiries",
-    "displayName": "Charging Enquiry",
+    "displayName": "Lead - Charging Enquiry",
     "description": "Leads from the \"Host a charging point\" form on the charging-stations page"
   },
   "options": {

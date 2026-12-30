@@ -4,7 +4,7 @@
   "info": {
     "singularName": "dealer-enquiry",
     "pluralName": "dealer-enquiries",
-    "displayName": "Dealer Enquiry",
+    "displayName": "Lead - Dealer Enquiry",
     "description": "Leads from the dealer-locator page contact form"
   },
   "options": {

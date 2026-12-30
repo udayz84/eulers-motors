@@ -4,7 +4,7 @@
   "info": {
     "singularName": "insights-enquiry",
     "pluralName": "insights-enquiries",
-    "displayName": "Insights Enquiry",
+    "displayName": "Lead - Insights Enquiry",
     "description": "Leads from the \"Book a test drive\" card on insights article pages"
   },
   "options": {

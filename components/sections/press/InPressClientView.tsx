@@ -247,10 +247,14 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
         {/* Responsive Hero */}
         <section
           aria-label="In the News Banner"
-          className="relative z-20 flex h-[324px] w-full items-center justify-center overflow-x-clip overflow-y-visible bg-[#1d6fff] px-5 pt-[119.99px] pb-[59.01px] text-center text-white sm:px-8 lg:h-[420px] lg:items-start lg:p-0"
-          style={{
-            background: "linear-gradient(272deg, #0e2f6d -63.51%, #1d6fff 87.23%)",
-          }}
+          className="relative z-20 flex h-[324px] w-full items-center justify-center overflow-x-clip overflow-y-visible bg-[#dce8f8] px-5 pt-[119.99px] pb-[59.01px] text-center text-[#121212] sm:px-8 lg:h-[420px] lg:items-start lg:p-0"
+          style={
+            heroImage
+              ? undefined
+              : {
+                  background: "linear-gradient(272deg, #0e2f6d -63.51%, #1d6fff 87.23%)",
+                }
+          }
         >
           {heroImage && (
             <div
@@ -268,25 +272,25 @@ export default function InPressClientView({ data }: { data?: StrapiInPressPageDa
           )}
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] justify-center lg:px-5 lg:pt-[116.58px] lg:pb-[56.59px]">
             <div className="flex w-full flex-col items-center gap-3 text-center lg:max-w-[493.019px] lg:gap-6">
-              <div className="relative inline-flex items-center gap-1 font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-white sm:text-[13px] lg:h-[20.355px] lg:gap-[6px] lg:text-[14px] lg:leading-none lg:tracking-[0.7px]">
+              <div className="relative inline-flex items-center gap-1 font-sans text-[12px] font-bold uppercase leading-normal tracking-[0.6px] text-[#121212] sm:text-[13px] lg:h-[20.355px] lg:gap-[6px] lg:text-[14px] lg:leading-none lg:tracking-[0.7px]">
                 <span
                   aria-hidden="true"
                   className="absolute left-[3.43px] top-0 h-4 w-[117px] bg-no-repeat lg:h-[20.355px] lg:w-[148.821px]"
-                  style={{ backgroundImage: "url('/assets/products/badge-line-white.svg')", backgroundSize: "100% 100%" }}
+                  style={{ backgroundImage: "url('/assets/products/badge-line-new.svg')", backgroundSize: "100% 100%" }}
                 />
                 <span
                   aria-hidden="true"
                   className="relative h-4 w-[14.794px] bg-no-repeat lg:h-[20.355px] lg:w-[18.821px]"
-                  style={{ backgroundImage: "url('/assets/products/badge-cap-white.svg')", backgroundSize: "100% 100%" }}
+                  style={{ backgroundImage: "url('/assets/products/badge-cap-new.svg')", backgroundSize: "100% 100%" }}
                 />
                 {heroEyebrow}
               </div>
 
-              <h1 id="in-press-title" className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-white sm:text-[40px] sm:tracking-[-0.8px] lg:whitespace-nowrap lg:text-[52px] lg:leading-[115%] lg:tracking-[-1.04px]">
+              <h1 id="in-press-title" className="font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.64px] text-[#121212] sm:text-[40px] sm:tracking-[-0.8px] lg:whitespace-nowrap lg:text-[52px] lg:leading-[115%] lg:tracking-[-1.04px]">
                 {heroTitle}
               </h1>
 
-              <p className="max-w-[311px] font-sans text-[12px] font-normal leading-normal text-white sm:max-w-[420px] sm:text-[14px] lg:w-full lg:max-w-[493.019px] lg:text-[16px] lg:leading-[1.375]">
+              <p className="max-w-[311px] font-sans text-[12px] font-normal leading-normal text-[#121212] sm:max-w-[420px] sm:text-[14px] lg:w-full lg:max-w-[493.019px] lg:text-[16px] lg:leading-[1.375]">
                 {heroDescription}
               </p>
 

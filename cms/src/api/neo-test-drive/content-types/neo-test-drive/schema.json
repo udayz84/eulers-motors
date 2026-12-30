@@ -4,7 +4,7 @@
   "info": {
     "singularName": "neo-test-drive",
     "pluralName": "neo-test-drives",
-    "displayName": "Neo Test Drive",
+    "displayName": "Lead - Neo Test Drive",
     "description": "Leads from the Neo \"Book a test drive\" form (Neo home, Neo about, Neo product pages)"
   },
   "options": {

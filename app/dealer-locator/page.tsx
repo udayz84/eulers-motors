@@ -11,7 +11,7 @@ import {
 } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const revalidate = 5;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getDealerLocatorPageData();

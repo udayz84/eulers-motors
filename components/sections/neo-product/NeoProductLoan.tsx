@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import type { StrapiProductLoanCalculator } from "@/types/strapi";
 
 type VehicleType = "HiRANGE" | "HiCITY" | "HiLoad";
 
@@ -25,10 +26,18 @@ function computeMonthlyEmi(price: number, downPaymentPct: number, months: number
  * NEO Product Loan / EMI Calculator ("Loan — Loan approved in 48 hours.")
  * Figma node 4744:18049 (1440×624 desktop + responsive mobile).
  */
-export default function NeoProductLoan() {
+export default function NeoProductLoan({
+  data,
+}: {
+  data?: StrapiProductLoanCalculator;
+} = {}) {
   const [vehicle, setVehicle] = useState<VehicleType>("HiRANGE");
   const [downPaymentPct, setDownPaymentPct] = useState(15);
-  const [months, setMonths] = useState(48);
+  const [months, setMonths] = useState(data?.defaultTenureMonths ?? 48);
+
+  const eyebrowText = data?.eyebrow || "Loan";
+  const headingText = data?.title || "Loan approved in 48 hours.";
+  const subtitleText = data?.subtitle;
 
   const emi = computeMonthlyEmi(VEHICLE_PRICES[vehicle], downPaymentPct, months);
   const formattedEmi = `₹${emi.toLocaleString("en-IN")}`;
@@ -75,17 +84,17 @@ export default function NeoProductLoan() {
                 />
               </div>
               <p className="font-sans text-[12px] font-normal uppercase leading-normal text-white whitespace-nowrap">
-                Loan
+                {eyebrowText}
               </p>
             </div>
 
             <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white">
-              Loan approved in <br />
-              48 hours.
+              {headingText}
             </h2>
 
             <p className="max-w-[333px] font-sans text-[12px] font-normal leading-normal text-white">
-              We work with 14 banks and finance companies. There is a separate desk for you. Move the slider to see your EMI.
+              {subtitleText ||
+                "We work with 14 banks and finance companies. There is a separate desk for you. Move the slider to see your EMI."}
             </p>
           </div>
 
@@ -427,19 +436,25 @@ export default function NeoProductLoan() {
                   />
                 </div>
                 <p className="font-sans text-[14px] font-normal uppercase leading-normal text-white whitespace-nowrap lg:text-[16px]">
-                  Loan
+                  {eyebrowText}
                 </p>
               </div>
 
               {/* Heading */}
               <h2 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-white sm:text-[36px] lg:w-[374px] lg:text-[42px] lg:tracking-[-0.84px]">
-                Loan approved in 48 hours.
+                {headingText}
               </h2>
 
               {/* Description */}
               <div className="font-sans text-[14px] font-normal leading-normal text-[#c3c3c3] lg:w-[483.963px] lg:text-[16px]">
-                <p className="mb-0">We work with 14 banks and finance companies.</p>
-                <p>There is a separate desk for you. Move the slider to see your EMI.</p>
+                {subtitleText ? (
+                  <p>{subtitleText}</p>
+                ) : (
+                  <>
+                    <p className="mb-0">We work with 14 banks and finance companies.</p>
+                    <p>There is a separate desk for you. Move the slider to see your EMI.</p>
+                  </>
+                )}
               </div>
 
               {/* Partners */}

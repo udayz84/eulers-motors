@@ -4,7 +4,7 @@
   "info": {
     "singularName": "general-enquiry",
     "pluralName": "general-enquiries",
-    "displayName": "General Enquiry",
+    "displayName": "Lead - General Enquiry",
     "description": "Leads from the \"What are you looking for?\" contact form (home, about, FAQ, technology and product pages)"
   },
   "options": {

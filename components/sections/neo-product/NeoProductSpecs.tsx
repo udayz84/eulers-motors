@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
+import type { StrapiProductSpecs } from "@/types/strapi";
 
 interface SpecRow {
   label: string;
@@ -85,13 +86,46 @@ const SPEC_CATEGORIES: SpecCategory[] = [
   },
 ];
 
+const SPEC_ICON_CYCLE = [
+  "/assets/neo/product/spec-charger.svg",
+  "/assets/neo/product/spec-capacity.svg",
+  "/assets/neo/product/spec-battery-type.svg",
+  "/assets/neo/product/spec-warranty.svg",
+];
+
 /**
  * NEO Product Specifications ("Specifications — Know your vehicle better")
  * Figma node 4099:9943 (1440×708 desktop + responsive mobile).
  */
-export default function NeoProductSpecs() {
-  const [activeTab, setActiveTab] = useState(1); // Battery active by default matching Figma
-  const current = SPEC_CATEGORIES[activeTab] ?? SPEC_CATEGORIES[1];
+export default function NeoProductSpecs({
+  data,
+  categoryImages,
+}: {
+  data?: StrapiProductSpecs;
+  categoryImages?: string[];
+} = {}) {
+  const categories: SpecCategory[] = data?.categories?.length
+    ? data.categories.map((cat, cIdx) => ({
+        id: cat.categoryName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        label: cat.categoryName,
+        image: categoryImages?.[cIdx] || "/assets/neo/product/specs-charging.png",
+        rows: (cat.rows || []).map((row, rIdx) => ({
+          label: row.label,
+          value: row.value,
+          icon: SPEC_ICON_CYCLE[rIdx % SPEC_ICON_CYCLE.length],
+        })),
+      }))
+    : SPEC_CATEGORIES;
+  const [activeTab, setActiveTab] = useState(
+    Math.min(1, Math.max(0, categories.length - 1))
+  );
+  const safeTab = activeTab < categories.length ? activeTab : 0;
+  const current = categories[safeTab] ?? categories[0];
+  const eyebrowText = data?.eyebrow || "Specifications";
+  const headingText = data?.title || "Know your vehicle better";
+  const descText =
+    data?.description ||
+    "The exact numbers, grouped so you can find what you need quickly.";
 
   return (
     <section
@@ -118,20 +152,20 @@ export default function NeoProductSpecs() {
                 className="font-sans text-[12px] font-normal uppercase leading-normal text-[#121212] whitespace-nowrap lg:text-[16px]"
                 data-node-id="4099:10119"
               >
-                Specifications
+                {eyebrowText}
               </p>
             </div>
             <h2
               className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.56px] text-[#121212] sm:text-[36px] lg:text-[42px] lg:tracking-[-0.84px]"
               data-node-id="4099:9950"
             >
-              Know your vehicle better
+              {headingText}
             </h2>
             <p
               className="font-sans text-[12px] font-normal leading-normal text-[#121212] lg:text-[16px]"
               data-node-id="4099:10124"
             >
-              The exact numbers, grouped so you can find what you need quickly.
+              {descText}
             </p>
           </div>
 
@@ -188,7 +222,7 @@ export default function NeoProductSpecs() {
             className="absolute left-[316.25px] top-[11.54px] z-20 flex items-center"
             data-node-id="4099:10067"
           >
-            {SPEC_CATEGORIES.map((cat, idx) => {
+            {categories.map((cat, idx) => {
               const isActive = idx === activeTab;
               return (
                 <button
@@ -274,7 +308,7 @@ export default function NeoProductSpecs() {
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             <div className="inline-flex h-[32px] min-w-full items-center gap-[8px]" data-node-id="4736:15260">
-              {SPEC_CATEGORIES.map((cat, idx) => {
+              {categories.map((cat, idx) => {
                 const isActive = idx === activeTab;
                 return (
                   <button

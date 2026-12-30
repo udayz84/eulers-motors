@@ -1,14 +1,14 @@
 import Navbar from "@/components/Navbar";
-import { getHomePageData, getNavbarData, mediaUrl } from "@/lib/strapi/client";
+import { getNavbarData, getProductSummaryList, mediaUrl } from "@/lib/strapi/client";
 
 /**
  * Server wrapper for the site navbar — fetches the Strapi `navbar` single type
- * and hands it to the client component (hardcoded fallbacks apply offline).
+ * and lightweight product thumbnails (never the full home-page payload).
  */
 export default async function SiteNavbar() {
-  const [data, homeData] = await Promise.all([getNavbarData(), getHomePageData()]);
+  const [data, products] = await Promise.all([getNavbarData(), getProductSummaryList()]);
   const productImages = Object.fromEntries(
-    (homeData.productShowcase?.products ?? [])
+    products
       .map((p) => {
         const href =
           p.slug === "storm-ev-lr200"
