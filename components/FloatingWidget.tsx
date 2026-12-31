@@ -190,8 +190,10 @@ export default function FloatingWidget({
 
           {/* WhatsApp — persistent bottom CTA; green logo in a white ring on all
               breakpoints (Figma 1:2511–12 — image 686 zoomed 123.61%, clipped) */}
-          <button
-            type="button"
+          <a
+            href="https://wa.me/917065028642"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
             className="group flex size-[36px] shrink-0 items-center justify-center rounded-full bg-white p-[1.5px] transition-transform duration-200 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[0.96] lg:size-[50px] lg:p-[2px]"
           >
@@ -204,7 +206,7 @@ export default function FloatingWidget({
                 className="h-full w-full scale-[1.24] object-cover transition-transform duration-200 group-hover:scale-[1.3]"
               />
             </div>
-          </button>
+          </a>
         </aside>
       </div>
     </div>
