@@ -4,18 +4,37 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import DecorativeIcon from "@/components/ui/DecorativeIcon";
 import { StrapiMedia } from "@/types/strapi";
 import { mediaUrl } from "@/lib/strapi/client";
+import {
+  buildDirectionsUrl,
+  buildEmbedUrl,
+  formatDistanceKm,
+  haversineDistanceKm,
+  isSafeGoogleMapsEmbedUrl,
+} from "@/lib/maps";
 
 export interface Dealer {
   id: string;
   name: string;
   badges: string[];
   address: string;
+  serviceCenterAddress?: string;
   city?: string;
   state?: string;
   hours: string;
   operatingDays?: string;
   distance: string;
   phone: string;
+  email?: string;
+  photoUrl?: string;
+  latitude?: number;
+  longitude?: number;
+  serviceLatitude?: number;
+  serviceLongitude?: number;
+  embedUrl?: string;
+  serviceEmbedUrl?: string;
+  directionsUrl?: string;
+  serviceDirectionsUrl?: string;
+  preferServiceByDefault?: boolean;
 }
 
 export interface ChargingStation {
@@ -213,56 +232,127 @@ function DealerCard({
   dealer,
   directionsButtonLabel = "Get Directions",
   distanceUnit = "km",
+  selected = false,
+  activePinKind = "dealer",
+  onSelect,
 }: {
   dealer: Dealer;
   directionsButtonLabel?: string;
   distanceUnit?: string;
+  selected?: boolean;
+  activePinKind?: "dealer" | "service";
+  onSelect?: () => void;
 }) {
-  const directionsUrl = `https://maps.google.com/?q=${encodeURIComponent(`${dealer.name} ${dealer.address}`)}`;
+  const showServiceInfo =
+    selected && activePinKind === "service" && Boolean(dealer.serviceDirectionsUrl || dealer.serviceCenterAddress);
+  const displayAddress =
+    showServiceInfo && dealer.serviceCenterAddress
+      ? dealer.serviceCenterAddress
+      : dealer.address;
+  const directionsUrl = showServiceInfo
+    ? dealer.serviceDirectionsUrl ||
+      buildDirectionsUrl({
+        lat: dealer.serviceLatitude,
+        lng: dealer.serviceLongitude,
+        query: [dealer.name, dealer.serviceCenterAddress, dealer.city].filter(Boolean).join(", "),
+      })
+    : dealer.directionsUrl ||
+      buildDirectionsUrl({
+        lat: dealer.latitude,
+        lng: dealer.longitude,
+        query: [dealer.name, dealer.address, dealer.city].filter(Boolean).join(", "),
+      });
+  const telHref = `tel:${dealer.phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <article className="flex h-[180px] w-[300px] shrink-0 flex-col justify-between rounded-[12px] bg-white p-[14px] lg:h-[204px] lg:w-[400px] lg:p-5">
-      <div className="flex flex-col items-start gap-3">
-        <div className="flex h-6 items-center gap-[10px]">
-          {dealer.badges.map((badge) => (
-            <span
-              key={badge}
-              className="rounded-[50px] bg-[#d4dbec] px-[10px] py-1 font-sans text-[12px] font-bold leading-4 text-black"
-            >
-              {badge}
-            </span>
-          ))}
+    <article
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (!onSelect) return;
+        if (e.target !== e.currentTarget) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+      tabIndex={onSelect ? 0 : undefined}
+      aria-current={selected ? "true" : undefined}
+      className={`flex h-[180px] w-[300px] shrink-0 flex-col justify-between rounded-[12px] bg-white p-[14px] transition-all lg:h-[204px] lg:w-[400px] lg:p-5 ${
+        onSelect ? "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1363DF]" : ""
+      } ${
+        selected
+          ? "border-2 border-[#1363DF] shadow-[0_8px_24px_rgba(19,99,223,0.18)]"
+          : "border border-black/10 hover:border-[#1363DF]/50"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-2 lg:gap-2.5">
+          <div className="flex h-6 flex-wrap items-center gap-[6px] overflow-hidden lg:gap-2">
+            {dealer.badges.slice(0, 3).map((badge) => (
+              <span
+                key={badge}
+                className="rounded-[50px] bg-[#d4dbec] px-[10px] py-1 font-sans text-[11px] font-bold leading-4 text-black lg:text-[12px]"
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
+          <h3 className="w-full font-display text-[15px] font-semibold leading-snug tracking-[-0.16px] text-[#121212] lg:text-[18px] line-clamp-1">
+            {dealer.name}
+          </h3>
+          <p className="w-full font-sans text-[12px] font-medium leading-[1.3] text-[#121212] line-clamp-2">
+            {displayAddress}
+          </p>
+          <div className="flex items-center gap-[8px] font-sans text-[11px] font-medium leading-none text-[rgba(18,18,18,0.6)] lg:gap-[10px] lg:text-[12px]">
+            <span className="truncate">{dealer.hours}</span>
+            {dealer.operatingDays && (
+              <>
+                <span className="hidden h-1 w-1 shrink-0 rounded-full bg-[rgba(18,18,18,0.3)] lg:inline-block" />
+                <span className="hidden shrink-0 lg:inline">{dealer.operatingDays}</span>
+              </>
+            )}
+          </div>
         </div>
-        <h3 className="font-display text-[16px] font-semibold leading-none tracking-[-0.16px] text-[#121212] lg:text-[18px] line-clamp-1">
-          {dealer.name}
-        </h3>
-        <p className="font-sans text-[12px] font-medium leading-none text-[#121212] line-clamp-1">
-          {dealer.address}
-        </p>
-        <div className="flex items-center gap-[10px] font-sans text-[12px] font-medium leading-none text-[rgba(18,18,18,0.6)]">
-          <span>{dealer.hours}</span>
-          {dealer.operatingDays && (
-            <>
-              <span className="hidden h-1 w-1 rounded-full bg-[rgba(18,18,18,0.3)] lg:inline-block" />
-              <span className="hidden lg:inline">{dealer.operatingDays}</span>
-            </>
-          )}
-        </div>
+        {dealer.photoUrl && (
+          <img
+            src={dealer.photoUrl}
+            alt={dealer.name}
+            loading="lazy"
+            decoding="async"
+            className="size-[64px] shrink-0 rounded-[8px] border border-black/5 bg-[#eef2f8] object-cover lg:size-[84px]"
+          />
+        )}
       </div>
 
-      <div className="flex h-8 items-center justify-between lg:h-[42px]">
-        <p className="whitespace-nowrap font-sans text-[20px] font-bold leading-none tracking-[-0.4px] text-[#121212] lg:text-[22px] lg:tracking-[-0.44px]">
-          {dealer.distance}{" "}
-          <span className="font-normal text-[16px] tracking-[-0.32px] lg:text-[18px] lg:tracking-[-0.36px]">
-            {distanceUnit}
+      <div className="flex h-8 items-center justify-between gap-2 lg:h-[42px]">
+        {dealer.distance ? (
+          <p className="whitespace-nowrap font-sans text-[20px] font-bold leading-none tracking-[-0.4px] text-[#121212] lg:text-[22px] lg:tracking-[-0.44px]">
+            {dealer.distance}{" "}
+            <span className="font-normal text-[16px] tracking-[-0.32px] lg:text-[18px] lg:tracking-[-0.36px]">
+              {distanceUnit}
+            </span>
+          </p>
+        ) : dealer.email ? (
+          <a
+            href={`mailto:${dealer.email}`}
+            onClick={(e) => e.stopPropagation()}
+            title={dealer.email}
+            className="min-w-0 truncate font-sans text-[11px] font-medium text-[#1363DF] hover:underline lg:text-[12px]"
+          >
+            {dealer.email}
+          </a>
+        ) : (
+          <span className="min-w-0 truncate font-sans text-[12px] font-semibold text-[#5c6675]">
+            {dealer.city || ""}
           </span>
-        </p>
-        <div className="flex items-center gap-2">
+        )}
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-8 items-center justify-center gap-[10px] rounded-[4px] bg-[#121212] pl-5 pr-3 font-display text-[12px] font-semibold leading-none text-white lg:h-[42px] lg:text-[14px]"
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-8 items-center justify-center gap-[8px] rounded-[4px] bg-[#121212] pl-3.5 pr-2.5 font-display text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 lg:h-[42px] lg:gap-[10px] lg:pl-5 lg:pr-3 lg:text-[14px]"
           >
             {directionsButtonLabel}
             <span className="hidden size-5 shrink-0 items-center justify-center lg:flex">
@@ -273,9 +363,10 @@ function DealerCard({
             </span>
           </a>
           <a
-            href={`tel:${dealer.phone.replaceAll(" ", "")}`}
+            href={telHref}
+            onClick={(e) => e.stopPropagation()}
             aria-label={`Call ${dealer.name}`}
-            className="flex size-8 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] lg:size-[42px]"
+            className="flex size-8 items-center justify-center rounded-[4px] border border-[rgba(18,18,18,0.5)] bg-[#f3f4f5] transition-colors hover:bg-[#e5e7eb] lg:size-[42px]"
           >
             <span className="hidden size-5 items-center justify-center lg:flex">
               <DecorativeIcon src={`${ASSET}call-desktop.svg`} className="size-[18.6677px]" />
@@ -472,6 +563,17 @@ function matchesCity(itemCity: string | undefined, itemAddress: string, selected
   const haystack = `${itemCity ?? ""} ${itemAddress}`.toLowerCase();
   if (haystack.includes(target) || (baseToken && haystack.includes(baseToken))) return true;
   if (baseToken === "bengaluru" && haystack.includes("bangalore")) return true;
+  if (baseToken === "mumbai" && (haystack.includes("thane") || haystack.includes("navi mumbai"))) return true;
+  if (
+    target === "delhi ncr" &&
+    (haystack.includes("gurgaon") ||
+      haystack.includes("gurugram") ||
+      haystack.includes("noida") ||
+      haystack.includes("faridabad") ||
+      haystack.includes("ghaziabad"))
+  ) {
+    return true;
+  }
   return false;
 }
 
@@ -528,17 +630,55 @@ export default function DealerLocator({
 }: DealerLocatorProps) {
   const charging = variant === "charging";
   const isService = variant === "service";
+  const useLiveGoogleMap = variant === "dealer";
 
   const activeDealers = dealers ?? DEALERS;
   const activeStations = chargingStations ?? CHARGING_STATIONS;
   const activeServiceCenters = serviceCenters ?? SERVICE_CENTERS;
-  const activeCities = cities != null && cities.length > 0 ? cities : CITIES;
+  const baseCities = cities != null && cities.length > 0 ? cities : CITIES;
+
+  // Keep the curated city chips concise (e.g., 6 major cities) when there are many
+  // cities across India; only append live dealer cities when total stays compact (<= 8).
+  const activeCities = useMemo(() => {
+    if (!useLiveGoogleMap) return baseCities;
+    const seen = new Set(baseCities.map((c) => c.trim().toLowerCase()));
+    const extraCities: string[] = [];
+    for (const d of activeDealers) {
+      const city = d.city?.trim();
+      if (!city) continue;
+      const key = city.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        extraCities.push(city);
+      }
+    }
+    if (baseCities.length + extraCities.length <= 8) {
+      return [...baseCities, ...extraCities];
+    }
+    return baseCities;
+  }, [useLiveGoogleMap, baseCities, activeDealers]);
 
   const initialCity = useMemo(() => {
+    if (useLiveGoogleMap && activeDealers.length > 0) {
+      if (
+        defaultCity &&
+        activeCities.includes(defaultCity) &&
+        activeDealers.some((d) => matchesCity(d.city, d.address, defaultCity))
+      ) {
+        return defaultCity;
+      }
+      if (
+        activeCities.includes("Mumbai") &&
+        activeDealers.some((d) => matchesCity(d.city, d.address, "Mumbai"))
+      ) {
+        return "Mumbai";
+      }
+      return activeDealers[0]?.city?.trim() || "";
+    }
     if (defaultCity && activeCities.includes(defaultCity)) return defaultCity;
     if (activeCities.includes("Mumbai")) return "Mumbai";
     return activeCities[0] || defaultCity || "";
-  }, [activeCities, defaultCity]);
+  }, [useLiveGoogleMap, activeDealers, activeCities, defaultCity]);
 
   /**
    * Figma frames the charging locator's map higher than the dealer one: on
@@ -554,18 +694,65 @@ export default function DealerLocator({
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"map" | "list">("map");
+  const [selectedDealerId, setSelectedDealerId] = useState<string | null>(null);
+  const [activePinKind, setActivePinKind] = useState<"dealer" | "service">("dealer");
+  const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [locating, setLocating] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const cityRowScrollRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setSelectedCity((prev) => (activeCities.includes(prev) ? prev : initialCity));
-  }, [activeCities, initialCity]);
+    setSelectedCity((prev) =>
+      prev === "" && useLiveGoogleMap
+        ? ""
+        : activeCities.includes(prev)
+          ? prev
+          : initialCity
+    );
+  }, [activeCities, initialCity, useLiveGoogleMap]);
 
-  const filteredDealers = useMemo(
-    () => filterAndPrioritizeLocations(activeDealers, searchQuery, selectedCity),
-    [activeDealers, searchQuery, selectedCity]
-  );
+  const dealersWithDistance = useMemo(() => {
+    if (!useLiveGoogleMap || !userCoords) return activeDealers;
+    return activeDealers.map((dealer) => {
+      const lat =
+        typeof dealer.latitude === "number"
+          ? dealer.latitude
+          : typeof dealer.serviceLatitude === "number"
+            ? dealer.serviceLatitude
+            : undefined;
+      const lng =
+        typeof dealer.longitude === "number"
+          ? dealer.longitude
+          : typeof dealer.serviceLongitude === "number"
+            ? dealer.serviceLongitude
+            : undefined;
+      if (typeof lat !== "number" || typeof lng !== "number") {
+        return { dealer, km: Infinity };
+      }
+      const km = haversineDistanceKm(userCoords.lat, userCoords.lng, lat, lng);
+      return {
+        dealer: { ...dealer, distance: formatDistanceKm(km) },
+        km,
+      };
+    })
+      .sort((a, b) => a.km - b.km)
+      .map((entry) => entry.dealer);
+  }, [useLiveGoogleMap, userCoords, activeDealers]);
+
+  const filteredDealers = useMemo(() => {
+    if (useLiveGoogleMap && userCoords) {
+      // Preserve nearest-first order when user shared geolocation; only apply text filter.
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return dealersWithDistance;
+      return dealersWithDistance.filter((item) =>
+        `${item.name} ${item.address} ${item.serviceCenterAddress ?? ""} ${item.city ?? ""} ${item.state ?? ""} ${item.badges.join(" ")}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+    return filterAndPrioritizeLocations(dealersWithDistance, searchQuery, selectedCity);
+  }, [useLiveGoogleMap, userCoords, dealersWithDistance, searchQuery, selectedCity]);
   const filteredStations = useMemo(
     () => filterAndPrioritizeLocations(activeStations, searchQuery, selectedCity),
     [activeStations, searchQuery, selectedCity]
@@ -580,6 +767,59 @@ export default function DealerLocator({
     ? filteredServiceCenters.length
     : filteredDealers.length;
 
+  // Keep a valid dealer selected for the live Google Maps iframe.
+  const selectedDealer = useMemo(() => {
+    if (!useLiveGoogleMap || filteredDealers.length === 0) return null;
+    if (selectedDealerId) {
+      const match = filteredDealers.find((d) => d.id === selectedDealerId);
+      if (match) return match;
+    }
+    return filteredDealers[0];
+  }, [useLiveGoogleMap, filteredDealers, selectedDealerId]);
+
+  useEffect(() => {
+    if (!selectedDealer) {
+      setSelectedDealerId(null);
+      return;
+    }
+    if (selectedDealer.id !== selectedDealerId) {
+      setSelectedDealerId(selectedDealer.id);
+      setActivePinKind(selectedDealer.preferServiceByDefault ? "service" : "dealer");
+    }
+  }, [selectedDealer, selectedDealerId]);
+
+  const hasDualLocations = Boolean(
+    selectedDealer?.embedUrl &&
+      selectedDealer?.serviceEmbedUrl &&
+      selectedDealer.embedUrl !== selectedDealer.serviceEmbedUrl
+  );
+
+  const activeEmbedUrl = useMemo(() => {
+    if (!useLiveGoogleMap) return null;
+    if (selectedDealer) {
+      const candidate =
+        activePinKind === "service" && selectedDealer.serviceEmbedUrl
+          ? selectedDealer.serviceEmbedUrl
+          : selectedDealer.embedUrl || selectedDealer.serviceEmbedUrl || null;
+      if (isSafeGoogleMapsEmbedUrl(candidate)) return candidate;
+    }
+    // Keep the live Google Map interactive even when 0 dealers exist or match a search.
+    const fallbackQuery = searchQuery.trim() || selectedCity.trim();
+    if (fallbackQuery) {
+      const query = /india/i.test(fallbackQuery) ? fallbackQuery : `${fallbackQuery}, India`;
+      return buildEmbedUrl({ query, zoom: 11 });
+    }
+    return buildEmbedUrl({ query: "India", zoom: 5 });
+  }, [useLiveGoogleMap, selectedDealer, activePinKind, searchQuery, selectedCity]);
+
+  const handleSelectDealer = (dealer: Dealer) => {
+    setSelectedDealerId(dealer.id);
+    setActivePinKind(dealer.preferServiceByDefault ? "service" : "dealer");
+    if (viewMode === "list") {
+      setViewMode("map");
+    }
+  };
+
   const fallbackResultsLabel = charging
     ? "Charging Points"
     : isService
@@ -593,14 +833,21 @@ export default function DealerLocator({
       searchInputRef.current?.focus();
       return;
     }
+    setLocating(true);
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
+        setLocating(false);
+        setUserCoords({ lat: coords.latitude, lng: coords.longitude });
+        setSearchQuery("");
+        setSelectedDealerId(null);
+
+        // Highlight closest matching city chip as visual feedback.
         let closestCity = selectedCity;
         let minDist = Infinity;
         for (const city of activeCities) {
           const ref = CITY_COORDS[city.toLowerCase().trim()];
           if (!ref) continue;
-          const dist = Math.hypot(coords.latitude - ref[0], coords.longitude - ref[1]);
+          const dist = haversineDistanceKm(coords.latitude, coords.longitude, ref[0], ref[1]);
           if (dist < minDist) {
             minDist = dist;
             closestCity = city;
@@ -608,13 +855,13 @@ export default function DealerLocator({
         }
         if (closestCity) {
           setSelectedCity(closestCity);
-          setSearchQuery("");
         }
       },
       () => {
+        setLocating(false);
         searchInputRef.current?.focus();
       },
-      { timeout: 6000 }
+      { timeout: 6000, enableHighAccuracy: false, maximumAge: 60000 }
     );
   };
 
@@ -653,9 +900,11 @@ export default function DealerLocator({
       left: direction * step,
       behavior: "smooth",
     });
-    setActiveCardIndex((prev) =>
-      Math.max(0, Math.min(resultCount - 1, prev + direction))
-    );
+    const nextIdx = Math.max(0, Math.min(resultCount - 1, activeCardIndex + direction));
+    setActiveCardIndex(nextIdx);
+    if (useLiveGoogleMap && filteredDealers[nextIdx]) {
+      handleSelectDealer(filteredDealers[nextIdx]);
+    }
   };
 
   const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -670,25 +919,68 @@ export default function DealerLocator({
       aria-label={charging ? "Charging station locator" : "Dealer locator"}
       className="relative mx-auto h-[794px] w-[calc(100%-16px)] sm:w-[calc(100%-24px)] lg:w-[calc(100%-40px)] max-w-[1600px] overflow-hidden rounded-[12px] border border-[rgba(0,0,0,0.1)] bg-white lg:h-[815px] lg:rounded-[20px]"
     >
-      <div className="absolute inset-0 size-full overflow-hidden">
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none size-full bg-cover bg-center bg-no-repeat ${mobileMapShift}`}
-          style={{ backgroundImage: `url("${mapSrc}")` }}
-        />
-      </div>
-      <div className="absolute bottom-[-151px] left-[-593px] h-[491px] w-[1551px] rounded-full bg-[#d4dbec] blur-[81px] lg:hidden" />
-      <div className="absolute bottom-[-191px] left-[-112px] hidden h-[349px] w-[1662px] rounded-full bg-[#d4dbec] blur-[81px] lg:block" />
-      <div className="absolute left-[-131px] top-[-128px] hidden h-[407px] w-[1710px] lg:block">
-        <div className="absolute inset-[-39.84%_-9.48%]">
-          <DecorativeIcon src={`${ASSET}glow-desktop.svg`} className="absolute inset-0 size-full" />
-        </div>
-      </div>
-      <div className="absolute left-[-557px] top-[-224px] h-[355px] w-[1490px] lg:hidden">
-        <div className="absolute inset-[-45.74%_-10.89%]">
-          <DecorativeIcon src={`${ASSET}glow-mobile.svg`} className="absolute inset-0 size-full" />
-        </div>
-      </div>
+      {useLiveGoogleMap ? (
+        <>
+          <div className="absolute inset-x-0 top-0 h-[526px] overflow-hidden bg-[#eef2f8] lg:h-[545px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 size-full bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: `url("${mapSrc}")` }}
+            />
+            {activeEmbedUrl && (
+              <iframe
+                key={activeEmbedUrl}
+                title={
+                  selectedDealer
+                    ? `${selectedDealer.name} — ${
+                        activePinKind === "service" ? "Service Center" : "Showroom"
+                      } on Google Maps`
+                    : `${searchQuery.trim() || selectedCity.trim() || "India"} on Google Maps`
+                }
+                src={activeEmbedUrl}
+                loading="eager"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className={`relative z-[1] size-full border-0 ${
+                  viewMode === "list" ? "hidden" : ""
+                }`}
+              />
+            )}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[145px] bg-gradient-to-b from-white/80 via-white/35 to-transparent lg:h-[175px]"
+            />
+          </div>
+          {viewMode === "map" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 top-[526px] border-t border-black/10 bg-gradient-to-b from-[#eef2f8] to-[#dfe6f2] lg:top-[545px]"
+            />
+          )}
+        </>
+      ) : (
+        <>
+          <div className="absolute inset-0 size-full overflow-hidden">
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none size-full bg-cover bg-center bg-no-repeat ${mobileMapShift}`}
+              style={{ backgroundImage: `url("${mapSrc}")` }}
+            />
+          </div>
+          <div className="pointer-events-none absolute bottom-[-151px] left-[-593px] h-[491px] w-[1551px] rounded-full bg-[#d4dbec] blur-[81px] lg:hidden" />
+          <div className="pointer-events-none absolute bottom-[-191px] left-[-112px] hidden h-[349px] w-[1662px] rounded-full bg-[#d4dbec] blur-[81px] lg:block" />
+          <div className="pointer-events-none absolute left-[-131px] top-[-128px] hidden h-[407px] w-[1710px] lg:block">
+            <div className="absolute inset-[-39.84%_-9.48%]">
+              <DecorativeIcon src={`${ASSET}glow-desktop.svg`} className="absolute inset-0 size-full" />
+            </div>
+          </div>
+          <div className="pointer-events-none absolute left-[-557px] top-[-224px] h-[355px] w-[1490px] lg:hidden">
+            <div className="absolute inset-[-45.74%_-10.89%]">
+              <DecorativeIcon src={`${ASSET}glow-mobile.svg`} className="absolute inset-0 size-full" />
+            </div>
+          </div>
+        </>
+      )}
 
       <div className="absolute left-1/2 top-[14px] z-10 flex w-[calc(100%-24px)] max-w-[353px] sm:w-[calc(100%-32px)] sm:max-w-[692px] -translate-x-1/2 flex-col items-center sm:top-[24px] lg:top-[30px]">
         <div className="relative flex w-full flex-col items-center gap-1 sm:gap-[10px]">
@@ -718,28 +1010,38 @@ export default function DealerLocator({
             <button
               type="button"
               onClick={handleUseCurrentLocation}
-              className="flex h-[28px] sm:h-[34px] lg:h-[38px] shrink-0 items-center gap-1 sm:gap-1.5 rounded-full bg-white px-2.5 sm:px-3.5 lg:px-4 border border-[rgba(0,0,0,0.08)] shadow-sm text-center font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-semibold leading-[1.2] text-[#4a4f57] hover:bg-[#f8f9fa] transition-colors cursor-pointer"
+              disabled={locating}
+              className="flex h-[28px] sm:h-[34px] lg:h-[38px] shrink-0 items-center gap-1 sm:gap-1.5 rounded-full bg-white px-2.5 sm:px-3.5 lg:px-4 border border-[rgba(0,0,0,0.08)] shadow-sm text-center font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-semibold leading-[1.2] text-[#4a4f57] hover:bg-[#f8f9fa] transition-colors cursor-pointer disabled:opacity-60"
             >
               <DecorativeIcon
                 src={`${ASSET}location-icon-desktop.svg`}
                 className="size-3 sm:size-3.5 lg:size-[14px]"
               />
-              <span className="whitespace-nowrap">{locationButtonLabel}</span>
+              <span className="whitespace-nowrap">{locating ? "Locating…" : locationButtonLabel}</span>
             </button>
           </div>
 
           <div
             ref={cityRowScrollRef}
-            className="no-scrollbar relative h-8 sm:h-9 lg:h-[42px] w-[290px] max-w-full overflow-x-auto sm:overflow-visible overflow-y-hidden rounded-b-[24px] sm:w-full sm:max-w-[560px] lg:max-w-[600px] snap-x snap-mandatory"
+            className={`no-scrollbar relative h-8 sm:h-9 lg:h-[42px] w-[290px] max-w-full overflow-x-auto ${
+              activeCities.length <= 6 ? "sm:overflow-visible" : "sm:overflow-x-auto"
+            } overflow-y-hidden rounded-b-[24px] sm:w-full sm:max-w-[560px] lg:max-w-[600px] snap-x snap-mandatory`}
           >
-            <div className="flex h-8 sm:h-9 lg:h-[42px] w-max sm:w-full items-center sm:justify-between px-1 sm:px-2 lg:px-3">
+            <div
+              className={`flex h-8 sm:h-9 lg:h-[42px] w-max items-center px-1 sm:px-2 lg:px-3 ${
+                activeCities.length <= 6 ? "sm:w-full sm:justify-between" : "gap-1"
+              }`}
+            >
               {activeCities.map((city) => {
                 const selected = city === selectedCity;
                 return (
                   <button
                     key={city}
                     type="button"
-                    onClick={() => setSelectedCity(city)}
+                    onClick={() => {
+                      setUserCoords(null);
+                      setSelectedCity((prev) => (useLiveGoogleMap && prev === city ? "" : city));
+                    }}
                     className={`flex h-7 sm:h-8 lg:h-[38px] shrink-0 snap-start items-center justify-center whitespace-nowrap rounded-full font-sans text-[11px] sm:text-[13px] lg:text-[15px] font-semibold leading-none transition-all cursor-pointer ${
                       selected
                         ? "bg-[#1363DF] text-white px-3 sm:px-3.5 lg:px-5 shadow-sm"
@@ -817,8 +1119,8 @@ export default function DealerLocator({
         </div>
       </div>
 
-      {/* Map pins and details - only in map view */}
-      {viewMode === "map" && (
+      {/* Static decorative map pins - only for non-live-map tabs */}
+      {viewMode === "map" && !useLiveGoogleMap && (
         <>
           <MapPin className="left-[calc(50%+115px)] top-[220px] hidden lg:flex" />
           <MapPin className="left-[calc(50%-210px)] top-[324px] hidden lg:flex" />
@@ -844,16 +1146,56 @@ export default function DealerLocator({
       {/* Map View: Horizontal cards at bottom */}
       {viewMode === "map" && (
         <>
-          <DecorativeIcon
-            src={`${ASSET}divider-mobile.svg`}
-            className="absolute left-1/2 top-[520px] h-px w-[353px] max-w-[calc(100%-24px)] sm:w-[500px] -translate-x-1/2 lg:hidden"
-          />
+          {!useLiveGoogleMap && (
+            <DecorativeIcon
+              src={`${ASSET}divider-mobile.svg`}
+              className="absolute left-1/2 top-[520px] h-px w-[353px] max-w-[calc(100%-24px)] sm:w-[500px] -translate-x-1/2 lg:hidden"
+            />
+          )}
 
-          <div className="absolute inset-x-0 top-[536px] z-10 flex w-full flex-col gap-3 lg:bottom-[36px] lg:top-auto lg:gap-[18px]">
-            <div className="flex items-center justify-between px-3 lg:px-[39px]">
-              <h2 className="font-display text-[16px] sm:text-[20px] font-semibold leading-[1.15] tracking-[-0.32px] text-[#121212] lg:text-[24px] lg:tracking-[-0.48px]">
-                {countHeadingText}
-              </h2>
+          <div
+            className={`absolute inset-x-0 z-10 flex w-full flex-col ${
+              useLiveGoogleMap
+                ? "top-[538px] gap-2.5 lg:bottom-[20px] lg:top-auto lg:gap-2.5"
+                : "top-[536px] gap-3 lg:bottom-[36px] lg:top-auto lg:gap-[18px]"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 px-3 lg:px-[39px]">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <h2 className="whitespace-nowrap font-display text-[16px] sm:text-[20px] font-semibold leading-[1.15] tracking-[-0.32px] text-[#121212] lg:text-[24px] lg:tracking-[-0.48px]">
+                  {countHeadingText}
+                </h2>
+                {useLiveGoogleMap && hasDualLocations && (
+                  <div
+                    role="group"
+                    aria-label="Map pin location type"
+                    className="flex items-center rounded-full border border-black/10 bg-white p-0.5 shadow-sm"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActivePinKind("dealer")}
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-sans text-[10px] font-semibold leading-none transition-colors sm:text-[11px] ${
+                        activePinKind === "dealer"
+                          ? "bg-[#1363DF] text-white"
+                          : "text-[#121212] hover:bg-black/5"
+                      }`}
+                    >
+                      Showroom
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActivePinKind("service")}
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-sans text-[10px] font-semibold leading-none transition-colors sm:text-[11px] ${
+                        activePinKind === "service"
+                          ? "bg-[#1363DF] text-white"
+                          : "text-[#121212] hover:bg-black/5"
+                      }`}
+                    >
+                      Service
+                    </button>
+                  </div>
+                )}
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -919,6 +1261,11 @@ export default function DealerLocator({
                       dealer={dealer}
                       directionsButtonLabel={directionsButtonLabel}
                       distanceUnit={distanceUnit}
+                      selected={useLiveGoogleMap && selectedDealer?.id === dealer.id}
+                      activePinKind={activePinKind}
+                      onSelect={
+                        useLiveGoogleMap ? () => handleSelectDealer(dealer) : undefined
+                      }
                     />
                   </div>
                 ))
@@ -974,6 +1321,11 @@ export default function DealerLocator({
                     dealer={dealer}
                     directionsButtonLabel={directionsButtonLabel}
                     distanceUnit={distanceUnit}
+                    selected={useLiveGoogleMap && selectedDealer?.id === dealer.id}
+                    activePinKind={activePinKind}
+                    onSelect={
+                      useLiveGoogleMap ? () => handleSelectDealer(dealer) : undefined
+                    }
                   />
                 </div>
               ))

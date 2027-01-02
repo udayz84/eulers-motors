@@ -38,6 +38,7 @@ const COLLECTIONS = [
   "career-positions",
   "reviews",
   "articles",
+  "dealer-locations",
   "charging-stations",
   "service-centers",
 ];

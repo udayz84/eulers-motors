@@ -59,6 +59,14 @@ export async function POST(req: NextRequest) {
         revalidatePath("/careers");
         revalidated.push("/careers");
       }
+      if (model === "dealer-location" || model === "dealer-locations") {
+        if (model === "dealer-location") {
+          revalidateTag("strapi:dealer-locations");
+          revalidated.push("strapi:dealer-locations");
+        }
+        revalidatePath("/dealer-locator");
+        revalidated.push("/dealer-locator");
+      }
       if (
         model === "dealer-locator-page" ||
         model === "dealer" ||

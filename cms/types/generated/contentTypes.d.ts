@@ -904,6 +904,68 @@ export interface ApiDealerEnquiryDealerEnquiry
   };
 }
 
+export interface ApiDealerLocationDealerLocation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'dealer_locations';
+  info: {
+    description: 'Dealer locations with photo and automatic backend Google Maps link resolution';
+    displayName: 'Dealer Location';
+    pluralName: 'dealer-locations';
+    singularName: 'dealer-location';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    badges: Schema.Attribute.JSON;
+    contact: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dealer_address: Schema.Attribute.Text;
+    dealer_city: Schema.Attribute.String & Schema.Attribute.Required;
+    dealer_embed_url: Schema.Attribute.Text;
+    dealer_google_location: Schema.Attribute.String;
+    dealer_latitude: Schema.Attribute.Float;
+    dealer_longitude: Schema.Attribute.Float;
+    dealer_name: Schema.Attribute.String & Schema.Attribute.Required;
+    dealer_resolved_maps_url: Schema.Attribute.Text;
+    email: Schema.Attribute.Email;
+    hours: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Open until 7 pm'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::dealer-location.dealer-location'
+    > &
+      Schema.Attribute.Private;
+    maps_place_name: Schema.Attribute.String;
+    maps_sync_error: Schema.Attribute.Text;
+    maps_sync_status: Schema.Attribute.Enumeration<
+      ['pending', 'resolved', 'address_fallback', 'failed']
+    > &
+      Schema.Attribute.DefaultTo<'pending'>;
+    maps_synced_at: Schema.Attribute.DateTime;
+    operating_days: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Mon - Fri'>;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    photo: Schema.Attribute.Media<'images'>;
+    publishedAt: Schema.Attribute.DateTime;
+    service_center_address: Schema.Attribute.Text;
+    service_center_embed_url: Schema.Attribute.Text;
+    service_center_google_location: Schema.Attribute.String;
+    service_center_latitude: Schema.Attribute.Float;
+    service_center_longitude: Schema.Attribute.Float;
+    service_center_resolved_maps_url: Schema.Attribute.Text;
+    slug: Schema.Attribute.UID<'dealer_name'>;
+    state: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiDealerLocatorPageDealerLocatorPage
   extends Struct.SingleTypeSchema {
   collectionName: 'dealer_locator_pages';
@@ -2600,6 +2662,7 @@ declare module '@strapi/strapi' {
       'api::charging-station.charging-station': ApiChargingStationChargingStation;
       'api::charging-stations-page.charging-stations-page': ApiChargingStationsPageChargingStationsPage;
       'api::dealer-enquiry.dealer-enquiry': ApiDealerEnquiryDealerEnquiry;
+      'api::dealer-location.dealer-location': ApiDealerLocationDealerLocation;
       'api::dealer-locator-page.dealer-locator-page': ApiDealerLocatorPageDealerLocatorPage;
       'api::dealer.dealer': ApiDealerDealer;
       'api::esg-report.esg-report': ApiEsgReportEsgReport;

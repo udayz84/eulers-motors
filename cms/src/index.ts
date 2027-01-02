@@ -38,6 +38,7 @@ const REVALIDATABLE_MODELS = [
   'api::review.review',
   'api::article.article',
   'api::dealer.dealer',
+  'api::dealer-location.dealer-location',
   'api::charging-station.charging-station',
   'api::service-center.service-center',
   'api::leadership-member.leadership-member',

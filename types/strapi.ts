@@ -606,6 +606,39 @@ export interface HomePageData {
 /**
  * Dealer Locator TypeScript definitions
  */
+export interface StrapiDealerLocation {
+  id?: number;
+  documentId?: string;
+  dealer_name: string;
+  slug?: string;
+  dealer_city: string;
+  state?: string;
+  dealer_address?: string;
+  service_center_address?: string;
+  contact?: string;
+  email?: string;
+  photo?: StrapiMedia | string | null;
+  dealer_google_location?: string;
+  service_center_google_location?: string;
+  active?: boolean;
+  hours?: string;
+  operating_days?: string;
+  badges?: string[];
+  order?: number;
+  dealer_latitude?: number | null;
+  dealer_longitude?: number | null;
+  dealer_resolved_maps_url?: string | null;
+  dealer_embed_url?: string | null;
+  service_center_latitude?: number | null;
+  service_center_longitude?: number | null;
+  service_center_resolved_maps_url?: string | null;
+  service_center_embed_url?: string | null;
+  maps_place_name?: string | null;
+  maps_sync_status?: "pending" | "resolved" | "address_fallback" | "failed";
+  maps_sync_error?: string | null;
+  maps_synced_at?: string | null;
+}
+
 export interface StrapiDealer {
   id?: number;
   documentId?: string;

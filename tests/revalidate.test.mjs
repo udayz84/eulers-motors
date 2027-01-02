@@ -39,6 +39,7 @@ const MODEL_TAGS = [
   "reviews",
   "articles",
   "dealers",
+  "dealer-locations",
   "charging-stations",
   "service-centers",
   "leadership-members",

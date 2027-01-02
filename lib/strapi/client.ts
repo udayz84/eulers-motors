@@ -6,6 +6,7 @@ import {
   DealerLocatorPageData,
   ChargingStationsPageData,
   StrapiDealer,
+  StrapiDealerLocation,
   StrapiChargingStation,
   StrapiServiceCenter,
   StrapiCareersPageData,
@@ -52,6 +53,12 @@ import { defaultInsightsPageData } from "./defaults/insights";
 import { defaultCareersPageData, defaultCareerPositions } from "./defaults/careers";
 import { defaultNavbarData, defaultFooterData } from "./defaults/chrome";
 import { defaultServiceCentersPageData } from "./defaults/service-centers";
+import {
+  buildDirectionsUrl,
+  buildEmbedUrl,
+  isSafeGoogleMapsEmbedUrl,
+  isSafeGoogleMapsUrl,
+} from "../maps";
 import { DEFAULT_TECHNOLOGY_PAGE } from "./defaults/technology";
 import {
   defaultPrivacyPolicyPageData,
@@ -431,6 +438,46 @@ export const getHomePageData = cache(async function getHomePageData(): Promise<H
 });
 
 /**
+ * Fetch all active Dealer Locations from Strapi collection (`dealer-locations`),
+ * including uploaded photos and backend-resolved Google Maps coordinates/embed URLs.
+ */
+export async function getDealerLocations(): Promise<StrapiDealerLocation[]> {
+  const fallbackLocations: StrapiDealerLocation[] = (
+    DEFAULT_DEALER_LOCATOR_PAGE.hero?.dealers || []
+  ).map((d) => {
+    const query = [d.name, d.address, d.city].filter(Boolean).join(", ");
+    return {
+      id: d.id,
+      dealer_name: d.name,
+      slug: d.slug,
+      dealer_city: d.city || "",
+      state: d.state,
+      dealer_address: d.address,
+      contact: d.phone,
+      active: true,
+      hours: d.hours,
+      operating_days: d.operatingDays,
+      badges: d.badges,
+      order: d.order,
+      dealer_embed_url: buildEmbedUrl({ query }),
+      dealer_resolved_maps_url: buildDirectionsUrl({ query }),
+    };
+  });
+
+  return getCollection<StrapiDealerLocation>(
+    "dealer-locations",
+    {
+      populate: { photo: true },
+      filters: { active: { $eq: true } },
+      sort: ["order:asc", "dealer_name:asc"],
+      pagination: { pageSize: 500 },
+      revalidate: 3600,
+    },
+    fallbackLocations
+  );
+}
+
+/**
  * Fetch all authorized Dealers from Strapi collection.
  */
 export async function getDealers(): Promise<StrapiDealer[]> {
@@ -516,18 +563,141 @@ const mapServiceCenter = (sc: StrapiServiceCenter) => ({
   phone: sc.phone || "1800 000 0000",
 });
 
+const mapDealerLocation = (dl: StrapiDealerLocation) => {
+  const hasServiceInfo = Boolean(
+    (dl.service_center_address || "").trim() ||
+      (dl.service_center_google_location || "").trim() ||
+      (dl.service_center_embed_url || "").trim()
+  );
+  const dealerQuery =
+    [dl.dealer_address, dl.dealer_city].filter(Boolean).join(", ") ||
+    [dl.dealer_name, dl.dealer_city].filter(Boolean).join(", ");
+  const serviceQuery = [dl.service_center_address, dl.dealer_city]
+    .filter(Boolean)
+    .join(", ");
+
+  const dealerEmbedUrl = isSafeGoogleMapsEmbedUrl(dl.dealer_embed_url)
+    ? dl.dealer_embed_url!
+    : buildEmbedUrl({
+        lat: dl.dealer_latitude,
+        lng: dl.dealer_longitude,
+        query: dealerQuery,
+      });
+
+  const serviceEmbedUrl = isSafeGoogleMapsEmbedUrl(dl.service_center_embed_url)
+    ? dl.service_center_embed_url!
+    : hasServiceInfo
+      ? buildEmbedUrl({
+          lat: dl.service_center_latitude,
+          lng: dl.service_center_longitude,
+          query: serviceQuery,
+        })
+      : null;
+
+  const dealerDirectionsUrl = buildDirectionsUrl({
+    preferredUrl:
+      dl.dealer_resolved_maps_url ||
+      (isSafeGoogleMapsUrl(dl.dealer_google_location)
+        ? dl.dealer_google_location
+        : null),
+    lat: dl.dealer_latitude,
+    lng: dl.dealer_longitude,
+    query: dealerQuery || dl.dealer_name,
+  });
+
+  const serviceDirectionsUrl = hasServiceInfo
+    ? buildDirectionsUrl({
+        preferredUrl:
+          dl.service_center_resolved_maps_url ||
+          (isSafeGoogleMapsUrl(dl.service_center_google_location)
+            ? dl.service_center_google_location
+            : null),
+        lat: dl.service_center_latitude,
+        lng: dl.service_center_longitude,
+        query: serviceQuery || dealerQuery || dl.dealer_name,
+      })
+    : null;
+
+  const photoUrl = dl.photo ? mediaUrl(dl.photo, "") : "";
+  const badges =
+    Array.isArray(dl.badges) && dl.badges.length > 0
+      ? dl.badges
+      : hasServiceInfo
+        ? ["Dealer", "Service"]
+        : ["Dealer"];
+
+  return {
+    id: dl.slug || String(dl.id ?? dl.dealer_name),
+    name: dl.dealer_name,
+    badges,
+    address: (
+      dl.dealer_address ||
+      dl.service_center_address ||
+      dl.dealer_city ||
+      ""
+    ).trim(),
+    serviceCenterAddress: (dl.service_center_address || "").trim() || undefined,
+    city: dl.dealer_city,
+    state: dl.state || undefined,
+    hours: dl.hours || "Open until 7 pm",
+    operatingDays: dl.operating_days || undefined,
+    distance: "",
+    phone: (dl.contact || "").trim() || "1800 000 0000",
+    email: (dl.email || "").trim() || undefined,
+    photoUrl: photoUrl || undefined,
+    latitude:
+      typeof dl.dealer_latitude === "number" ? dl.dealer_latitude : undefined,
+    longitude:
+      typeof dl.dealer_longitude === "number" ? dl.dealer_longitude : undefined,
+    serviceLatitude:
+      typeof dl.service_center_latitude === "number"
+        ? dl.service_center_latitude
+        : undefined,
+    serviceLongitude:
+      typeof dl.service_center_longitude === "number"
+        ? dl.service_center_longitude
+        : undefined,
+    embedUrl: dealerEmbedUrl || undefined,
+    serviceEmbedUrl: serviceEmbedUrl || undefined,
+    directionsUrl: dealerDirectionsUrl,
+    serviceDirectionsUrl: serviceDirectionsUrl || undefined,
+    preferServiceByDefault:
+      !(dl.dealer_google_location || "").trim() &&
+      typeof dl.dealer_latitude !== "number" &&
+      (Boolean((dl.service_center_google_location || "").trim()) ||
+        typeof dl.service_center_latitude === "number"),
+  };
+};
+
 export function mapDealerLocatorHeroProps(
   hero?: DealerLocatorPageData["hero"],
   collections?: {
     dealers?: StrapiDealer[];
+    dealerLocations?: StrapiDealerLocation[];
     chargingStations?: StrapiChargingStation[];
     serviceCenters?: StrapiServiceCenter[];
   },
   pageHero?: StrapiPageHero
 ) {
+  const dealerLocationSource = collections?.dealerLocations;
   const dealerSource = collections?.dealers ?? hero?.dealers;
   const stationSource = collections?.chargingStations ?? hero?.chargingStations;
   const serviceSource = collections?.serviceCenters ?? hero?.serviceCenters;
+
+  const mappedDealers = dealerLocationSource
+    ? dealerLocationSource.map(mapDealerLocation)
+    : dealerSource?.map((d) => ({
+        id: d.slug || String(d.id),
+        name: d.name,
+        badges: d.badges || ["Dealer"],
+        address: d.address,
+        city: d.city,
+        state: d.state,
+        hours: d.hours || "Open until 7 pm",
+        operatingDays: d.operatingDays,
+        distance: d.distance || "1.3",
+        phone: d.phone || "1800 000 0000",
+      }));
 
   // Isolated per-page hero takes precedence; falls back to the shared
   // all-tabs hero for pages that have not filled pageHero yet.
@@ -559,18 +729,7 @@ export function mapDealerLocatorHeroProps(
       mapImage: (ph.mapImage as any) ?? undefined,
       helplineLabel: pageHero.helplineLabel,
       helplineNumber: pageHero.helplineNumber,
-      dealers: dealerSource?.map((d) => ({
-        id: d.slug || String(d.id),
-        name: d.name,
-        badges: d.badges || ["Dealer"],
-        address: d.address,
-        city: d.city,
-        state: d.state,
-        hours: d.hours || "Open until 7 pm",
-        operatingDays: d.operatingDays,
-        distance: d.distance || "1.3",
-        phone: d.phone || "1800 000 0000",
-      })),
+      dealers: mappedDealers,
       chargingStations: stationSource?.map(mapChargingStation),
       serviceCenters: serviceSource?.map(mapServiceCenter),
     };
@@ -610,18 +769,7 @@ export function mapDealerLocatorHeroProps(
     distanceUnit: hero?.distanceUnit,
     emptyStateText: hero?.emptyStateText,
     mapImage: hero?.mapImage,
-    dealers: dealerSource?.map((d) => ({
-      id: d.slug || String(d.id),
-      name: d.name,
-      badges: d.badges || ["Dealer"],
-      address: d.address,
-      city: d.city,
-      state: d.state,
-      hours: d.hours || "Open until 7 pm",
-      operatingDays: d.operatingDays,
-      distance: d.distance || "1.3",
-      phone: d.phone || "1800 000 0000",
-    })),
+    dealers: mappedDealers,
     chargingStations: stationSource?.map((s) => ({
       id: s.slug || String(s.id),
       name: s.name,

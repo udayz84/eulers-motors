@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { preconnect } from "react-dom";
 import SiteNavbar from "@/components/sections/chrome/SiteNavbar";
 import DealerLocatorHero from "@/components/sections/DealerLocatorHero";
 import DealerOpportunityBanner from "@/components/sections/DealerOpportunityBanner";
@@ -6,7 +7,7 @@ import SiteFooter from "@/components/sections/chrome/SiteFooter";
 import DealerContactSection from "@/components/sections/DealerContactSection";
 import {
   getDealerLocatorPageData,
-  getDealers,
+  getDealerLocations,
   mapDealerLocatorHeroProps,
 } from "@/lib/strapi/client";
 import { buildPageMetadata } from "@/lib/seo";
@@ -26,9 +27,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DealerLocatorPage() {
-  const [data, dealers] = await Promise.all([getDealerLocatorPageData(), getDealers()]);
+  preconnect("https://maps.google.com");
+  preconnect("https://maps.googleapis.com");
+  preconnect("https://maps.gstatic.com");
 
-  const heroProps = mapDealerLocatorHeroProps(data?.hero, { dealers }, data?.pageHero);
+  const [data, dealerLocations] = await Promise.all([
+    getDealerLocatorPageData(),
+    getDealerLocations(),
+  ]);
+
+  const heroProps = mapDealerLocatorHeroProps(data?.hero, { dealerLocations }, data?.pageHero);
 
   return (
     <>

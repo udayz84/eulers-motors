@@ -1,0 +1,112 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dealer_locations",
+  "info": {
+    "singularName": "dealer-location",
+    "pluralName": "dealer-locations",
+    "displayName": "Dealer Location",
+    "description": "Dealer locations with photo and automatic backend Google Maps link resolution"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "dealer_name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "dealer_name"
+    },
+    "dealer_city": {
+      "type": "string",
+      "required": true
+    },
+    "state": {
+      "type": "string"
+    },
+    "dealer_address": {
+      "type": "text"
+    },
+    "service_center_address": {
+      "type": "text"
+    },
+    "contact": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "dealer_google_location": {
+      "type": "string"
+    },
+    "service_center_google_location": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "hours": {
+      "type": "string",
+      "default": "Open until 7 pm"
+    },
+    "operating_days": {
+      "type": "string",
+      "default": "Mon - Fri"
+    },
+    "badges": {
+      "type": "json"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "dealer_latitude": {
+      "type": "float"
+    },
+    "dealer_longitude": {
+      "type": "float"
+    },
+    "dealer_resolved_maps_url": {
+      "type": "text"
+    },
+    "dealer_embed_url": {
+      "type": "text"
+    },
+    "service_center_latitude": {
+      "type": "float"
+    },
+    "service_center_longitude": {
+      "type": "float"
+    },
+    "service_center_resolved_maps_url": {
+      "type": "text"
+    },
+    "service_center_embed_url": {
+      "type": "text"
+    },
+    "maps_place_name": {
+      "type": "string"
+    },
+    "maps_sync_status": {
+      "type": "enumeration",
+      "enum": ["pending", "resolved", "address_fallback", "failed"],
+      "default": "pending"
+    },
+    "maps_sync_error": {
+      "type": "text"
+    },
+    "maps_synced_at": {
+      "type": "datetime"
+    }
+  }
+}
